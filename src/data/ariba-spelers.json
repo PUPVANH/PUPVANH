@@ -106,7 +106,7 @@
       }
     },
     {
-          "naam": "Filmon Desmet", "roepnaam": "The Comeback", "nummer": X, "foto": null,
+      "naam": "Filmon Desmet", "roepnaam": "The Comeback", "nummer": 0, "foto": null,
       "seizoenen": {
         "2024-25": { "games": null, "goals": null, "geel": 0, "rood": 0 },
         "2025-26": { "games": null, "goals": null, "geel": 0, "rood": 0 },
