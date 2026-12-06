@@ -6,7 +6,6 @@
       "reeks": "Reeks 1",
       "actief": true,
       "rijen": [
- [
   {"ploeg":"FC Ariba","w":9,"g":0,"v":1,"dv":120,"dt":21,"us":true},
   {"ploeg":"MVC Deportivo VDM","w":8,"g":1,"v":0,"dv":86,"dt":24},
   {"ploeg":"Checked by Vanhulle","w":8,"g":0,"v":1,"dv":76,"dt":36},
@@ -30,7 +29,7 @@
   {"ploeg":"Korazon","w":1,"g":0,"v":9,"dv":29,"dt":56},
   {"ploeg":"Playa","w":0,"g":2,"v":8,"dv":28,"dt":82},
   {"ploeg":"De Kasjotters","w":0,"g":0,"v":9,"dv":14,"dt":122}
-]
+      ]
     },
     {
       "seizoen": "2025-26",
