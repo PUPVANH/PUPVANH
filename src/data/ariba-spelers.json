@@ -105,14 +105,7 @@
         "2026-27": { "games": 8, "goals": 17, "geel": 0, "rood": 0 }
       }
     },
-    {
-      "naam": "Filmon Desmet", "roepnaam": "The Comeback", "nummer": 0, "foto": null,
-      "seizoenen": {
-        "2024-25": { "games": null, "goals": null, "geel": 0, "rood": 0 },
-        "2025-26": { "games": null, "goals": null, "geel": 0, "rood": 0 },
-        "2026-27": { "games": 1, "goals": 1, "geel": 0, "rood": 0 }
-      }
-    },
+  
     {
       "naam": "Ari De Aap", "roepnaam": "The Mascotte 🐵", "nummer": 69, "mascotte": true, "foto": null,
       "seizoenen": {
