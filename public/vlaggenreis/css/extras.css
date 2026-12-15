@@ -11,7 +11,7 @@
   100%{opacity:.82;transform:none}}
 
 /* Nieuw-Zeeland vult het scherm */
-.nzfill{position:fixed;inset:0;z-index:9998;overflow:hidden;cursor:pointer;background:#4a2c17 url('../assets/bg-desk.jpg') center / cover no-repeat;animation:nz-bg .3s ease-out both}
+.nzfill{position:fixed;inset:0;z-index:9998;overflow:hidden;cursor:pointer;background:rgba(20,10,4,.18);animation:nz-bg .3s ease-out both}
 .nzfill img{position:absolute;width:var(--w);height:var(--h);object-fit:contain;transform:translate(-50%,-50%) rotate(var(--r));
   filter:drop-shadow(5px 9px 10px rgba(10,5,0,.6));opacity:0;animation:nz-in .5s cubic-bezier(.2,1.4,.4,1) both}
 .nzfill.out{animation:nz-out .4s ease-in both}
@@ -25,3 +25,6 @@
 @keyframes nz-in{from{opacity:0;transform:translate(-50%,-50%) scale(1.7) rotate(calc(var(--r) + 12deg))}to{opacity:1;transform:translate(-50%,-50%) rotate(var(--r))}}
 @keyframes nz-lab{from{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-10deg)}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.nzfill img,.nz-label,.dne.hit{animation-duration:.001ms!important}}
+
+/* Dartpijl: kleine, korte schaduw alsof hij in de kaart steekt */
+.prop img[src*="dartpijl"]{filter:drop-shadow(2px 3px 2px rgba(15,8,2,.55))}
