@@ -16,10 +16,10 @@ export const ASSETS = {
   note: null,      // bv. '/vlaggenreis/assets/note-blank.webp' (achtergrond van de tekstballon)
 };
 
-// Paspoort op het bureau: groot (±70% van de breedte; was 1196 px), met links ruimte voor voorwerpen.
-// De hoogte volgt uit de verhouding van de afbeelding (1398 × 887): bij 1340 px breed is dat ±850 px.
+// Paspoort op het bureau: groot (±69% van de breedte; was 1196 px).
+// De hoogte volgt uit de verhouding van de afbeelding (1398 × 887): bij 1330 px breed is dat ±844 px, dus tot y ≈ 874.
 // De paginarechthoeken hieronder zijn procenten en schalen dus automatisch mee.
-export const PASSPORT = { x: 140, y: 66, width: 1340 };
+export const PASSPORT = { x: 84, y: 30, width: 1330 };
 
 // Gemeten in passport-open.webp (1398 × 887): waar de twee pagina's liggen, in %.
 // Binnenin komt nog een binnenmarge (CSS --page-pad).
@@ -35,4 +35,5 @@ export const EXPLORER = { x: 1548, y: 600, height: 480 };
 
 // Tekstballon boven zijn hoofd; tail = waar het staartje naar wijst (x binnen de ballon, px).
 // Het staartje moet op zijn hoofd wijzen: hoofd ≈ EXPLORER.x + halve breedte ≈ 1722 → x + tailX.
-export const BALLOON = { x: 1470, bottom: 590, width: 330, tailX: 250 };
+// Ballon: ±y 430–590 (max ± 4 regels), recht onder de twee onderste polaroids rechts.
+export const BALLOON = { x: 1470, bottom: 590, width: 350, tailX: 250 };

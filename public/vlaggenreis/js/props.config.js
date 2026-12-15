@@ -2,39 +2,40 @@
 // x, y, w in % van het bureau (1920 × 1080, linkerbovenhoek vóór het draaien); rotate in graden;
 // z = laag (hoger ligt bovenop). De volgorde bepaalt ook de laadvolgorde.
 // Beweging staat uit: depth, hover en swing worden bewust niet gebruikt (zie fx.js om ze terug te zetten).
-// Idee: het bureau is bijna helemaal bedekt (kaarten, polaroids, voorwerpen), net als in het voorbeeld.
-// Polaroids met "-b" zijn gespiegelde kopieën (komen uit scripts/clean-captions.py), kaart-b/c zijn stukken van de wereldkaart.
+// Alle 7 polaroids/postkaarten liggen één keer en volledig in beeld; kompas en fototoestel mogen aan de rand buiten beeld lopen.
 
 const P = '/vlaggenreis/assets/props/';
 
 export const PROPS = [
-  // Kaarten: één groot stuk schuin over de rechterhelft, twee stukken links/onder en boven (gescheurde randen)
-  { file: P + 'wereldkaart.webp',                x: 28.3, y: 1.4, w: 82, rotate: -10, depth: 0, hover: null, z: 1 },
-  { file: P + 'kaart-b.webp',                    x: -8.85, y: 46.76, w: 52.08, rotate: 7, depth: 0, hover: null, z: 2 },
-  { file: P + 'kaart-c.webp',                    x: 16.93, y: -24.61, w: 59.9, rotate: -4, depth: 0, hover: null, z: 2 },
+  // Kaart: één groot stuk schuin over het hele bureau
+  { file: P + 'wereldkaart.webp',                x: 1.56, y: -11.27, w: 104.17, rotate: -9, depth: 0, hover: null, z: 1 },
 
-  // Polaroids en postkaart langs de bovenrand (half onder het paspoort)
-  { file: P + 'polaroid-sydney.webp',            x: 14.58, y: -0.93, w: 10.42, rotate: -9, depth: 0, hover: null, z: 4 },
-  { file: P + 'postkaart-fuji.webp',             x: 36.72, y: 1.45, w: 9.9, rotate: 4, depth: 0, hover: null, z: 3 },
-  { file: P + 'polaroid-lagune.webp',            x: 57.81, y: -2.11, w: 10.42, rotate: -5, depth: 0, hover: null, z: 4 },
+  // Rechterkant: 4 polaroids/postkaart in twee rijen, hoog genoeg dat de tekstballon eronder past (ballon: ±y 430–590), groot kompas in de hoek (mag buiten beeld lopen)
+  { file: P + 'polaroid-armenie.webp',           x: 74.32, y: 1.52, w: 8.85, rotate: -7, depth: 0, hover: null, z: 3 },
+  { file: P + 'polaroid-lagune.webp',            x: 83.49, y: 2.26, w: 8.85, rotate: 5, depth: 0, hover: null, z: 4 },
+  { file: P + 'polaroid-sydney.webp',            x: 74.48, y: 21.18, w: 8.85, rotate: 5, depth: 0, hover: null, z: 3 },
+  { file: P + 'postkaart-fuji.webp',             x: 83.7, y: 21.38, w: 8.85, rotate: -6, depth: 0, hover: null, z: 4 },
+  { file: P + 'kompas.webp',                     x: 92.14, y: 0.32, w: 11.98, rotate: 10, depth: 0, hover: null, z: 6 },
 
-  // Linkerrand: camera, polaroids, beeldje en munten
-  { file: P + 'camera.webp',                     x: -1.56, y: 2.72, w: 15.62, rotate: -14, depth: 0, hover: null, z: 6 },
-  { file: P + 'polaroid-kiribati-b.webp',        x: -0.81, y: 21.8, w: 9.11, rotate: -9, depth: 0, hover: null, z: 3 },
-  { file: P + 'polaroid-namibie.webp',           x: -1.15, y: 43.96, w: 8.75, rotate: 8, depth: 0, hover: null, z: 4 },
-  { file: P + 'beeldje.webp',                    x: 0.62, y: 78.27, w: 7.29, rotate: 0, depth: 0, hover: null, z: 6 },
-  { file: P + 'munten.webp',                     x: 8.18, y: 90.42, w: 6.77, rotate: 8, depth: 0, hover: null, z: 6 },
+  // Onderrand: groot fototoestel linksonder (mag buiten beeld lopen), 3 polaroids, stempel, huisje rechts
+  { file: P + 'camera.webp',                     x: -1.04, y: 83.44, w: 16.15, rotate: -8, depth: 0, hover: null, z: 6 },
+  { file: P + 'polaroid-fjord.webp',             x: 17.45, y: 82.49, w: 8.85, rotate: -6, depth: 0, hover: null, z: 3 },
+  { file: P + 'stempel.webp',                    x: 27.99, y: 87.65, w: 4.95, rotate: 22, depth: 0, hover: null, z: 6 },
+  { file: P + 'polaroid-kiribati.webp',          x: 35.16, y: 81.79, w: 8.85, rotate: 5, depth: 0, hover: null, z: 3 },
+  { file: P + 'polaroid-namibie.webp',           x: 46.61, y: 82.75, w: 8.85, rotate: -4, depth: 0, hover: null, z: 4 },
+  { file: P + 'miniatuur.webp',                  x: 58.59, y: 83.12, w: 15.62, rotate: -4, depth: 0, hover: null, z: 5 },
 
-  // Onderrand (half onder het paspoort)
-  { file: P + 'polaroid-kiribati.webp',          x: 21.88, y: 80.95, w: 10.42, rotate: -6, depth: 0, hover: null, z: 3 },
-  { file: P + 'stempel.webp',                    x: 33.72, y: 87.72, w: 5.99, rotate: 24, depth: 0, hover: null, z: 7 },
-  { file: P + 'polaroid-lagune-b.webp',          x: 42.06, y: 82.41, w: 10.16, rotate: 6, depth: 0, hover: null, z: 4 },
-  { file: P + 'polaroid-fjord.webp',             x: 62.24, y: 81.93, w: 10.42, rotate: -5, depth: 0, hover: null, z: 3 },
+  // Links van het paspoort: munten als opvulling (half onder het paspoort)
+  { file: P + 'munten.webp',                     x: -1.15, y: 39.63, w: 6.25, rotate: 8, depth: 0, hover: null, z: 2 },
 
-  // Rechterkant: kompas en polaroids boven de ontdekkingsreiziger
-  { file: P + 'polaroid-armenie.webp',           x: 78.88, y: 5.78, w: 10.16, rotate: -8, depth: 0, hover: null, z: 4 },
-  { file: P + 'kompas.webp',                     x: 86.72, y: -1.16, w: 14.06, rotate: 10, depth: 0, hover: null, z: 6 },
-  { file: P + 'polaroid-namibie-b.webp',         x: 84.35, y: 25.25, w: 9.64, rotate: 8, depth: 0, hover: null, z: 5 },
-  { file: P + 'polaroid-fjord-b.webp',           x: 76.82, y: 29.78, w: 7.81, rotate: -12, depth: 0, hover: null, z: 3 },
+  // Tussen paspoort en ontdekkingsreiziger
+  { file: P + 'beeldje.webp',                    x: 73.02, y: 63.85, w: 6.25, rotate: 0, depth: 0, hover: null, z: 6 },
 
+
+  // Opvulling: half onder het paspoort, links en boven (alleen een stukje zichtbaar)
+  { file: P + 'paspoort-dicht.webp', x: -2.24, y: 8.83, w: 10.94, rotate: -7, depth: 0, hover: null, z: 2 },
+  { file: P + 'polaroid-bergdorp.webp', x: -2.21, y: 50.65, w: 9.11, rotate: 9, depth: 0, hover: null, z: 2 },
+  { file: P + 'polaroid-bergmeer.webp', x: 12.63, y: -10.86, w: 9.11, rotate: -6, depth: 0, hover: null, z: 2 },
+  { file: P + 'polaroid-machu.webp', x: 36.59, y: -11.72, w: 9.11, rotate: 4, depth: 0, hover: null, z: 2 },
+  { file: P + 'polaroid-groenland.webp', x: 56.9, y: -11.09, w: 9.11, rotate: -5, depth: 0, hover: null, z: 2 },
 ];
