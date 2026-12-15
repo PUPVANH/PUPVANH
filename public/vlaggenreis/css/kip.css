@@ -1,0 +1,10 @@
+/* Haan-effect (klik op het beeldje). Alleen actief na een klik. */
+.kip{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(20,12,6,.72);cursor:pointer;animation:kip-bg .2s ease-out both}
+.kip img{max-height:88vh;max-width:92vw;width:auto;height:auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.6));animation:kip-pop .55s cubic-bezier(.2,1.5,.4,1) both,kip-shake .5s .55s ease-in-out 2}
+.kip.out{animation:kip-bg-out .25s ease-in both}.kip.out img{animation:kip-away .25s ease-in both}
+.kip.calm img{animation:none}.kip.calm{animation:none}
+@keyframes kip-bg{from{opacity:0}to{opacity:1}}
+@keyframes kip-bg-out{to{opacity:0}}
+@keyframes kip-pop{0%{transform:scale(.15) rotate(-14deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes kip-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg) scale(1.03)}75%{transform:rotate(3deg) scale(1.03)}}
+@keyframes kip-away{to{transform:scale(.6);opacity:0}}

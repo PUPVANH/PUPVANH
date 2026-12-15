@@ -11,6 +11,7 @@ import { Explorer } from './explorer.js';
 import { playStamp, miniStampSVG } from './stamps.js';
 import { startParallax, startDust, confetti, waveFlag } from './fx.js';
 import { sound } from './sound.js';
+import { initKip } from './kip.js';
 import { reducedMotion, isNarrow, onNarrowChange, rand } from './motion.js';
 
 const $ = (id) => document.getElementById(id);
@@ -87,6 +88,7 @@ function buildProps() {
     d.appendChild(img); wrap.appendChild(d);
   }
   parallax?.refresh();
+  initKip();
 }
 
 // ============ TEKSTEN ============
