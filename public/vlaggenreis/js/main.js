@@ -563,11 +563,11 @@ async function init() {
     if (!reducedMotion()) $('passport').classList.add('intro');
     setTimeout(() => {
       buildProps();
-      if (!isNarrow()) startDust($('dust'));
+      // stofdeeltjes staan uit; startDust($('dust')) in fx.js blijft beschikbaar voor later
     }, 250);
   };
   if (passportImg.complete) reveal(); else { passportImg.addEventListener('load', reveal, { once: true }); setTimeout(reveal, 1500); }
-  parallax = startParallax({ stage: $('stage'), passport: $('passport') });
+  parallax = { refresh() {}, reset() {} };   // parallax staat uit (rustig bureau); startParallax() in fx.js blijft beschikbaar voor later
 
   toSetup();
   if (!session.get('flags-hello')) { session.set('flags-hello', '1'); explorer.say(t('welcome_setup'), { delay: 900 }); }
