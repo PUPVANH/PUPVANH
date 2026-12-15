@@ -41,6 +41,7 @@ function fillNZ(lang) {
   if (nzEl) return;
   const el = document.createElement('div');
   el.className = 'nzfill';
+  el.style.background = 'rgba(20,10,4,.12)';   // geen eigen tafel: je ziet gewoon de pagina eronder (ook als een oude CSS in de cache zit)
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', lang === 'en' ? 'New Zealand' : 'Nieuw-Zeeland');
   // Elke keer een andere selectie, alsof ze op de tafel gesmeten zijn: groot, schuin en overlappend.
   const shuffled = NZ.map((src) => ({ src, k: Math.random() })).sort((x, y) => x.k - y.k).map((x) => x.src);
