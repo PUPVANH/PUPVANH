@@ -56,7 +56,7 @@ export class InfoCards {
     const size = (s) => (s.length > 34 ? 'xlong' : s.length > 22 ? 'long' : '');
     const html = [];
     for (const k of ORDER) {
-      const v = info?.[k];
+      const v = (getLang() === 'en' && info?.en?.[k]) || info?.[k];
       if (v === undefined || v === null || v === '') continue; // veld ontbreekt → kaartje weg
       if (k === 'berg') {
         const h = info.bergHoogte ? ` <small>${esc(t('meters', { n: new Intl.NumberFormat(getLang() === 'en' ? 'en-GB' : 'nl-BE').format(info.bergHoogte) }))}</small>` : '';

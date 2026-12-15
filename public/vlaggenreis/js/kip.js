@@ -28,14 +28,17 @@ function show() {
   timer = setTimeout(() => close(el), 5000);
 }
 
-// Zoekt het beeldje tussen de props en maakt het klikbaar.
+// Het beeldje wordt gezocht via een klik-test op positie, zodat het ook werkt
+// als een andere laag (paspoort, uitlegger) er visueel overheen ligt.
 export function initKip() {
-  const img = [...document.querySelectorAll('.prop img')].find((i) => /beeldje/.test(i.src));
-  const prop = img?.parentElement;
-  if (!prop || prop.dataset.kip) return;
-  prop.dataset.kip = '1';
-  Object.assign(prop.style, { pointerEvents: 'auto', cursor: 'pointer' });
-  prop.setAttribute('role', 'button'); prop.setAttribute('tabindex', '0'); prop.setAttribute('aria-label', 'Beeldje');
-  prop.addEventListener('click', show);
-  prop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+  if (window.__kipReady) return;
+  const find = () => [...document.querySelectorAll('.prop img')].find((i) => /beeldje/.test(i.src));
+  const hit = (e) => {
+    const img = find(); if (!img) return false;
+    const r = img.getBoundingClientRect();
+    return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+  };
+  window.__kipReady = true;
+  window.addEventListener('click', (e) => { if (!open && hit(e)) show(); }, true);
+  window.addEventListener('mousemove', (e) => { if (!open) document.body.style.cursor = hit(e) ? 'pointer' : ''; }, { passive: true });
 }

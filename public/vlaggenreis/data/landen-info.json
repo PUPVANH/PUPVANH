@@ -7,7 +7,15 @@
   "rivier": "Maas",
   "munt": "Euro",
   "talen": "Nederlands, Frans, Duits",
-  "gerecht": "Mosselen met friet"
+  "gerecht": "Mosselen met friet",
+  "en": {
+   "hoofdstad": "Brussels",
+   "berg": "Signal de Botrange",
+   "rivier": "Meuse",
+   "munt": "Euro",
+   "talen": "Dutch, French, German",
+   "gerecht": "Mussels and fries"
+  }
  },
  "nl": {
   "hoofdstad": "Amsterdam",
@@ -17,7 +25,15 @@
   "rivier": "Rijn",
   "munt": "Euro",
   "talen": "Nederlands",
-  "gerecht": "Stamppot"
+  "gerecht": "Stamppot",
+  "en": {
+   "hoofdstad": "Amsterdam",
+   "berg": "Vaalserberg",
+   "rivier": "Rhine",
+   "munt": "Euro",
+   "talen": "Dutch",
+   "gerecht": "Stamppot"
+  }
  },
  "lu": {
   "hoofdstad": "Luxemburg",
@@ -27,7 +43,15 @@
   "rivier": "Moezel",
   "munt": "Euro",
   "talen": "Luxemburgs, Frans, Duits",
-  "gerecht": "Judd mat Gaardebounen (gerookte nek met tuinbonen)"
+  "gerecht": "Judd mat Gaardebounen (gerookte nek met tuinbonen)",
+  "en": {
+   "hoofdstad": "Luxemburg",
+   "berg": "Kneiff",
+   "rivier": "Moselle",
+   "munt": "Euro",
+   "talen": "Luxembourgish, French, German",
+   "gerecht": "Judd mat Gaardebounen (smoked pork with broad beans)"
+  }
  },
  "fr": {
   "hoofdstad": "Parijs",
@@ -37,7 +61,15 @@
   "rivier": "Loire",
   "munt": "Euro",
   "talen": "Frans",
-  "gerecht": "Coq au vin"
+  "gerecht": "Coq au vin",
+  "en": {
+   "hoofdstad": "Paris",
+   "berg": "Mont Blanc",
+   "rivier": "Loire",
+   "munt": "Euro",
+   "talen": "French",
+   "gerecht": "Coq au vin"
+  }
  },
  "de": {
   "hoofdstad": "Berlijn",
@@ -47,7 +79,15 @@
   "rivier": "Donau",
   "munt": "Euro",
   "talen": "Duits",
-  "gerecht": "Bratwurst met zuurkool"
+  "gerecht": "Bratwurst met zuurkool",
+  "en": {
+   "hoofdstad": "Berlin",
+   "berg": "Zugspitze",
+   "rivier": "Danube",
+   "munt": "Euro",
+   "talen": "German",
+   "gerecht": "Bratwurst with sauerkraut"
+  }
  },
  "es": {
   "hoofdstad": "Madrid",
@@ -57,7 +97,15 @@
   "rivier": "Taag",
   "munt": "Euro",
   "talen": "Spaans",
-  "gerecht": "Paella"
+  "gerecht": "Paella",
+  "en": {
+   "hoofdstad": "Madrid",
+   "berg": "Teide",
+   "rivier": "Tagus",
+   "munt": "Euro",
+   "talen": "Spanish",
+   "gerecht": "Paella"
+  }
  },
  "pt": {
   "hoofdstad": "Lissabon",
@@ -67,7 +115,15 @@
   "rivier": "Taag",
   "munt": "Euro",
   "talen": "Portugees",
-  "gerecht": "Bacalhau (gezouten kabeljauw)"
+  "gerecht": "Bacalhau (gezouten kabeljauw)",
+  "en": {
+   "hoofdstad": "Lisbon",
+   "berg": "Pico",
+   "rivier": "Tagus",
+   "munt": "Euro",
+   "talen": "Portuguese",
+   "gerecht": "Bacalhau (salted cod)"
+  }
  },
  "it": {
   "hoofdstad": "Rome",
@@ -77,7 +133,15 @@
   "rivier": "Po",
   "munt": "Euro",
   "talen": "Italiaans",
-  "gerecht": "Pizza Margherita"
+  "gerecht": "Pizza Margherita",
+  "en": {
+   "hoofdstad": "Rome",
+   "berg": "Monte Bianco (Mont Blanc)",
+   "rivier": "Po",
+   "munt": "Euro",
+   "talen": "Italian",
+   "gerecht": "Pizza Margherita"
+  }
  },
  "gb": {
   "hoofdstad": "Londen",
@@ -87,7 +151,15 @@
   "rivier": "Severn",
   "munt": "Pond sterling",
   "talen": "Engels",
-  "gerecht": "Fish and chips"
+  "gerecht": "Fish and chips",
+  "en": {
+   "hoofdstad": "London",
+   "berg": "Ben Nevis",
+   "rivier": "Severn",
+   "munt": "Pound sterling",
+   "talen": "English",
+   "gerecht": "Fish and chips"
+  }
  },
  "ie": {
   "hoofdstad": "Dublin",
@@ -97,7 +169,15 @@
   "rivier": "Shannon",
   "munt": "Euro",
   "talen": "Iers, Engels",
-  "gerecht": "Irish stew"
+  "gerecht": "Irish stew",
+  "en": {
+   "hoofdstad": "Dublin",
+   "berg": "Carrauntoohil",
+   "rivier": "Shannon",
+   "munt": "Euro",
+   "talen": "Irish, English",
+   "gerecht": "Irish stew"
+  }
  },
  "ch": {
   "hoofdstad": "Bern",
@@ -107,7 +187,15 @@
   "rivier": "Rijn",
   "munt": "Zwitserse frank",
   "talen": "Duits, Frans, Italiaans, Reto-Romaans",
-  "gerecht": "Kaasfondue"
+  "gerecht": "Kaasfondue",
+  "en": {
+   "hoofdstad": "Bern",
+   "berg": "Dufourspitze",
+   "rivier": "Rhine",
+   "munt": "Swiss franc",
+   "talen": "German, French, Italian, Romansh",
+   "gerecht": "Cheese fondue"
+  }
  },
  "at": {
   "hoofdstad": "Wenen",
@@ -117,7 +205,15 @@
   "rivier": "Donau",
   "munt": "Euro",
   "talen": "Duits",
-  "gerecht": "Wiener Schnitzel"
+  "gerecht": "Wiener Schnitzel",
+  "en": {
+   "hoofdstad": "Vienna",
+   "berg": "Großglockner",
+   "rivier": "Danube",
+   "munt": "Euro",
+   "talen": "German",
+   "gerecht": "Wiener Schnitzel"
+  }
  },
  "dk": {
   "hoofdstad": "Kopenhagen",
@@ -127,7 +223,15 @@
   "rivier": "Gudenå",
   "munt": "Deense kroon",
   "talen": "Deens",
-  "gerecht": "Smørrebrød"
+  "gerecht": "Smørrebrød",
+  "en": {
+   "hoofdstad": "Copenhagen",
+   "berg": "Møllehøj",
+   "rivier": "Gudenå",
+   "munt": "Danish krone",
+   "talen": "Danish",
+   "gerecht": "Smørrebrød"
+  }
  },
  "se": {
   "hoofdstad": "Stockholm",
@@ -137,7 +241,15 @@
   "rivier": "Klarälven–Göta älv",
   "munt": "Zweedse kroon",
   "talen": "Zweeds",
-  "gerecht": "Köttbullar (Zweedse gehaktballetjes)"
+  "gerecht": "Köttbullar (Zweedse gehaktballetjes)",
+  "en": {
+   "hoofdstad": "Stockholm",
+   "berg": "Kebnekaise",
+   "rivier": "Klarälven–Göta älv",
+   "munt": "Swedish krona",
+   "talen": "Swedish",
+   "gerecht": "Köttbullar (Swedish meatballs)"
+  }
  },
  "no": {
   "hoofdstad": "Oslo",
@@ -147,7 +259,15 @@
   "rivier": "Glomma",
   "munt": "Noorse kroon",
   "talen": "Noors",
-  "gerecht": "Fårikål (lamsstoof met kool)"
+  "gerecht": "Fårikål (lamsstoof met kool)",
+  "en": {
+   "hoofdstad": "Oslo",
+   "berg": "Galdhøpiggen",
+   "rivier": "Glomma",
+   "munt": "Norwegian krone",
+   "talen": "Norwegian",
+   "gerecht": "Fårikål (lamb and cabbage stew)"
+  }
  },
  "fi": {
   "hoofdstad": "Helsinki",
@@ -157,7 +277,15 @@
   "rivier": "Kemijoki",
   "munt": "Euro",
   "talen": "Fins, Zweeds",
-  "gerecht": "Lohikeitto (zalmsoep)"
+  "gerecht": "Lohikeitto (zalmsoep)",
+  "en": {
+   "hoofdstad": "Helsinki",
+   "berg": "Halti",
+   "rivier": "Kemijoki",
+   "munt": "Euro",
+   "talen": "Finnish, Swedish",
+   "gerecht": "Lohikeitto (salmon soup)"
+  }
  },
  "is": {
   "hoofdstad": "Reykjavik",
@@ -167,7 +295,15 @@
   "rivier": "Þjórsá",
   "munt": "IJslandse kroon",
   "talen": "IJslands",
-  "gerecht": "Hákarl (gefermenteerde haai)"
+  "gerecht": "Hákarl (gefermenteerde haai)",
+  "en": {
+   "hoofdstad": "Reykjavik",
+   "berg": "Hvannadalshnúkur",
+   "rivier": "Þjórsá",
+   "munt": "Icelandic króna",
+   "talen": "Icelandic",
+   "gerecht": "Hákarl (fermented shark)"
+  }
  },
  "pl": {
   "hoofdstad": "Warschau",
@@ -177,7 +313,15 @@
   "rivier": "Wisła (Weichsel)",
   "munt": "Zloty",
   "talen": "Pools",
-  "gerecht": "Pierogi"
+  "gerecht": "Pierogi",
+  "en": {
+   "hoofdstad": "Warsaw",
+   "berg": "Rysy",
+   "rivier": "Vistula (Wisła)",
+   "munt": "Złoty",
+   "talen": "Polish",
+   "gerecht": "Pierogi"
+  }
  },
  "cz": {
   "hoofdstad": "Praag",
@@ -187,7 +331,15 @@
   "rivier": "Moldau (Vltava)",
   "munt": "Tsjechische kroon",
   "talen": "Tsjechisch",
-  "gerecht": "Svíčková (rundvlees met roomsaus en knedel)"
+  "gerecht": "Svíčková (rundvlees met roomsaus en knedel)",
+  "en": {
+   "hoofdstad": "Prague",
+   "berg": "Sněžka",
+   "rivier": "Vltava (Moldau)",
+   "munt": "Czech koruna",
+   "talen": "Czech",
+   "gerecht": "Svíčková (beef in cream sauce with dumpling)"
+  }
  },
  "sk": {
   "hoofdstad": "Bratislava",
@@ -197,7 +349,15 @@
   "rivier": "Váh (Waag)",
   "munt": "Euro",
   "talen": "Slowaaks",
-  "gerecht": "Bryndzové halušky"
+  "gerecht": "Bryndzové halušky",
+  "en": {
+   "hoofdstad": "Bratislava",
+   "berg": "Gerlachovský štít",
+   "rivier": "Váh",
+   "munt": "Euro",
+   "talen": "Slovak",
+   "gerecht": "Bryndzové halušky"
+  }
  },
  "hu": {
   "hoofdstad": "Boedapest",
@@ -207,7 +367,15 @@
   "rivier": "Donau",
   "munt": "Forint",
   "talen": "Hongaars",
-  "gerecht": "Goulash"
+  "gerecht": "Goulash",
+  "en": {
+   "hoofdstad": "Budapest",
+   "berg": "Kékes",
+   "rivier": "Danube",
+   "munt": "Forint",
+   "talen": "Hungarian",
+   "gerecht": "Goulash"
+  }
  },
  "ro": {
   "hoofdstad": "Boekarest",
@@ -217,7 +385,15 @@
   "rivier": "Donau",
   "munt": "Roemeense leu",
   "talen": "Roemeens",
-  "gerecht": "Sarmale (gevulde koolbladeren)"
+  "gerecht": "Sarmale (gevulde koolbladeren)",
+  "en": {
+   "hoofdstad": "Bucharest",
+   "berg": "Moldoveanu",
+   "rivier": "Danube",
+   "munt": "Romanian leu",
+   "talen": "Romanian",
+   "gerecht": "Sarmale (stuffed cabbage rolls)"
+  }
  },
  "bg": {
   "hoofdstad": "Sofia",
@@ -227,7 +403,15 @@
   "rivier": "Iskar",
   "munt": "Euro",
   "talen": "Bulgaars",
-  "gerecht": "Shopska-salade"
+  "gerecht": "Shopska-salade",
+  "en": {
+   "hoofdstad": "Sofia",
+   "berg": "Musala",
+   "rivier": "Iskar",
+   "munt": "Euro",
+   "talen": "Bulgarian",
+   "gerecht": "Shopska-salade"
+  }
  },
  "gr": {
   "hoofdstad": "Athene",
@@ -237,7 +421,15 @@
   "rivier": "Aliakmonas",
   "munt": "Euro",
   "talen": "Grieks",
-  "gerecht": "Moussaka"
+  "gerecht": "Moussaka",
+  "en": {
+   "hoofdstad": "Athens",
+   "berg": "Olympus",
+   "rivier": "Aliakmonas",
+   "munt": "Euro",
+   "talen": "Greek",
+   "gerecht": "Moussaka"
+  }
  },
  "hr": {
   "hoofdstad": "Zagreb",
@@ -247,7 +439,15 @@
   "rivier": "Sava",
   "munt": "Euro",
   "talen": "Kroatisch",
-  "gerecht": "Pašticada"
+  "gerecht": "Pašticada",
+  "en": {
+   "hoofdstad": "Zagreb",
+   "berg": "Dinara",
+   "rivier": "Sava",
+   "munt": "Euro",
+   "talen": "Croatian",
+   "gerecht": "Pašticada"
+  }
  },
  "rs": {
   "hoofdstad": "Belgrado",
@@ -257,7 +457,15 @@
   "rivier": "Donau",
   "munt": "Servische dinar",
   "talen": "Servisch",
-  "gerecht": "Ćevapi"
+  "gerecht": "Ćevapi",
+  "en": {
+   "hoofdstad": "Belgrade",
+   "berg": "Midžor",
+   "rivier": "Danube",
+   "munt": "Serbian dinar",
+   "talen": "Serbian",
+   "gerecht": "Ćevapi"
+  }
  },
  "si": {
   "hoofdstad": "Ljubljana",
@@ -267,7 +475,15 @@
   "rivier": "Sava",
   "munt": "Euro",
   "talen": "Sloveens",
-  "gerecht": "Potica"
+  "gerecht": "Potica",
+  "en": {
+   "hoofdstad": "Ljubljana",
+   "berg": "Triglav",
+   "rivier": "Sava",
+   "munt": "Euro",
+   "talen": "Slovene",
+   "gerecht": "Potica"
+  }
  },
  "ba": {
   "hoofdstad": "Sarajevo",
@@ -277,7 +493,15 @@
   "rivier": "Sava",
   "munt": "Convertibele mark",
   "talen": "Bosnisch, Servisch, Kroatisch",
-  "gerecht": "Ćevapi"
+  "gerecht": "Ćevapi",
+  "en": {
+   "hoofdstad": "Sarajevo",
+   "berg": "Maglić",
+   "rivier": "Sava",
+   "munt": "Convertible mark",
+   "talen": "Bosnian, Serbian, Croatian",
+   "gerecht": "Ćevapi"
+  }
  },
  "me": {
   "hoofdstad": "Podgorica",
@@ -287,7 +511,15 @@
   "rivier": "Morača",
   "munt": "Euro",
   "talen": "Montenegrijns",
-  "gerecht": "Njeguški pršut (gedroogde ham)"
+  "gerecht": "Njeguški pršut (gedroogde ham)",
+  "en": {
+   "hoofdstad": "Podgorica",
+   "berg": "Bobotov Kuk",
+   "rivier": "Morača",
+   "munt": "Euro",
+   "talen": "Montenegrin",
+   "gerecht": "Njeguški pršut (dry-cured ham)"
+  }
  },
  "mk": {
   "hoofdstad": "Skopje",
@@ -297,7 +529,15 @@
   "rivier": "Vardar",
   "munt": "Macedonische denar",
   "talen": "Macedonisch, Albanees",
-  "gerecht": "Tavče gravče (bonen in de oven)"
+  "gerecht": "Tavče gravče (bonen in de oven)",
+  "en": {
+   "hoofdstad": "Skopje",
+   "berg": "Korab",
+   "rivier": "Vardar",
+   "munt": "Macedonian denar",
+   "talen": "Macedonian, Albanian",
+   "gerecht": "Tavče gravče (baked beans)"
+  }
  },
  "al": {
   "hoofdstad": "Tirana",
@@ -307,7 +547,15 @@
   "rivier": "Drin",
   "munt": "Lek",
   "talen": "Albanees",
-  "gerecht": "Tavë kosi"
+  "gerecht": "Tavë kosi",
+  "en": {
+   "hoofdstad": "Tirana",
+   "berg": "Korab",
+   "rivier": "Drin",
+   "munt": "Lek",
+   "talen": "Albanian",
+   "gerecht": "Tavë kosi"
+  }
  },
  "xk": {
   "hoofdstad": "Pristina",
@@ -317,7 +565,15 @@
   "rivier": "Witte Drin",
   "munt": "Euro",
   "talen": "Albanees, Servisch",
-  "gerecht": "Flija"
+  "gerecht": "Flija",
+  "en": {
+   "hoofdstad": "Pristina",
+   "berg": "Gjeravica",
+   "rivier": "White Drin",
+   "munt": "Euro",
+   "talen": "Albanian, Serbian",
+   "gerecht": "Flija"
+  }
  },
  "ua": {
   "hoofdstad": "Kiev",
@@ -327,7 +583,15 @@
   "rivier": "Dnjepr",
   "munt": "Hryvnja",
   "talen": "Oekraïens",
-  "gerecht": "Borsjtsj"
+  "gerecht": "Borsjtsj",
+  "en": {
+   "hoofdstad": "Kyiv",
+   "berg": "Hoverla",
+   "rivier": "Dnieper",
+   "munt": "Hryvnia",
+   "talen": "Ukrainian",
+   "gerecht": "Borscht"
+  }
  },
  "by": {
   "hoofdstad": "Minsk",
@@ -337,7 +601,15 @@
   "rivier": "Dnjepr",
   "munt": "Wit-Russische roebel",
   "talen": "Wit-Russisch, Russisch",
-  "gerecht": "Draniki (aardappelpannenkoekjes)"
+  "gerecht": "Draniki (aardappelpannenkoekjes)",
+  "en": {
+   "hoofdstad": "Minsk",
+   "berg": "Dzyarzhynskaya Hill",
+   "rivier": "Dnieper",
+   "munt": "Belarusian ruble",
+   "talen": "Belarusian, Russian",
+   "gerecht": "Draniki (potato pancakes)"
+  }
  },
  "ru": {
   "hoofdstad": "Moskou",
@@ -347,7 +619,15 @@
   "rivier": "Lena",
   "munt": "Russische roebel",
   "talen": "Russisch",
-  "gerecht": "Pelmeni"
+  "gerecht": "Pelmeni",
+  "en": {
+   "hoofdstad": "Moscow",
+   "berg": "Elbrus",
+   "rivier": "Lena",
+   "munt": "Russian ruble",
+   "talen": "Russian",
+   "gerecht": "Pelmeni"
+  }
  },
  "ee": {
   "hoofdstad": "Tallinn",
@@ -357,7 +637,15 @@
   "rivier": "Võhandu",
   "munt": "Euro",
   "talen": "Ests",
-  "gerecht": "Verivorst (bloedworst)"
+  "gerecht": "Verivorst (bloedworst)",
+  "en": {
+   "hoofdstad": "Tallinn",
+   "berg": "Suur Munamägi",
+   "rivier": "Võhandu",
+   "munt": "Euro",
+   "talen": "Estonian",
+   "gerecht": "Verivorst (blood sausage)"
+  }
  },
  "lv": {
   "hoofdstad": "Riga",
@@ -367,7 +655,15 @@
   "rivier": "Daugava",
   "munt": "Euro",
   "talen": "Lets",
-  "gerecht": "Grijze erwten met spek"
+  "gerecht": "Grijze erwten met spek",
+  "en": {
+   "hoofdstad": "Riga",
+   "berg": "Gaiziņkalns",
+   "rivier": "Daugava",
+   "munt": "Euro",
+   "talen": "Latvian",
+   "gerecht": "Grey peas with bacon"
+  }
  },
  "lt": {
   "hoofdstad": "Vilnius",
@@ -377,7 +673,15 @@
   "rivier": "Memel (Nemunas)",
   "munt": "Euro",
   "talen": "Litouws",
-  "gerecht": "Cepelinai"
+  "gerecht": "Cepelinai",
+  "en": {
+   "hoofdstad": "Vilnius",
+   "berg": "Aukštojas",
+   "rivier": "Nemunas (Neman)",
+   "munt": "Euro",
+   "talen": "Lithuanian",
+   "gerecht": "Cepelinai"
+  }
  },
  "md": {
   "hoofdstad": "Chisinau",
@@ -387,7 +691,15 @@
   "rivier": "Dnjestr",
   "munt": "Moldavische leu",
   "talen": "Roemeens",
-  "gerecht": "Mămăligă"
+  "gerecht": "Mămăligă",
+  "en": {
+   "hoofdstad": "Chișinău",
+   "berg": "Bălănești",
+   "rivier": "Dniester",
+   "munt": "Moldovan leu",
+   "talen": "Romanian",
+   "gerecht": "Mămăligă"
+  }
  },
  "tr": {
   "hoofdstad": "Ankara",
@@ -397,7 +709,15 @@
   "rivier": "Kızılırmak",
   "munt": "Turkse lira",
   "talen": "Turks",
-  "gerecht": "Döner kebab"
+  "gerecht": "Döner kebab",
+  "en": {
+   "hoofdstad": "Ankara",
+   "berg": "Ararat",
+   "rivier": "Kızılırmak",
+   "munt": "Turkish lira",
+   "talen": "Turkish",
+   "gerecht": "Döner kebab"
+  }
  },
  "cy": {
   "hoofdstad": "Nicosia",
@@ -407,7 +727,15 @@
   "rivier": "Pedieos",
   "munt": "Euro",
   "talen": "Grieks, Turks",
-  "gerecht": "Halloumi"
+  "gerecht": "Halloumi",
+  "en": {
+   "hoofdstad": "Nicosia",
+   "berg": "Olympus (Troodos)",
+   "rivier": "Pedieos",
+   "munt": "Euro",
+   "talen": "Greek, Turkish",
+   "gerecht": "Halloumi"
+  }
  },
  "mt": {
   "hoofdstad": "Valletta",
@@ -417,7 +745,15 @@
   "rivier": "geen",
   "munt": "Euro",
   "talen": "Maltees, Engels",
-  "gerecht": "Stuffat tal-fenek (konijnenstoof)"
+  "gerecht": "Stuffat tal-fenek (konijnenstoof)",
+  "en": {
+   "hoofdstad": "Valletta",
+   "berg": "Ta' Dmejrek",
+   "rivier": "none",
+   "munt": "Euro",
+   "talen": "Maltese, English",
+   "gerecht": "Stuffat tal-fenek (rabbit stew)"
+  }
  },
  "ad": {
   "hoofdstad": "Andorra la Vella",
@@ -427,7 +763,15 @@
   "rivier": "Valira",
   "munt": "Euro",
   "talen": "Catalaans",
-  "gerecht": "Escudella"
+  "gerecht": "Escudella",
+  "en": {
+   "hoofdstad": "Andorra la Vella",
+   "berg": "Coma Pedrosa",
+   "rivier": "Valira",
+   "munt": "Euro",
+   "talen": "Catalan",
+   "gerecht": "Escudella"
+  }
  },
  "li": {
   "hoofdstad": "Vaduz",
@@ -437,7 +781,15 @@
   "rivier": "Rijn",
   "munt": "Zwitserse frank",
   "talen": "Duits",
-  "gerecht": "Käsknöpfle"
+  "gerecht": "Käsknöpfle",
+  "en": {
+   "hoofdstad": "Vaduz",
+   "berg": "Grauspitz",
+   "rivier": "Rhine",
+   "munt": "Swiss franc",
+   "talen": "German",
+   "gerecht": "Käsknöpfle"
+  }
  },
  "mc": {
   "hoofdstad": "Monaco",
@@ -447,7 +799,15 @@
   "rivier": "geen",
   "munt": "Euro",
   "talen": "Frans",
-  "gerecht": "Barbagiuan"
+  "gerecht": "Barbagiuan",
+  "en": {
+   "hoofdstad": "Monaco",
+   "berg": "Chemin des Révoires",
+   "rivier": "none",
+   "munt": "Euro",
+   "talen": "French",
+   "gerecht": "Barbagiuan"
+  }
  },
  "sm": {
   "hoofdstad": "San Marino",
@@ -457,7 +817,15 @@
   "rivier": "geen",
   "munt": "Euro",
   "talen": "Italiaans",
-  "gerecht": "Piadina"
+  "gerecht": "Piadina",
+  "en": {
+   "hoofdstad": "San Marino",
+   "berg": "Monte Titano",
+   "rivier": "none",
+   "munt": "Euro",
+   "talen": "Italian",
+   "gerecht": "Piadina"
+  }
  },
  "va": {
   "hoofdstad": "Vaticaanstad",
@@ -467,7 +835,15 @@
   "rivier": "geen",
   "munt": "Euro",
   "talen": "Italiaans, Latijn",
-  "gerecht": "geen eigen gerecht (Italiaanse keuken)"
+  "gerecht": "geen eigen gerecht (Italiaanse keuken)",
+  "en": {
+   "hoofdstad": "Vatican City",
+   "berg": "Vatican Hill",
+   "rivier": "none",
+   "munt": "Euro",
+   "talen": "Italian, Latin",
+   "gerecht": "no dish of its own (Italian cuisine)"
+  }
  },
  "us": {
   "hoofdstad": "Washington D.C.",
@@ -477,7 +853,15 @@
   "rivier": "Missouri",
   "munt": "Amerikaanse dollar",
   "talen": "Engels",
-  "gerecht": "Hamburger"
+  "gerecht": "Hamburger",
+  "en": {
+   "hoofdstad": "Washington D.C.",
+   "berg": "Denali",
+   "rivier": "Missouri",
+   "munt": "US dollar",
+   "talen": "English",
+   "gerecht": "Hamburger"
+  }
  },
  "ca": {
   "hoofdstad": "Ottawa",
@@ -487,7 +871,15 @@
   "rivier": "Mackenzie",
   "munt": "Canadese dollar",
   "talen": "Engels, Frans",
-  "gerecht": "Poutine"
+  "gerecht": "Poutine",
+  "en": {
+   "hoofdstad": "Ottawa",
+   "berg": "Mount Logan",
+   "rivier": "Mackenzie",
+   "munt": "Canadian dollar",
+   "talen": "English, French",
+   "gerecht": "Poutine"
+  }
  },
  "mx": {
   "hoofdstad": "Mexico-Stad",
@@ -497,7 +889,15 @@
   "rivier": "Río Grande",
   "munt": "Mexicaanse peso",
   "talen": "Spaans",
-  "gerecht": "Taco's"
+  "gerecht": "Taco's",
+  "en": {
+   "hoofdstad": "Mexico City",
+   "berg": "Pico de Orizaba",
+   "rivier": "Río Grande",
+   "munt": "Mexican peso",
+   "talen": "Spanish",
+   "gerecht": "Tacos"
+  }
  },
  "br": {
   "hoofdstad": "Brasília",
@@ -507,7 +907,15 @@
   "rivier": "Amazone",
   "munt": "Real",
   "talen": "Portugees",
-  "gerecht": "Feijoada"
+  "gerecht": "Feijoada",
+  "en": {
+   "hoofdstad": "Brasília",
+   "berg": "Pico da Neblina",
+   "rivier": "Amazon",
+   "munt": "Real",
+   "talen": "Portuguese",
+   "gerecht": "Feijoada"
+  }
  },
  "ar": {
   "hoofdstad": "Buenos Aires",
@@ -517,7 +925,15 @@
   "rivier": "Paraná",
   "munt": "Argentijnse peso",
   "talen": "Spaans",
-  "gerecht": "Asado"
+  "gerecht": "Asado",
+  "en": {
+   "hoofdstad": "Buenos Aires",
+   "berg": "Aconcagua",
+   "rivier": "Paraná",
+   "munt": "Argentine peso",
+   "talen": "Spanish",
+   "gerecht": "Asado"
+  }
  },
  "cl": {
   "hoofdstad": "Santiago",
@@ -527,7 +943,15 @@
   "rivier": "Loa",
   "munt": "Chileense peso",
   "talen": "Spaans",
-  "gerecht": "Empanadas"
+  "gerecht": "Empanadas",
+  "en": {
+   "hoofdstad": "Santiago",
+   "berg": "Ojos del Salado",
+   "rivier": "Loa",
+   "munt": "Chilean peso",
+   "talen": "Spanish",
+   "gerecht": "Empanadas"
+  }
  },
  "co": {
   "hoofdstad": "Bogotá",
@@ -537,7 +961,15 @@
   "rivier": "Magdalena",
   "munt": "Colombiaanse peso",
   "talen": "Spaans",
-  "gerecht": "Bandeja paisa"
+  "gerecht": "Bandeja paisa",
+  "en": {
+   "hoofdstad": "Bogotá",
+   "berg": "Pico Cristóbal Colón",
+   "rivier": "Magdalena",
+   "munt": "Colombian peso",
+   "talen": "Spanish",
+   "gerecht": "Bandeja paisa"
+  }
  },
  "pe": {
   "hoofdstad": "Lima",
@@ -547,7 +979,15 @@
   "rivier": "Amazone",
   "munt": "Sol",
   "talen": "Spaans, Quechua",
-  "gerecht": "Ceviche"
+  "gerecht": "Ceviche",
+  "en": {
+   "hoofdstad": "Lima",
+   "berg": "Huascarán",
+   "rivier": "Amazon",
+   "munt": "Sol",
+   "talen": "Spanish, Quechua",
+   "gerecht": "Ceviche"
+  }
  },
  "ve": {
   "hoofdstad": "Caracas",
@@ -557,7 +997,15 @@
   "rivier": "Orinoco",
   "munt": "Bolívar",
   "talen": "Spaans",
-  "gerecht": "Pabellón criollo"
+  "gerecht": "Pabellón criollo",
+  "en": {
+   "hoofdstad": "Caracas",
+   "berg": "Pico Bolívar",
+   "rivier": "Orinoco",
+   "munt": "Bolívar",
+   "talen": "Spanish",
+   "gerecht": "Pabellón criollo"
+  }
  },
  "uy": {
   "hoofdstad": "Montevideo",
@@ -567,7 +1015,15 @@
   "rivier": "Río Negro",
   "munt": "Uruguayaanse peso",
   "talen": "Spaans",
-  "gerecht": "Chivito"
+  "gerecht": "Chivito",
+  "en": {
+   "hoofdstad": "Montevideo",
+   "berg": "Cerro Catedral",
+   "rivier": "Río Negro",
+   "munt": "Uruguayan peso",
+   "talen": "Spanish",
+   "gerecht": "Chivito"
+  }
  },
  "ec": {
   "hoofdstad": "Quito",
@@ -577,7 +1033,15 @@
   "rivier": "Pastaza",
   "munt": "Amerikaanse dollar",
   "talen": "Spaans",
-  "gerecht": "Encebollado (vissoep)"
+  "gerecht": "Encebollado (vissoep)",
+  "en": {
+   "hoofdstad": "Quito",
+   "berg": "Chimborazo",
+   "rivier": "Pastaza",
+   "munt": "US dollar",
+   "talen": "Spanish",
+   "gerecht": "Encebollado (fish soup)"
+  }
  },
  "bo": {
   "hoofdstad": "Sucre (regering in La Paz)",
@@ -587,7 +1051,15 @@
   "rivier": "Mamoré",
   "munt": "Boliviano",
   "talen": "Spaans, Quechua, Aymara",
-  "gerecht": "Salteñas"
+  "gerecht": "Salteñas",
+  "en": {
+   "hoofdstad": "Sucre (government in La Paz)",
+   "berg": "Sajama",
+   "rivier": "Mamoré",
+   "munt": "Boliviano",
+   "talen": "Spanish, Quechua, Aymara",
+   "gerecht": "Salteñas"
+  }
  },
  "py": {
   "hoofdstad": "Asunción",
@@ -597,7 +1069,15 @@
   "rivier": "Paraguay",
   "munt": "Guaraní",
   "talen": "Spaans, Guaraní",
-  "gerecht": "Sopa paraguaya"
+  "gerecht": "Sopa paraguaya",
+  "en": {
+   "hoofdstad": "Asunción",
+   "berg": "Cerro Peró",
+   "rivier": "Paraguay",
+   "munt": "Guaraní",
+   "talen": "Spanish, Guaraní",
+   "gerecht": "Sopa paraguaya"
+  }
  },
  "gy": {
   "hoofdstad": "Georgetown",
@@ -607,7 +1087,15 @@
   "rivier": "Essequibo",
   "munt": "Guyanese dollar",
   "talen": "Engels",
-  "gerecht": "Pepperpot"
+  "gerecht": "Pepperpot",
+  "en": {
+   "hoofdstad": "Georgetown",
+   "berg": "Mount Roraima",
+   "rivier": "Essequibo",
+   "munt": "Guyanese dollar",
+   "talen": "English",
+   "gerecht": "Pepperpot"
+  }
  },
  "sr": {
   "hoofdstad": "Paramaribo",
@@ -617,7 +1105,15 @@
   "rivier": "Corantijn",
   "munt": "Surinaamse dollar",
   "talen": "Nederlands",
-  "gerecht": "Pom"
+  "gerecht": "Pom",
+  "en": {
+   "hoofdstad": "Paramaribo",
+   "berg": "Juliana Top",
+   "rivier": "Courantyne",
+   "munt": "Surinamese dollar",
+   "talen": "Dutch",
+   "gerecht": "Pom"
+  }
  },
  "cu": {
   "hoofdstad": "Havana",
@@ -627,7 +1123,15 @@
   "rivier": "Cauto",
   "munt": "Cubaanse peso",
   "talen": "Spaans",
-  "gerecht": "Ropa vieja"
+  "gerecht": "Ropa vieja",
+  "en": {
+   "hoofdstad": "Havana",
+   "berg": "Pico Turquino",
+   "rivier": "Cauto",
+   "munt": "Cuban peso",
+   "talen": "Spanish",
+   "gerecht": "Ropa vieja"
+  }
  },
  "jm": {
   "hoofdstad": "Kingston",
@@ -637,7 +1141,15 @@
   "rivier": "Black River",
   "munt": "Jamaicaanse dollar",
   "talen": "Engels",
-  "gerecht": "Ackee and saltfish"
+  "gerecht": "Ackee and saltfish",
+  "en": {
+   "hoofdstad": "Kingston",
+   "berg": "Blue Mountain Peak",
+   "rivier": "Black River",
+   "munt": "Jamaican dollar",
+   "talen": "English",
+   "gerecht": "Ackee and saltfish"
+  }
  },
  "ht": {
   "hoofdstad": "Port-au-Prince",
@@ -647,7 +1159,15 @@
   "rivier": "Artibonite",
   "munt": "Gourde",
   "talen": "Frans, Haïtiaans Creools",
-  "gerecht": "Griot"
+  "gerecht": "Griot",
+  "en": {
+   "hoofdstad": "Port-au-Prince",
+   "berg": "Pic la Selle",
+   "rivier": "Artibonite",
+   "munt": "Gourde",
+   "talen": "French, Haitian Creole",
+   "gerecht": "Griot"
+  }
  },
  "do": {
   "hoofdstad": "Santo Domingo",
@@ -657,7 +1177,15 @@
   "rivier": "Yaque del Norte",
   "munt": "Dominicaanse peso",
   "talen": "Spaans",
-  "gerecht": "La Bandera"
+  "gerecht": "La Bandera",
+  "en": {
+   "hoofdstad": "Santo Domingo",
+   "berg": "Pico Duarte",
+   "rivier": "Yaque del Norte",
+   "munt": "Dominican peso",
+   "talen": "Spanish",
+   "gerecht": "La Bandera"
+  }
  },
  "cr": {
   "hoofdstad": "San José",
@@ -667,7 +1195,15 @@
   "rivier": "Río San Juan",
   "munt": "Colón",
   "talen": "Spaans",
-  "gerecht": "Gallo pinto"
+  "gerecht": "Gallo pinto",
+  "en": {
+   "hoofdstad": "San José",
+   "berg": "Cerro Chirripó",
+   "rivier": "Río San Juan",
+   "munt": "Colón",
+   "talen": "Spanish",
+   "gerecht": "Gallo pinto"
+  }
  },
  "pa": {
   "hoofdstad": "Panama-Stad",
@@ -677,7 +1213,15 @@
   "rivier": "Chucunaque",
   "munt": "Balboa en Amerikaanse dollar",
   "talen": "Spaans",
-  "gerecht": "Sancocho"
+  "gerecht": "Sancocho",
+  "en": {
+   "hoofdstad": "Panama City",
+   "berg": "Volcán Barú",
+   "rivier": "Chucunaque",
+   "munt": "Balboa and US dollar",
+   "talen": "Spanish",
+   "gerecht": "Sancocho"
+  }
  },
  "gt": {
   "hoofdstad": "Guatemala-Stad",
@@ -687,7 +1231,15 @@
   "rivier": "Motagua",
   "munt": "Quetzal",
   "talen": "Spaans",
-  "gerecht": "Pepián"
+  "gerecht": "Pepián",
+  "en": {
+   "hoofdstad": "Guatemala City",
+   "berg": "Volcán Tajumulco",
+   "rivier": "Motagua",
+   "munt": "Quetzal",
+   "talen": "Spanish",
+   "gerecht": "Pepián"
+  }
  },
  "hn": {
   "hoofdstad": "Tegucigalpa",
@@ -697,7 +1249,15 @@
   "rivier": "Patuca",
   "munt": "Lempira",
   "talen": "Spaans",
-  "gerecht": "Baleadas"
+  "gerecht": "Baleadas",
+  "en": {
+   "hoofdstad": "Tegucigalpa",
+   "berg": "Cerro Las Minas",
+   "rivier": "Patuca",
+   "munt": "Lempira",
+   "talen": "Spanish",
+   "gerecht": "Baleadas"
+  }
  },
  "ni": {
   "hoofdstad": "Managua",
@@ -707,7 +1267,15 @@
   "rivier": "Río Coco",
   "munt": "Córdoba",
   "talen": "Spaans",
-  "gerecht": "Gallo pinto"
+  "gerecht": "Gallo pinto",
+  "en": {
+   "hoofdstad": "Managua",
+   "berg": "Mogotón",
+   "rivier": "Río Coco",
+   "munt": "Córdoba",
+   "talen": "Spanish",
+   "gerecht": "Gallo pinto"
+  }
  },
  "sv": {
   "hoofdstad": "San Salvador",
@@ -717,7 +1285,15 @@
   "rivier": "Lempa",
   "munt": "Amerikaanse dollar",
   "talen": "Spaans",
-  "gerecht": "Pupusa"
+  "gerecht": "Pupusa",
+  "en": {
+   "hoofdstad": "San Salvador",
+   "berg": "Cerro El Pital",
+   "rivier": "Lempa",
+   "munt": "US dollar",
+   "talen": "Spanish",
+   "gerecht": "Pupusa"
+  }
  },
  "bz": {
   "hoofdstad": "Belmopan",
@@ -727,7 +1303,15 @@
   "rivier": "Hondo",
   "munt": "Belizaanse dollar",
   "talen": "Engels",
-  "gerecht": "Rice and beans"
+  "gerecht": "Rice and beans",
+  "en": {
+   "hoofdstad": "Belmopan",
+   "berg": "Doyle's Delight",
+   "rivier": "Hondo",
+   "munt": "Belize dollar",
+   "talen": "English",
+   "gerecht": "Rice and beans"
+  }
  },
  "bs": {
   "hoofdstad": "Nassau",
@@ -737,7 +1321,15 @@
   "rivier": "geen",
   "munt": "Bahamaanse dollar",
   "talen": "Engels",
-  "gerecht": "Conch salad (kinkhoornsalade)"
+  "gerecht": "Conch salad (kinkhoornsalade)",
+  "en": {
+   "hoofdstad": "Nassau",
+   "berg": "Mount Alvernia",
+   "rivier": "none",
+   "munt": "Bahamian dollar",
+   "talen": "English",
+   "gerecht": "Conch salad"
+  }
  },
  "bb": {
   "hoofdstad": "Bridgetown",
@@ -747,7 +1339,15 @@
   "rivier": "geen",
   "munt": "Barbadiaanse dollar",
   "talen": "Engels",
-  "gerecht": "Cou-cou met vliegende vis"
+  "gerecht": "Cou-cou met vliegende vis",
+  "en": {
+   "hoofdstad": "Bridgetown",
+   "berg": "Mount Hillaby",
+   "rivier": "none",
+   "munt": "Barbadian dollar",
+   "talen": "English",
+   "gerecht": "Cou-cou with flying fish"
+  }
  },
  "ag": {
   "hoofdstad": "Saint John's",
@@ -757,7 +1357,15 @@
   "rivier": "geen",
   "munt": "Oost-Caribische dollar",
   "talen": "Engels",
-  "gerecht": "Ducana met saltfish"
+  "gerecht": "Ducana met saltfish",
+  "en": {
+   "hoofdstad": "Saint John's",
+   "berg": "Boggy Peak",
+   "rivier": "none",
+   "munt": "East Caribbean dollar",
+   "talen": "English",
+   "gerecht": "Ducana with saltfish"
+  }
  },
  "dm": {
   "hoofdstad": "Roseau",
@@ -767,7 +1375,15 @@
   "rivier": "Layou",
   "munt": "Oost-Caribische dollar",
   "talen": "Engels",
-  "gerecht": "Callaloo-soep"
+  "gerecht": "Callaloo-soep",
+  "en": {
+   "hoofdstad": "Roseau",
+   "berg": "Morne Diablotins",
+   "rivier": "Layou",
+   "munt": "East Caribbean dollar",
+   "talen": "English",
+   "gerecht": "Callaloo soup"
+  }
  },
  "gd": {
   "hoofdstad": "Saint George's",
@@ -777,7 +1393,15 @@
   "rivier": "geen",
   "munt": "Oost-Caribische dollar",
   "talen": "Engels",
-  "gerecht": "Oil down"
+  "gerecht": "Oil down",
+  "en": {
+   "hoofdstad": "Saint George's",
+   "berg": "Mount Saint Catherine",
+   "rivier": "none",
+   "munt": "East Caribbean dollar",
+   "talen": "English",
+   "gerecht": "Oil down"
+  }
  },
  "kn": {
   "hoofdstad": "Basseterre",
@@ -787,7 +1411,15 @@
   "rivier": "geen",
   "munt": "Oost-Caribische dollar",
   "talen": "Engels",
-  "gerecht": "Saltfish met gebakken banaan"
+  "gerecht": "Saltfish met gebakken banaan",
+  "en": {
+   "hoofdstad": "Basseterre",
+   "berg": "Mount Liamuiga",
+   "rivier": "none",
+   "munt": "East Caribbean dollar",
+   "talen": "English",
+   "gerecht": "Saltfish with fried plantain"
+  }
  },
  "lc": {
   "hoofdstad": "Castries",
@@ -797,7 +1429,15 @@
   "rivier": "geen",
   "munt": "Oost-Caribische dollar",
   "talen": "Engels",
-  "gerecht": "Groene banaan met saltfish"
+  "gerecht": "Groene banaan met saltfish",
+  "en": {
+   "hoofdstad": "Castries",
+   "berg": "Mount Gimie",
+   "rivier": "none",
+   "munt": "East Caribbean dollar",
+   "talen": "English",
+   "gerecht": "Green banana with saltfish"
+  }
  },
  "vc": {
   "hoofdstad": "Kingstown",
@@ -807,7 +1447,15 @@
   "rivier": "geen",
   "munt": "Oost-Caribische dollar",
   "talen": "Engels",
-  "gerecht": "Geroosterde broodvrucht met gebakken vis"
+  "gerecht": "Geroosterde broodvrucht met gebakken vis",
+  "en": {
+   "hoofdstad": "Kingstown",
+   "berg": "La Soufrière",
+   "rivier": "none",
+   "munt": "East Caribbean dollar",
+   "talen": "English",
+   "gerecht": "Roasted breadfruit with fried fish"
+  }
  },
  "tt": {
   "hoofdstad": "Port of Spain",
@@ -817,7 +1465,15 @@
   "rivier": "Ortoire",
   "munt": "Trinidad en Tobago dollar",
   "talen": "Engels",
-  "gerecht": "Doubles"
+  "gerecht": "Doubles",
+  "en": {
+   "hoofdstad": "Port of Spain",
+   "berg": "El Cerro del Aripo",
+   "rivier": "Ortoire",
+   "munt": "Trinidad and Tobago dollar",
+   "talen": "English",
+   "gerecht": "Doubles"
+  }
  },
  "jp": {
   "hoofdstad": "Tokio",
@@ -827,7 +1483,15 @@
   "rivier": "Shinano",
   "munt": "Yen",
   "talen": "Japans",
-  "gerecht": "Sushi"
+  "gerecht": "Sushi",
+  "en": {
+   "hoofdstad": "Tokyo",
+   "berg": "Fuji",
+   "rivier": "Shinano",
+   "munt": "Yen",
+   "talen": "Japanese",
+   "gerecht": "Sushi"
+  }
  },
  "cn": {
   "hoofdstad": "Peking",
@@ -837,7 +1501,15 @@
   "rivier": "Yangtze",
   "munt": "Renminbi (yuan)",
   "talen": "Mandarijn",
-  "gerecht": "Pekingeend"
+  "gerecht": "Pekingeend",
+  "en": {
+   "hoofdstad": "Beijing",
+   "berg": "Mount Everest (border with Nepal)",
+   "rivier": "Yangtze",
+   "munt": "Renminbi (yuan)",
+   "talen": "Mandarin",
+   "gerecht": "Peking duck"
+  }
  },
  "tw": {
   "hoofdstad": "Taipei",
@@ -847,7 +1519,15 @@
   "rivier": "Zhuoshui",
   "munt": "Nieuwe Taiwanese dollar",
   "talen": "Mandarijn",
-  "gerecht": "Rundvleesnoedelsoep"
+  "gerecht": "Rundvleesnoedelsoep",
+  "en": {
+   "hoofdstad": "Taipei",
+   "berg": "Yushan",
+   "rivier": "Zhuoshui",
+   "munt": "New Taiwan dollar",
+   "talen": "Mandarin",
+   "gerecht": "Beef noodle soup"
+  }
  },
  "kr": {
   "hoofdstad": "Seoel",
@@ -857,7 +1537,15 @@
   "rivier": "Nakdong",
   "munt": "Zuid-Koreaanse won",
   "talen": "Koreaans",
-  "gerecht": "Kimchi"
+  "gerecht": "Kimchi",
+  "en": {
+   "hoofdstad": "Seoul",
+   "berg": "Hallasan",
+   "rivier": "Nakdong",
+   "munt": "South Korean won",
+   "talen": "Korean",
+   "gerecht": "Kimchi"
+  }
  },
  "kp": {
   "hoofdstad": "Pyongyang",
@@ -867,7 +1555,15 @@
   "rivier": "Yalu",
   "munt": "Noord-Koreaanse won",
   "talen": "Koreaans",
-  "gerecht": "Naengmyeon (koude noedels)"
+  "gerecht": "Naengmyeon (koude noedels)",
+  "en": {
+   "hoofdstad": "Pyongyang",
+   "berg": "Paektusan",
+   "rivier": "Yalu",
+   "munt": "North Korean won",
+   "talen": "Korean",
+   "gerecht": "Naengmyeon (cold noodles)"
+  }
  },
  "in": {
   "hoofdstad": "New Delhi",
@@ -877,7 +1573,15 @@
   "rivier": "Ganges",
   "munt": "Indiase roepie",
   "talen": "Hindi, Engels",
-  "gerecht": "Butter chicken"
+  "gerecht": "Butter chicken",
+  "en": {
+   "hoofdstad": "New Delhi",
+   "berg": "Kangchenjunga",
+   "rivier": "Ganges",
+   "munt": "Indian rupee",
+   "talen": "Hindi, English",
+   "gerecht": "Butter chicken"
+  }
  },
  "pk": {
   "hoofdstad": "Islamabad",
@@ -887,7 +1591,15 @@
   "rivier": "Indus",
   "munt": "Pakistaanse roepie",
   "talen": "Urdu, Engels",
-  "gerecht": "Biryani"
+  "gerecht": "Biryani",
+  "en": {
+   "hoofdstad": "Islamabad",
+   "berg": "K2",
+   "rivier": "Indus",
+   "munt": "Pakistani rupee",
+   "talen": "Urdu, English",
+   "gerecht": "Biryani"
+  }
  },
  "bd": {
   "hoofdstad": "Dhaka",
@@ -897,7 +1609,15 @@
   "rivier": "Brahmaputra (Jamuna)",
   "munt": "Taka",
   "talen": "Bengaals",
-  "gerecht": "Ilish (hilsa-vis) met rijst"
+  "gerecht": "Ilish (hilsa-vis) met rijst",
+  "en": {
+   "hoofdstad": "Dhaka",
+   "berg": "Saka Haphong",
+   "rivier": "Brahmaputra (Jamuna)",
+   "munt": "Taka",
+   "talen": "Bengali",
+   "gerecht": "Ilish (hilsa fish) with rice"
+  }
  },
  "bt": {
   "hoofdstad": "Thimphu",
@@ -907,7 +1627,15 @@
   "rivier": "Wangchu",
   "munt": "Ngultrum",
   "talen": "Dzongkha",
-  "gerecht": "Ema datshi"
+  "gerecht": "Ema datshi",
+  "en": {
+   "hoofdstad": "Thimphu",
+   "berg": "Gangkhar Puensum",
+   "rivier": "Wangchu",
+   "munt": "Ngultrum",
+   "talen": "Dzongkha",
+   "gerecht": "Ema datshi"
+  }
  },
  "th": {
   "hoofdstad": "Bangkok",
@@ -917,7 +1645,15 @@
   "rivier": "Mekong",
   "munt": "Baht",
   "talen": "Thai",
-  "gerecht": "Pad thai"
+  "gerecht": "Pad thai",
+  "en": {
+   "hoofdstad": "Bangkok",
+   "berg": "Doi Inthanon",
+   "rivier": "Mekong",
+   "munt": "Baht",
+   "talen": "Thai",
+   "gerecht": "Pad thai"
+  }
  },
  "vn": {
   "hoofdstad": "Hanoi",
@@ -927,7 +1663,15 @@
   "rivier": "Mekong",
   "munt": "Dong",
   "talen": "Vietnamees",
-  "gerecht": "Phở"
+  "gerecht": "Phở",
+  "en": {
+   "hoofdstad": "Hanoi",
+   "berg": "Fansipan",
+   "rivier": "Mekong",
+   "munt": "Dong",
+   "talen": "Vietnamese",
+   "gerecht": "Phở"
+  }
  },
  "id": {
   "hoofdstad": "Jakarta",
@@ -937,7 +1681,15 @@
   "rivier": "Kapuas",
   "munt": "Rupiah",
   "talen": "Indonesisch",
-  "gerecht": "Nasi goreng"
+  "gerecht": "Nasi goreng",
+  "en": {
+   "hoofdstad": "Jakarta",
+   "berg": "Puncak Jaya",
+   "rivier": "Kapuas",
+   "munt": "Rupiah",
+   "talen": "Indonesian",
+   "gerecht": "Nasi goreng"
+  }
  },
  "ph": {
   "hoofdstad": "Manilla",
@@ -947,7 +1699,15 @@
   "rivier": "Cagayan",
   "munt": "Filipijnse peso",
   "talen": "Filipijns, Engels",
-  "gerecht": "Adobo"
+  "gerecht": "Adobo",
+  "en": {
+   "hoofdstad": "Manila",
+   "berg": "Apo",
+   "rivier": "Cagayan",
+   "munt": "Philippine peso",
+   "talen": "Filipino, English",
+   "gerecht": "Adobo"
+  }
  },
  "my": {
   "hoofdstad": "Kuala Lumpur",
@@ -957,7 +1717,15 @@
   "rivier": "Rajang",
   "munt": "Ringgit",
   "talen": "Maleis",
-  "gerecht": "Nasi lemak"
+  "gerecht": "Nasi lemak",
+  "en": {
+   "hoofdstad": "Kuala Lumpur",
+   "berg": "Kinabalu",
+   "rivier": "Rajang",
+   "munt": "Ringgit",
+   "talen": "Malay",
+   "gerecht": "Nasi lemak"
+  }
  },
  "sg": {
   "hoofdstad": "Singapore",
@@ -967,7 +1735,15 @@
   "rivier": "geen",
   "munt": "Singaporese dollar",
   "talen": "Engels, Maleis, Mandarijn, Tamil",
-  "gerecht": "Hainan-kip met rijst"
+  "gerecht": "Hainan-kip met rijst",
+  "en": {
+   "hoofdstad": "Singapore",
+   "berg": "Bukit Timah",
+   "rivier": "none",
+   "munt": "Singapore dollar",
+   "talen": "English, Malay, Mandarin, Tamil",
+   "gerecht": "Hainanese chicken rice"
+  }
  },
  "bn": {
   "hoofdstad": "Bandar Seri Begawan",
@@ -977,7 +1753,15 @@
   "rivier": "Tutong",
   "munt": "Bruneise dollar",
   "talen": "Maleis",
-  "gerecht": "Ambuyat"
+  "gerecht": "Ambuyat",
+  "en": {
+   "hoofdstad": "Bandar Seri Begawan",
+   "berg": "Pagon",
+   "rivier": "Tutong",
+   "munt": "Brunei dollar",
+   "talen": "Malay",
+   "gerecht": "Ambuyat"
+  }
  },
  "tl": {
   "hoofdstad": "Dili",
@@ -987,7 +1771,15 @@
   "rivier": "Loes",
   "munt": "Amerikaanse dollar",
   "talen": "Tetun, Portugees",
-  "gerecht": "Ikan sabuko (gegrilde tonijn)"
+  "gerecht": "Ikan sabuko (gegrilde tonijn)",
+  "en": {
+   "hoofdstad": "Dili",
+   "berg": "Tatamailau",
+   "rivier": "Loes",
+   "munt": "US dollar",
+   "talen": "Tetum, Portuguese",
+   "gerecht": "Ikan sabuko (grilled tuna)"
+  }
  },
  "np": {
   "hoofdstad": "Kathmandu",
@@ -997,7 +1789,15 @@
   "rivier": "Karnali",
   "munt": "Nepalese roepie",
   "talen": "Nepalees",
-  "gerecht": "Dal bhat"
+  "gerecht": "Dal bhat",
+  "en": {
+   "hoofdstad": "Kathmandu",
+   "berg": "Mount Everest",
+   "rivier": "Karnali",
+   "munt": "Nepalese rupee",
+   "talen": "Nepali",
+   "gerecht": "Dal bhat"
+  }
  },
  "lk": {
   "hoofdstad": "Colombo",
@@ -1007,7 +1807,15 @@
   "rivier": "Mahaweli",
   "munt": "Sri Lankaanse roepie",
   "talen": "Singalees, Tamil",
-  "gerecht": "Rijst en curry"
+  "gerecht": "Rijst en curry",
+  "en": {
+   "hoofdstad": "Colombo",
+   "berg": "Pidurutalagala",
+   "rivier": "Mahaweli",
+   "munt": "Sri Lankan rupee",
+   "talen": "Sinhala, Tamil",
+   "gerecht": "Rice and curry"
+  }
  },
  "mv": {
   "hoofdstad": "Malé",
@@ -1017,7 +1825,15 @@
   "rivier": "geen",
   "munt": "Rufiyaa",
   "talen": "Divehi",
-  "gerecht": "Mas huni"
+  "gerecht": "Mas huni",
+  "en": {
+   "hoofdstad": "Malé",
+   "berg": "Villingili",
+   "rivier": "none",
+   "munt": "Rufiyaa",
+   "talen": "Dhivehi",
+   "gerecht": "Mas huni"
+  }
  },
  "mm": {
   "hoofdstad": "Naypyidaw",
@@ -1027,7 +1843,15 @@
   "rivier": "Irrawaddy",
   "munt": "Kyat",
   "talen": "Birmaans",
-  "gerecht": "Mohinga"
+  "gerecht": "Mohinga",
+  "en": {
+   "hoofdstad": "Naypyidaw",
+   "berg": "Hkakabo Razi",
+   "rivier": "Irrawaddy",
+   "munt": "Kyat",
+   "talen": "Burmese",
+   "gerecht": "Mohinga"
+  }
  },
  "kh": {
   "hoofdstad": "Phnom Penh",
@@ -1037,7 +1861,15 @@
   "rivier": "Mekong",
   "munt": "Riel",
   "talen": "Khmer",
-  "gerecht": "Amok"
+  "gerecht": "Amok",
+  "en": {
+   "hoofdstad": "Phnom Penh",
+   "berg": "Phnum Aoral",
+   "rivier": "Mekong",
+   "munt": "Riel",
+   "talen": "Khmer",
+   "gerecht": "Amok"
+  }
  },
  "la": {
   "hoofdstad": "Vientiane",
@@ -1047,7 +1879,15 @@
   "rivier": "Mekong",
   "munt": "Kip",
   "talen": "Laotiaans",
-  "gerecht": "Larb"
+  "gerecht": "Larb",
+  "en": {
+   "hoofdstad": "Vientiane",
+   "berg": "Phou Bia",
+   "rivier": "Mekong",
+   "munt": "Kip",
+   "talen": "Lao",
+   "gerecht": "Larb"
+  }
  },
  "ir": {
   "hoofdstad": "Teheran",
@@ -1057,7 +1897,15 @@
   "rivier": "Karun",
   "munt": "Iraanse rial",
   "talen": "Perzisch",
-  "gerecht": "Chelow kabab"
+  "gerecht": "Chelow kabab",
+  "en": {
+   "hoofdstad": "Tehran",
+   "berg": "Damavand",
+   "rivier": "Karun",
+   "munt": "Iranian rial",
+   "talen": "Persian",
+   "gerecht": "Chelow kabab"
+  }
  },
  "iq": {
   "hoofdstad": "Bagdad",
@@ -1067,7 +1915,15 @@
   "rivier": "Eufraat",
   "munt": "Iraakse dinar",
   "talen": "Arabisch, Koerdisch",
-  "gerecht": "Masgouf"
+  "gerecht": "Masgouf",
+  "en": {
+   "hoofdstad": "Baghdad",
+   "berg": "Cheekha Dar",
+   "rivier": "Euphrates",
+   "munt": "Iraqi dinar",
+   "talen": "Arabic, Kurdish",
+   "gerecht": "Masgouf"
+  }
  },
  "il": {
   "hoofdstad": "Jeruzalem (internationaal betwist)",
@@ -1077,7 +1933,15 @@
   "rivier": "Jordaan",
   "munt": "Nieuwe sjekel",
   "talen": "Hebreeuws, Arabisch",
-  "gerecht": "Falafel"
+  "gerecht": "Falafel",
+  "en": {
+   "hoofdstad": "Jerusalem (disputed internationally)",
+   "berg": "Har Meron",
+   "rivier": "Jordan",
+   "munt": "New shekel",
+   "talen": "Hebrew, Arabic",
+   "gerecht": "Falafel"
+  }
  },
  "ps": {
   "hoofdstad": "Ramallah (bestuur) / Jeruzalem (uitgeroepen)",
@@ -1087,7 +1951,15 @@
   "rivier": "Jordaan",
   "munt": "Israëlische sjekel, Jordaanse dinar",
   "talen": "Arabisch",
-  "gerecht": "Maqluba"
+  "gerecht": "Maqluba",
+  "en": {
+   "hoofdstad": "Ramallah (administration) / Jerusalem (proclaimed)",
+   "berg": "Tell Asur",
+   "rivier": "Jordan",
+   "munt": "Israeli shekel, Jordanian dinar",
+   "talen": "Arabic",
+   "gerecht": "Maqluba"
+  }
  },
  "sa": {
   "hoofdstad": "Riyad",
@@ -1097,7 +1969,15 @@
   "rivier": "geen",
   "munt": "Saoedi-Arabische riyal",
   "talen": "Arabisch",
-  "gerecht": "Kabsa"
+  "gerecht": "Kabsa",
+  "en": {
+   "hoofdstad": "Riyadh",
+   "berg": "Jabal Sawda",
+   "rivier": "none",
+   "munt": "Saudi riyal",
+   "talen": "Arabic",
+   "gerecht": "Kabsa"
+  }
  },
  "ae": {
   "hoofdstad": "Abu Dhabi",
@@ -1107,7 +1987,15 @@
   "rivier": "geen",
   "munt": "Dirham",
   "talen": "Arabisch",
-  "gerecht": "Machboos"
+  "gerecht": "Machboos",
+  "en": {
+   "hoofdstad": "Abu Dhabi",
+   "berg": "Jebel Jais",
+   "rivier": "none",
+   "munt": "Dirham",
+   "talen": "Arabic",
+   "gerecht": "Machboos"
+  }
  },
  "qa": {
   "hoofdstad": "Doha",
@@ -1117,7 +2005,15 @@
   "rivier": "geen",
   "munt": "Qatarese riyal",
   "talen": "Arabisch",
-  "gerecht": "Machboos"
+  "gerecht": "Machboos",
+  "en": {
+   "hoofdstad": "Doha",
+   "berg": "Qurayn Abu al Bawl",
+   "rivier": "none",
+   "munt": "Qatari riyal",
+   "talen": "Arabic",
+   "gerecht": "Machboos"
+  }
  },
  "kw": {
   "hoofdstad": "Koeweit-Stad",
@@ -1127,7 +2023,15 @@
   "rivier": "geen",
   "munt": "Koeweitse dinar",
   "talen": "Arabisch",
-  "gerecht": "Machboos"
+  "gerecht": "Machboos",
+  "en": {
+   "hoofdstad": "Kuwait City",
+   "berg": "Mutla Ridge",
+   "rivier": "none",
+   "munt": "Kuwaiti dinar",
+   "talen": "Arabic",
+   "gerecht": "Machboos"
+  }
  },
  "bh": {
   "hoofdstad": "Manama",
@@ -1137,7 +2041,15 @@
   "rivier": "geen",
   "munt": "Bahreinse dinar",
   "talen": "Arabisch",
-  "gerecht": "Machboos"
+  "gerecht": "Machboos",
+  "en": {
+   "hoofdstad": "Manama",
+   "berg": "Jabal ad Dukhan",
+   "rivier": "none",
+   "munt": "Bahraini dinar",
+   "talen": "Arabic",
+   "gerecht": "Machboos"
+  }
  },
  "om": {
   "hoofdstad": "Muscat",
@@ -1147,7 +2059,15 @@
   "rivier": "geen",
   "munt": "Omaanse rial",
   "talen": "Arabisch",
-  "gerecht": "Shuwa"
+  "gerecht": "Shuwa",
+  "en": {
+   "hoofdstad": "Muscat",
+   "berg": "Jabal Shams",
+   "rivier": "none",
+   "munt": "Omani rial",
+   "talen": "Arabic",
+   "gerecht": "Shuwa"
+  }
  },
  "ye": {
   "hoofdstad": "Sanaa",
@@ -1157,7 +2077,15 @@
   "rivier": "geen",
   "munt": "Jemenitische rial",
   "talen": "Arabisch",
-  "gerecht": "Saltah"
+  "gerecht": "Saltah",
+  "en": {
+   "hoofdstad": "Sanaa",
+   "berg": "Jabal an-Nabi Shu'ayb",
+   "rivier": "none",
+   "munt": "Yemeni rial",
+   "talen": "Arabic",
+   "gerecht": "Saltah"
+  }
  },
  "lb": {
   "hoofdstad": "Beiroet",
@@ -1167,7 +2095,15 @@
   "rivier": "Litani",
   "munt": "Libanees pond",
   "talen": "Arabisch",
-  "gerecht": "Kibbeh"
+  "gerecht": "Kibbeh",
+  "en": {
+   "hoofdstad": "Beirut",
+   "berg": "Qurnat as Sawda",
+   "rivier": "Litani",
+   "munt": "Lebanese pound",
+   "talen": "Arabic",
+   "gerecht": "Kibbeh"
+  }
  },
  "jo": {
   "hoofdstad": "Amman",
@@ -1177,7 +2113,15 @@
   "rivier": "Jordaan",
   "munt": "Jordaanse dinar",
   "talen": "Arabisch",
-  "gerecht": "Mansaf"
+  "gerecht": "Mansaf",
+  "en": {
+   "hoofdstad": "Amman",
+   "berg": "Jabal Umm ad Dami",
+   "rivier": "Jordan",
+   "munt": "Jordanian dinar",
+   "talen": "Arabic",
+   "gerecht": "Mansaf"
+  }
  },
  "sy": {
   "hoofdstad": "Damascus",
@@ -1187,7 +2131,15 @@
   "rivier": "Eufraat",
   "munt": "Syrisch pond",
   "talen": "Arabisch",
-  "gerecht": "Kibbeh"
+  "gerecht": "Kibbeh",
+  "en": {
+   "hoofdstad": "Damascus",
+   "berg": "Hermon (Syrian side)",
+   "rivier": "Euphrates",
+   "munt": "Syrian pound",
+   "talen": "Arabic",
+   "gerecht": "Kibbeh"
+  }
  },
  "af": {
   "hoofdstad": "Kabul",
@@ -1197,7 +2149,15 @@
   "rivier": "Helmand",
   "munt": "Afghani",
   "talen": "Pasjtoe, Dari",
-  "gerecht": "Kabuli pulao"
+  "gerecht": "Kabuli pulao",
+  "en": {
+   "hoofdstad": "Kabul",
+   "berg": "Noshaq",
+   "rivier": "Helmand",
+   "munt": "Afghani",
+   "talen": "Pashto, Dari",
+   "gerecht": "Kabuli pulao"
+  }
  },
  "mn": {
   "hoofdstad": "Ulaanbaatar",
@@ -1207,7 +2167,15 @@
   "rivier": "Selenga",
   "munt": "Tugrik",
   "talen": "Mongools",
-  "gerecht": "Buuz"
+  "gerecht": "Buuz",
+  "en": {
+   "hoofdstad": "Ulaanbaatar",
+   "berg": "Khüiten",
+   "rivier": "Selenga",
+   "munt": "Tugrik",
+   "talen": "Mongolian",
+   "gerecht": "Buuz"
+  }
  },
  "kz": {
   "hoofdstad": "Astana",
@@ -1217,7 +2185,15 @@
   "rivier": "Irtysj",
   "munt": "Tenge",
   "talen": "Kazachs, Russisch",
-  "gerecht": "Beshbarmak"
+  "gerecht": "Beshbarmak",
+  "en": {
+   "hoofdstad": "Astana",
+   "berg": "Khan Tengri",
+   "rivier": "Irtysh",
+   "munt": "Tenge",
+   "talen": "Kazakh, Russian",
+   "gerecht": "Beshbarmak"
+  }
  },
  "uz": {
   "hoofdstad": "Tasjkent",
@@ -1227,7 +2203,15 @@
   "rivier": "Amu Darja",
   "munt": "Oezbeekse som",
   "talen": "Oezbeeks",
-  "gerecht": "Plov"
+  "gerecht": "Plov",
+  "en": {
+   "hoofdstad": "Tashkent",
+   "berg": "Adelunga Toghi",
+   "rivier": "Amu Darya",
+   "munt": "Uzbekistani som",
+   "talen": "Uzbek",
+   "gerecht": "Plov"
+  }
  },
  "tm": {
   "hoofdstad": "Asjchabat",
@@ -1237,7 +2221,15 @@
   "rivier": "Amu Darja",
   "munt": "Manat",
   "talen": "Turkmeens",
-  "gerecht": "Plov"
+  "gerecht": "Plov",
+  "en": {
+   "hoofdstad": "Ashgabat",
+   "berg": "Ayrybaba",
+   "rivier": "Amu Darya",
+   "munt": "Manat",
+   "talen": "Turkmen",
+   "gerecht": "Plov"
+  }
  },
  "tj": {
   "hoofdstad": "Doesjanbe",
@@ -1247,7 +2239,15 @@
   "rivier": "Amu Darja (Panj)",
   "munt": "Somoni",
   "talen": "Tadzjieks",
-  "gerecht": "Qurutob"
+  "gerecht": "Qurutob",
+  "en": {
+   "hoofdstad": "Dushanbe",
+   "berg": "Ismoil Somoni",
+   "rivier": "Amu Darya (Panj)",
+   "munt": "Somoni",
+   "talen": "Tajik",
+   "gerecht": "Qurutob"
+  }
  },
  "kg": {
   "hoofdstad": "Bisjkek",
@@ -1257,7 +2257,15 @@
   "rivier": "Naryn",
   "munt": "Kirgizische som",
   "talen": "Kirgizisch, Russisch",
-  "gerecht": "Beshbarmak"
+  "gerecht": "Beshbarmak",
+  "en": {
+   "hoofdstad": "Bishkek",
+   "berg": "Jengish Chokusu",
+   "rivier": "Naryn",
+   "munt": "Kyrgyz som",
+   "talen": "Kyrgyz, Russian",
+   "gerecht": "Beshbarmak"
+  }
  },
  "ge": {
   "hoofdstad": "Tbilisi",
@@ -1267,7 +2275,15 @@
   "rivier": "Koera (Mtkvari)",
   "munt": "Lari",
   "talen": "Georgisch",
-  "gerecht": "Khachapuri"
+  "gerecht": "Khachapuri",
+  "en": {
+   "hoofdstad": "Tbilisi",
+   "berg": "Shkhara",
+   "rivier": "Kura (Mtkvari)",
+   "munt": "Lari",
+   "talen": "Georgian",
+   "gerecht": "Khachapuri"
+  }
  },
  "am": {
   "hoofdstad": "Jerevan",
@@ -1277,7 +2293,15 @@
   "rivier": "Araks",
   "munt": "Dram",
   "talen": "Armeens",
-  "gerecht": "Khorovats"
+  "gerecht": "Khorovats",
+  "en": {
+   "hoofdstad": "Yerevan",
+   "berg": "Aragats",
+   "rivier": "Aras",
+   "munt": "Dram",
+   "talen": "Armenian",
+   "gerecht": "Khorovats"
+  }
  },
  "az": {
   "hoofdstad": "Bakoe",
@@ -1287,7 +2311,15 @@
   "rivier": "Koera",
   "munt": "Manat",
   "talen": "Azerbeidzjaans",
-  "gerecht": "Plov"
+  "gerecht": "Plov",
+  "en": {
+   "hoofdstad": "Baku",
+   "berg": "Bazardüzü",
+   "rivier": "Kura",
+   "munt": "Manat",
+   "talen": "Azerbaijani",
+   "gerecht": "Plov"
+  }
  },
  "eg": {
   "hoofdstad": "Caïro",
@@ -1297,7 +2329,15 @@
   "rivier": "Nijl",
   "munt": "Egyptisch pond",
   "talen": "Arabisch",
-  "gerecht": "Koshari"
+  "gerecht": "Koshari",
+  "en": {
+   "hoofdstad": "Cairo",
+   "berg": "Mount Catherine",
+   "rivier": "Nile",
+   "munt": "Egyptian pound",
+   "talen": "Arabic",
+   "gerecht": "Koshari"
+  }
  },
  "ma": {
   "hoofdstad": "Rabat",
@@ -1307,7 +2347,15 @@
   "rivier": "Draa",
   "munt": "Marokkaanse dirham",
   "talen": "Arabisch, Berbers",
-  "gerecht": "Couscous"
+  "gerecht": "Couscous",
+  "en": {
+   "hoofdstad": "Rabat",
+   "berg": "Toubkal",
+   "rivier": "Draa",
+   "munt": "Moroccan dirham",
+   "talen": "Arabic, Berber",
+   "gerecht": "Couscous"
+  }
  },
  "dz": {
   "hoofdstad": "Algiers",
@@ -1317,7 +2365,15 @@
   "rivier": "Chelif",
   "munt": "Algerijnse dinar",
   "talen": "Arabisch, Berbers",
-  "gerecht": "Couscous"
+  "gerecht": "Couscous",
+  "en": {
+   "hoofdstad": "Algiers",
+   "berg": "Tahat",
+   "rivier": "Chelif",
+   "munt": "Algerian dinar",
+   "talen": "Arabic, Berber",
+   "gerecht": "Couscous"
+  }
  },
  "tn": {
   "hoofdstad": "Tunis",
@@ -1327,7 +2383,15 @@
   "rivier": "Medjerda",
   "munt": "Tunesische dinar",
   "talen": "Arabisch",
-  "gerecht": "Brik"
+  "gerecht": "Brik",
+  "en": {
+   "hoofdstad": "Tunis",
+   "berg": "Jebel ech Chambi",
+   "rivier": "Medjerda",
+   "munt": "Tunisian dinar",
+   "talen": "Arabic",
+   "gerecht": "Brik"
+  }
  },
  "ly": {
   "hoofdstad": "Tripoli",
@@ -1337,7 +2401,15 @@
   "rivier": "geen",
   "munt": "Libische dinar",
   "talen": "Arabisch",
-  "gerecht": "Bazin"
+  "gerecht": "Bazin",
+  "en": {
+   "hoofdstad": "Tripoli",
+   "berg": "Bikku Bitti",
+   "rivier": "none",
+   "munt": "Libyan dinar",
+   "talen": "Arabic",
+   "gerecht": "Bazin"
+  }
  },
  "sd": {
   "hoofdstad": "Khartoem",
@@ -1347,7 +2419,15 @@
   "rivier": "Nijl",
   "munt": "Soedanees pond",
   "talen": "Arabisch, Engels",
-  "gerecht": "Ful medames"
+  "gerecht": "Ful medames",
+  "en": {
+   "hoofdstad": "Khartoum",
+   "berg": "Deriba Caldera",
+   "rivier": "Nile",
+   "munt": "Sudanese pound",
+   "talen": "Arabic, English",
+   "gerecht": "Ful medames"
+  }
  },
  "ss": {
   "hoofdstad": "Juba",
@@ -1357,7 +2437,15 @@
   "rivier": "Nijl (Witte Nijl)",
   "munt": "Zuid-Soedanees pond",
   "talen": "Engels",
-  "gerecht": "Kisra met stoofpot"
+  "gerecht": "Kisra met stoofpot",
+  "en": {
+   "hoofdstad": "Juba",
+   "berg": "Kinyeti",
+   "rivier": "Nile (White Nile)",
+   "munt": "South Sudanese pound",
+   "talen": "English",
+   "gerecht": "Kisra with stew"
+  }
  },
  "et": {
   "hoofdstad": "Addis Abeba",
@@ -1367,7 +2455,15 @@
   "rivier": "Awash",
   "munt": "Birr",
   "talen": "Amhaars",
-  "gerecht": "Injera met wat"
+  "gerecht": "Injera met wat",
+  "en": {
+   "hoofdstad": "Addis Ababa",
+   "berg": "Ras Dashen",
+   "rivier": "Awash",
+   "munt": "Birr",
+   "talen": "Amharic",
+   "gerecht": "Injera with wat"
+  }
  },
  "er": {
   "hoofdstad": "Asmara",
@@ -1377,7 +2473,15 @@
   "rivier": "Gash",
   "munt": "Nakfa",
   "talen": "Tigrinya",
-  "gerecht": "Zigni"
+  "gerecht": "Zigni",
+  "en": {
+   "hoofdstad": "Asmara",
+   "berg": "Emba Soira",
+   "rivier": "Gash",
+   "munt": "Nakfa",
+   "talen": "Tigrinya",
+   "gerecht": "Zigni"
+  }
  },
  "dj": {
   "hoofdstad": "Djibouti",
@@ -1387,7 +2491,15 @@
   "rivier": "geen",
   "munt": "Djiboutiaanse frank",
   "talen": "Frans, Arabisch",
-  "gerecht": "Skoudehkaris"
+  "gerecht": "Skoudehkaris",
+  "en": {
+   "hoofdstad": "Djibouti",
+   "berg": "Moussa Ali",
+   "rivier": "none",
+   "munt": "Djiboutian franc",
+   "talen": "French, Arabic",
+   "gerecht": "Skoudehkaris"
+  }
  },
  "so": {
   "hoofdstad": "Mogadishu",
@@ -1397,7 +2509,15 @@
   "rivier": "Shabelle",
   "munt": "Somalische shilling",
   "talen": "Somalisch, Arabisch",
-  "gerecht": "Bariis iskukaris"
+  "gerecht": "Bariis iskukaris",
+  "en": {
+   "hoofdstad": "Mogadishu",
+   "berg": "Shimbiris",
+   "rivier": "Shabelle",
+   "munt": "Somali shilling",
+   "talen": "Somali, Arabic",
+   "gerecht": "Bariis iskukaris"
+  }
  },
  "ke": {
   "hoofdstad": "Nairobi",
@@ -1407,7 +2527,15 @@
   "rivier": "Tana",
   "munt": "Keniaanse shilling",
   "talen": "Swahili, Engels",
-  "gerecht": "Nyama choma"
+  "gerecht": "Nyama choma",
+  "en": {
+   "hoofdstad": "Nairobi",
+   "berg": "Mount Kenya",
+   "rivier": "Tana",
+   "munt": "Kenyan shilling",
+   "talen": "Swahili, English",
+   "gerecht": "Nyama choma"
+  }
  },
  "ug": {
   "hoofdstad": "Kampala",
@@ -1417,7 +2545,15 @@
   "rivier": "Nijl (Victoria-Nijl)",
   "munt": "Oegandese shilling",
   "talen": "Engels, Swahili",
-  "gerecht": "Matoke"
+  "gerecht": "Matoke",
+  "en": {
+   "hoofdstad": "Kampala",
+   "berg": "Margherita Peak",
+   "rivier": "Nile (Victoria Nile)",
+   "munt": "Ugandan shilling",
+   "talen": "English, Swahili",
+   "gerecht": "Matoke"
+  }
  },
  "tz": {
   "hoofdstad": "Dodoma",
@@ -1427,7 +2563,15 @@
   "rivier": "Rufiji",
   "munt": "Tanzaniaanse shilling",
   "talen": "Swahili, Engels",
-  "gerecht": "Ugali"
+  "gerecht": "Ugali",
+  "en": {
+   "hoofdstad": "Dodoma",
+   "berg": "Kilimanjaro",
+   "rivier": "Rufiji",
+   "munt": "Tanzanian shilling",
+   "talen": "Swahili, English",
+   "gerecht": "Ugali"
+  }
  },
  "rw": {
   "hoofdstad": "Kigali",
@@ -1437,7 +2581,15 @@
   "rivier": "Nyabarongo",
   "munt": "Rwandese frank",
   "talen": "Kinyarwanda, Frans, Engels",
-  "gerecht": "Isombe"
+  "gerecht": "Isombe",
+  "en": {
+   "hoofdstad": "Kigali",
+   "berg": "Karisimbi",
+   "rivier": "Nyabarongo",
+   "munt": "Rwandan franc",
+   "talen": "Kinyarwanda, French, English",
+   "gerecht": "Isombe"
+  }
  },
  "bi": {
   "hoofdstad": "Gitega",
@@ -1447,7 +2599,15 @@
   "rivier": "Kagera",
   "munt": "Burundese frank",
   "talen": "Kirundi, Frans",
-  "gerecht": "Bonen met gebakken banaan"
+  "gerecht": "Bonen met gebakken banaan",
+  "en": {
+   "hoofdstad": "Gitega",
+   "berg": "Heha",
+   "rivier": "Kagera",
+   "munt": "Burundian franc",
+   "talen": "Kirundi, French",
+   "gerecht": "Beans with fried plantain"
+  }
  },
  "ng": {
   "hoofdstad": "Abuja",
@@ -1457,7 +2617,15 @@
   "rivier": "Niger",
   "munt": "Naira",
   "talen": "Engels",
-  "gerecht": "Jollof rice"
+  "gerecht": "Jollof rice",
+  "en": {
+   "hoofdstad": "Abuja",
+   "berg": "Chappal Waddi",
+   "rivier": "Niger",
+   "munt": "Naira",
+   "talen": "English",
+   "gerecht": "Jollof rice"
+  }
  },
  "gh": {
   "hoofdstad": "Accra",
@@ -1467,7 +2635,15 @@
   "rivier": "Volta",
   "munt": "Cedi",
   "talen": "Engels",
-  "gerecht": "Fufu met lichtsoep"
+  "gerecht": "Fufu met lichtsoep",
+  "en": {
+   "hoofdstad": "Accra",
+   "berg": "Mount Afadja",
+   "rivier": "Volta",
+   "munt": "Cedi",
+   "talen": "English",
+   "gerecht": "Fufu with light soup"
+  }
  },
  "sn": {
   "hoofdstad": "Dakar",
@@ -1477,7 +2653,15 @@
   "rivier": "Senegal",
   "munt": "West-Afrikaanse CFA-frank",
   "talen": "Frans",
-  "gerecht": "Thieboudienne"
+  "gerecht": "Thieboudienne",
+  "en": {
+   "hoofdstad": "Dakar",
+   "berg": "Unnamed hill",
+   "rivier": "Senegal",
+   "munt": "West African CFA franc",
+   "talen": "French",
+   "gerecht": "Thieboudienne"
+  }
  },
  "ci": {
   "hoofdstad": "Yamoussoukro",
@@ -1487,7 +2671,15 @@
   "rivier": "Bandama",
   "munt": "West-Afrikaanse CFA-frank",
   "talen": "Frans",
-  "gerecht": "Attiéké met vis"
+  "gerecht": "Attiéké met vis",
+  "en": {
+   "hoofdstad": "Yamoussoukro",
+   "berg": "Mont Nimba",
+   "rivier": "Bandama",
+   "munt": "West African CFA franc",
+   "talen": "French",
+   "gerecht": "Attiéké with fish"
+  }
  },
  "ml": {
   "hoofdstad": "Bamako",
@@ -1497,7 +2689,15 @@
   "rivier": "Niger",
   "munt": "West-Afrikaanse CFA-frank",
   "talen": "Frans",
-  "gerecht": "Tigadèguèna (pindastoof)"
+  "gerecht": "Tigadèguèna (pindastoof)",
+  "en": {
+   "hoofdstad": "Bamako",
+   "berg": "Hombori Tondo",
+   "rivier": "Niger",
+   "munt": "West African CFA franc",
+   "talen": "French",
+   "gerecht": "Tigadèguèna (peanut stew)"
+  }
  },
  "bf": {
   "hoofdstad": "Ouagadougou",
@@ -1507,7 +2707,15 @@
   "rivier": "Mouhoun (Zwarte Volta)",
   "munt": "West-Afrikaanse CFA-frank",
   "talen": "Frans",
-  "gerecht": "Tô met sauce"
+  "gerecht": "Tô met sauce",
+  "en": {
+   "hoofdstad": "Ouagadougou",
+   "berg": "Tena Kourou",
+   "rivier": "Mouhoun (Black Volta)",
+   "munt": "West African CFA franc",
+   "talen": "French",
+   "gerecht": "Tô with sauce"
+  }
  },
  "ne": {
   "hoofdstad": "Niamey",
@@ -1517,7 +2725,15 @@
   "rivier": "Niger",
   "munt": "West-Afrikaanse CFA-frank",
   "talen": "Frans",
-  "gerecht": "Dambou"
+  "gerecht": "Dambou",
+  "en": {
+   "hoofdstad": "Niamey",
+   "berg": "Idoukal-n-Taghès",
+   "rivier": "Niger",
+   "munt": "West African CFA franc",
+   "talen": "French",
+   "gerecht": "Dambou"
+  }
  },
  "td": {
   "hoofdstad": "N'Djamena",
@@ -1527,7 +2743,15 @@
   "rivier": "Chari",
   "munt": "Centraal-Afrikaanse CFA-frank",
   "talen": "Frans, Arabisch",
-  "gerecht": "Daraba"
+  "gerecht": "Daraba",
+  "en": {
+   "hoofdstad": "N'Djamena",
+   "berg": "Emi Koussi",
+   "rivier": "Chari",
+   "munt": "Central African CFA franc",
+   "talen": "French, Arabic",
+   "gerecht": "Daraba"
+  }
  },
  "mr": {
   "hoofdstad": "Nouakchott",
@@ -1537,7 +2761,15 @@
   "rivier": "Senegal",
   "munt": "Ouguiya",
   "talen": "Arabisch",
-  "gerecht": "Méchoui (geroosterd lam)"
+  "gerecht": "Méchoui (geroosterd lam)",
+  "en": {
+   "hoofdstad": "Nouakchott",
+   "berg": "Kediet ej Jill",
+   "rivier": "Senegal",
+   "munt": "Ouguiya",
+   "talen": "Arabic",
+   "gerecht": "Méchoui (roast lamb)"
+  }
  },
  "cv": {
   "hoofdstad": "Praia",
@@ -1547,7 +2779,15 @@
   "rivier": "geen",
   "munt": "Kaapverdische escudo",
   "talen": "Portugees",
-  "gerecht": "Cachupa"
+  "gerecht": "Cachupa",
+  "en": {
+   "hoofdstad": "Praia",
+   "berg": "Pico do Fogo",
+   "rivier": "none",
+   "munt": "Cape Verdean escudo",
+   "talen": "Portuguese",
+   "gerecht": "Cachupa"
+  }
  },
  "gm": {
   "hoofdstad": "Banjul",
@@ -1557,7 +2797,15 @@
   "rivier": "Gambia",
   "munt": "Dalasi",
   "talen": "Engels",
-  "gerecht": "Domoda"
+  "gerecht": "Domoda",
+  "en": {
+   "hoofdstad": "Banjul",
+   "berg": "Red Rock",
+   "rivier": "Gambia",
+   "munt": "Dalasi",
+   "talen": "English",
+   "gerecht": "Domoda"
+  }
  },
  "gn": {
   "hoofdstad": "Conakry",
@@ -1567,7 +2815,15 @@
   "rivier": "Niger",
   "munt": "Guineese frank",
   "talen": "Frans",
-  "gerecht": "Riz gras"
+  "gerecht": "Riz gras",
+  "en": {
+   "hoofdstad": "Conakry",
+   "berg": "Mont Nimba",
+   "rivier": "Niger",
+   "munt": "Guinean franc",
+   "talen": "French",
+   "gerecht": "Riz gras"
+  }
  },
  "gw": {
   "hoofdstad": "Bissau",
@@ -1577,7 +2833,15 @@
   "rivier": "Geba",
   "munt": "West-Afrikaanse CFA-frank",
   "talen": "Portugees",
-  "gerecht": "Caldo de mancarra (pindastoof)"
+  "gerecht": "Caldo de mancarra (pindastoof)",
+  "en": {
+   "hoofdstad": "Bissau",
+   "berg": "Boé-heuvels",
+   "rivier": "Geba",
+   "munt": "West African CFA franc",
+   "talen": "Portuguese",
+   "gerecht": "Caldo de mancarra (peanut stew)"
+  }
  },
  "sl": {
   "hoofdstad": "Freetown",
@@ -1587,7 +2851,15 @@
   "rivier": "Sewa",
   "munt": "Leone",
   "talen": "Engels",
-  "gerecht": "Cassavebladerenstoof"
+  "gerecht": "Cassavebladerenstoof",
+  "en": {
+   "hoofdstad": "Freetown",
+   "berg": "Bintumani",
+   "rivier": "Sewa",
+   "munt": "Leone",
+   "talen": "English",
+   "gerecht": "Cassava leaf stew"
+  }
  },
  "lr": {
   "hoofdstad": "Monrovia",
@@ -1597,7 +2869,15 @@
   "rivier": "Cavalla",
   "munt": "Liberiaanse dollar",
   "talen": "Engels",
-  "gerecht": "Pepersoep"
+  "gerecht": "Pepersoep",
+  "en": {
+   "hoofdstad": "Monrovia",
+   "berg": "Mount Wuteve",
+   "rivier": "Cavalla",
+   "munt": "Liberian dollar",
+   "talen": "English",
+   "gerecht": "Pepper soup"
+  }
  },
  "tg": {
   "hoofdstad": "Lomé",
@@ -1607,7 +2887,15 @@
   "rivier": "Mono",
   "munt": "West-Afrikaanse CFA-frank",
   "talen": "Frans",
-  "gerecht": "Fufu"
+  "gerecht": "Fufu",
+  "en": {
+   "hoofdstad": "Lomé",
+   "berg": "Mont Agou",
+   "rivier": "Mono",
+   "munt": "West African CFA franc",
+   "talen": "French",
+   "gerecht": "Fufu"
+  }
  },
  "bj": {
   "hoofdstad": "Porto-Novo",
@@ -1617,7 +2905,15 @@
   "rivier": "Ouémé",
   "munt": "West-Afrikaanse CFA-frank",
   "talen": "Frans",
-  "gerecht": "Amiwo"
+  "gerecht": "Amiwo",
+  "en": {
+   "hoofdstad": "Porto-Novo",
+   "berg": "Mont Sokbaro",
+   "rivier": "Ouémé",
+   "munt": "West African CFA franc",
+   "talen": "French",
+   "gerecht": "Amiwo"
+  }
  },
  "cm": {
   "hoofdstad": "Yaoundé",
@@ -1627,7 +2923,15 @@
   "rivier": "Sanaga",
   "munt": "Centraal-Afrikaanse CFA-frank",
   "talen": "Frans, Engels",
-  "gerecht": "Ndolé"
+  "gerecht": "Ndolé",
+  "en": {
+   "hoofdstad": "Yaoundé",
+   "berg": "Mont Kameroen",
+   "rivier": "Sanaga",
+   "munt": "Central African CFA franc",
+   "talen": "French, English",
+   "gerecht": "Ndolé"
+  }
  },
  "cf": {
   "hoofdstad": "Bangui",
@@ -1637,7 +2941,15 @@
   "rivier": "Oubangui",
   "munt": "Centraal-Afrikaanse CFA-frank",
   "talen": "Frans, Sango",
-  "gerecht": "Cassavebladeren met vis"
+  "gerecht": "Cassavebladeren met vis",
+  "en": {
+   "hoofdstad": "Bangui",
+   "berg": "Mont Ngaoui",
+   "rivier": "Oubangui",
+   "munt": "Central African CFA franc",
+   "talen": "French, Sango",
+   "gerecht": "Cassava leaves with fish"
+  }
  },
  "gq": {
   "hoofdstad": "Malabo",
@@ -1647,7 +2959,15 @@
   "rivier": "Mbini",
   "munt": "Centraal-Afrikaanse CFA-frank",
   "talen": "Spaans, Frans, Portugees",
-  "gerecht": "Pepesup"
+  "gerecht": "Pepesup",
+  "en": {
+   "hoofdstad": "Malabo",
+   "berg": "Pico Basile",
+   "rivier": "Mbini",
+   "munt": "Central African CFA franc",
+   "talen": "Spanish, French, Portuguese",
+   "gerecht": "Pepesup"
+  }
  },
  "ga": {
   "hoofdstad": "Libreville",
@@ -1657,7 +2977,15 @@
   "rivier": "Ogooué",
   "munt": "Centraal-Afrikaanse CFA-frank",
   "talen": "Frans",
-  "gerecht": "Poulet nyembwe"
+  "gerecht": "Poulet nyembwe",
+  "en": {
+   "hoofdstad": "Libreville",
+   "berg": "Mont Bengoué",
+   "rivier": "Ogooué",
+   "munt": "Central African CFA franc",
+   "talen": "French",
+   "gerecht": "Poulet nyembwe"
+  }
  },
  "cg": {
   "hoofdstad": "Brazzaville",
@@ -1667,7 +2995,15 @@
   "rivier": "Congo",
   "munt": "Centraal-Afrikaanse CFA-frank",
   "talen": "Frans",
-  "gerecht": "Saka-saka"
+  "gerecht": "Saka-saka",
+  "en": {
+   "hoofdstad": "Brazzaville",
+   "berg": "Mont Nabemba",
+   "rivier": "Congo",
+   "munt": "Central African CFA franc",
+   "talen": "French",
+   "gerecht": "Saka-saka"
+  }
  },
  "cd": {
   "hoofdstad": "Kinshasa",
@@ -1677,7 +3013,15 @@
   "rivier": "Congo",
   "munt": "Congolese frank",
   "talen": "Frans",
-  "gerecht": "Poulet à la moambé"
+  "gerecht": "Poulet à la moambé",
+  "en": {
+   "hoofdstad": "Kinshasa",
+   "berg": "Margherita Peak",
+   "rivier": "Congo",
+   "munt": "Congolese franc",
+   "talen": "French",
+   "gerecht": "Poulet à la moambé"
+  }
  },
  "ao": {
   "hoofdstad": "Luanda",
@@ -1687,7 +3031,15 @@
   "rivier": "Kwanza",
   "munt": "Kwanza",
   "talen": "Portugees",
-  "gerecht": "Muamba de galinha"
+  "gerecht": "Muamba de galinha",
+  "en": {
+   "hoofdstad": "Luanda",
+   "berg": "Morro de Môco",
+   "rivier": "Kwanza",
+   "munt": "Kwanza",
+   "talen": "Portuguese",
+   "gerecht": "Muamba de galinha"
+  }
  },
  "zm": {
   "hoofdstad": "Lusaka",
@@ -1697,7 +3049,15 @@
   "rivier": "Zambezi",
   "munt": "Zambiaanse kwacha",
   "talen": "Engels",
-  "gerecht": "Nshima"
+  "gerecht": "Nshima",
+  "en": {
+   "hoofdstad": "Lusaka",
+   "berg": "Mafinga Central",
+   "rivier": "Zambezi",
+   "munt": "Zambian kwacha",
+   "talen": "English",
+   "gerecht": "Nshima"
+  }
  },
  "mw": {
   "hoofdstad": "Lilongwe",
@@ -1707,7 +3067,15 @@
   "rivier": "Shire",
   "munt": "Malawische kwacha",
   "talen": "Engels, Chichewa",
-  "gerecht": "Nsima"
+  "gerecht": "Nsima",
+  "en": {
+   "hoofdstad": "Lilongwe",
+   "berg": "Sapitwa",
+   "rivier": "Shire",
+   "munt": "Malawian kwacha",
+   "talen": "English, Chichewa",
+   "gerecht": "Nsima"
+  }
  },
  "mz": {
   "hoofdstad": "Maputo",
@@ -1717,7 +3085,15 @@
   "rivier": "Zambezi",
   "munt": "Metical",
   "talen": "Portugees",
-  "gerecht": "Matapa"
+  "gerecht": "Matapa",
+  "en": {
+   "hoofdstad": "Maputo",
+   "berg": "Monte Binga",
+   "rivier": "Zambezi",
+   "munt": "Metical",
+   "talen": "Portuguese",
+   "gerecht": "Matapa"
+  }
  },
  "zw": {
   "hoofdstad": "Harare",
@@ -1727,7 +3103,15 @@
   "rivier": "Zambezi",
   "munt": "Zimbabwaanse goud (ZiG)",
   "talen": "Engels, Shona, Ndebele",
-  "gerecht": "Sadza"
+  "gerecht": "Sadza",
+  "en": {
+   "hoofdstad": "Harare",
+   "berg": "Nyangani",
+   "rivier": "Zambezi",
+   "munt": "Zimbabwe Gold (ZiG)",
+   "talen": "English, Shona, Ndebele",
+   "gerecht": "Sadza"
+  }
  },
  "bw": {
   "hoofdstad": "Gaborone",
@@ -1737,7 +3121,15 @@
   "rivier": "Okavango",
   "munt": "Pula",
   "talen": "Engels, Tswana",
-  "gerecht": "Seswaa"
+  "gerecht": "Seswaa",
+  "en": {
+   "hoofdstad": "Gaborone",
+   "berg": "Tsodilo Hills",
+   "rivier": "Okavango",
+   "munt": "Pula",
+   "talen": "English, Tswana",
+   "gerecht": "Seswaa"
+  }
  },
  "na": {
   "hoofdstad": "Windhoek",
@@ -1747,7 +3139,15 @@
   "rivier": "Oranjerivier",
   "munt": "Namibische dollar",
   "talen": "Engels",
-  "gerecht": "Kapana (gegrild vlees)"
+  "gerecht": "Kapana (gegrild vlees)",
+  "en": {
+   "hoofdstad": "Windhoek",
+   "berg": "Königstein",
+   "rivier": "Orange River",
+   "munt": "Namibian dollar",
+   "talen": "English",
+   "gerecht": "Kapana (grilled meat)"
+  }
  },
  "za": {
   "hoofdstad": "Pretoria (bestuur) / Kaapstad / Bloemfontein",
@@ -1757,7 +3157,15 @@
   "rivier": "Oranjerivier",
   "munt": "Rand",
   "talen": "11 talen, o.a. Engels, Zulu, Afrikaans",
-  "gerecht": "Braai (barbecue)"
+  "gerecht": "Braai (barbecue)",
+  "en": {
+   "hoofdstad": "Pretoria (executive) / Cape Town / Bloemfontein",
+   "berg": "Mafadi",
+   "rivier": "Orange River",
+   "munt": "Rand",
+   "talen": "11 languages, including English, Zulu, Afrikaans",
+   "gerecht": "Braai (barbecue)"
+  }
  },
  "ls": {
   "hoofdstad": "Maseru",
@@ -1767,7 +3175,15 @@
   "rivier": "Oranjerivier (Senqu)",
   "munt": "Loti",
   "talen": "Sotho, Engels",
-  "gerecht": "Papa met moroho"
+  "gerecht": "Papa met moroho",
+  "en": {
+   "hoofdstad": "Maseru",
+   "berg": "Thabana Ntlenyana",
+   "rivier": "Orange River (Senqu)",
+   "munt": "Loti",
+   "talen": "Sotho, English",
+   "gerecht": "Papa with moroho"
+  }
  },
  "sz": {
   "hoofdstad": "Mbabane",
@@ -1777,7 +3193,15 @@
   "rivier": "Komati",
   "munt": "Lilangeni",
   "talen": "Swazi, Engels",
-  "gerecht": "Sishwala (maïspap)"
+  "gerecht": "Sishwala (maïspap)",
+  "en": {
+   "hoofdstad": "Mbabane",
+   "berg": "Emlembe",
+   "rivier": "Komati",
+   "munt": "Lilangeni",
+   "talen": "Swazi, English",
+   "gerecht": "Sishwala (maize porridge)"
+  }
  },
  "mg": {
   "hoofdstad": "Antananarivo",
@@ -1787,7 +3211,15 @@
   "rivier": "Mangoky",
   "munt": "Ariary",
   "talen": "Malagassisch, Frans",
-  "gerecht": "Romazava"
+  "gerecht": "Romazava",
+  "en": {
+   "hoofdstad": "Antananarivo",
+   "berg": "Maromokotro",
+   "rivier": "Mangoky",
+   "munt": "Ariary",
+   "talen": "Malagasy, French",
+   "gerecht": "Romazava"
+  }
  },
  "mu": {
   "hoofdstad": "Port Louis",
@@ -1797,7 +3229,15 @@
   "rivier": "Grande Rivière Noire",
   "munt": "Mauritiaanse roepie",
   "talen": "Engels, Frans",
-  "gerecht": "Dholl puri"
+  "gerecht": "Dholl puri",
+  "en": {
+   "hoofdstad": "Port Louis",
+   "berg": "Mont Piton",
+   "rivier": "Grande Rivière Noire",
+   "munt": "Mauritian rupee",
+   "talen": "English, French",
+   "gerecht": "Dholl puri"
+  }
  },
  "sc": {
   "hoofdstad": "Victoria",
@@ -1807,7 +3247,15 @@
   "rivier": "geen",
   "munt": "Seychelse roepie",
   "talen": "Seychellencreools, Engels, Frans",
-  "gerecht": "Gegrilde vis met kreoolse saus"
+  "gerecht": "Gegrilde vis met kreoolse saus",
+  "en": {
+   "hoofdstad": "Victoria",
+   "berg": "Morne Seychellois",
+   "rivier": "none",
+   "munt": "Seychellois rupee",
+   "talen": "Seychellois Creole, English, French",
+   "gerecht": "Grilled fish with Creole sauce"
+  }
  },
  "km": {
   "hoofdstad": "Moroni",
@@ -1817,7 +3265,15 @@
   "rivier": "geen",
   "munt": "Comorese frank",
   "talen": "Comorees, Arabisch, Frans",
-  "gerecht": "Langoest met vanille"
+  "gerecht": "Langoest met vanille",
+  "en": {
+   "hoofdstad": "Moroni",
+   "berg": "Karthala",
+   "rivier": "none",
+   "munt": "Comorian franc",
+   "talen": "Comorian, Arabic, French",
+   "gerecht": "Lobster with vanilla"
+  }
  },
  "st": {
   "hoofdstad": "São Tomé",
@@ -1827,7 +3283,15 @@
   "rivier": "Io Grande",
   "munt": "Dobra",
   "talen": "Portugees",
-  "gerecht": "Calulu"
+  "gerecht": "Calulu",
+  "en": {
+   "hoofdstad": "São Tomé",
+   "berg": "Pico de São Tomé",
+   "rivier": "Io Grande",
+   "munt": "Dobra",
+   "talen": "Portuguese",
+   "gerecht": "Calulu"
+  }
  },
  "au": {
   "hoofdstad": "Canberra",
@@ -1837,7 +3301,15 @@
   "rivier": "Murray",
   "munt": "Australische dollar",
   "talen": "Engels",
-  "gerecht": "Meat pie"
+  "gerecht": "Meat pie",
+  "en": {
+   "hoofdstad": "Canberra",
+   "berg": "Mount Kosciuszko",
+   "rivier": "Murray",
+   "munt": "Australian dollar",
+   "talen": "English",
+   "gerecht": "Meat pie"
+  }
  },
  "nz": {
   "hoofdstad": "Wellington",
@@ -1847,7 +3319,15 @@
   "rivier": "Waikato",
   "munt": "Nieuw-Zeelandse dollar",
   "talen": "Engels, Maori",
-  "gerecht": "Hāngī"
+  "gerecht": "Hāngī",
+  "en": {
+   "hoofdstad": "Wellington",
+   "berg": "Aoraki / Mount Cook",
+   "rivier": "Waikato",
+   "munt": "New Zealand dollar",
+   "talen": "English, Māori",
+   "gerecht": "Hāngī"
+  }
  },
  "pg": {
   "hoofdstad": "Port Moresby",
@@ -1857,7 +3337,15 @@
   "rivier": "Fly",
   "munt": "Kina",
   "talen": "Engels, Tok Pisin, Hiri Motu",
-  "gerecht": "Mumu"
+  "gerecht": "Mumu",
+  "en": {
+   "hoofdstad": "Port Moresby",
+   "berg": "Mount Wilhelm",
+   "rivier": "Fly",
+   "munt": "Kina",
+   "talen": "English, Tok Pisin, Hiri Motu",
+   "gerecht": "Mumu"
+  }
  },
  "fj": {
   "hoofdstad": "Suva",
@@ -1867,7 +3355,15 @@
   "rivier": "Rewa",
   "munt": "Fijische dollar",
   "talen": "Engels, Fijisch, Hindi",
-  "gerecht": "Kokoda"
+  "gerecht": "Kokoda",
+  "en": {
+   "hoofdstad": "Suva",
+   "berg": "Tomanivi",
+   "rivier": "Rewa",
+   "munt": "Fijian dollar",
+   "talen": "English, Fijian, Hindi",
+   "gerecht": "Kokoda"
+  }
  },
  "sb": {
   "hoofdstad": "Honiara",
@@ -1877,7 +3373,15 @@
   "rivier": "geen",
   "munt": "Salomonseilandse dollar",
   "talen": "Engels",
-  "gerecht": "Poi"
+  "gerecht": "Poi",
+  "en": {
+   "hoofdstad": "Honiara",
+   "berg": "Mount Popomanaseu",
+   "rivier": "none",
+   "munt": "Solomon Islands dollar",
+   "talen": "English",
+   "gerecht": "Poi"
+  }
  },
  "vu": {
   "hoofdstad": "Port Vila",
@@ -1887,7 +3391,15 @@
   "rivier": "geen",
   "munt": "Vatu",
   "talen": "Bislama, Engels, Frans",
-  "gerecht": "Lap lap"
+  "gerecht": "Lap lap",
+  "en": {
+   "hoofdstad": "Port Vila",
+   "berg": "Mount Tabwemasana",
+   "rivier": "none",
+   "munt": "Vatu",
+   "talen": "Bislama, English, French",
+   "gerecht": "Lap lap"
+  }
  },
  "ws": {
   "hoofdstad": "Apia",
@@ -1897,7 +3409,15 @@
   "rivier": "geen",
   "munt": "Tala",
   "talen": "Samoaans, Engels",
-  "gerecht": "Palusami"
+  "gerecht": "Palusami",
+  "en": {
+   "hoofdstad": "Apia",
+   "berg": "Mauga Silisili",
+   "rivier": "none",
+   "munt": "Tala",
+   "talen": "Samoan, English",
+   "gerecht": "Palusami"
+  }
  },
  "to": {
   "hoofdstad": "Nuku'alofa",
@@ -1907,7 +3427,15 @@
   "rivier": "geen",
   "munt": "Pa'anga",
   "talen": "Tongaans, Engels",
-  "gerecht": "'Ota 'ika (rauwe vis in kokos)"
+  "gerecht": "'Ota 'ika (rauwe vis in kokos)",
+  "en": {
+   "hoofdstad": "Nuku'alofa",
+   "berg": "Kao",
+   "rivier": "none",
+   "munt": "Pa'anga",
+   "talen": "Tongan, English",
+   "gerecht": "'Ota 'ika (raw fish in coconut)"
+  }
  },
  "ki": {
   "hoofdstad": "Tarawa",
@@ -1917,7 +3445,15 @@
   "rivier": "geen",
   "munt": "Australische dollar",
   "talen": "Engels, Gilbertees",
-  "gerecht": "Gegrilde vis met kokos"
+  "gerecht": "Gegrilde vis met kokos",
+  "en": {
+   "hoofdstad": "Tarawa",
+   "berg": "Banaba",
+   "rivier": "none",
+   "munt": "Australian dollar",
+   "talen": "English, Gilbertese",
+   "gerecht": "Grilled fish with coconut"
+  }
  },
  "tv": {
   "hoofdstad": "Funafuti",
@@ -1927,7 +3463,15 @@
   "rivier": "geen",
   "munt": "Australische dollar",
   "talen": "Tuvaluaans, Engels",
-  "gerecht": "Pulaka (reuzentaro)"
+  "gerecht": "Pulaka (reuzentaro)",
+  "en": {
+   "hoofdstad": "Funafuti",
+   "berg": "unnamed point (Niulakita)",
+   "rivier": "none",
+   "munt": "Australian dollar",
+   "talen": "Tuvaluan, English",
+   "gerecht": "Pulaka (giant swamp taro)"
+  }
  },
  "nr": {
   "hoofdstad": "Yaren (feitelijk)",
@@ -1937,7 +3481,15 @@
   "rivier": "geen",
   "munt": "Australische dollar",
   "talen": "Nauruaans, Engels",
-  "gerecht": "Vis met kokos"
+  "gerecht": "Vis met kokos",
+  "en": {
+   "hoofdstad": "Yaren (de facto)",
+   "berg": "Command Ridge",
+   "rivier": "none",
+   "munt": "Australian dollar",
+   "talen": "Nauruan, English",
+   "gerecht": "Fish with coconut"
+  }
  },
  "fm": {
   "hoofdstad": "Palikir",
@@ -1947,7 +3499,15 @@
   "rivier": "geen",
   "munt": "Amerikaanse dollar",
   "talen": "Engels",
-  "gerecht": "Gegrilde broodvrucht"
+  "gerecht": "Gegrilde broodvrucht",
+  "en": {
+   "hoofdstad": "Palikir",
+   "berg": "Nanlaud",
+   "rivier": "none",
+   "munt": "US dollar",
+   "talen": "English",
+   "gerecht": "Grilled breadfruit"
+  }
  },
  "mh": {
   "hoofdstad": "Majuro",
@@ -1957,7 +3517,15 @@
   "rivier": "geen",
   "munt": "Amerikaanse dollar",
   "talen": "Marshallees, Engels",
-  "gerecht": "Gegrilde broodvrucht"
+  "gerecht": "Gegrilde broodvrucht",
+  "en": {
+   "hoofdstad": "Majuro",
+   "berg": "unnamed point (Likiep)",
+   "rivier": "none",
+   "munt": "US dollar",
+   "talen": "Marshallese, English",
+   "gerecht": "Grilled breadfruit"
+  }
  },
  "pw": {
   "hoofdstad": "Ngerulmud",
@@ -1967,6 +3535,14 @@
   "rivier": "geen",
   "munt": "Amerikaanse dollar",
   "talen": "Palaus, Engels",
-  "gerecht": "Taro met vis"
+  "gerecht": "Taro met vis",
+  "en": {
+   "hoofdstad": "Ngerulmud",
+   "berg": "Mount Ngerchelchuus",
+   "rivier": "none",
+   "munt": "US dollar",
+   "talen": "Palauan, English",
+   "gerecht": "Taro with fish"
+  }
  }
 }

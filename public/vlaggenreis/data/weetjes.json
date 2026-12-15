@@ -1,789 +1,789 @@
 {
- "BE": {
+ "be": {
   "nl": "Belgen brouwen ruim 1.000 verschillende bieren, en België staat ook bekend om chocolade en wafels.",
   "en": "Belgium brews well over 1,000 different beers and is famous for its chocolate and waffles."
  },
- "NL": {
+ "nl": {
   "nl": "Zo'n 26% van Nederland ligt onder zeeniveau, en er zijn meer fietsen dan inwoners.",
   "en": "About a quarter of the Netherlands lies below sea level, and bikes outnumber people."
  },
- "LU": {
+ "lu": {
   "nl": "Luxemburg is een van de kleinste landen van Europa en heeft drie landstalen: Luxemburgs, Frans en Duits.",
   "en": "Luxembourg is one of Europe's smallest countries and has three official languages."
  },
- "FR": {
+ "fr": {
   "nl": "Frankrijk is het meest bezochte land ter wereld, met jaarlijks tientallen miljoenen toeristen.",
   "en": "France is the most visited country in the world, welcoming tens of millions of tourists a year."
  },
- "DE": {
+ "de": {
   "nl": "In Duitsland staan meer dan 20.000 kastelen, en delen van de snelweg hebben geen snelheidslimiet.",
   "en": "Germany has stretches of motorway with no general speed limit and thousands of castles."
  },
- "ES": {
+ "es": {
   "nl": "Spanje viert elk jaar La Tomatina, een enorm tomatengevecht in het dorp Buñol.",
   "en": "Spain hosts La Tomatina every year, a giant tomato fight in the town of Buñol."
  },
- "PT": {
+ "pt": {
   "nl": "Portugal is al eeuwen bondgenoot van Engeland: het oudste verdrag ter wereld dat nog geldt.",
   "en": "Portugal has the world's oldest still-valid alliance, with England, dating from 1373."
  },
- "IT": {
+ "it": {
   "nl": "Italië heeft meer UNESCO-werelderfgoed dan bijna elk ander land, en twee landen binnen zijn grenzen.",
   "en": "Italy has more UNESCO World Heritage sites than almost any country, and two countries inside its borders."
  },
- "GB": {
+ "gb": {
   "nl": "Big Ben is eigenlijk de naam van de klok, niet van de toren in Londen.",
   "en": "Big Ben is actually the name of the bell, not of the tower in London."
  },
- "IE": {
+ "ie": {
   "nl": "In Ierland is Halloween ontstaan, uit het oude Keltische feest Samhain.",
   "en": "Halloween has its roots in Ireland, in the ancient Celtic festival of Samhain."
  },
- "CH": {
+ "ch": {
   "nl": "Zwitserland kent vier landstalen en bestaat al sinds 1291, in de Alpen.",
   "en": "Switzerland has four national languages and is built around the Alps."
  },
- "AT": {
+ "at": {
   "nl": "Wenen staat bekend als de stad van de klassieke muziek: Mozart en Beethoven woonden en werkten er.",
   "en": "Vienna is the home of classical music: Mozart and Beethoven both lived and worked there."
  },
- "DK": {
+ "dk": {
   "nl": "De Deense vlag is de oudste nog gebruikte vlag ter wereld, en LEGO komt ook uit Denemarken.",
   "en": "Denmark's flag is among the oldest in the world, and LEGO bricks come from here."
  },
- "SE": {
+ "se": {
   "nl": "In Zweden mag iedereen vrij wandelen en kamperen in de natuur: het allemansrecht.",
   "en": "In Sweden everyone may roam and camp freely in nature: the 'right of public access'."
  },
- "NO": {
+ "no": {
   "nl": "Noorwegen heeft diepe fjorden en in de zomer schijnt de zon in het noorden bijna de hele nacht.",
   "en": "Norway has deep fjords, and in summer the sun barely sets in the far north."
  },
- "FI": {
+ "fi": {
   "nl": "Finland heeft ruim 180.000 meren en ruim 3 miljoen saunas.",
   "en": "Finland has around 180,000 lakes and over 3 million saunas."
  },
- "IS": {
+ "is": {
   "nl": "IJsland heeft geen leger en wordt verwarmd met aardwarmte uit vulkanen en geisers.",
   "en": "Iceland has no army and heats many homes with geothermal energy from volcanic ground."
  },
- "PL": {
+ "pl": {
   "nl": "De Poolse zoutmijn Wieliczka is eeuwenoud en heeft zelfs een kapel diep onder de grond.",
   "en": "Poland's Wieliczka salt mine is centuries old and has a chapel carved deep underground."
  },
- "CZ": {
+ "cz": {
   "nl": "Tsjechen drinken per persoon meer bier dan wie ook ter wereld.",
   "en": "Czechs drink more beer per person than anyone else in the world."
  },
- "SK": {
+ "sk": {
   "nl": "Slowakije heeft honderden kastelen en burchten, veel meer dan je op zo'n klein land verwacht.",
   "en": "Slovakia has hundreds of castles, far more than you'd expect in such a small country."
  },
- "HU": {
+ "hu": {
   "nl": "Boedapest, in Hongarije, heeft de Széchenyi-baden, het grootste geneeskrachtige bad van Europa.",
   "en": "Hungary has the Széchenyi baths in Budapest, the largest medicinal bath in Europe."
  },
- "RO": {
+ "ro": {
   "nl": "In Roemenië ligt Transsylvanië, het land van de legende rond graaf Dracula.",
   "en": "Romania is home to Transylvania, the setting of the Dracula legend."
  },
- "BG": {
+ "bg": {
   "nl": "In Bulgarije betekent hoofdschudden 'ja' en knikken 'nee'.",
   "en": "In Bulgaria, shaking your head means 'yes' and nodding means 'no'."
  },
- "GR": {
+ "gr": {
   "nl": "Griekenland heeft meer dan 6.000 eilanden en eilandjes, maar slechts ruim 200 zijn bewoond.",
   "en": "Greece has over 6,000 islands and islets, but only about 200 are inhabited."
  },
- "HR": {
+ "hr": {
   "nl": "De stropdas komt uit Kroatië, en de stad Dubrovnik was een decor in Game of Thrones.",
   "en": "The necktie traces back to Croatia, and Dubrovnik starred in Game of Thrones."
  },
- "RS": {
+ "rs": {
   "nl": "De Servische uitvinder Nikola Tesla staat op het bankbiljet van 100 dinar.",
   "en": "Nikola Tesla, born to Serbian parents, appears on Serbia's 100-dinar banknote."
  },
- "SI": {
+ "si": {
   "nl": "Slovenië is voor ongeveer 60% bedekt met bos, en het meer van Bled is wereldberoemd.",
   "en": "Slovenia is about 60% forest, and Lake Bled with its island church is world famous."
  },
- "BA": {
+ "ba": {
   "nl": "In Sarajevo, in Bosnië, vond in 1914 de moord plaats die de Eerste Wereldoorlog in gang zette.",
   "en": "The 1914 assassination in Sarajevo, Bosnia, helped trigger the First World War."
  },
- "ME": {
+ "me": {
   "nl": "Montenegro betekent 'zwarte berg' en heeft met de Tara-kloof een van de diepste kloven van Europa.",
   "en": "Montenegro means 'black mountain', and it has the Tara Canyon, among Europe's deepest."
  },
- "MK": {
+ "mk": {
   "nl": "Het Meer van Ohrid is een van de oudste en diepste meren van Europa.",
   "en": "Lake Ohrid is one of the oldest and deepest lakes in Europe."
  },
- "AL": {
+ "al": {
   "nl": "Albanië heeft zo'n 170.000 bunkers, gebouwd onder het regime van Enver Hoxha.",
   "en": "Albania has around 170,000 concrete bunkers built under the regime of Enver Hoxha."
  },
- "XK": {
+ "xk": {
   "nl": "Kosovo is sinds 2008 onafhankelijk en een van de jongste landen van Europa.",
   "en": "Kosovo declared independence in 2008 and is one of Europe's youngest countries."
  },
- "UA": {
+ "ua": {
   "nl": "De Oekraïense vlag staat voor een blauwe lucht boven gouden korenvelden.",
   "en": "Ukraine's flag shows blue sky above golden wheat fields."
  },
- "BY": {
+ "by": {
   "nl": "Wit-Rusland heeft het grootste oerbos van Europa: Białowieża, met wisenten.",
   "en": "Belarus shares Europe's last primeval forest, Białowieża, home to the European bison."
  },
- "RU": {
+ "ru": {
   "nl": "Rusland is het grootste land ter wereld en beslaat elf tijdzones.",
   "en": "Russia is the largest country on Earth and spans eleven time zones."
  },
- "EE": {
+ "ee": {
   "nl": "Estland is zeer digitaal: je kunt er online stemmen en een bedrijf starten.",
   "en": "Estonia is very digital: you can vote and set up a company online."
  },
- "LV": {
+ "lv": {
   "nl": "Letland kent zijn eigen zangfeest, waar tienduizenden mensen samen zingen.",
   "en": "Latvia holds a huge song festival where tens of thousands sing together."
  },
- "LT": {
+ "lt": {
   "nl": "Litouwen was ooit een groot rijk en Vilnius staat bekend om zijn barokke binnenstad.",
   "en": "Lithuania was once a vast empire, and Vilnius has one of Europe's largest baroque old towns."
  },
- "MD": {
+ "md": {
   "nl": "Moldavië heeft een van de grootste wijnkelders ter wereld, met ruim 100 km aan ondergrondse gangen.",
   "en": "Moldova has some of the world's largest wine cellars, with over 100 km of tunnels."
  },
- "TR": {
+ "tr": {
   "nl": "Istanbul ligt op twee continenten: Europa en Azië.",
   "en": "Istanbul is built across two continents: Europe and Asia."
  },
- "CY": {
+ "cy": {
   "nl": "Cyprus is volgens de mythe de geboorteplaats van Aphrodite, godin van de liefde.",
   "en": "According to myth, Cyprus is the birthplace of Aphrodite, goddess of love."
  },
- "MT": {
+ "mt": {
   "nl": "Malta heeft enkele van de oudste vrijstaande tempels ter wereld, ouder dan Stonehenge.",
   "en": "Malta has some of the world's oldest free-standing temples, older than Stonehenge."
  },
- "AD": {
+ "ad": {
   "nl": "Andorra heeft twee prinsen: de Franse president en een Spaanse bisschop.",
   "en": "Andorra has two co-princes: the French president and the Spanish Bishop of Urgell."
  },
- "LI": {
+ "li": {
   "nl": "Liechtenstein ligt volledig in de Alpen en wordt bestuurd door een prins.",
   "en": "Liechtenstein lies entirely in the Alps and is ruled by a prince."
  },
- "MC": {
+ "mc": {
   "nl": "Monaco is na Vaticaanstad het kleinste land ter wereld en heeft een beroemde Formule 1-race.",
   "en": "Monaco is the world's second-smallest country and hosts a famous Formula 1 race."
  },
- "SM": {
+ "sm": {
   "nl": "San Marino is de oudste republiek ter wereld en bestaat al sinds het jaar 301.",
   "en": "San Marino claims to be the world's oldest republic, founded in 301."
  },
- "VA": {
+ "va": {
   "nl": "Vaticaanstad is het kleinste land ter wereld, met minder dan 1.000 inwoners.",
   "en": "Vatican City is the world's smallest country, with under 1,000 residents."
  },
- "US": {
+ "us": {
   "nl": "De Verenigde Staten hebben 50 staten, en Alaska is groter dan de drie volgende staten samen.",
   "en": "The United States has 50 states, and Alaska alone is bigger than the next three combined."
  },
- "CA": {
+ "ca": {
   "nl": "Canada heeft de langste kustlijn ter wereld en meer meren dan alle andere landen samen.",
   "en": "Canada has the longest coastline in the world and more lakes than any other country."
  },
- "MX": {
+ "mx": {
   "nl": "Mexico telt 68 erkende inheemse talen en is de bakermat van chocolade en maïs.",
   "en": "Mexico recognises 68 indigenous languages and gave the world chocolate and maize."
  },
- "BR": {
+ "br": {
   "nl": "Brazilië bevat het grootste deel van het Amazonewoud en spreekt als enige groot land in Zuid-Amerika Portugees.",
   "en": "Brazil holds most of the Amazon rainforest and is South America's only Portuguese-speaking country."
  },
- "AR": {
+ "ar": {
   "nl": "Argentinië is een van de grootste vleesproducenten en de bakermat van de tango.",
   "en": "Argentina is the birthplace of the tango and famous for its beef."
  },
- "CL": {
+ "cl": {
   "nl": "Chili is ruim 4.000 km lang maar gemiddeld slechts zo'n 180 km breed.",
   "en": "Chile is over 4,000 km long but only about 180 km wide on average."
  },
- "CO": {
+ "co": {
   "nl": "Colombia heeft meer vogelsoorten dan welk land ook ter wereld.",
   "en": "Colombia has more bird species than any other country on Earth."
  },
- "PE": {
+ "pe": {
   "nl": "In Peru ligt Machu Picchu, een stad van de Inca's hoog in de bergen.",
   "en": "Peru is home to Machu Picchu, an Inca city high in the Andes."
  },
- "VE": {
+ "ve": {
   "nl": "Venezuela heeft de hoogste waterval ter wereld: de Angel Falls, bijna 1 km hoog.",
   "en": "Venezuela has the world's tallest waterfall: Angel Falls, nearly 1 km high."
  },
- "UY": {
+ "uy": {
   "nl": "Uruguay won in 1930 het eerste WK voetbal, en was gastland.",
   "en": "Uruguay hosted and won the very first football World Cup, in 1930."
  },
- "EC": {
+ "ec": {
   "nl": "Ecuador is vernoemd naar de evenaar, die erdoorheen loopt. Ook de Galápagoseilanden horen erbij.",
   "en": "Ecuador is named after the equator running through it, and owns the Galápagos Islands."
  },
- "BO": {
+ "bo": {
   "nl": "Bolivia heeft de grootste zoutvlakte ter wereld: Salar de Uyuni.",
   "en": "Bolivia has the largest salt flat on Earth: the Salar de Uyuni."
  },
- "PY": {
+ "py": {
   "nl": "In Paraguay praat bijna iedereen Guaraní, naast het Spaans.",
   "en": "In Paraguay almost everyone speaks Guaraní as well as Spanish."
  },
- "GY": {
+ "gy": {
   "nl": "Guyana is het enige land in Zuid-Amerika met Engels als officiële taal.",
   "en": "Guyana is the only South American country where English is the official language."
  },
- "SR": {
+ "sr": {
   "nl": "Suriname is voor ongeveer 90% bedekt met regenwoud en was ooit een Nederlandse kolonie.",
   "en": "Suriname is about 90% rainforest and was once a Dutch colony."
  },
- "CU": {
+ "cu": {
   "nl": "Cuba staat bekend om klassieke Amerikaanse auto's uit de jaren '50 op straat.",
   "en": "Cuba is famous for its classic American cars from the 1950s still on the road."
  },
- "JM": {
+ "jm": {
   "nl": "Jamaica is de geboorteplaats van reggae en van sprintlegende Usain Bolt.",
   "en": "Jamaica is the birthplace of reggae and of sprint legend Usain Bolt."
  },
- "HT": {
+ "ht": {
   "nl": "Haïti werd in 1804 het eerste land waar slaven zelf een republiek stichtten.",
   "en": "In 1804 Haiti became the first republic founded by formerly enslaved people."
  },
- "DO": {
+ "do": {
   "nl": "De Dominicaanse Republiek deelt het eiland Hispaniola met Haïti.",
   "en": "The Dominican Republic shares the island of Hispaniola with Haiti."
  },
- "CR": {
+ "cr": {
   "nl": "Costa Rica schafte in 1948 zijn leger af en haalt bijna alle stroom uit duurzame bronnen.",
   "en": "Costa Rica abolished its army in 1948 and runs largely on renewable energy."
  },
- "PA": {
+ "pa": {
   "nl": "Het Panamakanaal verbindt de Atlantische met de Stille Oceaan en bespaart weken varen.",
   "en": "The Panama Canal links the Atlantic and Pacific oceans and saves ships weeks of sailing."
  },
- "GT": {
+ "gt": {
   "nl": "In Guatemala staan de ruïnes van de Maya-stad Tikal, midden in de jungle.",
   "en": "Guatemala is home to the Maya ruins of Tikal, deep in the jungle."
  },
- "HN": {
+ "hn": {
   "nl": "Honduras heeft de ruïnes van Copán, een belangrijke Maya-stad.",
   "en": "Honduras has Copán, an important ancient Maya city."
  },
- "NI": {
+ "ni": {
   "nl": "Nicaragua heeft het grootste meer van Midden-Amerika, met zoetwaterhaaien.",
   "en": "Nicaragua has Central America's largest lake, once home to freshwater sharks."
  },
- "SV": {
+ "sv": {
   "nl": "El Salvador is het kleinste land van Midden-Amerika en heeft meer dan 20 vulkanen.",
   "en": "El Salvador is Central America's smallest country and has over 20 volcanoes."
  },
- "BZ": {
+ "bz": {
   "nl": "Belize heeft het op een na grootste koraalrif ter wereld, met het Great Blue Hole.",
   "en": "Belize has the second-largest barrier reef on Earth, with the Great Blue Hole."
  },
- "BS": {
+ "bs": {
   "nl": "De Bahama's bestaan uit meer dan 700 eilanden, en je kunt er met varkens zwemmen.",
   "en": "The Bahamas has over 700 islands, and some beaches are home to swimming pigs."
  },
- "BB": {
+ "bb": {
   "nl": "Barbados is de geboorteplaats van zangeres Rihanna en heeft veel rum-distilleerderijen.",
   "en": "Barbados is Rihanna's home country and claims to be the birthplace of rum."
  },
- "AG": {
+ "ag": {
   "nl": "Antigua en Barbuda zou voor elke dag van het jaar een strand hebben.",
   "en": "Antigua and Barbuda is said to have a beach for every day of the year."
  },
- "DM": {
+ "dm": {
   "nl": "Dominica heet het 'natuureiland' en heeft een kokend meer, het Boiling Lake.",
   "en": "Dominica is the 'nature island' and has a real Boiling Lake."
  },
- "GD": {
+ "gd": {
   "nl": "Grenada heet het Specerijeneiland en staat bekend om zijn nootmuskaat.",
   "en": "Grenada is the 'Spice Isle', famous for its nutmeg."
  },
- "KN": {
+ "kn": {
   "nl": "Saint Kitts en Nevis is het kleinste land van Noord- en Zuid-Amerika.",
   "en": "Saint Kitts and Nevis is the smallest country in the Americas."
  },
- "LC": {
+ "lc": {
   "nl": "Saint Lucia heeft twee spectaculaire vulkaantoppen aan zee: de Pitons.",
   "en": "Saint Lucia has two dramatic volcanic peaks called the Pitons."
  },
- "VC": {
+ "vc": {
   "nl": "Saint Vincent en de Grenadines bestaat uit een hoofdeiland en een keten van kleine eilanden.",
   "en": "Saint Vincent and the Grenadines is a main island plus a chain of tiny islands."
  },
- "TT": {
+ "tt": {
   "nl": "Trinidad en Tobago is de geboorteplaats van de steelband en van calypso.",
   "en": "Trinidad and Tobago is the birthplace of the steelpan and calypso music."
  },
- "JP": {
+ "jp": {
   "nl": "Japan bestaat uit bijna 7.000 eilanden en heeft meer dan 100 actieve vulkanen.",
   "en": "Japan consists of nearly 7,000 islands and has over 100 active volcanoes."
  },
- "CN": {
+ "cn": {
   "nl": "De Chinese Muur is samen meer dan 20.000 km lang.",
   "en": "The Great Wall of China stretches over 20,000 km in total."
  },
- "TW": {
+ "tw": {
   "nl": "Taiwan heeft een van de hoogste wolkenkrabbers ter wereld: Taipei 101.",
   "en": "Taiwan is home to Taipei 101, once the tallest building in the world."
  },
- "KR": {
+ "kr": {
   "nl": "Zuid-Korea is de thuisbasis van K-pop en heeft een van de snelste internetverbindingen ter wereld.",
   "en": "South Korea is the home of K-pop and has some of the fastest internet in the world."
  },
- "KP": {
+ "kp": {
   "nl": "Noord-Korea gebruikt zijn eigen tijdzone en kalender, met 1912 als jaar nul.",
   "en": "North Korea uses its own calendar that counts years from 1912."
  },
- "IN": {
+ "in": {
   "nl": "India heeft de meeste inwoners ter wereld en meer dan 20 erkende talen.",
   "en": "India has the largest population in the world and over 20 official languages."
  },
- "PK": {
+ "pk": {
   "nl": "Pakistan heeft de op één na hoogste berg ter wereld, de K2.",
   "en": "Pakistan is home to K2, the second-highest mountain on Earth."
  },
- "BD": {
+ "bd": {
   "nl": "Bangladesh heeft een van de grootste mangrovebossen ter wereld, de Sundarbans, met Bengaalse tijgers.",
   "en": "Bangladesh shares the Sundarbans, the world's largest mangrove forest, home to Bengal tigers."
  },
- "BT": {
+ "bt": {
   "nl": "Bhutan meet geluk: het land noemt het 'Bruto Nationaal Geluk'.",
   "en": "Bhutan measures success with 'Gross National Happiness'."
  },
- "TH": {
+ "th": {
   "nl": "Thailand heet 'land van de glimlach' en was nooit gekoloniseerd.",
   "en": "Thailand is the 'Land of Smiles' and was never colonised by a European power."
  },
- "VN": {
+ "vn": {
   "nl": "Vietnam is een van de grootste rijstexporteurs en heeft Son Doong, een van de grootste grotten ter wereld.",
   "en": "Vietnam is one of the world's biggest rice exporters and has Son Doong, one of the largest caves."
  },
- "ID": {
+ "id": {
   "nl": "Indonesië bestaat uit meer dan 17.000 eilanden en heeft veel actieve vulkanen.",
   "en": "Indonesia has over 17,000 islands and more than a hundred active volcanoes."
  },
- "PH": {
+ "ph": {
   "nl": "De Filipijnen bestaan uit ruim 7.600 eilanden en kennen de langste kerstperiode ter wereld.",
   "en": "The Philippines has over 7,600 islands and celebrates the longest Christmas season in the world."
  },
- "MY": {
+ "my": {
   "nl": "Maleisië heeft de Petronas Towers, ooit de hoogste gebouwen ter wereld.",
   "en": "Malaysia is home to the Petronas Towers, once the world's tallest buildings."
  },
- "SG": {
+ "sg": {
   "nl": "Singapore is een stadstaat en kauwgom is er verboden.",
   "en": "Singapore is a city-state, and chewing gum is mostly banned there."
  },
- "BN": {
+ "bn": {
   "nl": "Brunei wordt bestuurd door een sultan en heeft een paleis met meer dan 1.700 kamers.",
   "en": "Brunei is ruled by a sultan whose palace has over 1,700 rooms."
  },
- "TL": {
+ "tl": {
   "nl": "Oost-Timor werd in 2002 onafhankelijk en is een van de jongste landen van Azië.",
   "en": "East Timor became independent in 2002, making it one of Asia's youngest countries."
  },
- "NP": {
+ "np": {
   "nl": "Nepal heeft acht van de tien hoogste bergen ter wereld, en de enige niet-rechthoekige vlag.",
   "en": "Nepal has eight of the ten highest mountains and the only non-rectangular national flag."
  },
- "LK": {
+ "lk": {
   "nl": "Sri Lanka is een van de grootste theeproducenten, en staat bekend als Ceylon-thee.",
   "en": "Sri Lanka is famous for Ceylon tea and was once called Ceylon."
  },
- "MV": {
+ "mv": {
   "nl": "De Malediven zijn het laagste land ter wereld, gemiddeld ongeveer 1,5 meter boven zee.",
   "en": "The Maldives is the lowest country on Earth, about 1.5 metres above sea level on average."
  },
- "MM": {
+ "mm": {
   "nl": "Myanmar heette vroeger Birma en heeft duizenden eeuwenoude tempels in Bagan.",
   "en": "Myanmar was once called Burma and has thousands of ancient temples in Bagan."
  },
- "KH": {
+ "kh": {
   "nl": "Cambodja heeft Angkor Wat, het grootste religieuze monument ter wereld.",
   "en": "Cambodia is home to Angkor Wat, the largest religious monument in the world."
  },
- "LA": {
+ "la": {
   "nl": "Laos is het enige land in Zuidoost-Azië zonder kust, en is bekend om zijn 'miljoen olifanten'.",
   "en": "Laos is the only landlocked country in Southeast Asia, once called the 'land of a million elephants'."
  },
- "IR": {
+ "ir": {
   "nl": "Iran heet in de oudheid Perzië en is de bakermat van een van de oudste beschavingen.",
   "en": "Iran, once known as Persia, is home to one of the world's oldest civilisations."
  },
- "IQ": {
+ "iq": {
   "nl": "Irak ligt in Mesopotamië, waar het schrift en het wiel zijn uitgevonden.",
   "en": "Iraq lies in ancient Mesopotamia, where writing was invented."
  },
- "IL": {
+ "il": {
   "nl": "De Dode Zee in Israël is het laagste punt op aarde en je drijft er vanzelf.",
   "en": "Israel borders the Dead Sea, the lowest point on land, where you float effortlessly."
  },
- "PS": {
+ "ps": {
   "nl": "Palestina heeft Jericho, een van de oudste steden ter wereld die nog bewoond wordt.",
   "en": "Palestine has Jericho, one of the oldest continuously inhabited cities in the world."
  },
- "SA": {
+ "sa": {
   "nl": "In Saoedi-Arabië is bijna alles woestijn en er stromen geen permanente rivieren.",
   "en": "Saudi Arabia has no permanent rivers and is mostly desert."
  },
- "AE": {
+ "ae": {
   "nl": "In de Verenigde Arabische Emiraten staat de Burj Khalifa, het hoogste gebouw ter wereld.",
   "en": "The United Arab Emirates is home to the Burj Khalifa, the tallest building in the world."
  },
- "QA": {
+ "qa": {
   "nl": "Qatar organiseerde in 2022 het WK voetbal en is een van de rijkste landen per inwoner.",
   "en": "Qatar hosted the 2022 football World Cup and is among the richest countries per person."
  },
- "KW": {
+ "kw": {
   "nl": "Koeweit is klein, maar heeft een van de grootste olievoorraden ter wereld.",
   "en": "Kuwait is small but has some of the largest oil reserves in the world."
  },
- "BH": {
+ "bh": {
   "nl": "Bahrein is een eilandstaat en was eeuwenlang beroemd om zijn parels.",
   "en": "Bahrain is an island nation that was famous for pearl diving for centuries."
  },
- "OM": {
+ "om": {
   "nl": "Oman is bekend om wierook, die er al eeuwen wordt geoogst.",
   "en": "Oman has harvested frankincense for thousands of years."
  },
- "YE": {
+ "ye": {
   "nl": "Het eiland Socotra in Jemen heeft planten die nergens anders groeien, zoals de drakenbloedboom.",
   "en": "Yemen's island of Socotra has plants found nowhere else, like the dragon blood tree."
  },
- "LB": {
+ "lb": {
   "nl": "Libanon is het enige land in het Midden-Oosten zonder woestijn, en staat bekend om zijn ceders.",
   "en": "Lebanon has no desert and a cedar tree on its flag."
  },
- "JO": {
+ "jo": {
   "nl": "Jordanië heeft Petra, de beroemde stad uitgehouwen in roze rotsen.",
   "en": "Jordan is home to Petra, the famous city carved into rose-red rock."
  },
- "SY": {
+ "sy": {
   "nl": "Damascus is een van de oudste continu bewoonde steden ter wereld.",
   "en": "Damascus is one of the oldest continuously inhabited cities in the world."
  },
- "AF": {
+ "af": {
   "nl": "In Afghanistan is buzkashi het nationale spel: ruiters vechten om een geitenkarkas.",
   "en": "Buzkashi, a horseback game played with a goat carcass, is Afghanistan's national sport."
  },
- "MN": {
+ "mn": {
   "nl": "Mongolië is het dunst bevolkte land ter wereld, met veel nomaden in tenten.",
   "en": "Mongolia is the least densely populated country, and many people still live as nomads in gers."
  },
- "KZ": {
+ "kz": {
   "nl": "Kazachstan is het grootste land zonder kust ter wereld.",
   "en": "Kazakhstan is the largest landlocked country in the world."
  },
- "UZ": {
+ "uz": {
   "nl": "Oezbekistan ligt aan de Zijderoute en heeft prachtige steden als Samarkand.",
   "en": "Uzbekistan lies on the Silk Road and has stunning cities like Samarkand."
  },
- "TM": {
+ "tm": {
   "nl": "In Turkmenistan brandt al ruim 50 jaar de 'Poort naar de Hel', een gaskrater.",
   "en": "Turkmenistan has the 'Gates of Hell', a gas crater that has burned for over 50 years."
  },
- "TJ": {
+ "tj": {
   "nl": "Tadzjikistan is voor meer dan 90% bergachtig, met enorme gletsjers.",
   "en": "Tajikistan is over 90% mountains and has huge glaciers."
  },
- "KG": {
+ "kg": {
   "nl": "Kirgizië staat bekend om zijn nomaden en traditionele vilten tenten, jurten.",
   "en": "Kyrgyzstan is known for its nomadic culture and traditional yurts."
  },
- "GE": {
+ "ge": {
   "nl": "Georgië wordt gezien als de geboorteplaats van wijn, met 8.000 jaar geschiedenis.",
   "en": "Georgia is considered the birthplace of wine, with 8,000 years of tradition."
  },
- "AM": {
+ "am": {
   "nl": "Armenië was in het jaar 301 het eerste land dat het christendom tot staatsgodsdienst maakte.",
   "en": "In 301, Armenia became the first country to adopt Christianity as its state religion."
  },
- "AZ": {
+ "az": {
   "nl": "Azerbeidzjan wordt het 'land van het vuur' genoemd door brandende aardgas.",
   "en": "Azerbaijan is called the 'Land of Fire' because of its naturally burning gas."
  },
- "EG": {
+ "eg": {
   "nl": "Egypte heeft de piramides van Gizeh, het enige nog bestaande wereldwonder uit de oudheid.",
   "en": "Egypt has the Pyramids of Giza, the only surviving wonder of the ancient world."
  },
- "MA": {
+ "ma": {
   "nl": "Marokko heeft Fez, een van de grootste autovrije stadscentra ter wereld.",
   "en": "Morocco is home to Fez, one of the world's largest car-free old city centres."
  },
- "DZ": {
+ "dz": {
   "nl": "Algerije is het grootste land van Afrika en bestaat voor een groot deel uit Sahara.",
   "en": "Algeria is the largest country in Africa and much of it is Sahara desert."
  },
- "TN": {
+ "tn": {
   "nl": "In Tunesië werd een deel van Star Wars gefilmd, en Carthago was een machtige stad.",
   "en": "Parts of Star Wars were filmed in Tunisia, and ancient Carthage once stood here."
  },
- "LY": {
+ "ly": {
   "nl": "Libië is voor meer dan 90% woestijn en heeft eeuwenoude Romeinse ruïnes.",
   "en": "Libya is over 90% desert and has impressive Roman ruins."
  },
- "SD": {
+ "sd": {
   "nl": "In Soedan staan meer piramides dan in Egypte.",
   "en": "Sudan has more pyramids than Egypt."
  },
- "SS": {
+ "ss": {
   "nl": "Zuid-Soedan werd in 2011 onafhankelijk en is het jongste land van Afrika.",
   "en": "South Sudan became independent in 2011 and is the world's newest recognised country."
  },
- "ET": {
+ "et": {
   "nl": "Ethiopië is de bakermat van koffie en gebruikt een eigen kalender met 13 maanden.",
   "en": "Ethiopia is the birthplace of coffee and uses a calendar with 13 months."
  },
- "ER": {
+ "er": {
   "nl": "Eritrea heeft de hoofdstad Asmara met art-decogebouwen, werelderfgoed van UNESCO.",
   "en": "Eritrea's capital Asmara is a UNESCO site with remarkable art deco buildings."
  },
- "DJ": {
+ "dj": {
   "nl": "Djibouti heeft het zoutmeer Assal, een van de laagste punten van Afrika.",
   "en": "Djibouti has Lake Assal, one of the lowest points in Africa."
  },
- "SO": {
+ "so": {
   "nl": "Somalië heeft de langste kustlijn van het vasteland van Afrika.",
   "en": "Somalia has the longest coastline on mainland Africa."
  },
- "KE": {
+ "ke": {
   "nl": "Kenia is beroemd om de Grote Migratie, waarbij miljoenen gnoes de rivier oversteken.",
   "en": "Kenya is known for the Great Migration, when millions of wildebeest cross rivers."
  },
- "UG": {
+ "ug": {
   "nl": "Uganda heeft bergen waar de laatste berggorilla's leven.",
   "en": "Uganda is home to a large share of the world's mountain gorillas."
  },
- "TZ": {
+ "tz": {
   "nl": "In Tanzania ligt de Kilimanjaro, de hoogste berg van Afrika, en Zanzibar.",
   "en": "Tanzania has Mount Kilimanjaro, Africa's highest peak, and the island of Zanzibar."
  },
- "RW": {
+ "rw": {
   "nl": "Rwanda staat bekend als het 'land van duizend heuvels' en heeft veel vrouwen in het parlement.",
   "en": "Rwanda is the 'Land of a Thousand Hills' and has more women than men in parliament."
  },
- "BI": {
+ "bi": {
   "nl": "Burundi ligt aan het Tanganyikameer, het op een na diepste meer ter wereld.",
   "en": "Burundi lies on Lake Tanganyika, the second-deepest lake in the world."
  },
- "NG": {
+ "ng": {
   "nl": "Nigeria heeft de meeste inwoners van Afrika en een grote filmindustrie: Nollywood.",
   "en": "Nigeria is Africa's most populous country and has a giant film industry: Nollywood."
  },
- "GH": {
+ "gh": {
   "nl": "Ghana was in 1957 het eerste land ten zuiden van de Sahara dat onafhankelijk werd.",
   "en": "In 1957 Ghana became the first sub-Saharan African country to gain independence."
  },
- "SN": {
+ "sn": {
   "nl": "Senegal heeft het kleurrijke Roze Meer, Lac Rose.",
   "en": "Senegal has Lake Retba, a pink lake."
  },
- "CI": {
+ "ci": {
   "nl": "Ivoorkust is de grootste cacaoproducent ter wereld, en dus een basis voor chocolade.",
   "en": "Ivory Coast produces more cocoa than any other country, so much of the world's chocolate begins here."
  },
- "ML": {
+ "ml": {
   "nl": "Mali had ooit Timboektoe, een beroemd centrum van kennis en handel.",
   "en": "Mali is home to Timbuktu, once a famous centre of learning and trade."
  },
- "BF": {
+ "bf": {
   "nl": "Burkina Faso betekent 'land van de rechtschapen mensen'.",
   "en": "Burkina Faso means 'land of honest people'."
  },
- "NE": {
+ "ne": {
   "nl": "Niger heeft een van de jongste bevolkingen ter wereld.",
   "en": "Niger has one of the youngest populations in the world."
  },
- "TD": {
+ "td": {
   "nl": "Het Tsjaadmeer in Tsjaad is in de afgelopen decennia sterk gekrompen.",
   "en": "Lake Chad, which borders Chad, has shrunk greatly over recent decades."
  },
- "MR": {
+ "mr": {
   "nl": "In Mauritanië rijdt de langste goederentrein ter wereld, door de Sahara, vol ijzererts.",
   "en": "Mauritania has one of the longest trains in the world, hauling iron ore across the Sahara."
  },
- "CV": {
+ "cv": {
   "nl": "Kaapverdië bestaat uit tien eilanden en is de thuisbasis van de zangeres Cesária Évora.",
   "en": "Cape Verde is an island nation and home to the singer Cesária Évora."
  },
- "GM": {
+ "gm": {
   "nl": "Gambia is het kleinste land van het Afrikaanse vasteland, omringd door Senegal.",
   "en": "The Gambia is the smallest country on mainland Africa, surrounded by Senegal."
  },
- "GN": {
+ "gn": {
   "nl": "Guinee heeft de bron van de Niger en is rijk aan bauxiet.",
   "en": "Guinea is the source of the Niger river and rich in bauxite."
  },
- "GW": {
+ "gw": {
   "nl": "Guinee-Bissau heeft de Bijagós-eilanden, een UNESCO-biosfeer met zwemmende nijlpaarden.",
   "en": "Guinea-Bissau's Bijagós islands are a UNESCO biosphere reserve with saltwater hippos."
  },
- "SL": {
+ "sl": {
   "nl": "Sierra Leone betekent 'leeuwenberg' en heeft prachtige stranden aan de Atlantische kust.",
   "en": "Sierra Leone means 'lion mountains' and has beautiful Atlantic beaches."
  },
- "LR": {
+ "lr": {
   "nl": "Liberia werd gesticht door voormalige slaven uit de Verenigde Staten.",
   "en": "Liberia was founded by freed slaves from the United States."
  },
- "TG": {
+ "tg": {
   "nl": "Togo heeft de grootste markt voor voodoo-artikelen, de Akodessewa-fetisjmarkt.",
   "en": "Togo has the Akodessewa fetish market, the world's largest voodoo market."
  },
- "BJ": {
+ "bj": {
   "nl": "Benin is de bakermat van het voodoo-geloof.",
   "en": "Benin is the birthplace of the Vodun (voodoo) religion."
  },
- "CM": {
+ "cm": {
   "nl": "Kameroen wordt 'Afrika in miniatuur' genoemd door zijn grote verscheidenheid aan landschappen.",
   "en": "Cameroon is called 'Africa in miniature' for its varied landscapes."
  },
- "CF": {
+ "cf": {
   "nl": "De Centraal-Afrikaanse Republiek heeft de Dzanga-Sangha-bossen vol bosolifanten en gorilla's.",
   "en": "The Central African Republic has Dzanga-Sangha, with forest elephants and gorillas."
  },
- "GQ": {
+ "gq": {
   "nl": "Equatoriaal-Guinea is het enige Spaanstalige land in Afrika.",
   "en": "Equatorial Guinea is the only Spanish-speaking country in Africa."
  },
- "GA": {
+ "ga": {
   "nl": "Gabon is voor ongeveer 85% bedekt met regenwoud en heeft veel nationale parken.",
   "en": "Gabon is about 85% rainforest and has many national parks."
  },
- "CG": {
+ "cg": {
   "nl": "De Republiek Congo ligt aan de rivier de Congo, aan de overkant van Kinshasa.",
   "en": "The Republic of the Congo lies across the Congo river from Kinshasa."
  },
- "CD": {
+ "cd": {
   "nl": "De Democratische Republiek Congo is het grootste land van Afrika ten zuiden van de Sahara.",
   "en": "The Democratic Republic of the Congo is the largest country in sub-Saharan Africa."
  },
- "AO": {
+ "ao": {
   "nl": "Angola was tot 1975 een Portugese kolonie en is rijk aan olie en diamanten.",
   "en": "Angola was a Portuguese colony until 1975 and is rich in oil and diamonds."
  },
- "ZM": {
+ "zm": {
   "nl": "Zambia deelt de Victoriawatervallen met Zimbabwe: 'de rook die dondert'.",
   "en": "Zambia shares Victoria Falls with Zimbabwe: 'the smoke that thunders'."
  },
- "MW": {
+ "mw": {
   "nl": "Malawi heeft het Malawimeer met honderden soorten kleurige vissen.",
   "en": "Malawi has Lake Malawi, home to hundreds of species of colourful fish."
  },
- "MZ": {
+ "mz": {
   "nl": "De vlag van Mozambique is de enige ter wereld met een kalasjnikov.",
   "en": "Mozambique's flag is the only national flag showing an AK-47."
  },
- "ZW": {
+ "zw": {
   "nl": "Zimbabwe is vernoemd naar Groot-Zimbabwe, een eeuwenoude stad van steen.",
   "en": "Zimbabwe is named after Great Zimbabwe, a medieval stone city."
  },
- "BW": {
+ "bw": {
   "nl": "Botswana heeft de Okavango-delta, waar je olifanten en nijlpaarden in het water ziet.",
   "en": "Botswana has the Okavango Delta, a vast wetland full of elephants and hippos."
  },
- "NA": {
+ "na": {
   "nl": "Namibië heeft de Namib, een van de oudste woestijnen ter wereld.",
   "en": "Namibia is home to the Namib, one of the oldest deserts in the world."
  },
- "ZA": {
+ "za": {
   "nl": "Zuid-Afrika heeft drie hoofdsteden en elf officiële talen.",
   "en": "South Africa has three capital cities and eleven official languages."
  },
- "LS": {
+ "ls": {
   "nl": "Lesotho ligt volledig binnen Zuid-Afrika en ligt volledig boven 1.000 meter.",
   "en": "Lesotho is completely surrounded by South Africa and lies entirely above 1,000 metres."
  },
- "SZ": {
+ "sz": {
   "nl": "Eswatini was tot 2018 bekend als Swaziland en wordt bestuurd door een koning.",
   "en": "Eswatini, formerly Swaziland, is ruled by a king."
  },
- "MG": {
+ "mg": {
   "nl": "Op Madagaskar leven veel dieren die nergens anders voorkomen, zoals lemuren.",
   "en": "Madagascar is home to many animals found nowhere else, like lemurs."
  },
- "MU": {
+ "mu": {
   "nl": "Op Mauritius leefde ooit de dodo, een vogel die nu is uitgestorven.",
   "en": "Mauritius was the home of the dodo, a bird that is now extinct."
  },
- "SC": {
+ "sc": {
   "nl": "De Seychellen hebben de grootste zaden ter wereld: de coco de mer.",
   "en": "The Seychelles has the coco de mer, the largest seed in the world."
  },
- "KM": {
+ "km": {
   "nl": "De Comoren staan bekend als de eilanden van de parfum-ylang-ylang.",
   "en": "The Comoros are known as the perfume islands because of ylang-ylang."
  },
- "ST": {
+ "st": {
   "nl": "São Tomé en Príncipe is na de Seychellen het kleinste land van Afrika en een pionier in cacao.",
   "en": "São Tomé and Príncipe is one of Africa's smallest countries and a cocoa pioneer."
  },
- "AU": {
+ "au": {
   "nl": "Australië heeft meer kangoeroes dan mensen en is zowel een land als een continent.",
   "en": "Australia has more kangaroos than people and is both a country and a continent."
  },
- "NZ": {
+ "nz": {
   "nl": "Nieuw-Zeeland was het eerste land waar vrouwen mochten stemmen, in 1893.",
   "en": "New Zealand was the first country to give women the vote, in 1893."
  },
- "PG": {
+ "pg": {
   "nl": "Papoea-Nieuw-Guinea heeft meer dan 800 talen, meer dan enig ander land.",
   "en": "Papua New Guinea has over 800 languages, more than any other country."
  },
- "FJ": {
+ "fj": {
   "nl": "Fiji bestaat uit meer dan 300 eilanden en heeft prachtige koraalriffen.",
   "en": "Fiji has over 300 islands and stunning coral reefs."
  },
- "SB": {
+ "sb": {
   "nl": "De Salomonseilanden waren in de Tweede Wereldoorlog een belangrijk slagveld.",
   "en": "The Solomon Islands saw major battles in the Second World War."
  },
- "VU": {
+ "vu": {
   "nl": "Vanuatu is de bakermat van bungeejumpen: het ritueel 'landduiken' op Pentecost.",
   "en": "Vanuatu is the birthplace of bungee jumping, through the 'land diving' ritual."
  },
- "WS": {
+ "ws": {
   "nl": "Samoa sprong in 2011 over de datumgrens en miste een hele dag.",
   "en": "In 2011 Samoa skipped a whole day by moving across the international date line."
  },
- "TO": {
+ "to": {
   "nl": "Tonga is het enige Polynesische koninkrijk dat nooit werd gekoloniseerd.",
   "en": "Tonga is the only Pacific kingdom that was never colonised."
  },
- "KI": {
+ "ki": {
   "nl": "Kiribati is het eerste land dat het nieuwe jaar ziet beginnen, op één van zijn eilanden.",
   "en": "Kiribati is the first country in the world to see the new year."
  },
- "TV": {
+ "tv": {
   "nl": "Tuvalu is een van de kleinste landen ter wereld, en zijn internetdomein is .tv.",
   "en": "Tuvalu is one of the world's smallest countries, and its internet domain is .tv."
  },
- "NR": {
+ "nr": {
   "nl": "Nauru is de kleinste republiek ter wereld, en het kleinste eiland-land.",
   "en": "Nauru is the world's smallest island nation and smallest republic."
  },
- "FM": {
+ "fm": {
   "nl": "Micronesië bestaat uit meer dan 600 eilanden, verspreid over een enorm stuk oceaan.",
   "en": "Micronesia has over 600 islands spread across a vast stretch of ocean."
  },
- "MH": {
+ "mh": {
   "nl": "De Marshalleilanden waren de plek van kernproeven: het Bikini-atol is nu werelderfgoed.",
   "en": "The Marshall Islands' Bikini Atoll, once a nuclear test site, is now a UNESCO site."
  },
- "PW": {
+ "pw": {
   "nl": "Palau heeft Jellyfish Lake, een meer vol kwallen die niet steken.",
   "en": "Palau has Jellyfish Lake, full of harmless stingless jellyfish."
  }

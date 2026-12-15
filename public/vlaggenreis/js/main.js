@@ -120,7 +120,7 @@ function speech(opening, c) {
   const lang = getLang();
   let fact = facts[c.code]?.[lang] || facts[c.code]?.nl;
   if (!fact) {
-    const d = info[c.code] || {}, parts = [];
+    d0 = info[c.code] || {}, d = (lang === 'en' && d0.en) ? { ...d0, ...d0.en } : d0, parts = [];
     if (d.hoofdstad) parts.push(t('fallback_fact_capital', { land: c[lang], hoofdstad: d.hoofdstad }));
     if (d.munt) parts.push(t('fallback_fact_money', { munt: d.munt }));
     fact = parts.join(' ');
@@ -380,7 +380,7 @@ function endQuiz(rerender = false) {
 // ============ MEER OVER DIT LAND ============
 function openMore() {
   const last = S.last; if (!last) return;
-  const c = last.c, d = info[c.code] || {}, lang = getLang();
+  const c = last.c, lang = getLang(), d0 = info[c.code] || {}, d = (lang === 'en' && d0.en) ? { ...d0, ...d0.en } : d0;
   const fact = facts[c.code]?.[lang] || facts[c.code]?.nl || speech('', c);
   const esc = (s) => String(s).replace(/[&<>]/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[x]));
   $('more-content').innerHTML = `

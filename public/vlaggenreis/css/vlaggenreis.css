@@ -177,10 +177,10 @@ body.is-loading .passport { opacity: 0; }
 .setup-actions .btn-primary { font-size: 18px; padding: 14px 30px; }
 
 /* ---------- Quiz: pasfoto ---------- */
-.photo-slot { position: relative; height: 262px; flex-shrink: 0; }
+.photo-slot { position: relative; height: 352px; flex-shrink: 0; }
 .photo {
   position: absolute; left: 50%; top: 18px;
-  width: 340px; height: 215px; margin-left: -170px;
+  width: 470px; height: 296px; margin-left: -235px;
   background: #fff; padding: 8px;
   box-shadow: 0 2px 3px rgba(40, 25, 5, .25), 0 10px 18px rgba(40, 25, 5, .22);
   transform: rotate(-1.5deg);
@@ -271,7 +271,7 @@ body.is-loading .passport { opacity: 0; }
 .dots li.just { animation: bump .45s ease; }
 
 /* ---------- Rechterpagina: kaart ---------- */
-.map-wrap { position: relative; align-self: center; width: 363px; height: 250px; flex-shrink: 0; }
+.map-wrap { position: relative; align-self: center; width: 520px; height: 358px; flex-shrink: 0; }
 .map {
   position: absolute; inset: 0; border: 3px solid var(--brown); border-radius: 3px;
   background: var(--sea); overflow: hidden;
@@ -340,11 +340,11 @@ body.is-loading .passport { opacity: 0; }
 .howto li::marker { font-family: var(--f-title); color: var(--red-label); }
 
 /* ---------- Infokaartjes ---------- */
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
 .card {
   display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center;
   background: var(--box); border: 2px dashed var(--rule); border-radius: 6px;
-  padding: 8px 10px; min-height: 64px;
+  padding: 6px 10px; min-height: 58px;
 }
 .card.enter { opacity: 0; transform: translateY(8px); }
 .card.in { opacity: 1; transform: none; transition: opacity .35s ease, transform .35s ease; }
@@ -359,7 +359,7 @@ body.is-loading .passport { opacity: 0; }
 
 #more-btn { margin-top: 12px; }
 .more-panel {
-  position: absolute; left: -8px; right: -8px; top: 262px; bottom: -6px; z-index: 6;
+  position: absolute; left: -8px; right: -8px; top: 358px; bottom: -6px; z-index: 6;
   background: var(--parchment); border: 2px solid var(--brown); border-radius: 8px;
   box-shadow: 0 12px 30px rgba(30, 15, 0, .35); padding: 18px 22px; overflow: auto;
   animation: panelIn .3s cubic-bezier(.2, .8, .3, 1);
@@ -380,7 +380,7 @@ body.is-loading .passport { opacity: 0; }
   position: absolute; left: var(--ex-x); top: var(--ex-y); height: var(--ex-h);
   aspect-ratio: 460 / 633;
 }
-.explorer-breathe { position: absolute; inset: 0; transform-origin: 50% 100%; animation: breathe 4s ease-in-out infinite; }
+.explorer-breathe { position: absolute; inset: 0; transform-origin: 50% 100%; animation: none; }
 .explorer-talk { position: absolute; inset: 0; transform-origin: 50% 100%; }
 .explorer.talking .explorer-talk { animation: talk .28s ease-in-out infinite alternate; }
 .explorer img {
