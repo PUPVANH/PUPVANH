@@ -1,0 +1,1972 @@
+{
+ "be": {
+  "hoofdstad": "Brussel",
+  "inwoners": 11800000,
+  "berg": "Signal de Botrange",
+  "bergHoogte": 694,
+  "rivier": "Maas",
+  "munt": "Euro",
+  "talen": "Nederlands, Frans, Duits",
+  "gerecht": "Mosselen met friet"
+ },
+ "nl": {
+  "hoofdstad": "Amsterdam",
+  "inwoners": 18000000,
+  "berg": "Vaalserberg",
+  "bergHoogte": 322,
+  "rivier": "Rijn",
+  "munt": "Euro",
+  "talen": "Nederlands",
+  "gerecht": "Stamppot"
+ },
+ "lu": {
+  "hoofdstad": "Luxemburg",
+  "inwoners": 670000,
+  "berg": "Kneiff",
+  "bergHoogte": 560,
+  "rivier": "Moezel",
+  "munt": "Euro",
+  "talen": "Luxemburgs, Frans, Duits",
+  "gerecht": "Judd mat Gaardebounen (gerookte nek met tuinbonen)"
+ },
+ "fr": {
+  "hoofdstad": "Parijs",
+  "inwoners": 66500000,
+  "berg": "Mont Blanc",
+  "bergHoogte": 4806,
+  "rivier": "Loire",
+  "munt": "Euro",
+  "talen": "Frans",
+  "gerecht": "Coq au vin"
+ },
+ "de": {
+  "hoofdstad": "Berlijn",
+  "inwoners": 84000000,
+  "berg": "Zugspitze",
+  "bergHoogte": 2962,
+  "rivier": "Donau",
+  "munt": "Euro",
+  "talen": "Duits",
+  "gerecht": "Bratwurst met zuurkool"
+ },
+ "es": {
+  "hoofdstad": "Madrid",
+  "inwoners": 48900000,
+  "berg": "Teide",
+  "bergHoogte": 3715,
+  "rivier": "Taag",
+  "munt": "Euro",
+  "talen": "Spaans",
+  "gerecht": "Paella"
+ },
+ "pt": {
+  "hoofdstad": "Lissabon",
+  "inwoners": 10500000,
+  "berg": "Pico",
+  "bergHoogte": 2351,
+  "rivier": "Taag",
+  "munt": "Euro",
+  "talen": "Portugees",
+  "gerecht": "Bacalhau (gezouten kabeljauw)"
+ },
+ "it": {
+  "hoofdstad": "Rome",
+  "inwoners": 59000000,
+  "berg": "Monte Bianco (Mont Blanc)",
+  "bergHoogte": 4808,
+  "rivier": "Po",
+  "munt": "Euro",
+  "talen": "Italiaans",
+  "gerecht": "Pizza Margherita"
+ },
+ "gb": {
+  "hoofdstad": "Londen",
+  "inwoners": 69000000,
+  "berg": "Ben Nevis",
+  "bergHoogte": 1345,
+  "rivier": "Severn",
+  "munt": "Pond sterling",
+  "talen": "Engels",
+  "gerecht": "Fish and chips"
+ },
+ "ie": {
+  "hoofdstad": "Dublin",
+  "inwoners": 5300000,
+  "berg": "Carrauntoohil",
+  "bergHoogte": 1038,
+  "rivier": "Shannon",
+  "munt": "Euro",
+  "talen": "Iers, Engels",
+  "gerecht": "Irish stew"
+ },
+ "ch": {
+  "hoofdstad": "Bern",
+  "inwoners": 9000000,
+  "berg": "Dufourspitze",
+  "bergHoogte": 4634,
+  "rivier": "Rijn",
+  "munt": "Zwitserse frank",
+  "talen": "Duits, Frans, Italiaans, Reto-Romaans",
+  "gerecht": "Kaasfondue"
+ },
+ "at": {
+  "hoofdstad": "Wenen",
+  "inwoners": 9100000,
+  "berg": "Großglockner",
+  "bergHoogte": 3798,
+  "rivier": "Donau",
+  "munt": "Euro",
+  "talen": "Duits",
+  "gerecht": "Wiener Schnitzel"
+ },
+ "dk": {
+  "hoofdstad": "Kopenhagen",
+  "inwoners": 5950000,
+  "berg": "Møllehøj",
+  "bergHoogte": 171,
+  "rivier": "Gudenå",
+  "munt": "Deense kroon",
+  "talen": "Deens",
+  "gerecht": "Smørrebrød"
+ },
+ "se": {
+  "hoofdstad": "Stockholm",
+  "inwoners": 10600000,
+  "berg": "Kebnekaise",
+  "bergHoogte": 2096,
+  "rivier": "Klarälven–Göta älv",
+  "munt": "Zweedse kroon",
+  "talen": "Zweeds",
+  "gerecht": "Köttbullar (Zweedse gehaktballetjes)"
+ },
+ "no": {
+  "hoofdstad": "Oslo",
+  "inwoners": 5600000,
+  "berg": "Galdhøpiggen",
+  "bergHoogte": 2469,
+  "rivier": "Glomma",
+  "munt": "Noorse kroon",
+  "talen": "Noors",
+  "gerecht": "Fårikål (lamsstoof met kool)"
+ },
+ "fi": {
+  "hoofdstad": "Helsinki",
+  "inwoners": 5600000,
+  "berg": "Halti",
+  "bergHoogte": 1324,
+  "rivier": "Kemijoki",
+  "munt": "Euro",
+  "talen": "Fins, Zweeds",
+  "gerecht": "Lohikeitto (zalmsoep)"
+ },
+ "is": {
+  "hoofdstad": "Reykjavik",
+  "inwoners": 390000,
+  "berg": "Hvannadalshnúkur",
+  "bergHoogte": 2110,
+  "rivier": "Þjórsá",
+  "munt": "IJslandse kroon",
+  "talen": "IJslands",
+  "gerecht": "Hákarl (gefermenteerde haai)"
+ },
+ "pl": {
+  "hoofdstad": "Warschau",
+  "inwoners": 36600000,
+  "berg": "Rysy",
+  "bergHoogte": 2499,
+  "rivier": "Wisła (Weichsel)",
+  "munt": "Zloty",
+  "talen": "Pools",
+  "gerecht": "Pierogi"
+ },
+ "cz": {
+  "hoofdstad": "Praag",
+  "inwoners": 10900000,
+  "berg": "Sněžka",
+  "bergHoogte": 1603,
+  "rivier": "Moldau (Vltava)",
+  "munt": "Tsjechische kroon",
+  "talen": "Tsjechisch",
+  "gerecht": "Svíčková (rundvlees met roomsaus en knedel)"
+ },
+ "sk": {
+  "hoofdstad": "Bratislava",
+  "inwoners": 5400000,
+  "berg": "Gerlachovský štít",
+  "bergHoogte": 2655,
+  "rivier": "Váh (Waag)",
+  "munt": "Euro",
+  "talen": "Slowaaks",
+  "gerecht": "Bryndzové halušky"
+ },
+ "hu": {
+  "hoofdstad": "Boedapest",
+  "inwoners": 9600000,
+  "berg": "Kékes",
+  "bergHoogte": 1014,
+  "rivier": "Donau",
+  "munt": "Forint",
+  "talen": "Hongaars",
+  "gerecht": "Goulash"
+ },
+ "ro": {
+  "hoofdstad": "Boekarest",
+  "inwoners": 19000000,
+  "berg": "Moldoveanu",
+  "bergHoogte": 2544,
+  "rivier": "Donau",
+  "munt": "Roemeense leu",
+  "talen": "Roemeens",
+  "gerecht": "Sarmale (gevulde koolbladeren)"
+ },
+ "bg": {
+  "hoofdstad": "Sofia",
+  "inwoners": 6400000,
+  "berg": "Musala",
+  "bergHoogte": 2925,
+  "rivier": "Iskar",
+  "munt": "Euro",
+  "talen": "Bulgaars",
+  "gerecht": "Shopska-salade"
+ },
+ "gr": {
+  "hoofdstad": "Athene",
+  "inwoners": 10400000,
+  "berg": "Olympus",
+  "bergHoogte": 2917,
+  "rivier": "Aliakmonas",
+  "munt": "Euro",
+  "talen": "Grieks",
+  "gerecht": "Moussaka"
+ },
+ "hr": {
+  "hoofdstad": "Zagreb",
+  "inwoners": 3850000,
+  "berg": "Dinara",
+  "bergHoogte": 1831,
+  "rivier": "Sava",
+  "munt": "Euro",
+  "talen": "Kroatisch",
+  "gerecht": "Pašticada"
+ },
+ "rs": {
+  "hoofdstad": "Belgrado",
+  "inwoners": 6600000,
+  "berg": "Midžor",
+  "bergHoogte": 2169,
+  "rivier": "Donau",
+  "munt": "Servische dinar",
+  "talen": "Servisch",
+  "gerecht": "Ćevapi"
+ },
+ "si": {
+  "hoofdstad": "Ljubljana",
+  "inwoners": 2100000,
+  "berg": "Triglav",
+  "bergHoogte": 2864,
+  "rivier": "Sava",
+  "munt": "Euro",
+  "talen": "Sloveens",
+  "gerecht": "Potica"
+ },
+ "ba": {
+  "hoofdstad": "Sarajevo",
+  "inwoners": 3200000,
+  "berg": "Maglić",
+  "bergHoogte": 2386,
+  "rivier": "Sava",
+  "munt": "Convertibele mark",
+  "talen": "Bosnisch, Servisch, Kroatisch",
+  "gerecht": "Ćevapi"
+ },
+ "me": {
+  "hoofdstad": "Podgorica",
+  "inwoners": 620000,
+  "berg": "Bobotov Kuk",
+  "bergHoogte": 2522,
+  "rivier": "Morača",
+  "munt": "Euro",
+  "talen": "Montenegrijns",
+  "gerecht": "Njeguški pršut (gedroogde ham)"
+ },
+ "mk": {
+  "hoofdstad": "Skopje",
+  "inwoners": 1800000,
+  "berg": "Korab",
+  "bergHoogte": 2764,
+  "rivier": "Vardar",
+  "munt": "Macedonische denar",
+  "talen": "Macedonisch, Albanees",
+  "gerecht": "Tavče gravče (bonen in de oven)"
+ },
+ "al": {
+  "hoofdstad": "Tirana",
+  "inwoners": 2400000,
+  "berg": "Korab",
+  "bergHoogte": 2764,
+  "rivier": "Drin",
+  "munt": "Lek",
+  "talen": "Albanees",
+  "gerecht": "Tavë kosi"
+ },
+ "xk": {
+  "hoofdstad": "Pristina",
+  "inwoners": 1600000,
+  "berg": "Gjeravica",
+  "bergHoogte": 2656,
+  "rivier": "Witte Drin",
+  "munt": "Euro",
+  "talen": "Albanees, Servisch",
+  "gerecht": "Flija"
+ },
+ "ua": {
+  "hoofdstad": "Kiev",
+  "inwoners": 38000000,
+  "berg": "Hoverla",
+  "bergHoogte": 2061,
+  "rivier": "Dnjepr",
+  "munt": "Hryvnja",
+  "talen": "Oekraïens",
+  "gerecht": "Borsjtsj"
+ },
+ "by": {
+  "hoofdstad": "Minsk",
+  "inwoners": 9100000,
+  "berg": "Dzjarzjynskaja",
+  "bergHoogte": 345,
+  "rivier": "Dnjepr",
+  "munt": "Wit-Russische roebel",
+  "talen": "Wit-Russisch, Russisch",
+  "gerecht": "Draniki (aardappelpannenkoekjes)"
+ },
+ "ru": {
+  "hoofdstad": "Moskou",
+  "inwoners": 143500000,
+  "berg": "Elbroes",
+  "bergHoogte": 5642,
+  "rivier": "Lena",
+  "munt": "Russische roebel",
+  "talen": "Russisch",
+  "gerecht": "Pelmeni"
+ },
+ "ee": {
+  "hoofdstad": "Tallinn",
+  "inwoners": 1370000,
+  "berg": "Suur Munamägi",
+  "bergHoogte": 318,
+  "rivier": "Võhandu",
+  "munt": "Euro",
+  "talen": "Ests",
+  "gerecht": "Verivorst (bloedworst)"
+ },
+ "lv": {
+  "hoofdstad": "Riga",
+  "inwoners": 1860000,
+  "berg": "Gaiziņkalns",
+  "bergHoogte": 312,
+  "rivier": "Daugava",
+  "munt": "Euro",
+  "talen": "Lets",
+  "gerecht": "Grijze erwten met spek"
+ },
+ "lt": {
+  "hoofdstad": "Vilnius",
+  "inwoners": 2850000,
+  "berg": "Aukštojas",
+  "bergHoogte": 294,
+  "rivier": "Memel (Nemunas)",
+  "munt": "Euro",
+  "talen": "Litouws",
+  "gerecht": "Cepelinai"
+ },
+ "md": {
+  "hoofdstad": "Chisinau",
+  "inwoners": 2400000,
+  "berg": "Bălănești",
+  "bergHoogte": 430,
+  "rivier": "Dnjestr",
+  "munt": "Moldavische leu",
+  "talen": "Roemeens",
+  "gerecht": "Mămăligă"
+ },
+ "tr": {
+  "hoofdstad": "Ankara",
+  "inwoners": 86000000,
+  "berg": "Ararat",
+  "bergHoogte": 5137,
+  "rivier": "Kızılırmak",
+  "munt": "Turkse lira",
+  "talen": "Turks",
+  "gerecht": "Döner kebab"
+ },
+ "cy": {
+  "hoofdstad": "Nicosia",
+  "inwoners": 940000,
+  "berg": "Olympus (Troodos)",
+  "bergHoogte": 1952,
+  "rivier": "Pedieos",
+  "munt": "Euro",
+  "talen": "Grieks, Turks",
+  "gerecht": "Halloumi"
+ },
+ "mt": {
+  "hoofdstad": "Valletta",
+  "inwoners": 570000,
+  "berg": "Ta' Dmejrek",
+  "bergHoogte": 253,
+  "rivier": "geen",
+  "munt": "Euro",
+  "talen": "Maltees, Engels",
+  "gerecht": "Stuffat tal-fenek (konijnenstoof)"
+ },
+ "ad": {
+  "hoofdstad": "Andorra la Vella",
+  "inwoners": 80000,
+  "berg": "Coma Pedrosa",
+  "bergHoogte": 2942,
+  "rivier": "Valira",
+  "munt": "Euro",
+  "talen": "Catalaans",
+  "gerecht": "Escudella"
+ },
+ "li": {
+  "hoofdstad": "Vaduz",
+  "inwoners": 40000,
+  "berg": "Grauspitz",
+  "bergHoogte": 2599,
+  "rivier": "Rijn",
+  "munt": "Zwitserse frank",
+  "talen": "Duits",
+  "gerecht": "Käsknöpfle"
+ },
+ "mc": {
+  "hoofdstad": "Monaco",
+  "inwoners": 39000,
+  "berg": "Chemin des Révoires",
+  "bergHoogte": 161,
+  "rivier": "geen",
+  "munt": "Euro",
+  "talen": "Frans",
+  "gerecht": "Barbagiuan"
+ },
+ "sm": {
+  "hoofdstad": "San Marino",
+  "inwoners": 34000,
+  "berg": "Monte Titano",
+  "bergHoogte": 749,
+  "rivier": "geen",
+  "munt": "Euro",
+  "talen": "Italiaans",
+  "gerecht": "Piadina"
+ },
+ "va": {
+  "hoofdstad": "Vaticaanstad",
+  "inwoners": 800,
+  "berg": "Vaticaanse heuvel",
+  "bergHoogte": 75,
+  "rivier": "geen",
+  "munt": "Euro",
+  "talen": "Italiaans, Latijn",
+  "gerecht": "geen eigen gerecht (Italiaanse keuken)"
+ },
+ "us": {
+  "hoofdstad": "Washington D.C.",
+  "inwoners": 342000000,
+  "berg": "Denali",
+  "bergHoogte": 6190,
+  "rivier": "Missouri",
+  "munt": "Amerikaanse dollar",
+  "talen": "Engels",
+  "gerecht": "Hamburger"
+ },
+ "ca": {
+  "hoofdstad": "Ottawa",
+  "inwoners": 41300000,
+  "berg": "Mount Logan",
+  "bergHoogte": 5959,
+  "rivier": "Mackenzie",
+  "munt": "Canadese dollar",
+  "talen": "Engels, Frans",
+  "gerecht": "Poutine"
+ },
+ "mx": {
+  "hoofdstad": "Mexico-Stad",
+  "inwoners": 129000000,
+  "berg": "Pico de Orizaba",
+  "bergHoogte": 5636,
+  "rivier": "Río Grande",
+  "munt": "Mexicaanse peso",
+  "talen": "Spaans",
+  "gerecht": "Taco's"
+ },
+ "br": {
+  "hoofdstad": "Brasília",
+  "inwoners": 213000000,
+  "berg": "Pico da Neblina",
+  "bergHoogte": 2995,
+  "rivier": "Amazone",
+  "munt": "Real",
+  "talen": "Portugees",
+  "gerecht": "Feijoada"
+ },
+ "ar": {
+  "hoofdstad": "Buenos Aires",
+  "inwoners": 46000000,
+  "berg": "Aconcagua",
+  "bergHoogte": 6961,
+  "rivier": "Paraná",
+  "munt": "Argentijnse peso",
+  "talen": "Spaans",
+  "gerecht": "Asado"
+ },
+ "cl": {
+  "hoofdstad": "Santiago",
+  "inwoners": 19800000,
+  "berg": "Ojos del Salado",
+  "bergHoogte": 6893,
+  "rivier": "Loa",
+  "munt": "Chileense peso",
+  "talen": "Spaans",
+  "gerecht": "Empanadas"
+ },
+ "co": {
+  "hoofdstad": "Bogotá",
+  "inwoners": 52500000,
+  "berg": "Pico Cristóbal Colón",
+  "bergHoogte": 5730,
+  "rivier": "Magdalena",
+  "munt": "Colombiaanse peso",
+  "talen": "Spaans",
+  "gerecht": "Bandeja paisa"
+ },
+ "pe": {
+  "hoofdstad": "Lima",
+  "inwoners": 34000000,
+  "berg": "Huascarán",
+  "bergHoogte": 6768,
+  "rivier": "Amazone",
+  "munt": "Sol",
+  "talen": "Spaans, Quechua",
+  "gerecht": "Ceviche"
+ },
+ "ve": {
+  "hoofdstad": "Caracas",
+  "inwoners": 28500000,
+  "berg": "Pico Bolívar",
+  "bergHoogte": 4978,
+  "rivier": "Orinoco",
+  "munt": "Bolívar",
+  "talen": "Spaans",
+  "gerecht": "Pabellón criollo"
+ },
+ "uy": {
+  "hoofdstad": "Montevideo",
+  "inwoners": 3500000,
+  "berg": "Cerro Catedral",
+  "bergHoogte": 514,
+  "rivier": "Río Negro",
+  "munt": "Uruguayaanse peso",
+  "talen": "Spaans",
+  "gerecht": "Chivito"
+ },
+ "ec": {
+  "hoofdstad": "Quito",
+  "inwoners": 18000000,
+  "berg": "Chimborazo",
+  "bergHoogte": 6263,
+  "rivier": "Pastaza",
+  "munt": "Amerikaanse dollar",
+  "talen": "Spaans",
+  "gerecht": "Encebollado (vissoep)"
+ },
+ "bo": {
+  "hoofdstad": "Sucre (regering in La Paz)",
+  "inwoners": 12500000,
+  "berg": "Sajama",
+  "bergHoogte": 6542,
+  "rivier": "Mamoré",
+  "munt": "Boliviano",
+  "talen": "Spaans, Quechua, Aymara",
+  "gerecht": "Salteñas"
+ },
+ "py": {
+  "hoofdstad": "Asunción",
+  "inwoners": 6900000,
+  "berg": "Cerro Peró",
+  "bergHoogte": 842,
+  "rivier": "Paraguay",
+  "munt": "Guaraní",
+  "talen": "Spaans, Guaraní",
+  "gerecht": "Sopa paraguaya"
+ },
+ "gy": {
+  "hoofdstad": "Georgetown",
+  "inwoners": 830000,
+  "berg": "Mount Roraima",
+  "bergHoogte": 2810,
+  "rivier": "Essequibo",
+  "munt": "Guyanese dollar",
+  "talen": "Engels",
+  "gerecht": "Pepperpot"
+ },
+ "sr": {
+  "hoofdstad": "Paramaribo",
+  "inwoners": 620000,
+  "berg": "Juliana Top",
+  "bergHoogte": 1230,
+  "rivier": "Corantijn",
+  "munt": "Surinaamse dollar",
+  "talen": "Nederlands",
+  "gerecht": "Pom"
+ },
+ "cu": {
+  "hoofdstad": "Havana",
+  "inwoners": 11000000,
+  "berg": "Pico Turquino",
+  "bergHoogte": 1974,
+  "rivier": "Cauto",
+  "munt": "Cubaanse peso",
+  "talen": "Spaans",
+  "gerecht": "Ropa vieja"
+ },
+ "jm": {
+  "hoofdstad": "Kingston",
+  "inwoners": 2800000,
+  "berg": "Blue Mountain Peak",
+  "bergHoogte": 2256,
+  "rivier": "Black River",
+  "munt": "Jamaicaanse dollar",
+  "talen": "Engels",
+  "gerecht": "Ackee and saltfish"
+ },
+ "ht": {
+  "hoofdstad": "Port-au-Prince",
+  "inwoners": 11900000,
+  "berg": "Pic la Selle",
+  "bergHoogte": 2680,
+  "rivier": "Artibonite",
+  "munt": "Gourde",
+  "talen": "Frans, Haïtiaans Creools",
+  "gerecht": "Griot"
+ },
+ "do": {
+  "hoofdstad": "Santo Domingo",
+  "inwoners": 11400000,
+  "berg": "Pico Duarte",
+  "bergHoogte": 3098,
+  "rivier": "Yaque del Norte",
+  "munt": "Dominicaanse peso",
+  "talen": "Spaans",
+  "gerecht": "La Bandera"
+ },
+ "cr": {
+  "hoofdstad": "San José",
+  "inwoners": 5200000,
+  "berg": "Cerro Chirripó",
+  "bergHoogte": 3820,
+  "rivier": "Río San Juan",
+  "munt": "Colón",
+  "talen": "Spaans",
+  "gerecht": "Gallo pinto"
+ },
+ "pa": {
+  "hoofdstad": "Panama-Stad",
+  "inwoners": 4500000,
+  "berg": "Volcán Barú",
+  "bergHoogte": 3475,
+  "rivier": "Chucunaque",
+  "munt": "Balboa en Amerikaanse dollar",
+  "talen": "Spaans",
+  "gerecht": "Sancocho"
+ },
+ "gt": {
+  "hoofdstad": "Guatemala-Stad",
+  "inwoners": 18400000,
+  "berg": "Volcán Tajumulco",
+  "bergHoogte": 4220,
+  "rivier": "Motagua",
+  "munt": "Quetzal",
+  "talen": "Spaans",
+  "gerecht": "Pepián"
+ },
+ "hn": {
+  "hoofdstad": "Tegucigalpa",
+  "inwoners": 10600000,
+  "berg": "Cerro Las Minas",
+  "bergHoogte": 2870,
+  "rivier": "Patuca",
+  "munt": "Lempira",
+  "talen": "Spaans",
+  "gerecht": "Baleadas"
+ },
+ "ni": {
+  "hoofdstad": "Managua",
+  "inwoners": 6900000,
+  "berg": "Mogotón",
+  "bergHoogte": 2085,
+  "rivier": "Río Coco",
+  "munt": "Córdoba",
+  "talen": "Spaans",
+  "gerecht": "Gallo pinto"
+ },
+ "sv": {
+  "hoofdstad": "San Salvador",
+  "inwoners": 6400000,
+  "berg": "Cerro El Pital",
+  "bergHoogte": 2730,
+  "rivier": "Lempa",
+  "munt": "Amerikaanse dollar",
+  "talen": "Spaans",
+  "gerecht": "Pupusa"
+ },
+ "bz": {
+  "hoofdstad": "Belmopan",
+  "inwoners": 420000,
+  "berg": "Doyle's Delight",
+  "bergHoogte": 1124,
+  "rivier": "Hondo",
+  "munt": "Belizaanse dollar",
+  "talen": "Engels",
+  "gerecht": "Rice and beans"
+ },
+ "bs": {
+  "hoofdstad": "Nassau",
+  "inwoners": 400000,
+  "berg": "Mount Alvernia",
+  "bergHoogte": 63,
+  "rivier": "geen",
+  "munt": "Bahamaanse dollar",
+  "talen": "Engels",
+  "gerecht": "Conch salad (kinkhoornsalade)"
+ },
+ "bb": {
+  "hoofdstad": "Bridgetown",
+  "inwoners": 280000,
+  "berg": "Mount Hillaby",
+  "bergHoogte": 336,
+  "rivier": "geen",
+  "munt": "Barbadiaanse dollar",
+  "talen": "Engels",
+  "gerecht": "Cou-cou met vliegende vis"
+ },
+ "ag": {
+  "hoofdstad": "Saint John's",
+  "inwoners": 94000,
+  "berg": "Boggy Peak",
+  "bergHoogte": 402,
+  "rivier": "geen",
+  "munt": "Oost-Caribische dollar",
+  "talen": "Engels",
+  "gerecht": "Ducana met saltfish"
+ },
+ "dm": {
+  "hoofdstad": "Roseau",
+  "inwoners": 72000,
+  "berg": "Morne Diablotins",
+  "bergHoogte": 1447,
+  "rivier": "Layou",
+  "munt": "Oost-Caribische dollar",
+  "talen": "Engels",
+  "gerecht": "Callaloo-soep"
+ },
+ "gd": {
+  "hoofdstad": "Saint George's",
+  "inwoners": 126000,
+  "berg": "Mount Saint Catherine",
+  "bergHoogte": 840,
+  "rivier": "geen",
+  "munt": "Oost-Caribische dollar",
+  "talen": "Engels",
+  "gerecht": "Oil down"
+ },
+ "kn": {
+  "hoofdstad": "Basseterre",
+  "inwoners": 48000,
+  "berg": "Mount Liamuiga",
+  "bergHoogte": 1156,
+  "rivier": "geen",
+  "munt": "Oost-Caribische dollar",
+  "talen": "Engels",
+  "gerecht": "Saltfish met gebakken banaan"
+ },
+ "lc": {
+  "hoofdstad": "Castries",
+  "inwoners": 180000,
+  "berg": "Mount Gimie",
+  "bergHoogte": 950,
+  "rivier": "geen",
+  "munt": "Oost-Caribische dollar",
+  "talen": "Engels",
+  "gerecht": "Groene banaan met saltfish"
+ },
+ "vc": {
+  "hoofdstad": "Kingstown",
+  "inwoners": 100000,
+  "berg": "La Soufrière",
+  "bergHoogte": 1234,
+  "rivier": "geen",
+  "munt": "Oost-Caribische dollar",
+  "talen": "Engels",
+  "gerecht": "Geroosterde broodvrucht met gebakken vis"
+ },
+ "tt": {
+  "hoofdstad": "Port of Spain",
+  "inwoners": 1500000,
+  "berg": "El Cerro del Aripo",
+  "bergHoogte": 940,
+  "rivier": "Ortoire",
+  "munt": "Trinidad en Tobago dollar",
+  "talen": "Engels",
+  "gerecht": "Doubles"
+ },
+ "jp": {
+  "hoofdstad": "Tokio",
+  "inwoners": 123000000,
+  "berg": "Fuji",
+  "bergHoogte": 3776,
+  "rivier": "Shinano",
+  "munt": "Yen",
+  "talen": "Japans",
+  "gerecht": "Sushi"
+ },
+ "cn": {
+  "hoofdstad": "Peking",
+  "inwoners": 1410000000,
+  "berg": "Mount Everest (grens met Nepal)",
+  "bergHoogte": 8849,
+  "rivier": "Yangtze",
+  "munt": "Renminbi (yuan)",
+  "talen": "Mandarijn",
+  "gerecht": "Pekingeend"
+ },
+ "tw": {
+  "hoofdstad": "Taipei",
+  "inwoners": 23400000,
+  "berg": "Yushan",
+  "bergHoogte": 3952,
+  "rivier": "Zhuoshui",
+  "munt": "Nieuwe Taiwanese dollar",
+  "talen": "Mandarijn",
+  "gerecht": "Rundvleesnoedelsoep"
+ },
+ "kr": {
+  "hoofdstad": "Seoel",
+  "inwoners": 51700000,
+  "berg": "Hallasan",
+  "bergHoogte": 1947,
+  "rivier": "Nakdong",
+  "munt": "Zuid-Koreaanse won",
+  "talen": "Koreaans",
+  "gerecht": "Kimchi"
+ },
+ "kp": {
+  "hoofdstad": "Pyongyang",
+  "inwoners": 26400000,
+  "berg": "Paektusan",
+  "bergHoogte": 2744,
+  "rivier": "Yalu",
+  "munt": "Noord-Koreaanse won",
+  "talen": "Koreaans",
+  "gerecht": "Naengmyeon (koude noedels)"
+ },
+ "in": {
+  "hoofdstad": "New Delhi",
+  "inwoners": 1450000000,
+  "berg": "Kangchenjunga",
+  "bergHoogte": 8586,
+  "rivier": "Ganges",
+  "munt": "Indiase roepie",
+  "talen": "Hindi, Engels",
+  "gerecht": "Butter chicken"
+ },
+ "pk": {
+  "hoofdstad": "Islamabad",
+  "inwoners": 245000000,
+  "berg": "K2",
+  "bergHoogte": 8611,
+  "rivier": "Indus",
+  "munt": "Pakistaanse roepie",
+  "talen": "Urdu, Engels",
+  "gerecht": "Biryani"
+ },
+ "bd": {
+  "hoofdstad": "Dhaka",
+  "inwoners": 173000000,
+  "berg": "Saka Haphong",
+  "bergHoogte": 1052,
+  "rivier": "Brahmaputra (Jamuna)",
+  "munt": "Taka",
+  "talen": "Bengaals",
+  "gerecht": "Ilish (hilsa-vis) met rijst"
+ },
+ "bt": {
+  "hoofdstad": "Thimphu",
+  "inwoners": 790000,
+  "berg": "Gangkhar Puensum",
+  "bergHoogte": 7570,
+  "rivier": "Wangchu",
+  "munt": "Ngultrum",
+  "talen": "Dzongkha",
+  "gerecht": "Ema datshi"
+ },
+ "th": {
+  "hoofdstad": "Bangkok",
+  "inwoners": 71700000,
+  "berg": "Doi Inthanon",
+  "bergHoogte": 2565,
+  "rivier": "Mekong",
+  "munt": "Baht",
+  "talen": "Thai",
+  "gerecht": "Pad thai"
+ },
+ "vn": {
+  "hoofdstad": "Hanoi",
+  "inwoners": 101000000,
+  "berg": "Fansipan",
+  "bergHoogte": 3143,
+  "rivier": "Mekong",
+  "munt": "Dong",
+  "talen": "Vietnamees",
+  "gerecht": "Phở"
+ },
+ "id": {
+  "hoofdstad": "Jakarta",
+  "inwoners": 283000000,
+  "berg": "Puncak Jaya",
+  "bergHoogte": 4884,
+  "rivier": "Kapuas",
+  "munt": "Rupiah",
+  "talen": "Indonesisch",
+  "gerecht": "Nasi goreng"
+ },
+ "ph": {
+  "hoofdstad": "Manilla",
+  "inwoners": 115000000,
+  "berg": "Apo",
+  "bergHoogte": 2954,
+  "rivier": "Cagayan",
+  "munt": "Filipijnse peso",
+  "talen": "Filipijns, Engels",
+  "gerecht": "Adobo"
+ },
+ "my": {
+  "hoofdstad": "Kuala Lumpur",
+  "inwoners": 34500000,
+  "berg": "Kinabalu",
+  "bergHoogte": 4095,
+  "rivier": "Rajang",
+  "munt": "Ringgit",
+  "talen": "Maleis",
+  "gerecht": "Nasi lemak"
+ },
+ "sg": {
+  "hoofdstad": "Singapore",
+  "inwoners": 6000000,
+  "berg": "Bukit Timah",
+  "bergHoogte": 164,
+  "rivier": "geen",
+  "munt": "Singaporese dollar",
+  "talen": "Engels, Maleis, Mandarijn, Tamil",
+  "gerecht": "Hainan-kip met rijst"
+ },
+ "bn": {
+  "hoofdstad": "Bandar Seri Begawan",
+  "inwoners": 450000,
+  "berg": "Pagon",
+  "bergHoogte": 1850,
+  "rivier": "Tutong",
+  "munt": "Bruneise dollar",
+  "talen": "Maleis",
+  "gerecht": "Ambuyat"
+ },
+ "tl": {
+  "hoofdstad": "Dili",
+  "inwoners": 1400000,
+  "berg": "Tatamailau",
+  "bergHoogte": 2963,
+  "rivier": "Loes",
+  "munt": "Amerikaanse dollar",
+  "talen": "Tetun, Portugees",
+  "gerecht": "Ikan sabuko (gegrilde tonijn)"
+ },
+ "np": {
+  "hoofdstad": "Kathmandu",
+  "inwoners": 30500000,
+  "berg": "Mount Everest",
+  "bergHoogte": 8849,
+  "rivier": "Karnali",
+  "munt": "Nepalese roepie",
+  "talen": "Nepalees",
+  "gerecht": "Dal bhat"
+ },
+ "lk": {
+  "hoofdstad": "Colombo",
+  "inwoners": 22000000,
+  "berg": "Pidurutalagala",
+  "bergHoogte": 2524,
+  "rivier": "Mahaweli",
+  "munt": "Sri Lankaanse roepie",
+  "talen": "Singalees, Tamil",
+  "gerecht": "Rijst en curry"
+ },
+ "mv": {
+  "hoofdstad": "Malé",
+  "inwoners": 520000,
+  "berg": "Villingili",
+  "bergHoogte": 5,
+  "rivier": "geen",
+  "munt": "Rufiyaa",
+  "talen": "Divehi",
+  "gerecht": "Mas huni"
+ },
+ "mm": {
+  "hoofdstad": "Naypyidaw",
+  "inwoners": 54500000,
+  "berg": "Hkakabo Razi",
+  "bergHoogte": 5881,
+  "rivier": "Irrawaddy",
+  "munt": "Kyat",
+  "talen": "Birmaans",
+  "gerecht": "Mohinga"
+ },
+ "kh": {
+  "hoofdstad": "Phnom Penh",
+  "inwoners": 17100000,
+  "berg": "Phnum Aoral",
+  "bergHoogte": 1813,
+  "rivier": "Mekong",
+  "munt": "Riel",
+  "talen": "Khmer",
+  "gerecht": "Amok"
+ },
+ "la": {
+  "hoofdstad": "Vientiane",
+  "inwoners": 7700000,
+  "berg": "Phou Bia",
+  "bergHoogte": 2818,
+  "rivier": "Mekong",
+  "munt": "Kip",
+  "talen": "Laotiaans",
+  "gerecht": "Larb"
+ },
+ "ir": {
+  "hoofdstad": "Teheran",
+  "inwoners": 91500000,
+  "berg": "Damavand",
+  "bergHoogte": 5610,
+  "rivier": "Karun",
+  "munt": "Iraanse rial",
+  "talen": "Perzisch",
+  "gerecht": "Chelow kabab"
+ },
+ "iq": {
+  "hoofdstad": "Bagdad",
+  "inwoners": 46000000,
+  "berg": "Cheekha Dar",
+  "bergHoogte": 3611,
+  "rivier": "Eufraat",
+  "munt": "Iraakse dinar",
+  "talen": "Arabisch, Koerdisch",
+  "gerecht": "Masgouf"
+ },
+ "il": {
+  "hoofdstad": "Jeruzalem (internationaal betwist)",
+  "inwoners": 9900000,
+  "berg": "Har Meron",
+  "bergHoogte": 1208,
+  "rivier": "Jordaan",
+  "munt": "Nieuwe sjekel",
+  "talen": "Hebreeuws, Arabisch",
+  "gerecht": "Falafel"
+ },
+ "ps": {
+  "hoofdstad": "Ramallah (bestuur) / Jeruzalem (uitgeroepen)",
+  "inwoners": 5500000,
+  "berg": "Tell Asur",
+  "bergHoogte": 1016,
+  "rivier": "Jordaan",
+  "munt": "Israëlische sjekel, Jordaanse dinar",
+  "talen": "Arabisch",
+  "gerecht": "Maqluba"
+ },
+ "sa": {
+  "hoofdstad": "Riyad",
+  "inwoners": 35000000,
+  "berg": "Jabal Sawda",
+  "bergHoogte": 3000,
+  "rivier": "geen",
+  "munt": "Saoedi-Arabische riyal",
+  "talen": "Arabisch",
+  "gerecht": "Kabsa"
+ },
+ "ae": {
+  "hoofdstad": "Abu Dhabi",
+  "inwoners": 11000000,
+  "berg": "Jebel Jais",
+  "bergHoogte": 1934,
+  "rivier": "geen",
+  "munt": "Dirham",
+  "talen": "Arabisch",
+  "gerecht": "Machboos"
+ },
+ "qa": {
+  "hoofdstad": "Doha",
+  "inwoners": 3100000,
+  "berg": "Qurayn Abu al Bawl",
+  "bergHoogte": 103,
+  "rivier": "geen",
+  "munt": "Qatarese riyal",
+  "talen": "Arabisch",
+  "gerecht": "Machboos"
+ },
+ "kw": {
+  "hoofdstad": "Koeweit-Stad",
+  "inwoners": 4900000,
+  "berg": "Mutla Ridge",
+  "bergHoogte": 306,
+  "rivier": "geen",
+  "munt": "Koeweitse dinar",
+  "talen": "Arabisch",
+  "gerecht": "Machboos"
+ },
+ "bh": {
+  "hoofdstad": "Manama",
+  "inwoners": 1600000,
+  "berg": "Jabal ad Dukhan",
+  "bergHoogte": 134,
+  "rivier": "geen",
+  "munt": "Bahreinse dinar",
+  "talen": "Arabisch",
+  "gerecht": "Machboos"
+ },
+ "om": {
+  "hoofdstad": "Muscat",
+  "inwoners": 5200000,
+  "berg": "Jabal Shams",
+  "bergHoogte": 3009,
+  "rivier": "geen",
+  "munt": "Omaanse rial",
+  "talen": "Arabisch",
+  "gerecht": "Shuwa"
+ },
+ "ye": {
+  "hoofdstad": "Sanaa",
+  "inwoners": 35000000,
+  "berg": "Jabal an-Nabi Shu'ayb",
+  "bergHoogte": 3666,
+  "rivier": "geen",
+  "munt": "Jemenitische rial",
+  "talen": "Arabisch",
+  "gerecht": "Saltah"
+ },
+ "lb": {
+  "hoofdstad": "Beiroet",
+  "inwoners": 5800000,
+  "berg": "Qurnat as Sawda",
+  "bergHoogte": 3088,
+  "rivier": "Litani",
+  "munt": "Libanees pond",
+  "talen": "Arabisch",
+  "gerecht": "Kibbeh"
+ },
+ "jo": {
+  "hoofdstad": "Amman",
+  "inwoners": 11600000,
+  "berg": "Jabal Umm ad Dami",
+  "bergHoogte": 1854,
+  "rivier": "Jordaan",
+  "munt": "Jordaanse dinar",
+  "talen": "Arabisch",
+  "gerecht": "Mansaf"
+ },
+ "sy": {
+  "hoofdstad": "Damascus",
+  "inwoners": 24000000,
+  "berg": "Hermon (Syrische zijde)",
+  "bergHoogte": 2814,
+  "rivier": "Eufraat",
+  "munt": "Syrisch pond",
+  "talen": "Arabisch",
+  "gerecht": "Kibbeh"
+ },
+ "af": {
+  "hoofdstad": "Kabul",
+  "inwoners": 43000000,
+  "berg": "Noshaq",
+  "bergHoogte": 7492,
+  "rivier": "Helmand",
+  "munt": "Afghani",
+  "talen": "Pasjtoe, Dari",
+  "gerecht": "Kabuli pulao"
+ },
+ "mn": {
+  "hoofdstad": "Ulaanbaatar",
+  "inwoners": 3500000,
+  "berg": "Khüiten",
+  "bergHoogte": 4374,
+  "rivier": "Selenga",
+  "munt": "Tugrik",
+  "talen": "Mongools",
+  "gerecht": "Buuz"
+ },
+ "kz": {
+  "hoofdstad": "Astana",
+  "inwoners": 20300000,
+  "berg": "Khan Tengri",
+  "bergHoogte": 7010,
+  "rivier": "Irtysj",
+  "munt": "Tenge",
+  "talen": "Kazachs, Russisch",
+  "gerecht": "Beshbarmak"
+ },
+ "uz": {
+  "hoofdstad": "Tasjkent",
+  "inwoners": 36400000,
+  "berg": "Adelunga Toghi",
+  "bergHoogte": 4301,
+  "rivier": "Amu Darja",
+  "munt": "Oezbeekse som",
+  "talen": "Oezbeeks",
+  "gerecht": "Plov"
+ },
+ "tm": {
+  "hoofdstad": "Asjchabat",
+  "inwoners": 7500000,
+  "berg": "Ayrybaba",
+  "bergHoogte": 3139,
+  "rivier": "Amu Darja",
+  "munt": "Manat",
+  "talen": "Turkmeens",
+  "gerecht": "Plov"
+ },
+ "tj": {
+  "hoofdstad": "Doesjanbe",
+  "inwoners": 10600000,
+  "berg": "Ismoil Somoni",
+  "bergHoogte": 7495,
+  "rivier": "Amu Darja (Panj)",
+  "munt": "Somoni",
+  "talen": "Tadzjieks",
+  "gerecht": "Qurutob"
+ },
+ "kg": {
+  "hoofdstad": "Bisjkek",
+  "inwoners": 7200000,
+  "berg": "Jengish Chokusu",
+  "bergHoogte": 7439,
+  "rivier": "Naryn",
+  "munt": "Kirgizische som",
+  "talen": "Kirgizisch, Russisch",
+  "gerecht": "Beshbarmak"
+ },
+ "ge": {
+  "hoofdstad": "Tbilisi",
+  "inwoners": 3700000,
+  "berg": "Shkhara",
+  "bergHoogte": 5193,
+  "rivier": "Koera (Mtkvari)",
+  "munt": "Lari",
+  "talen": "Georgisch",
+  "gerecht": "Khachapuri"
+ },
+ "am": {
+  "hoofdstad": "Jerevan",
+  "inwoners": 3000000,
+  "berg": "Aragats",
+  "bergHoogte": 4090,
+  "rivier": "Araks",
+  "munt": "Dram",
+  "talen": "Armeens",
+  "gerecht": "Khorovats"
+ },
+ "az": {
+  "hoofdstad": "Bakoe",
+  "inwoners": 10300000,
+  "berg": "Bazardüzü",
+  "bergHoogte": 4466,
+  "rivier": "Koera",
+  "munt": "Manat",
+  "talen": "Azerbeidzjaans",
+  "gerecht": "Plov"
+ },
+ "eg": {
+  "hoofdstad": "Caïro",
+  "inwoners": 116000000,
+  "berg": "Katherinaberg",
+  "bergHoogte": 2629,
+  "rivier": "Nijl",
+  "munt": "Egyptisch pond",
+  "talen": "Arabisch",
+  "gerecht": "Koshari"
+ },
+ "ma": {
+  "hoofdstad": "Rabat",
+  "inwoners": 38000000,
+  "berg": "Toubkal",
+  "bergHoogte": 4167,
+  "rivier": "Draa",
+  "munt": "Marokkaanse dirham",
+  "talen": "Arabisch, Berbers",
+  "gerecht": "Couscous"
+ },
+ "dz": {
+  "hoofdstad": "Algiers",
+  "inwoners": 46800000,
+  "berg": "Tahat",
+  "bergHoogte": 3003,
+  "rivier": "Chelif",
+  "munt": "Algerijnse dinar",
+  "talen": "Arabisch, Berbers",
+  "gerecht": "Couscous"
+ },
+ "tn": {
+  "hoofdstad": "Tunis",
+  "inwoners": 12100000,
+  "berg": "Jebel ech Chambi",
+  "bergHoogte": 1544,
+  "rivier": "Medjerda",
+  "munt": "Tunesische dinar",
+  "talen": "Arabisch",
+  "gerecht": "Brik"
+ },
+ "ly": {
+  "hoofdstad": "Tripoli",
+  "inwoners": 7400000,
+  "berg": "Bikku Bitti",
+  "bergHoogte": 2267,
+  "rivier": "geen",
+  "munt": "Libische dinar",
+  "talen": "Arabisch",
+  "gerecht": "Bazin"
+ },
+ "sd": {
+  "hoofdstad": "Khartoem",
+  "inwoners": 49000000,
+  "berg": "Deriba Caldera",
+  "bergHoogte": 3042,
+  "rivier": "Nijl",
+  "munt": "Soedanees pond",
+  "talen": "Arabisch, Engels",
+  "gerecht": "Ful medames"
+ },
+ "ss": {
+  "hoofdstad": "Juba",
+  "inwoners": 11900000,
+  "berg": "Kinyeti",
+  "bergHoogte": 3187,
+  "rivier": "Nijl (Witte Nijl)",
+  "munt": "Zuid-Soedanees pond",
+  "talen": "Engels",
+  "gerecht": "Kisra met stoofpot"
+ },
+ "et": {
+  "hoofdstad": "Addis Abeba",
+  "inwoners": 130000000,
+  "berg": "Ras Dashen",
+  "bergHoogte": 4550,
+  "rivier": "Awash",
+  "munt": "Birr",
+  "talen": "Amhaars",
+  "gerecht": "Injera met wat"
+ },
+ "er": {
+  "hoofdstad": "Asmara",
+  "inwoners": 3700000,
+  "berg": "Emba Soira",
+  "bergHoogte": 3018,
+  "rivier": "Gash",
+  "munt": "Nakfa",
+  "talen": "Tigrinya",
+  "gerecht": "Zigni"
+ },
+ "dj": {
+  "hoofdstad": "Djibouti",
+  "inwoners": 1150000,
+  "berg": "Moussa Ali",
+  "bergHoogte": 2028,
+  "rivier": "geen",
+  "munt": "Djiboutiaanse frank",
+  "talen": "Frans, Arabisch",
+  "gerecht": "Skoudehkaris"
+ },
+ "so": {
+  "hoofdstad": "Mogadishu",
+  "inwoners": 19000000,
+  "berg": "Shimbiris",
+  "bergHoogte": 2460,
+  "rivier": "Shabelle",
+  "munt": "Somalische shilling",
+  "talen": "Somalisch, Arabisch",
+  "gerecht": "Bariis iskukaris"
+ },
+ "ke": {
+  "hoofdstad": "Nairobi",
+  "inwoners": 56000000,
+  "berg": "Mount Kenya",
+  "bergHoogte": 5199,
+  "rivier": "Tana",
+  "munt": "Keniaanse shilling",
+  "talen": "Swahili, Engels",
+  "gerecht": "Nyama choma"
+ },
+ "ug": {
+  "hoofdstad": "Kampala",
+  "inwoners": 49000000,
+  "berg": "Margherita Peak",
+  "bergHoogte": 5109,
+  "rivier": "Nijl (Victoria-Nijl)",
+  "munt": "Oegandese shilling",
+  "talen": "Engels, Swahili",
+  "gerecht": "Matoke"
+ },
+ "tz": {
+  "hoofdstad": "Dodoma",
+  "inwoners": 68000000,
+  "berg": "Kilimanjaro",
+  "bergHoogte": 5895,
+  "rivier": "Rufiji",
+  "munt": "Tanzaniaanse shilling",
+  "talen": "Swahili, Engels",
+  "gerecht": "Ugali"
+ },
+ "rw": {
+  "hoofdstad": "Kigali",
+  "inwoners": 14300000,
+  "berg": "Karisimbi",
+  "bergHoogte": 4507,
+  "rivier": "Nyabarongo",
+  "munt": "Rwandese frank",
+  "talen": "Kinyarwanda, Frans, Engels",
+  "gerecht": "Isombe"
+ },
+ "bi": {
+  "hoofdstad": "Gitega",
+  "inwoners": 14000000,
+  "berg": "Heha",
+  "bergHoogte": 2670,
+  "rivier": "Kagera",
+  "munt": "Burundese frank",
+  "talen": "Kirundi, Frans",
+  "gerecht": "Bonen met gebakken banaan"
+ },
+ "ng": {
+  "hoofdstad": "Abuja",
+  "inwoners": 232000000,
+  "berg": "Chappal Waddi",
+  "bergHoogte": 2419,
+  "rivier": "Niger",
+  "munt": "Naira",
+  "talen": "Engels",
+  "gerecht": "Jollof rice"
+ },
+ "gh": {
+  "hoofdstad": "Accra",
+  "inwoners": 34500000,
+  "berg": "Mount Afadja",
+  "bergHoogte": 885,
+  "rivier": "Volta",
+  "munt": "Cedi",
+  "talen": "Engels",
+  "gerecht": "Fufu met lichtsoep"
+ },
+ "sn": {
+  "hoofdstad": "Dakar",
+  "inwoners": 18500000,
+  "berg": "Colline sans nom",
+  "bergHoogte": 648,
+  "rivier": "Senegal",
+  "munt": "West-Afrikaanse CFA-frank",
+  "talen": "Frans",
+  "gerecht": "Thieboudienne"
+ },
+ "ci": {
+  "hoofdstad": "Yamoussoukro",
+  "inwoners": 31900000,
+  "berg": "Mont Nimba",
+  "bergHoogte": 1752,
+  "rivier": "Bandama",
+  "munt": "West-Afrikaanse CFA-frank",
+  "talen": "Frans",
+  "gerecht": "Attiéké met vis"
+ },
+ "ml": {
+  "hoofdstad": "Bamako",
+  "inwoners": 24500000,
+  "berg": "Hombori Tondo",
+  "bergHoogte": 1155,
+  "rivier": "Niger",
+  "munt": "West-Afrikaanse CFA-frank",
+  "talen": "Frans",
+  "gerecht": "Tigadèguèna (pindastoof)"
+ },
+ "bf": {
+  "hoofdstad": "Ouagadougou",
+  "inwoners": 23500000,
+  "berg": "Tena Kourou",
+  "bergHoogte": 749,
+  "rivier": "Mouhoun (Zwarte Volta)",
+  "munt": "West-Afrikaanse CFA-frank",
+  "talen": "Frans",
+  "gerecht": "Tô met sauce"
+ },
+ "ne": {
+  "hoofdstad": "Niamey",
+  "inwoners": 27000000,
+  "berg": "Idoukal-n-Taghès",
+  "bergHoogte": 2022,
+  "rivier": "Niger",
+  "munt": "West-Afrikaanse CFA-frank",
+  "talen": "Frans",
+  "gerecht": "Dambou"
+ },
+ "td": {
+  "hoofdstad": "N'Djamena",
+  "inwoners": 19300000,
+  "berg": "Emi Koussi",
+  "bergHoogte": 3415,
+  "rivier": "Chari",
+  "munt": "Centraal-Afrikaanse CFA-frank",
+  "talen": "Frans, Arabisch",
+  "gerecht": "Daraba"
+ },
+ "mr": {
+  "hoofdstad": "Nouakchott",
+  "inwoners": 5200000,
+  "berg": "Kediet ej Jill",
+  "bergHoogte": 915,
+  "rivier": "Senegal",
+  "munt": "Ouguiya",
+  "talen": "Arabisch",
+  "gerecht": "Méchoui (geroosterd lam)"
+ },
+ "cv": {
+  "hoofdstad": "Praia",
+  "inwoners": 520000,
+  "berg": "Pico do Fogo",
+  "bergHoogte": 2829,
+  "rivier": "geen",
+  "munt": "Kaapverdische escudo",
+  "talen": "Portugees",
+  "gerecht": "Cachupa"
+ },
+ "gm": {
+  "hoofdstad": "Banjul",
+  "inwoners": 2800000,
+  "berg": "Red Rock",
+  "bergHoogte": 53,
+  "rivier": "Gambia",
+  "munt": "Dalasi",
+  "talen": "Engels",
+  "gerecht": "Domoda"
+ },
+ "gn": {
+  "hoofdstad": "Conakry",
+  "inwoners": 14800000,
+  "berg": "Mont Nimba",
+  "bergHoogte": 1752,
+  "rivier": "Niger",
+  "munt": "Guineese frank",
+  "talen": "Frans",
+  "gerecht": "Riz gras"
+ },
+ "gw": {
+  "hoofdstad": "Bissau",
+  "inwoners": 2200000,
+  "berg": "Boé-heuvels",
+  "bergHoogte": 300,
+  "rivier": "Geba",
+  "munt": "West-Afrikaanse CFA-frank",
+  "talen": "Portugees",
+  "gerecht": "Caldo de mancarra (pindastoof)"
+ },
+ "sl": {
+  "hoofdstad": "Freetown",
+  "inwoners": 8600000,
+  "berg": "Bintumani",
+  "bergHoogte": 1945,
+  "rivier": "Sewa",
+  "munt": "Leone",
+  "talen": "Engels",
+  "gerecht": "Cassavebladerenstoof"
+ },
+ "lr": {
+  "hoofdstad": "Monrovia",
+  "inwoners": 5600000,
+  "berg": "Mount Wuteve",
+  "bergHoogte": 1440,
+  "rivier": "Cavalla",
+  "munt": "Liberiaanse dollar",
+  "talen": "Engels",
+  "gerecht": "Pepersoep"
+ },
+ "tg": {
+  "hoofdstad": "Lomé",
+  "inwoners": 9400000,
+  "berg": "Mont Agou",
+  "bergHoogte": 986,
+  "rivier": "Mono",
+  "munt": "West-Afrikaanse CFA-frank",
+  "talen": "Frans",
+  "gerecht": "Fufu"
+ },
+ "bj": {
+  "hoofdstad": "Porto-Novo",
+  "inwoners": 14000000,
+  "berg": "Mont Sokbaro",
+  "bergHoogte": 658,
+  "rivier": "Ouémé",
+  "munt": "West-Afrikaanse CFA-frank",
+  "talen": "Frans",
+  "gerecht": "Amiwo"
+ },
+ "cm": {
+  "hoofdstad": "Yaoundé",
+  "inwoners": 29000000,
+  "berg": "Mont Kameroen",
+  "bergHoogte": 4040,
+  "rivier": "Sanaga",
+  "munt": "Centraal-Afrikaanse CFA-frank",
+  "talen": "Frans, Engels",
+  "gerecht": "Ndolé"
+ },
+ "cf": {
+  "hoofdstad": "Bangui",
+  "inwoners": 5500000,
+  "berg": "Mont Ngaoui",
+  "bergHoogte": 1410,
+  "rivier": "Oubangui",
+  "munt": "Centraal-Afrikaanse CFA-frank",
+  "talen": "Frans, Sango",
+  "gerecht": "Cassavebladeren met vis"
+ },
+ "gq": {
+  "hoofdstad": "Malabo",
+  "inwoners": 1800000,
+  "berg": "Pico Basile",
+  "bergHoogte": 3011,
+  "rivier": "Mbini",
+  "munt": "Centraal-Afrikaanse CFA-frank",
+  "talen": "Spaans, Frans, Portugees",
+  "gerecht": "Pepesup"
+ },
+ "ga": {
+  "hoofdstad": "Libreville",
+  "inwoners": 2600000,
+  "berg": "Mont Bengoué",
+  "bergHoogte": 1070,
+  "rivier": "Ogooué",
+  "munt": "Centraal-Afrikaanse CFA-frank",
+  "talen": "Frans",
+  "gerecht": "Poulet nyembwe"
+ },
+ "cg": {
+  "hoofdstad": "Brazzaville",
+  "inwoners": 6400000,
+  "berg": "Mont Nabemba",
+  "bergHoogte": 1020,
+  "rivier": "Congo",
+  "munt": "Centraal-Afrikaanse CFA-frank",
+  "talen": "Frans",
+  "gerecht": "Saka-saka"
+ },
+ "cd": {
+  "hoofdstad": "Kinshasa",
+  "inwoners": 109000000,
+  "berg": "Margherita Peak",
+  "bergHoogte": 5109,
+  "rivier": "Congo",
+  "munt": "Congolese frank",
+  "talen": "Frans",
+  "gerecht": "Poulet à la moambé"
+ },
+ "ao": {
+  "hoofdstad": "Luanda",
+  "inwoners": 37900000,
+  "berg": "Morro de Môco",
+  "bergHoogte": 2620,
+  "rivier": "Kwanza",
+  "munt": "Kwanza",
+  "talen": "Portugees",
+  "gerecht": "Muamba de galinha"
+ },
+ "zm": {
+  "hoofdstad": "Lusaka",
+  "inwoners": 21300000,
+  "berg": "Mafinga Central",
+  "bergHoogte": 2339,
+  "rivier": "Zambezi",
+  "munt": "Zambiaanse kwacha",
+  "talen": "Engels",
+  "gerecht": "Nshima"
+ },
+ "mw": {
+  "hoofdstad": "Lilongwe",
+  "inwoners": 21700000,
+  "berg": "Sapitwa",
+  "bergHoogte": 3002,
+  "rivier": "Shire",
+  "munt": "Malawische kwacha",
+  "talen": "Engels, Chichewa",
+  "gerecht": "Nsima"
+ },
+ "mz": {
+  "hoofdstad": "Maputo",
+  "inwoners": 34000000,
+  "berg": "Monte Binga",
+  "bergHoogte": 2436,
+  "rivier": "Zambezi",
+  "munt": "Metical",
+  "talen": "Portugees",
+  "gerecht": "Matapa"
+ },
+ "zw": {
+  "hoofdstad": "Harare",
+  "inwoners": 16600000,
+  "berg": "Nyangani",
+  "bergHoogte": 2592,
+  "rivier": "Zambezi",
+  "munt": "Zimbabwaanse goud (ZiG)",
+  "talen": "Engels, Shona, Ndebele",
+  "gerecht": "Sadza"
+ },
+ "bw": {
+  "hoofdstad": "Gaborone",
+  "inwoners": 2500000,
+  "berg": "Tsodilo Hills",
+  "bergHoogte": 1489,
+  "rivier": "Okavango",
+  "munt": "Pula",
+  "talen": "Engels, Tswana",
+  "gerecht": "Seswaa"
+ },
+ "na": {
+  "hoofdstad": "Windhoek",
+  "inwoners": 3000000,
+  "berg": "Königstein",
+  "bergHoogte": 2573,
+  "rivier": "Oranjerivier",
+  "munt": "Namibische dollar",
+  "talen": "Engels",
+  "gerecht": "Kapana (gegrild vlees)"
+ },
+ "za": {
+  "hoofdstad": "Pretoria (bestuur) / Kaapstad / Bloemfontein",
+  "inwoners": 64000000,
+  "berg": "Mafadi",
+  "bergHoogte": 3450,
+  "rivier": "Oranjerivier",
+  "munt": "Rand",
+  "talen": "11 talen, o.a. Engels, Zulu, Afrikaans",
+  "gerecht": "Braai (barbecue)"
+ },
+ "ls": {
+  "hoofdstad": "Maseru",
+  "inwoners": 2300000,
+  "berg": "Thabana Ntlenyana",
+  "bergHoogte": 3482,
+  "rivier": "Oranjerivier (Senqu)",
+  "munt": "Loti",
+  "talen": "Sotho, Engels",
+  "gerecht": "Papa met moroho"
+ },
+ "sz": {
+  "hoofdstad": "Mbabane",
+  "inwoners": 1200000,
+  "berg": "Emlembe",
+  "bergHoogte": 1862,
+  "rivier": "Komati",
+  "munt": "Lilangeni",
+  "talen": "Swazi, Engels",
+  "gerecht": "Sishwala (maïspap)"
+ },
+ "mg": {
+  "hoofdstad": "Antananarivo",
+  "inwoners": 32000000,
+  "berg": "Maromokotro",
+  "bergHoogte": 2876,
+  "rivier": "Mangoky",
+  "munt": "Ariary",
+  "talen": "Malagassisch, Frans",
+  "gerecht": "Romazava"
+ },
+ "mu": {
+  "hoofdstad": "Port Louis",
+  "inwoners": 1260000,
+  "berg": "Mont Piton",
+  "bergHoogte": 828,
+  "rivier": "Grande Rivière Noire",
+  "munt": "Mauritiaanse roepie",
+  "talen": "Engels, Frans",
+  "gerecht": "Dholl puri"
+ },
+ "sc": {
+  "hoofdstad": "Victoria",
+  "inwoners": 120000,
+  "berg": "Morne Seychellois",
+  "bergHoogte": 905,
+  "rivier": "geen",
+  "munt": "Seychelse roepie",
+  "talen": "Seychellencreools, Engels, Frans",
+  "gerecht": "Gegrilde vis met kreoolse saus"
+ },
+ "km": {
+  "hoofdstad": "Moroni",
+  "inwoners": 850000,
+  "berg": "Karthala",
+  "bergHoogte": 2361,
+  "rivier": "geen",
+  "munt": "Comorese frank",
+  "talen": "Comorees, Arabisch, Frans",
+  "gerecht": "Langoest met vanille"
+ },
+ "st": {
+  "hoofdstad": "São Tomé",
+  "inwoners": 230000,
+  "berg": "Pico de São Tomé",
+  "bergHoogte": 2024,
+  "rivier": "Io Grande",
+  "munt": "Dobra",
+  "talen": "Portugees",
+  "gerecht": "Calulu"
+ },
+ "au": {
+  "hoofdstad": "Canberra",
+  "inwoners": 27400000,
+  "berg": "Mount Kosciuszko",
+  "bergHoogte": 2228,
+  "rivier": "Murray",
+  "munt": "Australische dollar",
+  "talen": "Engels",
+  "gerecht": "Meat pie"
+ },
+ "nz": {
+  "hoofdstad": "Wellington",
+  "inwoners": 5300000,
+  "berg": "Aoraki / Mount Cook",
+  "bergHoogte": 3724,
+  "rivier": "Waikato",
+  "munt": "Nieuw-Zeelandse dollar",
+  "talen": "Engels, Maori",
+  "gerecht": "Hāngī"
+ },
+ "pg": {
+  "hoofdstad": "Port Moresby",
+  "inwoners": 10300000,
+  "berg": "Mount Wilhelm",
+  "bergHoogte": 4509,
+  "rivier": "Fly",
+  "munt": "Kina",
+  "talen": "Engels, Tok Pisin, Hiri Motu",
+  "gerecht": "Mumu"
+ },
+ "fj": {
+  "hoofdstad": "Suva",
+  "inwoners": 930000,
+  "berg": "Tomanivi",
+  "bergHoogte": 1324,
+  "rivier": "Rewa",
+  "munt": "Fijische dollar",
+  "talen": "Engels, Fijisch, Hindi",
+  "gerecht": "Kokoda"
+ },
+ "sb": {
+  "hoofdstad": "Honiara",
+  "inwoners": 720000,
+  "berg": "Mount Popomanaseu",
+  "bergHoogte": 2335,
+  "rivier": "geen",
+  "munt": "Salomonseilandse dollar",
+  "talen": "Engels",
+  "gerecht": "Poi"
+ },
+ "vu": {
+  "hoofdstad": "Port Vila",
+  "inwoners": 330000,
+  "berg": "Mount Tabwemasana",
+  "bergHoogte": 1879,
+  "rivier": "geen",
+  "munt": "Vatu",
+  "talen": "Bislama, Engels, Frans",
+  "gerecht": "Lap lap"
+ },
+ "ws": {
+  "hoofdstad": "Apia",
+  "inwoners": 220000,
+  "berg": "Mauga Silisili",
+  "bergHoogte": 1858,
+  "rivier": "geen",
+  "munt": "Tala",
+  "talen": "Samoaans, Engels",
+  "gerecht": "Palusami"
+ },
+ "to": {
+  "hoofdstad": "Nuku'alofa",
+  "inwoners": 105000,
+  "berg": "Kao",
+  "bergHoogte": 1033,
+  "rivier": "geen",
+  "munt": "Pa'anga",
+  "talen": "Tongaans, Engels",
+  "gerecht": "'Ota 'ika (rauwe vis in kokos)"
+ },
+ "ki": {
+  "hoofdstad": "Tarawa",
+  "inwoners": 130000,
+  "berg": "Banaba",
+  "bergHoogte": 81,
+  "rivier": "geen",
+  "munt": "Australische dollar",
+  "talen": "Engels, Gilbertees",
+  "gerecht": "Gegrilde vis met kokos"
+ },
+ "tv": {
+  "hoofdstad": "Funafuti",
+  "inwoners": 11000,
+  "berg": "onbenoemd punt (Niulakita)",
+  "bergHoogte": 5,
+  "rivier": "geen",
+  "munt": "Australische dollar",
+  "talen": "Tuvaluaans, Engels",
+  "gerecht": "Pulaka (reuzentaro)"
+ },
+ "nr": {
+  "hoofdstad": "Yaren (feitelijk)",
+  "inwoners": 12000,
+  "berg": "Command Ridge",
+  "bergHoogte": 71,
+  "rivier": "geen",
+  "munt": "Australische dollar",
+  "talen": "Nauruaans, Engels",
+  "gerecht": "Vis met kokos"
+ },
+ "fm": {
+  "hoofdstad": "Palikir",
+  "inwoners": 115000,
+  "berg": "Nanlaud",
+  "bergHoogte": 782,
+  "rivier": "geen",
+  "munt": "Amerikaanse dollar",
+  "talen": "Engels",
+  "gerecht": "Gegrilde broodvrucht"
+ },
+ "mh": {
+  "hoofdstad": "Majuro",
+  "inwoners": 42000,
+  "berg": "onbenoemd punt (Likiep)",
+  "bergHoogte": 10,
+  "rivier": "geen",
+  "munt": "Amerikaanse dollar",
+  "talen": "Marshallees, Engels",
+  "gerecht": "Gegrilde broodvrucht"
+ },
+ "pw": {
+  "hoofdstad": "Ngerulmud",
+  "inwoners": 18000,
+  "berg": "Mount Ngerchelchuus",
+  "bergHoogte": 215,
+  "rivier": "geen",
+  "munt": "Amerikaanse dollar",
+  "talen": "Palaus, Engels",
+  "gerecht": "Taro met vis"
+ }
+}
