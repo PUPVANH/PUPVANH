@@ -8,3 +8,8 @@
 @keyframes kip-pop{0%{transform:scale(.15) rotate(-14deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
 @keyframes kip-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg) scale(1.03)}75%{transform:rotate(3deg) scale(1.03)}}
 @keyframes kip-away{to{transform:scale(.6);opacity:0}}
+
+/* vergrote polaroid: iets schuin, zoals hij op het bureau lag */
+.kip.foto img{max-height:80vh;border-radius:2px;animation:kip-foto .35s cubic-bezier(.2,1.3,.4,1) both}
+.kip.foto.calm img{animation:none}
+@keyframes kip-foto{from{transform:scale(.55) rotate(-6deg);opacity:0}to{transform:scale(1) rotate(-1.5deg);opacity:1}}

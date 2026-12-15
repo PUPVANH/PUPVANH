@@ -12,6 +12,7 @@ import { playStamp, miniStampSVG } from './stamps.js';
 import { startParallax, startDust, confetti, waveFlag } from './fx.js';
 import { sound } from './sound.js';
 import { initKip } from './kip.js';
+import { answerExtras, clearExtras, preloadExtras } from './extras.js';
 import { reducedMotion, isNarrow, onNarrowChange, rand } from './motion.js';
 
 const $ = (id) => document.getElementById(id);
@@ -89,6 +90,7 @@ function buildProps() {
   }
   parallax?.refresh();
   initKip();
+  preloadExtras();
 }
 
 // ============ TEKSTEN ============
@@ -292,6 +294,7 @@ function submitAnswer(answer, isSkip = false) {
   S.results.push({ code: c.code, status });
   S.last = { c, status, guess };
   updateStats(correct); updateDots(true);
+  answerExtras({ c, correct, typedCode: correct ? c.code : (isSkip ? null : (findCountryByName(answer)?.code || null)), passport: $('passport'), lang, skip: isSkip });
 
   $('live').textContent = t(status === 'correct' ? 'live_correct' : status === 'wrong' ? 'live_wrong' : 'live_skip', { land: c[lang] });
 
@@ -327,6 +330,7 @@ function submitAnswer(answer, isSkip = false) {
 function next() {
   if (S.phase !== 'REVEAL' || !S.canNext) return;
   finishAll();
+  clearExtras();
   S.idx++;
   if (S.idx >= S.pool.length) endQuiz();
   else loadQuestion();

@@ -38,4 +38,7 @@ export const PROPS = [
   { file: P + 'polaroid-bergmeer.webp', x: 12.63, y: -10.86, w: 9.11, rotate: -6, depth: 0, hover: null, z: 2 },
   { file: P + 'polaroid-machu.webp', x: 36.59, y: -11.72, w: 9.11, rotate: 4, depth: 0, hover: null, z: 2 },
   { file: P + 'polaroid-groenland.webp', x: 56.9, y: -11.09, w: 9.11, rotate: -5, depth: 0, hover: null, z: 2 },
+
+  // Dartpijl in Nieuw-Zeeland (rechtsonder op de kaart)
+  { file: P + 'dartpijl.webp', x: 88.75, y: 46.26, w: 14.58, rotate: -70, depth: 0, hover: null, z: 6 },
 ];
