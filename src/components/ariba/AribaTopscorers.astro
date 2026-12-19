@@ -67,7 +67,7 @@ function slug(n: string) {
                 <div class="ariba-podium-spot silver" data-rank="2">
                   <div class="ariba-podium-rank">2</div>
                   <div class="ariba-podium-photo">
-                    <img src={`/ariba/spelers/${slug(list[1].naam)}.png`} alt={list[1].naam} loading="lazy" />
+                    <img src={`/ariba/spelers/${slug(list[1].naam)}.png`} alt={list[1].naam} loading="lazy" onerror="this.onerror=null;this.src='/ariba/spelers/_silhouet.svg'" />
                   </div>
                   <div class="ariba-podium-name">{list[1].naam}</div>
                   <div class="ariba-podium-goals">{list[1].goals} <span>goals</span></div>
@@ -78,7 +78,7 @@ function slug(n: string) {
                   <div class="ariba-podium-crown">★</div>
                   <div class="ariba-podium-rank">1</div>
                   <div class="ariba-podium-photo">
-                    <img src={`/ariba/spelers/${slug(list[0].naam)}.png`} alt={list[0].naam} loading="lazy" />
+                    <img src={`/ariba/spelers/${slug(list[0].naam)}.png`} alt={list[0].naam} loading="lazy" onerror="this.onerror=null;this.src='/ariba/spelers/_silhouet.svg'" />
                   </div>
                   <div class="ariba-podium-name">{list[0].naam}</div>
                   <div class="ariba-podium-goals">{list[0].goals} <span>goals</span></div>
@@ -88,7 +88,7 @@ function slug(n: string) {
                 <div class="ariba-podium-spot silver" data-rank="3">
                   <div class="ariba-podium-rank">3</div>
                   <div class="ariba-podium-photo">
-                    <img src={`/ariba/spelers/${slug(list[2].naam)}.png`} alt={list[2].naam} loading="lazy" />
+                    <img src={`/ariba/spelers/${slug(list[2].naam)}.png`} alt={list[2].naam} loading="lazy" onerror="this.onerror=null;this.src='/ariba/spelers/_silhouet.svg'" />
                   </div>
                   <div class="ariba-podium-name">{list[2].naam}</div>
                   <div class="ariba-podium-goals">{list[2].goals} <span>goals</span></div>

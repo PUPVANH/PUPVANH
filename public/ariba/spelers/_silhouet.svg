@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 750">
+  <!-- Reservebeeld voor spelers zonder foto. Zelfde formaat (750x750) en omlijning als de getekende hoofden. -->
+  <g fill="#cfc8b8" stroke="#3b2414" stroke-width="10" stroke-linejoin="round">
+    <ellipse cx="180" cy="400" rx="38" ry="58"/>
+    <ellipse cx="570" cy="400" rx="38" ry="58"/>
+    <path d="M375 92 C250 92 190 180 192 300 C194 430 200 560 270 620 C310 655 345 665 375 665 C405 665 440 655 480 620 C550 560 556 430 558 300 C560 180 500 92 375 92 Z"/>
+  </g>
+  <text x="375" y="455" text-anchor="middle" font-family="Georgia, serif" font-size="230" font-weight="bold" fill="#a79f8c">?</text>
+</svg>

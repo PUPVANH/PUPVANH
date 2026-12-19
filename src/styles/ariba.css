@@ -629,7 +629,8 @@
   padding: 7px 4px; color: var(--ar-muted);
   border-bottom: 1px solid rgba(216, 210, 194, .3);
 }
-.ariba-side-table td:first-child { width: 20px; color: var(--ar-forest); font-weight: 500; }
+/* Positie: rechts uitgelijnd en nooit afbreken, zodat ★ + nummer op één lijn blijven */
+.ariba-side-table td:first-child { width: 34px; white-space: nowrap; text-align: right; padding-right: 10px; color: var(--ar-forest); font-weight: 500; }
 .ariba-side-table td:last-child {
   text-align: right; font-family: 'Bebas Neue', sans-serif; font-size: 14px;
   color: var(--ar-text); width: 30px;
@@ -638,7 +639,7 @@
   color: var(--ar-accent); font-weight: 600;
   background: rgba(14, 110, 111, .06);
 }
-.ariba-side-table tr.us td:first-child::before { content: '★ '; color: var(--ar-gold); }
+.ariba-side-table tr.us td:first-child::before { content: '★ '; color: var(--ar-gold); font-size: 10px; }
 .ariba-side-table tr:last-child td { border-bottom: none; }
 
 .ariba-side-topsc-list { position: relative; margin-bottom: 12px; }
