@@ -59,7 +59,7 @@
       { "titel": "FC Ariba — <em>MVBI Izegem, reeks 1</em>", "href": "https://fcariba.pupvanh.com/", "stijl": "ariba", "type": "project", "datum": "since 2022", "beeld": "/ariba/fc-ariba-logo.svg", "passend": true },
       { "titel": "Bookmarks — <em>worth your click</em>", "href": "/bookmarks", "stijl": "bookmarks", "type": "bookmarks", "datum": "{bookmarks} links", "symbool": "★" },
       { "titel": "Notes — <em>rants, building, learning</em>", "href": "/notes", "stijl": "text", "type": "writing", "datum": "{notes} notes", "symbool": "✎" },
-      { "titel": "flags.exe — <em>197 country flag quiz</em>", "href": "https://flags.pupvanh.com/", "stijl": "flags", "type": "project", "datum": "windows 95 vibes", "beeld": "/favicons/flags.png", "passend": true }
+      { "titel": "flags.exe — <em>197 country flag quiz</em>", "href": "https://flags.pupvanh.com/", "stijl": "flags", "type": "project", "datum": "windows 95 vibes", "beeld": "/favicons/flags.svg", "passend": true }
     ]
   },
 
