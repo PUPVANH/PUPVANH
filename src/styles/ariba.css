@@ -165,12 +165,7 @@
 .ariba-season-badge { display: inline-block; font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: .15em; padding: 3px 10px; background: var(--ar-accent); color: #F4F0E8; border-radius: 3px; text-transform: uppercase; margin-left: 8px; vertical-align: middle; }
 .ariba-season-badge.promo { background: var(--ar-gold); color: var(--ar-forest); }
 
-/* VORIG SEIZOEN */
-.ariba-last-season { padding: 60px 32px; max-width: 900px; margin: 0 auto; }
-.ariba-last-season-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--ar-line); }
-.ariba-last-season-header h3 { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: .15em; color: var(--ar-muted); text-transform: uppercase; }
-.ariba-last-season-header h3 em { font-style: italic; color: var(--ar-accent); }
-.ariba-last-season-header span { font-family: 'Bebas Neue', sans-serif; font-size: 14px; letter-spacing: .1em; color: var(--ar-muted); text-transform: uppercase; }
+/* TABELLEN (klassement, topschutters, speler-stats) */
 .ariba-table { width: 100%; border-collapse: collapse; font-family: 'Inter', sans-serif; font-size: 13px; }
 .ariba-table th { font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: .1em; padding: 8px 6px; text-align: center; font-weight: 400; color: var(--ar-muted); text-transform: uppercase; border-bottom: 1px solid var(--ar-line); }
 .ariba-table th:nth-child(2) { text-align: left; }
@@ -207,16 +202,6 @@
 .ariba-board-card-name { font-family: 'DM Serif Display', serif; font-size: 24px; line-height: 1.2; margin-bottom: 4px; position: relative; }
 .ariba-board-card-sub { font-family: 'Bebas Neue', sans-serif; font-size: 12px; letter-spacing: .1em; color: var(--ar-muted); text-transform: uppercase; position: relative; }
 
-/* SOCIAL */
-.ariba-social { padding: 100px 32px; max-width: 1400px; margin: 0 auto; text-align: center; }
-.ariba-social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
-.ariba-social-card { background: var(--ar-card); border: 1px solid var(--ar-line); border-radius: 4px; padding: 60px 32px; text-decoration: none; color: var(--ar-text); transition: all .3s; position: relative; overflow: hidden; }
-.ariba-social-card::before { content: ''; position: absolute; inset: 0; background-image: var(--ar-p-teal); background-size: 300px; opacity: 0; transition: opacity .3s; }
-.ariba-social-card:hover { border-color: var(--ar-accent); transform: translateY(-4px); box-shadow: 0 8px 30px rgba(24, 33, 30, .08); }
-.ariba-social-card:hover::before { opacity: .12; }
-.ariba-social-icon { font-size: 40px; margin-bottom: 16px; position: relative; }
-.ariba-social-title { font-family: 'DM Serif Display', serif; font-size: 32px; margin-bottom: 8px; position: relative; }
-.ariba-social-handle { font-family: 'Bebas Neue', sans-serif; font-size: 14px; letter-spacing: .15em; color: var(--ar-muted); text-transform: uppercase; position: relative; }
 
 /* SPONSOR BEDANK */
 .ariba-sponsor-thanks { background: var(--ar-forest); color: #F4F0E8; padding: 100px 32px 0; position: relative; overflow: hidden; }
@@ -250,14 +235,13 @@
   .ariba-hero-blob { width: 500px; height: 500px; }
   .ariba-hero-stats { gap: 24px; }
   .ariba-hero-stat .num { font-size: 32px; }
-  .ariba-countdown, .ariba-section, .ariba-article, .ariba-social, .ariba-history, .ariba-last-season, .ariba-board { padding: 60px 20px; }
+  .ariba-countdown, .ariba-section, .ariba-article, .ariba-history, .ariba-board { padding: 60px 20px; }
   .ariba-countdown-numbers { gap: 8px; }
   .ariba-cbox { padding: 16px 8px; }
   .ariba-matches-grid { grid-template-columns: 1fr; gap: 24px; }
   .ariba-team-grid { grid-template-columns: 1fr; gap: 40px; }
   .ariba-kit-wrap { position: static; }
   .ariba-players { grid-template-columns: 1fr; }
-  .ariba-social-grid { grid-template-columns: 1fr; }
   .ariba-table { font-size: 11px; }
   .ariba-table th, .ariba-table td { padding: 6px 3px; }
   .ariba-table th:nth-child(n+6):nth-child(-n+7),
