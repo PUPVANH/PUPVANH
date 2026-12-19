@@ -1,10 +1,10 @@
 {
-  "doc_title": "Flag Journey",
-  "brand": "FLAG JOURNEY · PASSPORT",
+  "doc_title": "Flagsquiz",
+  "brand": "FLAGSQUIZ · PASSPORT",
   "nr": "NO. {n} / {total}",
   "nr_empty": "NO. — / —",
 
-  "setup_title": "Flag Journey",
+  "setup_title": "Flagsquiz",
   "setup_sub": "Guess the flag, type the country. Every answer gets a stamp.",
   "lbl_count": "NUMBER OF FLAGS",
   "lbl_region": "REGION",
@@ -65,7 +65,7 @@
   "cont_africa": "AFRICA",
   "cont_oceania": "OCEANIA",
 
-  "stamp_brand": "FLAG JOURNEY",
+  "stamp_brand": "FLAGSQUIZ",
   "stamp_correct": "CORRECT",
   "stamp_wrong": "WRONG",
   "stamp_wrong_sub": "ENTRY DENIED",

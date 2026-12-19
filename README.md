@@ -11,7 +11,7 @@ Gebouwd met [Astro](https://astro.build), online via Vercel. Elke push naar `mai
 | Bookmarks | www.pupvanh.com/bookmarks | `src/pages/bookmarks.astro` |
 | Pups | pups.pupvanh.com | `src/pages/pups.astro` |
 | FC Ariba | fcariba.pupvanh.com | `src/pages/ariba.astro` |
-| Vlaggenreis | flags.pupvanh.com | `src/pages/flags.astro` (spel zelf: `public/flags/`, uitleg: `docs/flags/README.md`) |
+| Flagsquiz | flags.pupvanh.com | `src/pages/flags.astro` (spel zelf: `public/flags/`, uitleg: `docs/flags/README.md`) |
 | De Gouden Tijd | goudentijd.pupvanh.com | `src/pages/goudentijd.astro` |
 
 ---

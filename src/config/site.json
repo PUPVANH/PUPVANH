@@ -56,7 +56,7 @@
       "sitemap": { "changefreq": "weekly", "priority": 0.7 }
     },
     "flags": {
-      "naam": "Vlaggenreis", "url": "https://flags.pupvanh.com/", "pad": "/flags", "subdomein": "flags",
+      "naam": "Flagsquiz", "url": "https://flags.pupvanh.com/", "pad": "/flags", "subdomein": "flags",
       "built": "AUG 2026", "updated": "DEC 2026",
       "sitemap": { "changefreq": "monthly", "priority": 0.6 }
     },

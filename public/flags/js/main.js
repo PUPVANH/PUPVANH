@@ -1,4 +1,4 @@
-// VLAGGENREIS — spelverloop.
+// FLAGSQUIZ — spelverloop.
 // Toestanden: SETUP → ASKING → (correct | wrong | skip) → REVEAL → volgende vraag … → FINISHED
 import { COUNTRIES, byCode, normalize, shuffle, flagUrl, mapRegion, findCountryByName } from './countries.js';
 import { loadI18n, t, pick, applyI18n, getLang, setLang } from './i18n.js';

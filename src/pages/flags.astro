@@ -1,5 +1,5 @@
 ---
-// VLAGGENREIS — vlaggenquiz in een paspoort op het bureau van een wereldreiziger.
+// FLAGSQUIZ — vlaggenquiz in een paspoort op het bureau van een wereldreiziger.
 // Alle CSS/JS staat als gewone bestanden (ES-modules, geen buildstap) in public/flags/.
 // Uitleg: docs/flags/README.md
 // SEO-tags (title, description, deelafbeelding): hieronder in <BaseHead>.
@@ -9,7 +9,7 @@ const V = '/flags';
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
-  name: 'Vlaggenreis',
+  name: 'Flagsquiz',
   url: 'https://flags.pupvanh.com/',
   applicationCategory: 'GameApplication',
   operatingSystem: 'Any (browser)',
@@ -24,12 +24,12 @@ const jsonld = {
 <head>
 <BaseHead
   pagina="flags"
-  title="Vlaggenreis · vlaggenquiz met 197 landen van de wereld"
-  description="Raad de vlag en verzamel stempels in je paspoort. Na elk antwoord zoomt de kaart in op het land en vertelt de ontdekkingsreiziger een weetje. Gratis, in NL en EN."
+  title="Flagsquiz · vlaggenquiz met 197 landen · Guess the flag"
+  description="Raad de vlag van 197 landen en verzamel stempels in je paspoort. Na elk antwoord zoomt de kaart in en krijg je een weetje. Gratis, in NL en EN."
   favicon="/favicons/flags.svg"
   ogImage={`${V}/assets/og.jpg`}
   locale="nl_BE"
-  siteName="Vlaggenreis"
+  siteName="Flagsquiz"
   themeColor="#17433f"
   jsonld={jsonld}
 />
@@ -74,13 +74,13 @@ const jsonld = {
     <!-- ============ LINKERPAGINA ============ -->
     <section class="page page-left" id="page-left" aria-labelledby="brand-left">
       <header class="page-head">
-        <span id="brand-left" data-i18n="brand">VLAGGENREIS · PASPOORT</span>
+        <span id="brand-left" data-i18n="brand">FLAGSQUIZ · PASPOORT</span>
         <span id="nr" class="nr">NR. — / —</span>
       </header>
 
       <!-- Start: reisplan -->
       <div class="view view-setup" id="view-setup">
-        <h1 class="setup-title" data-i18n="setup_title">Vlaggenreis</h1>
+        <h1 class="setup-title" data-i18n="setup_title">Flagsquiz</h1>
         <p class="setup-sub" data-i18n="setup_sub">Raad de vlag, typ het land.</p>
 
         <fieldset class="field">
@@ -235,7 +235,7 @@ const jsonld = {
 <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 <div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
 
-<noscript><p class="noscript">Vlaggenreis heeft JavaScript nodig.</p></noscript>
+<noscript><p class="noscript">Flagsquiz heeft JavaScript nodig.</p></noscript>
 
 <script is:inline type="module" src={`${V}/js/main.js`}></script>
 </body>

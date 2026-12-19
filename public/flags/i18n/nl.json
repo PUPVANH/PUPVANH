@@ -1,10 +1,10 @@
 {
-  "doc_title": "Vlaggenreis",
-  "brand": "VLAGGENREIS · PASPOORT",
+  "doc_title": "Flagsquiz",
+  "brand": "FLAGSQUIZ · PASPOORT",
   "nr": "NR. {n} / {total}",
   "nr_empty": "NR. — / —",
 
-  "setup_title": "Vlaggenreis",
+  "setup_title": "Flagsquiz",
   "setup_sub": "Raad de vlag, typ het land. Elk antwoord krijgt een stempel.",
   "lbl_count": "AANTAL VLAGGEN",
   "lbl_region": "REGIO",
@@ -65,7 +65,7 @@
   "cont_africa": "AFRIKA",
   "cont_oceania": "OCEANIË",
 
-  "stamp_brand": "VLAGGENREIS",
+  "stamp_brand": "FLAGSQUIZ",
   "stamp_correct": "JUIST",
   "stamp_wrong": "FOUT",
   "stamp_wrong_sub": "TOEGANG GEWEIGERD",
