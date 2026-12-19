@@ -18,6 +18,9 @@ const aankomend = data.wedstrijden
 const gespeeld = data.wedstrijden
   .filter((w: any) => w.uitslag !== null)
   .sort((a: any, b: any) => new Date(b.datum).getTime() - new Date(a.datum).getTime());
+
+// Hoeveel matchen je meteen ziet; de rest zit achter "Toon alle"
+const ZICHTBAAR = 3;
 ---
 
 <section class="ariba-section" id="ariba-kalender">
@@ -31,7 +34,7 @@ const gespeeld = data.wedstrijden
       {aankomend.length === 0 ? (
         <div class="ariba-match-empty">Geen aankomende wedstrijden ingegeven</div>
       ) : (
-        aankomend.map((w: any) => (
+        aankomend.slice(0, ZICHTBAAR).map((w: any) => (
           <div class="ariba-match-row">
             <div class="ariba-match-row-top">
               <span class="ariba-match-date">{formatDate(w.datum)}</span>
@@ -43,10 +46,21 @@ const gespeeld = data.wedstrijden
           </div>
         ))
       )}
-      {aankomend.length > 0 && (
-        <div class="ariba-match-empty" style="margin-top:8px;">
-          Volledige kalender volgt zodra bekend
-        </div>
+      {aankomend.length > ZICHTBAAR && (
+        <details class="ariba-match-meer">
+          <summary>Toon alle ({aankomend.length})</summary>
+          {aankomend.slice(ZICHTBAAR).map((w: any) => (
+            <div class="ariba-match-row">
+            <div class="ariba-match-row-top">
+              <span class="ariba-match-date">{formatDate(w.datum)}</span>
+              {w.locatie && <span class="ariba-match-loc">{w.locatie}</span>}
+            </div>
+            <div class="ariba-match-teams">
+              {w.thuis} <em>vs</em> {w.uit}
+            </div>
+          </div>
+          ))}
+        </details>
       )}
     </div>
 
@@ -55,7 +69,7 @@ const gespeeld = data.wedstrijden
       {gespeeld.length === 0 ? (
         <div class="ariba-match-empty">Nog geen gespeelde matchen dit seizoen</div>
       ) : (
-        gespeeld.map((w: any) => (
+        gespeeld.slice(0, ZICHTBAAR).map((w: any) => (
           <div class="ariba-match-row">
             <div class="ariba-match-row-top">
               <span class="ariba-match-date">{formatDate(w.datum)}</span>
@@ -67,6 +81,23 @@ const gespeeld = data.wedstrijden
             </div>
           </div>
         ))
+      )}
+      {gespeeld.length > ZICHTBAAR && (
+        <details class="ariba-match-meer">
+          <summary>Toon alle ({gespeeld.length})</summary>
+          {gespeeld.slice(ZICHTBAAR).map((w: any) => (
+            <div class="ariba-match-row">
+            <div class="ariba-match-row-top">
+              <span class="ariba-match-date">{formatDate(w.datum)}</span>
+              {w.locatie && <span class="ariba-match-loc">{w.locatie}</span>}
+            </div>
+            <div class="ariba-match-teams">
+              {w.thuis} <em>vs</em> {w.uit}
+              <span class="ariba-match-score">{w.uitslag}</span>
+            </div>
+          </div>
+          ))}
+        </details>
       )}
     </div>
   </div>

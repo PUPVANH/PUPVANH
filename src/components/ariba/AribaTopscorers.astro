@@ -5,14 +5,14 @@ const seizoenen = ['2026-27', '2025-26', '2024-25', '2023-24', '2022-23'];
 
 function topschutters(seizoen: string) {
   return data.spelers
-    .filter((sp: any) => sp.seizoenen?.[seizoen])
+    // Ari De Aap (mascotte) telt niet mee; spelers zonder goal staan onderaan in de tabel
+    .filter((sp: any) => sp.seizoenen?.[seizoen] && !sp.mascotte)
     .map((sp: any) => ({
       naam: sp.naam,
       goals: sp.seizoenen[seizoen].goals ?? 0,
       games: sp.seizoenen[seizoen].games,
       foto: sp.foto ?? null,
     }))
-    .filter((sp: any) => sp.goals > 0)
     .sort((a: any, b: any) => b.goals - a.goals);
 }
 
@@ -50,7 +50,9 @@ function slug(n: string) {
   </div>
 
   {seizoenen.map((sk, i) => {
-    const list = topschutters(sk);
+    const alle = topschutters(sk);
+    // Podium: enkel spelers die gescoord hebben
+    const list = alle.filter((sp: any) => sp.goals > 0);
     const isLive = sk === '2026-27';
     return (
       <div class={`ariba-topsc-panel${i === 0 ? ' active' : ''}`} data-panel={sk}>
@@ -99,7 +101,7 @@ function slug(n: string) {
                   <tr><th>#</th><th>Speler</th><th>Games</th><th>Goals</th></tr>
                 </thead>
                 <tbody>
-                  {list.map((p: any, idx: number) => (
+                  {alle.map((p: any, idx: number) => (
                     <tr class={idx === 0 ? 'us' : ''}>
                       <td>{idx + 1}</td>
                       <td>{p.naam}</td>

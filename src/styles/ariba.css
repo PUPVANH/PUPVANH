@@ -114,6 +114,10 @@
 .ariba-match-teams em { color: var(--ar-accent); font-style: italic; }
 .ariba-match-score { display: inline-block; font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--ar-forest); background: var(--ar-gold); padding: 2px 10px; border-radius: 3px; letter-spacing: .05em; margin-left: 8px; }
 .ariba-match-empty { padding: 40px 20px; text-align: center; font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: .15em; color: var(--ar-muted); text-transform: uppercase; background: var(--ar-card); border: 1px dashed var(--ar-line); border-radius: 4px; }
+.ariba-match-meer summary { cursor: pointer; padding: 12px 20px; text-align: center; font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: .15em; color: var(--ar-accent); text-transform: uppercase; background: var(--ar-card); border: 1px dashed var(--ar-line); border-radius: 4px; margin-bottom: 8px; list-style: none; }
+.ariba-match-meer summary::-webkit-details-marker { display: none; }
+.ariba-match-meer summary:hover { border-color: var(--ar-accent); }
+.ariba-match-meer[open] summary { display: none; }
 
 /* PLOEG + KIT */
 .ariba-team-grid { display: grid; grid-template-columns: auto 1fr; gap: 60px; align-items: start; }
