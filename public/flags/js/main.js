@@ -1,4 +1,4 @@
-// VLAGGENREIS — spelverloop.
+// FLAGSQUIZ — spelverloop.
 // Toestanden: SETUP → ASKING → (correct | wrong | skip) → REVEAL → volgende vraag … → FINISHED
 import { COUNTRIES, byCode, normalize, shuffle, flagUrl, mapRegion, findCountryByName } from './countries.js';
 import { loadI18n, t, pick, applyI18n, getLang, setLang } from './i18n.js';
@@ -550,8 +550,8 @@ async function init() {
   applyLayout();
   const passportImg = $('passport-img');
   const dataP = Promise.all([
-    fetch('/vlaggenreis/data/landen-info.json').then((r) => r.json()).catch(() => ({})),
-    fetch('/vlaggenreis/data/weetjes.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('/flags/data/landen-info.json').then((r) => r.json()).catch(() => ({})),
+    fetch('/flags/data/weetjes.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
   ]);
   await loadI18n();
   refreshLanguage();

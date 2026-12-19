@@ -17,7 +17,7 @@ export class WorldMap {
   }
 
   async load() {
-    const res = await fetch('/vlaggenreis/assets/world.svg');
+    const res = await fetch('/flags/assets/world.svg');
     const text = await res.text();
     const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
     const src = doc.documentElement;

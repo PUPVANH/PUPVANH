@@ -1,9 +1,9 @@
 /* Rust op het bureau: geen zweven, wiegen, gloeien of stofdeeltjes.
    Alleen de reacties op een antwoord blijven (stempel, kaart, ballon, confetti).
-   Wordt ná vlaggenreis.css geladen (zie src/pages/flags.astro). */
+   Wordt ná flags.css geladen (zie src/pages/flags.astro). */
 .dust { display: none !important; }
 .desk, .props, .prop, .prop img, .passport-img { animation: none !important; transition: none !important; }
 .prop:hover, .prop:hover img { filter: none !important; }
 
-/* Ademen van de ontdekkingsreiziger: de naam van die animatie staat in vlaggenreis.css of explorer.js.
+/* Ademen van de ontdekkingsreiziger: de naam van die animatie staat in flags.css of explorer.js.
    Zodra die bekend is, komt hier bv.:  .explorer:not(.talking) { animation: none !important; } */
