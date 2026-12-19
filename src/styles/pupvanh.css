@@ -1,0 +1,55 @@
+/* =============================================================================
+   pupvanh.css — ALLE KLEUREN van PUPVANH (home, notes, jpg, bookmarks, 404).
+   Eén plek: pas je hier een kleur aan, dan volgen alle vier de pagina's.
+
+   Twee soorten kleuren:
+   1. MERKKLEUREN (--merk-…) veranderen nooit, ook niet in dark mode.
+      Gebruik ze voor dingen die altijd dezelfde kleur moeten hebben
+      (bv. lichte tekst op een donkergroen vlak).
+   2. THEMAKLEUREN (--bg, --text, …) wisselen mee met dark mode.
+      Het bovenste blok is licht, het blok eronder is donker.
+
+   Gebruik in een ander CSS-bestand: color: var(--accent);
+   ============================================================================= */
+
+:root {
+  /* 1. Merkkleuren — vast */
+  --merk-ivoor: #F4F0E8;     /* beige achtergrond */
+  --merk-bos: #1E3A34;       /* donkergroen */
+  --merk-bos-diep: #122522;  /* bijna zwart groen */
+  --merk-teal: #0E6B6F;      /* blauwgroen */
+  --merk-goud: #C8A35F;
+  --merk-ember: #E85D2F;     /* oranje */
+
+  /* 2. Themakleuren — LICHT */
+  --bg: var(--merk-ivoor);        /* achtergrond van de pagina */
+  --text: #18211E;                /* gewone tekst */
+  --text-soft: #4A4A4A;           /* intro's en samenvattingen */
+  --text-body: #2A2A2A;           /* lange lappen tekst (bv. een note openen) */
+  --muted: #6B6B66;               /* kleine grijze tekst, menu */
+  --accent: var(--merk-teal);
+  --gold: var(--merk-goud);
+  --ember: var(--merk-ember);
+  --line: #D8D2C2;                /* lijntjes en randen */
+  --card: #EEEADD;                /* kaartjes en vakjes */
+  --paper: #FDF9F0;               /* pop-up vensters */
+  --forest: var(--merk-bos);      /* titels; wordt licht in dark mode */
+  --forest-deep: var(--merk-bos-diep);
+}
+
+html[data-mode="dark"] {
+  /* 2. Themakleuren — DONKER */
+  --bg: var(--merk-bos-diep);
+  --text: var(--merk-ivoor);
+  --text-soft: #B8B4A8;
+  --text-body: #DDD9CE;
+  --muted: #8A8F88;
+  --accent: #5EB0B3;
+  --gold: #D4B27A;
+  --ember: #FF7A50;
+  --line: #2A3833;
+  --card: var(--merk-bos);
+  --paper: #1B2E2A;
+  --forest: var(--merk-ivoor);
+  --forest-deep: #EEEADD;
+}

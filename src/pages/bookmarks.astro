@@ -2,6 +2,8 @@
 // /bookmarks — de bookmarks zelf staan in src/data/bookmarks/bookmarks.json
 // Foto's van bookmarks: public/bookmarks/ · Opmaak: src/styles/bookmarks.css
 import BaseHead from '../components/shared/BaseHead.astro';
+import DarkMode from '../components/home/DarkMode.astro';
+import '../styles/pupvanh.css';
 import '../styles/bookmarks.css';
 import site from '../config/site.json';
 import bookmarksData from '../data/bookmarks/bookmarks.json';
@@ -25,6 +27,7 @@ const themes = [...themeOrder.filter(t => themeCounts[t]), ...Object.keys(themeC
   favicon="/favicons/bookmarks.svg"
   ogImage="/og/bookmarks-og.jpg"
 />
+<DarkMode />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
@@ -38,7 +41,7 @@ const themes = [...themeOrder.filter(t => themeCounts[t]), ...Object.keys(themeC
       <a href="/notes">notes</a>
       <a href="/jpg">jpg</a>
     </nav>
-    <button class="mode-toggle" id="modeToggle" aria-label="Toggle mode">◐</button>
+    <button class="mode-toggle" data-mode-toggle data-mode-icon aria-label="Toggle dark mode">◐</button>
   </div>
 </div>
 
@@ -197,17 +200,6 @@ const themes = [...themeOrder.filter(t => themeCounts[t]), ...Object.keys(themeC
   document.querySelectorAll('.modal-close').forEach(btn => btn.addEventListener('click', closeModal));
   overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-  const modeToggle = document.getElementById('modeToggle');
-  const savedMode = localStorage.getItem('bookmarks-mode') || 'light';
-  document.documentElement.dataset.mode = savedMode;
-  modeToggle.textContent = savedMode === 'dark' ? '◑' : '◐';
-  modeToggle.addEventListener('click', () => {
-    const next = document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.mode = next;
-    modeToggle.textContent = next === 'dark' ? '◑' : '◐';
-    localStorage.setItem('bookmarks-mode', next);
-  });
 </script>
 
 </body>

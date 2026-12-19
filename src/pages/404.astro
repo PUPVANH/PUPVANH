@@ -3,6 +3,7 @@
 import BaseHead from '../components/shared/BaseHead.astro';
 import PupvanhFooter from '../components/shared/PupvanhFooter.astro';
 import '../styles/global.css';
+import DarkMode from '../components/home/DarkMode.astro';
 import home from '../data/home/home.json';
 const links = home.menu.links;
 ---
@@ -19,6 +20,7 @@ const links = home.menu.links;
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <DarkMode />
 </head>
 <body>
   <div class="grain"></div>

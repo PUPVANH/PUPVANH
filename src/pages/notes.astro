@@ -24,7 +24,7 @@ const posts = postsData.posts;
         <a href="/jpg">jpg</a>
       </div>
       <div class="right">
-        <button class="toggle-btn" id="nModeToggle" aria-label="Toggle light/dark mode">◐</button>
+        <button class="toggle-btn" data-mode-toggle data-mode-icon aria-label="Toggle light/dark mode">◐</button>
       </div>
     </div>
 
@@ -163,26 +163,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-function applyMode(mode) {
-  document.documentElement.setAttribute('data-mode', mode);
-  localStorage.setItem('notes-mode', mode);
-  const btn = document.getElementById('nModeToggle');
-  if (btn) btn.textContent = mode === 'dark' ? '◑' : '◐';
-}
-
-const savedMode = localStorage.getItem('notes-mode');
-const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-applyMode(savedMode || (prefersDark ? 'dark' : 'light'));
-
 renderPosts();
-
-const modeToggle = document.getElementById('nModeToggle');
-if (modeToggle) {
-  modeToggle.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-mode');
-    applyMode(current === 'dark' ? 'light' : 'dark');
-  });
-}
 
 document.querySelectorAll('.n-tag').forEach(tag => {
   tag.addEventListener('click', () => {

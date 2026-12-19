@@ -1,0 +1,39 @@
+---
+// DarkMode.astro — één dark mode voor home, notes, jpg, bookmarks (en 404).
+//
+// Zet dit in de <head> van een pagina:  <DarkMode />
+// Een knop wordt een dark-mode-knop met:  data-mode-toggle
+// Wil je dat de knop zelf ◐ / ◑ toont, voeg dan ook  data-mode-icon  toe.
+//
+// De keuze wordt onthouden onder de naam 'pupvanh-mode', dus wie op de ene
+// pagina donker kiest, ziet alle vier de pagina's donker.
+// De kleuren zelf staan in src/styles/pupvanh.css.
+//
+// Waarom 'is:inline' in de <head>? Zo staat de juiste modus al klaar vóór de
+// pagina op het scherm komt, en flitst er niets wit op bij donkere modus.
+---
+<script is:inline>
+  (function () {
+    var KEY = 'pupvanh-mode';
+    var root = document.documentElement;
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    root.setAttribute('data-mode', saved === 'dark' ? 'dark' : 'light');
+
+    function zetIcoontjes() {
+      var dark = root.getAttribute('data-mode') === 'dark';
+      document.querySelectorAll('[data-mode-icon]').forEach(function (b) {
+        b.textContent = dark ? '◑' : '◐';
+      });
+    }
+    document.addEventListener('DOMContentLoaded', zetIcoontjes);
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('[data-mode-toggle]')) return;
+      var next = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-mode', next);
+      try { localStorage.setItem(KEY, next); } catch (err) {}
+      zetIcoontjes();
+    });
+  })();
+</script>

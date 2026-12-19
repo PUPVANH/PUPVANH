@@ -6,6 +6,8 @@
 // Landcodes en vlaggen: src/data/jpg/landen.json · Inlezen: src/lib/jpg.ts · Opmaak: src/styles/jpg.css
 import BaseHead from '../components/shared/BaseHead.astro';
 import PupvanhFooter from '../components/shared/PupvanhFooter.astro';
+import DarkMode from '../components/home/DarkMode.astro';
+import '../styles/pupvanh.css';
 import '../styles/jpg.css';
 import site from '../config/site.json';
 import { fotos as photos, LANDEN } from '../lib/jpg';
@@ -48,6 +50,7 @@ const jsonld = {
   ogImage="/og/jpg-og.jpg"
   jsonld={jsonld}
 />
+<DarkMode />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet" />
@@ -63,7 +66,7 @@ const jsonld = {
       <a href="/bookmarks">bookmarks</a>
     </div>
     <div class="nav-r">
-      <button class="toggle" data-toggle aria-label="Toggle dark mode"></button>
+      <button class="toggle" data-mode-toggle aria-label="Toggle dark mode"></button>
     </div>
   </div>
 
@@ -130,15 +133,6 @@ const jsonld = {
 </div>
 
 <script is:inline define:vars={{ photos: photosClient }}>
-  // Dark/light met localStorage
-  const saved = localStorage.getItem('pupsjpg-mode');
-  if (saved) document.documentElement.dataset.mode = saved;
-  document.querySelector('[data-toggle]').addEventListener('click', () => {
-    const html = document.documentElement;
-    html.dataset.mode = html.dataset.mode === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('pupsjpg-mode', html.dataset.mode);
-  });
-
   // Filter chips
   function applyFilter(f) {
     document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
