@@ -3,12 +3,12 @@
 // FOTO TOEVOEGEN = enkel een bestand in src/photos/ zetten met de juiste naam:
 //   JJJJ-MM_land_Stad_Bijschrift-met-streepjes_grootte.jpg
 //   bv. 2024-06_ch_Siviez_Chapel-in-the-drizzle_tall.jpg   (grootte: tall · wide · sq)
-// Landcodes en vlaggen: src/data/landen.json · Inlezen: src/lib/fotos.ts · Opmaak: src/styles/jpg.css
+// Landcodes en vlaggen: src/data/jpg/landen.json · Inlezen: src/lib/jpg.ts · Opmaak: src/styles/jpg.css
 import BaseHead from '../components/shared/BaseHead.astro';
 import PupvanhFooter from '../components/shared/PupvanhFooter.astro';
 import '../styles/jpg.css';
 import site from '../config/site.json';
-import { fotos as photos, LANDEN } from '../lib/fotos';
+import { fotos as photos, LANDEN } from '../lib/jpg';
 
 const socials = Object.entries(site.socials).filter(([k]) => !k.startsWith('_')).map(([, s]: [string, any]) => s);
 
