@@ -17,8 +17,8 @@
 .pupsjpg-page .nav-r { display:flex; gap:20px; align-items:center; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; }
 .pupsjpg-page .intro-controls { display:flex; gap:20px; align-items:center; margin-top:20px; flex-wrap:wrap; }
 .pupsjpg-page .intro-socials { display:flex; gap:10px; align-items:center; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:1px; text-transform:uppercase; }
-.pupsjpg-page .intro-socials a { color:var(--merk-teal); text-decoration:none; padding:7px 16px; border:1.5px solid var(--merk-teal); border-radius:999px; transition:all .2s; font-weight:500; }
-.pupsjpg-page .intro-socials a:hover { background:var(--merk-teal); color:var(--merk-ivoor); }
+.pupsjpg-page .intro-socials a { color:var(--accent); text-decoration:none; padding:7px 16px; border:1.5px solid var(--accent); border-radius:999px; transition:all .2s; font-weight:500; }
+.pupsjpg-page .intro-socials a:hover { background:var(--accent); color:var(--bg); }
 .pupsjpg-page .toggle { background:transparent; border:none; color:var(--text); font-size:18px; cursor:pointer; padding:6px 8px; line-height:1; transition:opacity .2s, color .35s; font-family:'JetBrains Mono',monospace; }
 .pupsjpg-page .toggle:hover { opacity:0.65; }
 html[data-mode="light"] .pupsjpg-page .toggle::before { content:'◐'; }

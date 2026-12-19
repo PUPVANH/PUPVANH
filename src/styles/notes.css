@@ -64,7 +64,9 @@
   cursor: pointer; transition: transform 0.25s ease;
 }
 .notes-page .n-post:hover { transform: translateX(4px); }
-.notes-page .n-post:last-child { border-bottom: none; }
+.notes-page .n-post:last-child,
+.notes-page .n-post.laatste { border-bottom: none; }
+.notes-page .n-post[hidden] { display: none; }
 .notes-page .n-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; padding-top: 8px; line-height: 1.4; }
 .notes-page .n-num .n-theme {
   display: block;
