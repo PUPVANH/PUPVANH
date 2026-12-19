@@ -11,7 +11,7 @@ Gebouwd met [Astro](https://astro.build), online via Vercel. Elke push naar `mai
 | Bookmarks | www.pupvanh.com/bookmarks | `src/pages/bookmarks.astro` |
 | Pups | pups.pupvanh.com | `src/pages/pups.astro` |
 | FC Ariba | fcariba.pupvanh.com | `src/pages/ariba.astro` |
-| Vlaggenreis | flags.pupvanh.com | `src/pages/flags.astro` (spel zelf: `public/vlaggenreis/`, uitleg: `docs/vlaggenreis/README.md`) |
+| Vlaggenreis | flags.pupvanh.com | `src/pages/flags.astro` (spel zelf: `public/flags/`, uitleg: `docs/flags/README.md`) |
 | De Gouden Tijd | goudentijd.pupvanh.com | `src/pages/goudentijd.astro` |
 
 ---
@@ -76,7 +76,7 @@ public/                 ← bestanden die 1-op-1 online gaan (logo's, merch, vla
 scripts/afbeeldingen.mjs← afbeeldingen checken en kleiner maken
 middleware.ts           ← subdomeinen + doorverwijzingen (zie hieronder)
 docs/                   ← werkdocumenten (handleiding, roadbooks, SEO-teksten)
-  vlaggenreis/          ← uitleg en Excel van de vlaggenquiz
+  flags/                ← uitleg van de vlaggenquiz
 package-lock.json       ← vaste versies van de pakketten (npm); niet met de hand aanpassen
 ```
 
@@ -99,7 +99,7 @@ staan op zichzelf: ze gebruiken alleen `components/shared/` en `config/site.json
 | bookmarks | `pages/bookmarks.astro` | `data/bookmarks/` | — | `styles/bookmarks.css` | — | `public/bookmarks/` |
 | pups | `pages/pups.astro` | `data/pups/` | `components/pups/` | `styles/pups.css` | `lib/pups.ts` | `public/pups/` |
 | ariba | `pages/ariba.astro` | `data/ariba/` | `components/ariba/` | `styles/ariba.css` | — | `public/ariba/` |
-| flags | `pages/flags.astro` | in het spel: `public/vlaggenreis/data/` | — | in het spel | in het spel | `public/vlaggenreis/` (uitleg: `docs/vlaggenreis/`) |
+| flags | `pages/flags.astro` | in het spel: `public/flags/data/` | — | in het spel | in het spel | `public/flags/` (uitleg: `docs/flags/`) |
 | goudentijd | `pages/goudentijd.astro` | `data/goudentijd/` | — | `styles/goudentijd.css` | — | `public/goudentijd/` |
 
 Alle paden vanaf `src/`, behalve die met `public/` of `docs/`. Layouts: `layouts/Layout.astro` (home, notes) en `layouts/AribaLayout.astro`.

@@ -5,15 +5,15 @@
 export const STAGE = { width: 1920, height: 1080 };
 
 export const ASSETS = {
-  desk: '/vlaggenreis/assets/bg-desk',            // .webp en .jpg ernaast
-  passport: '/vlaggenreis/assets/passport-open.webp',
+  desk: '/flags/assets/bg-desk',            // .webp en .jpg ernaast
+  passport: '/flags/assets/passport-open.webp',
   // Optionele afbeeldingen: zet op null zolang ze er niet zijn (geen kapotte afbeelding, geen 404).
   explorer: {
-    idle: '/vlaggenreis/assets/explorer/idle.webp',
-    happy: null,   // bv. '/vlaggenreis/assets/explorer/happy.webp'
-    think: null,   // bv. '/vlaggenreis/assets/explorer/think.webp'
+    idle: '/flags/assets/explorer/idle.webp',
+    happy: null,   // bv. '/flags/assets/explorer/happy.webp'
+    think: null,   // bv. '/flags/assets/explorer/think.webp'
   },
-  note: null,      // bv. '/vlaggenreis/assets/note-blank.webp' (achtergrond van de tekstballon)
+  note: null,      // bv. '/flags/assets/note-blank.webp' (achtergrond van de tekstballon)
 };
 
 // Paspoort op het bureau: groot (±69% van de breedte; was 1196 px).

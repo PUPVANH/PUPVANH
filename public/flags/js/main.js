@@ -550,8 +550,8 @@ async function init() {
   applyLayout();
   const passportImg = $('passport-img');
   const dataP = Promise.all([
-    fetch('/vlaggenreis/data/landen-info.json').then((r) => r.json()).catch(() => ({})),
-    fetch('/vlaggenreis/data/weetjes.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('/flags/data/landen-info.json').then((r) => r.json()).catch(() => ({})),
+    fetch('/flags/data/weetjes.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
   ]);
   await loadI18n();
   refreshLanguage();

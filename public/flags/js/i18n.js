@@ -6,7 +6,7 @@ let lang = 'nl';
 
 export async function loadI18n() {
   const [nl, en] = await Promise.all(
-    ['nl', 'en'].map((l) => fetch(`/vlaggenreis/i18n/${l}.json`).then((r) => r.json())),
+    ['nl', 'en'].map((l) => fetch(`/flags/i18n/${l}.json`).then((r) => r.json())),
   );
   dicts.nl = nl; dicts.en = en;
   const saved = store.get('flags-lang');

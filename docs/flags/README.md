@@ -1,4 +1,4 @@
-# Vlaggenreis (flags.pupvanh.com)
+# Flags-quiz (flags.pupvanh.com)
 
 Vlaggenquiz in een opengeslagen paspoort op het bureau van een wereldreiziger.
 Na elk antwoord: stempel, kaart zoomt in op het continent, zes infokaartjes, en de
@@ -10,8 +10,8 @@ Het vorige retro-pc/klaslokaal-thema staat in git onder de tag `flags-retro-back
 
 ```
 src/pages/flags.astro          HTML-skelet van de pagina (route /flags, flags.pupvanh.com)
-public/vlaggenreis/            alles van het spel, gewone bestanden zonder buildstap
-  css/vlaggenreis.css          opmaak (referentieschaal 1920×1080, smalle schermen, reduced motion)
+public/flags/            alles van het spel, gewone bestanden zonder buildstap
+  css/flags.css          opmaak (referentieschaal 1920×1080, smalle schermen, reduced motion)
   js/main.js                   spelverloop: SETUP → ASKING → REVEAL → FINISHED
   js/countries.js              de 197 landen + vlagpaden (/flag-images/{Continent}/SVG/{Naam}.svg)
   js/layout.config.js          paspoort, paginarechthoeken, explorer, ballon   ← aanpasbaar
@@ -21,52 +21,42 @@ public/vlaggenreis/            alles van het spel, gewone bestanden zonder build
   js/stamps.js                 stampSVG() + stempelbeweging
   js/explorer.js               ontdekkingsreiziger + tekstballon
   js/cards.js                  infokaartjes + iconen
-  js/fx.js                     parallax, stofdeeltjes, confetti, vlaggolf
+  js/fx.js                     confetti, vlaggolf (parallax en stof staan uit)
+  js/kip.js                    klik op het beeldje = haan; klik op een polaroid = vergroten
+  js/extras.js                 DO NOT ENTER bij Australië, Nieuw-Zeeland-kaarten
   js/sound.js                  geluid via Web Audio (standaard uit)
   js/debug.js                  kaart-debug (?debug=map)
   i18n/nl.json, en.json        alle zichtbare zinnen
-  data/landen-info.json        gegenereerd uit het Excel (niet met de hand bewerken)
+  data/landen-info.json        BRON van de landeninfo (NL + een "en"-blok per land); hier pas je aan
   data/weetjes.json            weetjes per land { "be": { "nl": "…", "en": "…" } }
   assets/                      achtergrond, paspoort, explorer, props, world.svg, og.jpg, favicon
-docs/vlaggenreis/                werkdocumenten van de quiz (niet gebruikt door de site)
-  landen-info.xlsx             bron voor de landeninfo (tabblad "Landen")
-  scripts/xlsx-to-json.mjs     Excel → data/landen-info.json
-  scripts/build-assets.mjs     originele PNG's → webformaat in assets/
+docs/flags/                    werkdocumenten van de quiz (niet gebruikt door de site)
+  landen-info.xlsx             oud overzicht (alleen NL), niet meer de bron
 ```
-
-Let op: de twee scripts in `scripts/` staan momenteel niet in de repo.
 
 Lokaal testen: `npm run dev` en open http://localhost:4321/flags.
 
-## Excel opnieuw omzetten naar JSON
+## Data aanpassen (JSON is de bron)
 
-Werk `docs/vlaggenreis/landen-info.xlsx` bij en draai vanuit de root van de repo:
+`data/landen-info.json` en `data/weetjes.json` zijn de enige bronnen; er zijn geen scripts meer.
+Wil je veel nalezen of aanpassen in Excel? Vraag Claude om een Excel-export, pas die aan en
+geef hem terug: Claude zet hem weer om naar JSON.
 
-```bash
-node docs/vlaggenreis/scripts/xlsx-to-json.mjs
-```
-
-Geen extra pakketten nodig. Kolommen worden op hun kopnaam gelezen (Code, Hoofdstad,
-Langste rivier, Hoogste berg / punt, Hoogte (m), Munteenheid, Talen, Inwoners (± afgerond),
-Bekendste gerecht). Een leeg veld = dat kaartje wordt verborgen. `geen` bij de rivier toont
-"geen noemenswaardige rivier".
+Per land (sleutel = landcode in kleine letters, bv. `be`) in `landen-info.json`: hoofdstad,
+berg, bergHoogte, rivier, munt, talen, inwoners, gerecht, plus een blok `"en"` met de
+Engelse versie van die velden. Een leeg veld = dat kaartje wordt verborgen. `geen` bij de
+rivier toont "geen noemenswaardige rivier".
 
 ## Weetjes
 
-Zet `data/weetjes.json` in `public/vlaggenreis/data/`. Zolang een land er geen weetje heeft,
+`data/weetjes.json` bevat een weetje per land in NL en EN (geen hoofdstad of munt). Zolang een land er geen weetje heeft,
 maakt de explorer een zin uit de data (hoofdstad + munt). Langer dan ±160 tekens wordt in
 de ballon ingekort; het volledige weetje staat onder "Meer over dit land".
 
 ## Assets vervangen
 
-Zet de originele PNG's in een map en draai:
-
-```bash
-node docs/vlaggenreis/scripts/build-assets.mjs "/pad/naar/map met originelen"
-```
-
-De koppeling bronbestand → doelnaam staat bovenaan het script. Transparante randen worden
-weggeknipt, alles wordt WebP (achtergrond JPG + WebP), en `og.jpg` wordt opnieuw gemaakt.
+Afbeeldingen zijn WebP (achtergrond ook JPG). Zet een nieuwe afbeelding in `assets/props/` (of `assets/nz/`),
+hou hem onder 500 KB en verwijs ernaar in `js/props.config.js`. Er is geen conversiescript meer.
 
 Optionele afbeeldingen (explorer `happy`/`think`, `note-blank` voor de ballon) zet je aan in
 `js/layout.config.js` onder `ASSETS`. Staan ze op `null`, dan valt alles terug op `idle` en een
@@ -93,8 +83,6 @@ Open `/flags?debug=map`:
 
 ## Bekende beperkingen
 
-- In de EN-modus zijn labels en landnamen Engels, maar de waarden op de kaartjes (hoofdstad,
-  rivier, gerecht…) blijven Nederlands: de data in het Excel is Nederlands.
 - Kiribati wordt getoond met de Gilberteilanden (Tarawa); de Line-eilanden liggen aan de andere
   kant van de datumgrens en vallen buiten het Oceaniëbeeld.
 - Canada valt buiten het Noord-Amerikabeeld en laat dat beeld automatisch vergroten.

@@ -4,7 +4,7 @@
 // Beweging staat uit: depth, hover en swing worden bewust niet gebruikt (zie fx.js om ze terug te zetten).
 // Alle 7 polaroids/postkaarten liggen één keer en volledig in beeld; kompas en fototoestel mogen aan de rand buiten beeld lopen.
 
-const P = '/vlaggenreis/assets/props/';
+const P = '/flags/assets/props/';
 
 export const PROPS = [
   // Kaart: één groot stuk schuin over het hele bureau

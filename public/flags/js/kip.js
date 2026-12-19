@@ -2,7 +2,7 @@
 // Beweegt alleen na een klik. Sluiten: klik, Esc of na 5 seconden vanzelf.
 import { reducedMotion } from './motion.js';
 
-const SRC = '/vlaggenreis/assets/props/kip.webp';
+const SRC = '/flags/assets/props/kip.webp';
 let open = false, timer = 0;
 
 function close(el) {

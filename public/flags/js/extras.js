@@ -5,7 +5,7 @@ import { reducedMotion } from './motion.js';
 import { sound } from './sound.js';
 
 const NZ_COUNT = 27;
-const NZ = Array.from({ length: NZ_COUNT }, (_, i) => `/vlaggenreis/assets/nz/nz-${String(i + 1).padStart(2, '0')}.webp`);
+const NZ = Array.from({ length: NZ_COUNT }, (_, i) => `/flags/assets/nz/nz-${String(i + 1).padStart(2, '0')}.webp`);
 let timers = [], nzEl = null, stampEl = null;
 
 export function preloadExtras() {
