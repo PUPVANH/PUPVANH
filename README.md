@@ -11,7 +11,7 @@ Gebouwd met [Astro](https://astro.build), online via Vercel. Elke push naar `mai
 | Bookmarks | www.pupvanh.com/bookmarks | `src/pages/bookmarks.astro` |
 | Pups | pups.pupvanh.com | `src/pages/pups.astro` |
 | FC Ariba | fcariba.pupvanh.com | `src/pages/ariba.astro` |
-| Vlaggenreis | flags.pupvanh.com | `src/pages/flags.astro` (spel zelf: `public/vlaggenreis/`, uitleg: `vlaggenreis/README.md`) |
+| Vlaggenreis | flags.pupvanh.com | `src/pages/flags.astro` (spel zelf: `public/vlaggenreis/`, uitleg: `docs/vlaggenreis/README.md`) |
 | De Gouden Tijd | goudentijd.pupvanh.com | `src/pages/goudentijd.astro` |
 
 ---
@@ -46,7 +46,7 @@ Naam: `JJJJ-MM_land_Stad_Bijschrift-met-streepjes_grootte.jpg`
 │       │  │      │                     └─ tall (staand) · wide (liggend) · sq (vierkant)
 │       │  │      └─ titel, streepjes worden spaties
 │       │  └─ stad
-│       └─ landcode (2 letters, zie src/data/landen.json)
+│       └─ landcode (2 letters, zie src/data/jpg/landen.json)
 └─ jaar-maand
 ```
 
@@ -62,22 +62,47 @@ src/
   config/site.json      ← centrale instellingen: adressen, socials, footerdatums, sitemap
   data/                 ← ALLE INHOUD, per site een map
     home/  notes/  bookmarks/  ariba/  pups/  goudentijd/
-    landen.json         ← landcodes → naam + vlag (voor /jpg)
+    jpg/landen.json     ← landcodes → naam + vlag (voor /jpg)
   photos/               ← foto's van /jpg (en de homepage)
   pages/                ← één bestand per pagina (+ 404.astro en sitemap.xml.ts)
   components/
     shared/             ← BaseHead (SEO-tags) en PupvanhFooter, op elke pagina
     home/  ariba/  pups/← stukken van die pagina
   layouts/              ← Layout (home, notes) en AribaLayout
-  lib/                  ← hulpcode: fotos.ts (leest src/photos), pups.ts
+  lib/                  ← hulpcode per site: jpg.ts (leest src/photos), pups.ts
   styles/               ← opmaak per pagina
 public/                 ← bestanden die 1-op-1 online gaan (logo's, merch, vlaggen, og-beelden)
   og/                   ← deelafbeeldingen (1200×630) voor WhatsApp, Instagram, …
 scripts/afbeeldingen.mjs← afbeeldingen checken en kleiner maken
 middleware.ts           ← subdomeinen + doorverwijzingen (zie hieronder)
 docs/                   ← werkdocumenten (handleiding, roadbooks, SEO-teksten)
-vlaggenreis/            ← bronbestanden en uitleg van de vlaggenquiz
+  vlaggenreis/          ← uitleg en Excel van de vlaggenquiz
+package-lock.json       ← vaste versies van de pakketten (npm); niet met de hand aanpassen
 ```
+
+### Vaste regel
+
+Elke map is per site onderverdeeld, met overal dezelfde korte naam:
+`home` · `notes` · `jpg` · `bookmarks` · `pups` · `ariba` · `flags` · `goudentijd`.
+Een site heeft alleen de mappen die hij nodig heeft, maar wat bestaat, staat altijd op dezelfde plek.
+
+**PUPVANH** (home, notes, jpg, bookmarks) is één site. **Losse sites** (pups, ariba, flags, goudentijd)
+staan op zichzelf: ze gebruiken alleen `components/shared/` en `config/site.json`, nooit iets van PUPVANH of van elkaar.
+
+### Per site: waar staat alles
+
+| Site | Pagina | Inhoud | Stukken | Opmaak | Hulpcode | Beelden |
+|---|---|---|---|---|---|---|
+| home | `pages/index.astro` | `data/home/` (+ notes, bookmarks, foto's van jpg) | `components/home/` | `styles/global.css` | `lib/jpg.ts` | `public/og/`, `public/favicons/` |
+| notes | `pages/notes.astro` | `data/notes/` | — | `styles/notes.css` | — | `public/favicons/` |
+| jpg | `pages/jpg.astro` | `data/jpg/` + foto's in `src/photos/` | — | `styles/jpg.css` | `lib/jpg.ts` | `public/og/`, `public/favicons/` |
+| bookmarks | `pages/bookmarks.astro` | `data/bookmarks/` | — | `styles/bookmarks.css` | — | `public/bookmarks/` |
+| pups | `pages/pups.astro` | `data/pups/` | `components/pups/` | `styles/pups.css` | `lib/pups.ts` | `public/pups/` |
+| ariba | `pages/ariba.astro` | `data/ariba/` | `components/ariba/` | `styles/ariba.css` | — | `public/ariba/` |
+| flags | `pages/flags.astro` | in het spel: `public/vlaggenreis/data/` | — | in het spel | in het spel | `public/vlaggenreis/` (uitleg: `docs/vlaggenreis/`) |
+| goudentijd | `pages/goudentijd.astro` | `data/goudentijd/` | — | `styles/goudentijd.css` | — | `public/goudentijd/` |
+
+Alle paden vanaf `src/`, behalve die met `public/` of `docs/`. Layouts: `layouts/Layout.astro` (home, notes) en `layouts/AribaLayout.astro`.
 
 ---
 

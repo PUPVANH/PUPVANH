@@ -28,20 +28,22 @@ public/vlaggenreis/            alles van het spel, gewone bestanden zonder build
   data/landen-info.json        gegenereerd uit het Excel (niet met de hand bewerken)
   data/weetjes.json            weetjes per land { "be": { "nl": "…", "en": "…" } }
   assets/                      achtergrond, paspoort, explorer, props, world.svg, og.jpg, favicon
-vlaggenreis/
+docs/vlaggenreis/                werkdocumenten van de quiz (niet gebruikt door de site)
   landen-info.xlsx             bron voor de landeninfo (tabblad "Landen")
   scripts/xlsx-to-json.mjs     Excel → data/landen-info.json
   scripts/build-assets.mjs     originele PNG's → webformaat in assets/
 ```
 
-Lokaal testen: `pnpm dev` (of `npm run dev`) en open http://localhost:4321/flags.
+Let op: de twee scripts in `scripts/` staan momenteel niet in de repo.
+
+Lokaal testen: `npm run dev` en open http://localhost:4321/flags.
 
 ## Excel opnieuw omzetten naar JSON
 
-Werk `vlaggenreis/landen-info.xlsx` bij en draai vanuit de root van de repo:
+Werk `docs/vlaggenreis/landen-info.xlsx` bij en draai vanuit de root van de repo:
 
 ```bash
-node vlaggenreis/scripts/xlsx-to-json.mjs
+node docs/vlaggenreis/scripts/xlsx-to-json.mjs
 ```
 
 Geen extra pakketten nodig. Kolommen worden op hun kopnaam gelezen (Code, Hoofdstad,
@@ -60,7 +62,7 @@ de ballon ingekort; het volledige weetje staat onder "Meer over dit land".
 Zet de originele PNG's in een map en draai:
 
 ```bash
-node vlaggenreis/scripts/build-assets.mjs "/pad/naar/map met originelen"
+node docs/vlaggenreis/scripts/build-assets.mjs "/pad/naar/map met originelen"
 ```
 
 De koppeling bronbestand → doelnaam staat bovenaan het script. Transparante randen worden

@@ -1,4 +1,4 @@
-// fotos.ts — leest ALLE foto's uit src/photos/ in. Gebruikt door /jpg én de homepage.
+// jpg.ts — leest ALLE foto's uit src/photos/ in. Gebruikt door /jpg én de homepage.
 // -----------------------------------------------------------------------------
 // Bestandsnaam-formaat:  JJJJ-MM_land_Stad_Bijschrift-met-streepjes_grootte.jpg
 //   voorbeeld: 2024-06_ch_Siviez_Chapel-in-the-drizzle_tall.jpg
@@ -8,7 +8,7 @@
 // Nieuwe foto = bestand in src/photos/ zetten. Meer hoeft niet.
 // Een bestand met een foute naam wordt overgeslagen (en gemeld in de build-log).
 // -----------------------------------------------------------------------------
-import landenData from '../data/landen.json';
+import landenData from '../data/jpg/landen.json';
 
 export interface Foto {
   src: string;      // definitief pad naar het beeld

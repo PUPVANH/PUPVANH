@@ -1,7 +1,7 @@
 ---
 // "Featured today": elke dag een andere foto uit src/photos/. Teksten: src/data/home/home.json → "uitgelicht".
 import home from '../../data/home/home.json';
-import { fotos, fotoOpNaam } from '../../lib/fotos';
+import { fotos, fotoOpNaam } from '../../lib/jpg';
 const u = home.uitgelicht;
 const reserve = fotoOpNaam(u.reserveFoto) ?? fotos[0];
 const photos = fotos.map((f) => ({ src: f.src, slug: f.slug }));
