@@ -8,7 +8,7 @@ import { fotos } from '../../lib/fotos';
 const t = home.tellers;
 const tellers = [
   { n: fotos.length, label: t.fotos },
-  { n: home.feed.items.filter((i: any) => i.type === 'project').length, label: t.projecten },
+  { n: home.feed.items.filter((i: any) => !['photos', 'bookmarks', 'writing'].includes(i.type)).length, label: t.projecten },
   { n: notesData.posts.length, label: t.notes },
   { n: bookmarksData.bookmarks.length, label: t.bookmarks },
 ];

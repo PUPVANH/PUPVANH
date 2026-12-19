@@ -48,18 +48,18 @@
   },
 
   "feed": {
-    "_uitleg": "De lijst 'index — the feed'. Bovenaan = nieuwste. type 'project' telt mee als project. 'foto' = bestandsnaam uit src/photos/, 'beeld' = pad in public/ (logo), 'symbool' = teken als er geen beeld is, 'passend' = beeld volledig tonen (logo's), 'stijl' = achtergrondkleur (photos, pups, siviez, ariba, flags, bookmarks, text). In 'datum' worden {fotos}, {bookmarks} en {notes} automatisch vervangen door het aantal.",
+    "_uitleg": "De lijst 'index — the feed'. Bovenaan = nieuwste. 'type' = het label rechts (project, bar, photos, …); alles behalve photos, bookmarks en writing telt mee als project. 'foto' = bestandsnaam uit src/photos/, 'beeld' = pad in public/ (logo), 'symbool' = teken als er geen beeld is, 'passend' = beeld volledig tonen (logo's), 'stijl' = achtergrondkleur (photos, pups, siviez, ariba, flags, bookmarks, text). In 'datum' worden {fotos}, {bookmarks} en {notes} automatisch vervangen door het aantal.",
     "titel": "[ index — the feed ]",
     "sub": "// most recent first",
     "items": [
-      { "titel": "De Gouden Tijd — <em>bruine kroeg in Gent</em>", "href": "https://goudentijd.pupvanh.com/", "stijl": "ariba", "type": "project", "datum": "dec 2026", "beeld": "/goudentijd/gevel-de-gouden-tijd-gent.jpg" },
-      { "titel": "Vlaggenreis — <em>flag quiz, 197 countries</em>", "href": "https://flags.pupvanh.com/", "stijl": "flags", "type": "project", "datum": "passport edition", "beeld": "/favicons/flags.png", "passend": true },
+      { "titel": "De Gouden Tijd — <em>a classic bar in Ghent</em>", "href": "https://goudentijd.pupvanh.com/", "stijl": "ariba", "type": "bar", "datum": "since dec 2026", "beeld": "/goudentijd/gevel-de-gouden-tijd-gent.jpg" },
       { "titel": "PUPVANH.jpg — <em>photographs on the road</em>", "href": "/jpg", "stijl": "photos", "type": "photos", "datum": "{fotos} frames", "foto": "2024-08_it_Venice_Grand-Canal-from-the-bridge_tall.jpg" },
       { "titel": "pups by puppy — <em>dog-inspired streetwear</em>", "href": "https://pups.pupvanh.com/", "stijl": "pups", "type": "project", "datum": "via DM only", "beeld": "/pups/designs/og.png", "passend": true },
       { "titel": "Rosablanche C34 — <em>Siviez, Swiss Alps</em>", "href": "https://siviez.com/", "extern": true, "stijl": "siviez", "type": "project", "datum": "live on siviez.com", "foto": "2024-06_ch_Siviez_The-valley-wakes_tall.jpg" },
       { "titel": "FC Ariba — <em>MVBI Izegem, reeks 1</em>", "href": "https://fcariba.pupvanh.com/", "stijl": "ariba", "type": "project", "datum": "since 2022", "beeld": "/ariba/fc-ariba-logo.svg", "passend": true },
       { "titel": "Bookmarks — <em>worth your click</em>", "href": "/bookmarks", "stijl": "bookmarks", "type": "bookmarks", "datum": "{bookmarks} links", "symbool": "★" },
-      { "titel": "Notes — <em>rants, building, learning</em>", "href": "/notes", "stijl": "text", "type": "writing", "datum": "{notes} notes", "symbool": "✎" }
+      { "titel": "Notes — <em>rants, building, learning</em>", "href": "/notes", "stijl": "text", "type": "writing", "datum": "{notes} notes", "symbool": "✎" },
+      { "titel": "flags.exe — <em>197 country flag quiz</em>", "href": "https://flags.pupvanh.com/", "stijl": "flags", "type": "project", "datum": "windows 95 vibes", "beeld": "/favicons/flags.png", "passend": true }
     ]
   },
 
