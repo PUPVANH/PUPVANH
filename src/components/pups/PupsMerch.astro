@@ -1,0 +1,48 @@
+---
+// Merch-sectie met productkaarten. Producten: src/data/pups/producten.json
+// familie="vinnie" toont enkel de Vinnie-producten (voor de Vinnie-pagina).
+import { t, producten } from '../../lib/pups';
+
+interface Props { id: string; gridId: string; familie?: string; tekstPrefix: string; }
+const { id, gridId, familie, tekstPrefix } = Astro.props;
+const lijst = familie ? producten.filter((p) => p.familie === familie) : producten;
+---
+<section class="merch-section" id={id}>
+  <div class="merch-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker" data-i18n={`${tekstPrefix}.kicker`} set:html={t(`${tekstPrefix}.kicker`)} />
+        <h2 class="section-title" data-i18n={`${tekstPrefix}.title`} set:html={t(`${tekstPrefix}.title`)} />
+      </div>
+      <div class="section-meta" data-i18n={`${tekstPrefix}.meta`} set:html={t(`${tekstPrefix}.meta`)} />
+    </div>
+    <div class="product-grid" id={gridId}>
+      {lijst.map((p) => {
+        const eerste = p.kleuren[0] as any;
+        const views = eerste.views || [eerste.beeld];
+        return (
+          <article class={`product-card${views.length > 1 ? ' has-views' : ''}`} data-family={p.familie} data-id={p.id} data-view-index="0">
+            <div class="product-image" data-views={JSON.stringify(views)}>
+              <img class="product-image-img" src={eerste.beeld} alt={p.naam.nl} loading="lazy" decoding="async">
+            </div>
+            <div class="product-body">
+              <div class="product-badge-row">
+                <span class={`product-family-badge ${p.familie}`}>{p.familie === 'vinnie' ? 'Vinnie' : 'OG Pup'}</span>
+                {p.kleuren.length > 1 && (
+                  <div class="swatches">
+                    {p.kleuren.map((c: any, i: number) => (
+                      <button class={`swatch${i === 0 ? ' active' : ''}`} style={`background:${c.kleur};`} data-img={c.beeld}
+                        data-views={JSON.stringify(c.views || [c.beeld])} data-name={c.naam} aria-label={c.naam} title={c.naam}></button>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <div class="product-name" data-name-nl={p.naam.nl} data-name-en={p.naam.en}>{p.naam.nl}</div>
+              <div class="product-tag" data-tag-nl={p.tag.nl} data-tag-en={p.tag.en}>{p.tag.nl}</div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

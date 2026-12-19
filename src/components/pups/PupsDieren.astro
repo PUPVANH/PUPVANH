@@ -1,0 +1,48 @@
+---
+// "Mijn dieren", het verhaal en de DM-oproep.
+import { t, fotos } from '../../lib/pups';
+---
+<section class="animals" id="animals">
+  <div class="animals-header">
+    <div class="animals-kicker" data-i18n="animals.kicker" set:html={t('animals.kicker')} />
+    <h2 class="animals-title" data-i18n="animals.title" set:html={t('animals.title')} />
+  </div>
+  <div class="animals-grid">
+    <div class="animal-card">
+      <div class="animal-badge" data-i18n="animals.bono.badge" set:html={t('animals.bono.badge')} />
+      <div class="animal-photo"><img src={fotos.dieren.bono.foto} alt={fotos.dieren.bono.alt} loading="lazy" decoding="async"></div>
+      <div class="animal-name">Bono</div>
+      <div class="animal-role" data-i18n="animals.bono.role" set:html={t('animals.bono.role')} />
+      <div class="animal-desc" data-i18n="animals.bono.desc" set:html={t('animals.bono.desc')} />
+    </div>
+    <div class="animal-card">
+      <div class="animal-badge" data-i18n="animals.vinnie.badge" set:html={t('animals.vinnie.badge')} />
+      <div class="animal-photo"><img src={fotos.dieren.vinnie.foto} alt={fotos.dieren.vinnie.alt} loading="lazy" decoding="async"></div>
+      <div class="animal-name">Vinnie</div>
+      <div class="animal-role" data-i18n="animals.vinnie.role" set:html={t('animals.vinnie.role')} />
+      <div class="animal-desc" data-i18n="animals.vinnie.desc" set:html={t('animals.vinnie.desc')} />
+      <a data-view="vinnie" class="animal-cta" data-i18n="animals.vinnie.cta" set:html={t('animals.vinnie.cta')} />
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="story-image">
+    <img src={fotos.verhaal.foto} alt={fotos.verhaal.alt} loading="lazy" decoding="async">
+  </div>
+  <div class="story-content">
+    <div class="story-kicker" data-i18n="story.kicker" set:html={t('story.kicker')} />
+    <h2>Pups &<br><em>Puppy</em></h2>
+    <p data-i18n="story.p1" set:html={t('story.p1')} />
+    <p data-i18n="story.p2" set:html={t('story.p2')} />
+    <p data-i18n="story.p3" set:html={t('story.p3')} />
+    <p data-i18n="story.p4" set:html={t('story.p4')} />
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-kicker" data-i18n="cta.kicker" set:html={t('cta.kicker')} />
+  <h2 class="cta-title" data-i18n="cta.title" set:html={t('cta.title')} />
+  <p class="cta-lead" data-i18n="cta.lead" set:html={t('cta.lead')} />
+  <button class="cta-btn" id="ctaDMBtn" data-i18n="cta.btn" set:html={t('cta.btn')} />
+</section>

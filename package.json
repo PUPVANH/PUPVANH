@@ -2,13 +2,15 @@
   "name": "pupvanh",
   "type": "module",
   "version": "1.0.0",
-  "description": "PUP VANH — persoonlijke portfolio-site",
+  "description": "PUPVANH \u2014 persoonlijke creative hub van Puppy (Astro, Vercel)",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "fotos:check": "node scripts/afbeeldingen.mjs check",
+    "fotos:webp": "node scripts/afbeeldingen.mjs webp"
   },
   "dependencies": {
     "@vercel/analytics": "^1.3.1",
@@ -17,5 +19,8 @@
   },
   "overrides": {
     "@babel/core": "7.29.19"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
   }
 }

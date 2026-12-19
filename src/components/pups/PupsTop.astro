@@ -1,0 +1,33 @@
+---
+// Bovenkant: rain-laag, sleepbare pup, rain-knop, aankondiging en menu.
+import { t } from '../../lib/pups';
+---
+<div id="pup-rain"></div>
+
+<div class="drag-pup" id="dragPup">
+  <img src="/pups/designs/sleeping.png" alt="Sleepy Pup, sleep me rond">
+  <span class="drag-hint" data-i18n="drag.hint" set:html={t('drag.hint')} />
+</div>
+
+<button class="rain-btn" id="rainBtn" data-i18n="rain.btn" set:html={t('rain.btn')} />
+
+<div class="announce" data-i18n="announce" set:html={t('announce')} />
+
+<nav class="nav">
+  <div class="nav-brand" data-view="main">
+    <img src="/pups/designs/og.png" alt="Pups mascotte">
+    <span class="nav-brand-name">Pups</span>
+  </div>
+  <div class="nav-links">
+    <a data-view="main" data-scroll="collection" class="nav-collection active" data-i18n="nav.collection" set:html={t('nav.collection')} />
+    <a data-view="main" data-scroll="merch" data-i18n="nav.merch" set:html={t('nav.merch')} />
+    <a data-view="vinnie" class="nav-vinnie" data-i18n="nav.vinnie" set:html={t('nav.vinnie')} />
+    <a data-view="main" data-scroll="animals" data-i18n="nav.animals" set:html={t('nav.animals')} />
+    <a data-view="main" data-scroll="story" data-i18n="nav.story" set:html={t('nav.story')} />
+    <div class="pups-lang">
+      <button class="pups-lang-btn active" data-lang="nl">NL</button>
+      <span class="pups-lang-sep">·</span>
+      <button class="pups-lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
+</nav>

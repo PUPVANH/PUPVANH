@@ -1,6 +1,9 @@
 ---
+// AribaLayout.astro — basis voor fcariba.pupvanh.com
+// Data van de club: src/data/ariba/ (wedstrijden, klassementen, spelers)
 import '../styles/ariba.css';
-import Analytics from '@vercel/analytics/astro';
+import BaseHead from '../components/shared/BaseHead.astro';
+import site from '../config/site.json';
 
 interface Props {
   title?: string;
@@ -8,28 +11,46 @@ interface Props {
 }
 
 const {
-  title = 'FC Ariba — MVBI Izegem',
-  description = 'FC Ariba · Minivoetbal Izegem · Reeks 1 · Sinds 2022'
+  title = 'FC Ariba · minivoetbal Izegem (MVBI, reeks 1)',
+  description = 'FC Ariba speelt minivoetbal in Izegem (MVBI, reeks 1) sinds 2022. Matchen, uitslagen, klassement, topschutters en de volledige selectie.',
 } = Astro.props;
+
+const ariba = site.paginas.ariba;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsTeam',
+  name: 'FC Ariba',
+  sport: 'Minivoetbal',
+  url: ariba.url,
+  logo: ariba.url + 'ariba/fc-ariba-logo.svg',
+  foundingDate: '2022',
+  location: { '@type': 'Place', name: 'Izegem', address: { '@type': 'PostalAddress', addressLocality: 'Izegem', addressCountry: 'BE' } },
+  memberOf: { '@type': 'SportsOrganization', name: 'MVBI' },
+  sameAs: Object.values(ariba.socials).map((s: any) => s.href),
+};
 ---
 
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content={description} />
-  <link rel="icon" type="image/svg+xml" href="/ariba/fc-ariba-logo.svg" />
+  <BaseHead
+    pagina="ariba"
+    title={title}
+    description={description}
+    favicon="/ariba/fc-ariba-logo.svg"
+    ogImage="/og/ariba-og.jpg"
+    locale="nl_BE"
+    siteName="FC Ariba"
+    jsonld={jsonld}
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <title>{title}</title>
 </head>
 <body class="ariba-page">
   <slot />
-  <Analytics />
 </body>
 </html>

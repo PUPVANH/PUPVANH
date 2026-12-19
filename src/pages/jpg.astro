@@ -1,440 +1,56 @@
 ---
-import Analytics from "@vercel/analytics/astro"
-import PupvanhFooter from '../components/PupvanhFooter.astro';
+// /jpg — PUPVANH.jpg
+// FOTO TOEVOEGEN = enkel een bestand in src/photos/ zetten met de juiste naam:
+//   JJJJ-MM_land_Stad_Bijschrift-met-streepjes_grootte.jpg
+//   bv. 2024-06_ch_Siviez_Chapel-in-the-drizzle_tall.jpg   (grootte: tall · wide · sq)
+// Landcodes en vlaggen: src/data/landen.json · Inlezen: src/lib/fotos.ts · Opmaak: src/styles/jpg.css
+import BaseHead from '../components/shared/BaseHead.astro';
+import PupvanhFooter from '../components/shared/PupvanhFooter.astro';
+import '../styles/jpg.css';
+import site from '../config/site.json';
+import { fotos as photos, LANDEN } from '../lib/fotos';
 
-// ══════════════════════════════════════════════════════════════
-//  AUTOMATISCH FOTO'S INLEZEN UIT src/photos/
-//  Bestandsnaam-formaat:
-//    JJJJ-MM_land_Stad_Bijschrift-met-streepjes_grootte.jpg
-//  Voorbeeld:
-//    2024-06_ch_Siviez_Chapel-in-the-drizzle_tall.jpg
-//  → datum 06.2024 · land ch · stad Siviez ·
-//    titel "Chapel in the drizzle" · size tall
-//  Nieuwe foto toevoegen = enkel bestand in src/photos/ droppen.
-//  (grootte achteraan is optioneel: tall = standaard)
-// ══════════════════════════════════════════════════════════════
+const socials = Object.entries(site.socials).filter(([k]) => !k.startsWith('_')).map(([, s]: [string, any]) => s);
 
-// ══════════════════════════════════════════════════════════════
-//  ALLE LANDEN TER WERELD — ISO 3166-1 tweelettercode → vlag + naam
-//  Vlaggen komen uit jouw eigen mappen:
-//    /flag-images/{Continent}/SVG/{Landnaam}.svg
-//  Nieuw land gebruiken = gewoon de code hieronder gebruiken in de
-//  bestandsnaam van je foto. Werkt automatisch.
-// ══════════════════════════════════════════════════════════════
-const COUNTRIES = {
-  // ── Europe ──
-  'al': { label: 'Albania', flag: '/flag-images/Europe/SVG/Albania.svg' },
-  'ad': { label: 'Andorra', flag: '/flag-images/Europe/SVG/Andorra.svg' },
-  'at': { label: 'Austria', flag: '/flag-images/Europe/SVG/Austria.svg' },
-  'by': { label: 'Belarus', flag: '/flag-images/Europe/SVG/Belarus.svg' },
-  'be': { label: 'Belgium', flag: '/flag-images/Europe/SVG/Belgium.svg' },
-  'ba': { label: 'Bosnia & Herzegovina', flag: '/flag-images/Europe/SVG/Bosnia_and_Herzegovina.svg' },
-  'bg': { label: 'Bulgaria', flag: '/flag-images/Europe/SVG/Bulgaria.svg' },
-  'hr': { label: 'Croatia', flag: '/flag-images/Europe/SVG/Croatia.svg' },
-  'cz': { label: 'Czechia', flag: '/flag-images/Europe/SVG/Czechia.svg' },
-  'dk': { label: 'Denmark', flag: '/flag-images/Europe/SVG/Denmark.svg' },
-  'gb-eng': { label: 'England', flag: '/flag-images/Europe/SVG/England.svg' },
-  'ee': { label: 'Estonia', flag: '/flag-images/Europe/SVG/Estonia.svg' },
-  'fo': { label: 'Faroe Islands', flag: '/flag-images/Europe/SVG/Faroe_Islands.svg' },
-  'fi': { label: 'Finland', flag: '/flag-images/Europe/SVG/Finland.svg' },
-  'fr': { label: 'France', flag: '/flag-images/Europe/SVG/France.svg' },
-  'de': { label: 'Germany', flag: '/flag-images/Europe/SVG/Germany.svg' },
-  'gi': { label: 'Gibraltar', flag: '/flag-images/Europe/SVG/Gibraltar.svg' },
-  'gr': { label: 'Greece', flag: '/flag-images/Europe/SVG/Greece.svg' },
-  'gg': { label: 'Guernsey', flag: '/flag-images/Europe/SVG/Guernsey.svg' },
-  'hu': { label: 'Hungary', flag: '/flag-images/Europe/SVG/Hungary.svg' },
-  'is': { label: 'Iceland', flag: '/flag-images/Europe/SVG/Iceland.svg' },
-  'ie': { label: 'Ireland', flag: '/flag-images/Europe/SVG/Ireland.svg' },
-  'im': { label: 'Isle of Man', flag: '/flag-images/Europe/SVG/Isle_of_Man.svg' },
-  'it': { label: 'Italy', flag: '/flag-images/Europe/SVG/Italy.svg' },
-  'je': { label: 'Jersey', flag: '/flag-images/Europe/SVG/Jersey.svg' },
-  'xk': { label: 'Kosovo', flag: '/flag-images/Europe/SVG/Kosovo.svg' },
-  'lv': { label: 'Latvia', flag: '/flag-images/Europe/SVG/Latvia.svg' },
-  'li': { label: 'Liechtenstein', flag: '/flag-images/Europe/SVG/Liechtenstein.svg' },
-  'lt': { label: 'Lithuania', flag: '/flag-images/Europe/SVG/Lithuania.svg' },
-  'lu': { label: 'Luxembourg', flag: '/flag-images/Europe/SVG/Luxembourg.svg' },
-  'mt': { label: 'Malta', flag: '/flag-images/Europe/SVG/Malta.svg' },
-  'md': { label: 'Moldova', flag: '/flag-images/Europe/SVG/Moldova.svg' },
-  'mc': { label: 'Monaco', flag: '/flag-images/Europe/SVG/Monaco.svg' },
-  'me': { label: 'Montenegro', flag: '/flag-images/Europe/SVG/Montenegro.svg' },
-  'nl': { label: 'Netherlands', flag: '/flag-images/Europe/SVG/Netherlands.svg' },
-  'mk': { label: 'North Macedonia', flag: '/flag-images/Europe/SVG/North_Macedonia.svg' },
-  'gb-nir': { label: 'Northern Ireland', flag: '/flag-images/Europe/SVG/Northern_Ireland.svg' },
-  'no': { label: 'Norway', flag: '/flag-images/Europe/SVG/Norway.svg' },
-  'pl': { label: 'Poland', flag: '/flag-images/Europe/SVG/Poland.svg' },
-  'pt': { label: 'Portugal', flag: '/flag-images/Europe/SVG/Portugal.svg' },
-  'ro': { label: 'Romania', flag: '/flag-images/Europe/SVG/Romania.svg' },
-  'ru': { label: 'Russia', flag: '/flag-images/Europe/SVG/Russian_Federation.svg' },
-  'sm': { label: 'San Marino', flag: '/flag-images/Europe/SVG/San_Marino.svg' },
-  'gb-sct': { label: 'Scotland', flag: '/flag-images/Europe/SVG/Scotland.svg' },
-  'rs': { label: 'Serbia', flag: '/flag-images/Europe/SVG/Serbia.svg' },
-  'sk': { label: 'Slovakia', flag: '/flag-images/Europe/SVG/Slovakia.svg' },
-  'si': { label: 'Slovenia', flag: '/flag-images/Europe/SVG/Slovenia.svg' },
-  'es': { label: 'Spain', flag: '/flag-images/Europe/SVG/Spain.svg' },
-  'sj': { label: 'Svalbard & Jan Mayen', flag: '/flag-images/Europe/SVG/Svalbard_and_Jan_Mayen.svg' },
-  'se': { label: 'Sweden', flag: '/flag-images/Europe/SVG/Sweden.svg' },
-  'ch': { label: 'Switzerland', flag: '/flag-images/Europe/SVG/Switzerland.svg' },
-  'ua': { label: 'Ukraine', flag: '/flag-images/Europe/SVG/Ukraine.svg' },
-  'gb': { label: 'United Kingdom', flag: '/flag-images/Europe/SVG/United_Kingdom.svg' },
-  'va': { label: 'Vatican City', flag: '/flag-images/Europe/SVG/Vatican_City.svg' },
-  'gb-wls': { label: 'Wales', flag: '/flag-images/Europe/SVG/Wales.svg' },
-  'ax': { label: 'Åland Islands', flag: '/flag-images/Europe/SVG/Aland_Islands.svg' },
-  // ── Asia ──
-  'af': { label: 'Afghanistan', flag: '/flag-images/Asia/SVG/Afghanistan.svg' },
-  'am': { label: 'Armenia', flag: '/flag-images/Asia/SVG/Armenia.svg' },
-  'az': { label: 'Azerbaijan', flag: '/flag-images/Asia/SVG/Azerbaijan.svg' },
-  'bh': { label: 'Bahrain', flag: '/flag-images/Asia/SVG/Bahrain.svg' },
-  'bd': { label: 'Bangladesh', flag: '/flag-images/Asia/SVG/Bangladesh.svg' },
-  'bt': { label: 'Bhutan', flag: '/flag-images/Asia/SVG/Bhutan.svg' },
-  'bn': { label: 'Brunei', flag: '/flag-images/Asia/SVG/Brunei.svg' },
-  'kh': { label: 'Cambodia', flag: '/flag-images/Asia/SVG/Cambodia.svg' },
-  'cn': { label: 'China', flag: '/flag-images/Asia/SVG/China.svg' },
-  'cy': { label: 'Cyprus', flag: '/flag-images/Asia/SVG/Cyprus.svg' },
-  'ge': { label: 'Georgia', flag: '/flag-images/Asia/SVG/Georgia.svg' },
-  'hk': { label: 'Hong Kong', flag: '/flag-images/Asia/SVG/Hong_Kong.svg' },
-  'in': { label: 'India', flag: '/flag-images/Asia/SVG/India.svg' },
-  'id': { label: 'Indonesia', flag: '/flag-images/Asia/SVG/Indonesia.svg' },
-  'ir': { label: 'Iran', flag: '/flag-images/Asia/SVG/Iran.svg' },
-  'iq': { label: 'Iraq', flag: '/flag-images/Asia/SVG/Iraq.svg' },
-  'il': { label: 'Israel', flag: '/flag-images/Asia/SVG/Israel.svg' },
-  'jp': { label: 'Japan', flag: '/flag-images/Asia/SVG/Japan.svg' },
-  'jo': { label: 'Jordan', flag: '/flag-images/Asia/SVG/Jordan.svg' },
-  'kz': { label: 'Kazakhstan', flag: '/flag-images/Asia/SVG/Kazakhstan.svg' },
-  'kw': { label: 'Kuwait', flag: '/flag-images/Asia/SVG/Kuwait.svg' },
-  'kg': { label: 'Kyrgyzstan', flag: '/flag-images/Asia/SVG/Kyrgyzstan.svg' },
-  'la': { label: 'Laos', flag: '/flag-images/Asia/SVG/Laos.svg' },
-  'lb': { label: 'Lebanon', flag: '/flag-images/Asia/SVG/Lebanon.svg' },
-  'mo': { label: 'Macau', flag: '/flag-images/Asia/SVG/Macau.svg' },
-  'my': { label: 'Malaysia', flag: '/flag-images/Asia/SVG/Malaysia.svg' },
-  'mv': { label: 'Maldives', flag: '/flag-images/Asia/SVG/Maldives.svg' },
-  'mn': { label: 'Mongolia', flag: '/flag-images/Asia/SVG/Mongolia.svg' },
-  'mm': { label: 'Myanmar', flag: '/flag-images/Asia/SVG/Myanmar.svg' },
-  'np': { label: 'Nepal', flag: '/flag-images/Asia/SVG/Nepal.svg' },
-  'kp': { label: 'North Korea', flag: '/flag-images/Asia/SVG/North_Korea.svg' },
-  'om': { label: 'Oman', flag: '/flag-images/Asia/SVG/Oman.svg' },
-  'pk': { label: 'Pakistan', flag: '/flag-images/Asia/SVG/Pakistan.svg' },
-  'ps': { label: 'Palestine', flag: '/flag-images/Asia/SVG/Palestine.svg' },
-  'ph': { label: 'Philippines', flag: '/flag-images/Asia/SVG/Philippines.svg' },
-  'qa': { label: 'Qatar', flag: '/flag-images/Asia/SVG/Qatar.svg' },
-  'sa': { label: 'Saudi Arabia', flag: '/flag-images/Asia/SVG/Saudi_Arabia.svg' },
-  'sg': { label: 'Singapore', flag: '/flag-images/Asia/SVG/Singapore.svg' },
-  'kr': { label: 'South Korea', flag: '/flag-images/Asia/SVG/South_Korea.svg' },
-  'lk': { label: 'Sri Lanka', flag: '/flag-images/Asia/SVG/Sri_Lanka.svg' },
-  'sy': { label: 'Syria', flag: '/flag-images/Asia/SVG/Syria.svg' },
-  'tw': { label: 'Taiwan', flag: '/flag-images/Asia/SVG/Taiwan.svg' },
-  'tj': { label: 'Tajikistan', flag: '/flag-images/Asia/SVG/Tajikistan.svg' },
-  'th': { label: 'Thailand', flag: '/flag-images/Asia/SVG/Thailand.svg' },
-  'tl': { label: 'Timor-Leste', flag: '/flag-images/Asia/SVG/Timor_Leste.svg' },
-  'tr': { label: 'Turkey', flag: '/flag-images/Asia/SVG/Turkey.svg' },
-  'tm': { label: 'Turkmenistan', flag: '/flag-images/Asia/SVG/Turkmenistan.svg' },
-  'ae': { label: 'UAE', flag: '/flag-images/Asia/SVG/United_Arab_Emirates.svg' },
-  'uz': { label: 'Uzbekistan', flag: '/flag-images/Asia/SVG/Uzbekistan.svg' },
-  'vn': { label: 'Vietnam', flag: '/flag-images/Asia/SVG/Vietnam.svg' },
-  'ye': { label: 'Yemen', flag: '/flag-images/Asia/SVG/Yemen.svg' },
-  // ── Africa ──
-  'dz': { label: 'Algeria', flag: '/flag-images/Africa/SVG/Algeria.svg' },
-  'ao': { label: 'Angola', flag: '/flag-images/Africa/SVG/Angola.svg' },
-  'bj': { label: 'Benin', flag: '/flag-images/Africa/SVG/Benin.svg' },
-  'bw': { label: 'Botswana', flag: '/flag-images/Africa/SVG/Botswana.svg' },
-  'bf': { label: 'Burkina Faso', flag: '/flag-images/Africa/SVG/Burkina_Faso.svg' },
-  'bi': { label: 'Burundi', flag: '/flag-images/Africa/SVG/Burundi.svg' },
-  'cm': { label: 'Cameroon', flag: '/flag-images/Africa/SVG/Cameroon.svg' },
-  'cv': { label: 'Cape Verde', flag: '/flag-images/Africa/SVG/Cape_Verde.svg' },
-  'cf': { label: 'Central African Rep.', flag: '/flag-images/Africa/SVG/Central_African_Republic.svg' },
-  'td': { label: 'Chad', flag: '/flag-images/Africa/SVG/Chad.svg' },
-  'km': { label: 'Comoros', flag: '/flag-images/Africa/SVG/Comoros.svg' },
-  'cg': { label: 'Congo', flag: '/flag-images/Africa/SVG/Congo.svg' },
-  'cd': { label: 'DR Congo', flag: '/flag-images/Africa/SVG/DR_Congo.svg' },
-  'dj': { label: 'Djibouti', flag: '/flag-images/Africa/SVG/Djibouti.svg' },
-  'eg': { label: 'Egypt', flag: '/flag-images/Africa/SVG/Egypt.svg' },
-  'gq': { label: 'Equatorial Guinea', flag: '/flag-images/Africa/SVG/Equatorial_Guinea.svg' },
-  'er': { label: 'Eritrea', flag: '/flag-images/Africa/SVG/Eritrea.svg' },
-  'sz': { label: 'Eswatini', flag: '/flag-images/Africa/SVG/Eswatini.svg' },
-  'et': { label: 'Ethiopia', flag: '/flag-images/Africa/SVG/Ethiopia.svg' },
-  'ga': { label: 'Gabon', flag: '/flag-images/Africa/SVG/Gabon.svg' },
-  'gm': { label: 'Gambia', flag: '/flag-images/Africa/SVG/Gambia.svg' },
-  'gh': { label: 'Ghana', flag: '/flag-images/Africa/SVG/Ghana.svg' },
-  'gn': { label: 'Guinea', flag: '/flag-images/Africa/SVG/Guinea.svg' },
-  'gw': { label: 'Guinea-Bissau', flag: '/flag-images/Africa/SVG/Guinea_Bissau.svg' },
-  'ci': { label: 'Ivory Coast', flag: '/flag-images/Africa/SVG/Ivory_Coast.svg' },
-  'ke': { label: 'Kenya', flag: '/flag-images/Africa/SVG/Kenya.svg' },
-  'ls': { label: 'Lesotho', flag: '/flag-images/Africa/SVG/Lesotho.svg' },
-  'lr': { label: 'Liberia', flag: '/flag-images/Africa/SVG/Liberia.svg' },
-  'ly': { label: 'Libya', flag: '/flag-images/Africa/SVG/Libya.svg' },
-  'mg': { label: 'Madagascar', flag: '/flag-images/Africa/SVG/Madagascar.svg' },
-  'mw': { label: 'Malawi', flag: '/flag-images/Africa/SVG/Malawi.svg' },
-  'ml': { label: 'Mali', flag: '/flag-images/Africa/SVG/Mali.svg' },
-  'mr': { label: 'Mauritania', flag: '/flag-images/Africa/SVG/Mauritania.svg' },
-  'mu': { label: 'Mauritius', flag: '/flag-images/Africa/SVG/Mauritius.svg' },
-  'ma': { label: 'Morocco', flag: '/flag-images/Africa/SVG/Morocco.svg' },
-  'mz': { label: 'Mozambique', flag: '/flag-images/Africa/SVG/Mozambique.svg' },
-  'na': { label: 'Namibia', flag: '/flag-images/Africa/SVG/Namibia.svg' },
-  'ne': { label: 'Niger', flag: '/flag-images/Africa/SVG/Niger.svg' },
-  'ng': { label: 'Nigeria', flag: '/flag-images/Africa/SVG/Nigeria.svg' },
-  'rw': { label: 'Rwanda', flag: '/flag-images/Africa/SVG/Rwanda.svg' },
-  'sn': { label: 'Senegal', flag: '/flag-images/Africa/SVG/Senegal.svg' },
-  'sc': { label: 'Seychelles', flag: '/flag-images/Africa/SVG/Seychelles.svg' },
-  'sl': { label: 'Sierra Leone', flag: '/flag-images/Africa/SVG/Sierra_Leone.svg' },
-  'so': { label: 'Somalia', flag: '/flag-images/Africa/SVG/Somalia.svg' },
-  'za': { label: 'South Africa', flag: '/flag-images/Africa/SVG/South_Africa.svg' },
-  'ss': { label: 'South Sudan', flag: '/flag-images/Africa/SVG/South_Sudan.svg' },
-  'sd': { label: 'Sudan', flag: '/flag-images/Africa/SVG/Sudan.svg' },
-  'st': { label: 'São Tomé & Príncipe', flag: '/flag-images/Africa/SVG/Sao_Tome_and_Principe.svg' },
-  'tz': { label: 'Tanzania', flag: '/flag-images/Africa/SVG/Tanzania.svg' },
-  'tg': { label: 'Togo', flag: '/flag-images/Africa/SVG/Togo.svg' },
-  'tn': { label: 'Tunisia', flag: '/flag-images/Africa/SVG/Tunisia.svg' },
-  'ug': { label: 'Uganda', flag: '/flag-images/Africa/SVG/Uganda.svg' },
-  'zm': { label: 'Zambia', flag: '/flag-images/Africa/SVG/Zambia.svg' },
-  'zw': { label: 'Zimbabwe', flag: '/flag-images/Africa/SVG/Zimbabwe.svg' },
-  // ── North America ──
-  'ag': { label: 'Antigua & Barbuda', flag: '/flag-images/North_America/SVG/Antigua_and_Barbuda.svg' },
-  'bs': { label: 'Bahamas', flag: '/flag-images/North_America/SVG/Bahamas.svg' },
-  'bb': { label: 'Barbados', flag: '/flag-images/North_America/SVG/Barbados.svg' },
-  'bz': { label: 'Belize', flag: '/flag-images/North_America/SVG/Belize.svg' },
-  'ca': { label: 'Canada', flag: '/flag-images/North_America/SVG/Canada.svg' },
-  'cr': { label: 'Costa Rica', flag: '/flag-images/North_America/SVG/Costa_Rica.svg' },
-  'cu': { label: 'Cuba', flag: '/flag-images/North_America/SVG/Cuba.svg' },
-  'dm': { label: 'Dominica', flag: '/flag-images/North_America/SVG/Dominica.svg' },
-  'do': { label: 'Dominican Rep.', flag: '/flag-images/North_America/SVG/Dominican_Republic.svg' },
-  'sv': { label: 'El Salvador', flag: '/flag-images/North_America/SVG/El_Salvador.svg' },
-  'gd': { label: 'Grenada', flag: '/flag-images/North_America/SVG/Grenada.svg' },
-  'gt': { label: 'Guatemala', flag: '/flag-images/North_America/SVG/Guatemala.svg' },
-  'ht': { label: 'Haiti', flag: '/flag-images/North_America/SVG/Haiti.svg' },
-  'hn': { label: 'Honduras', flag: '/flag-images/North_America/SVG/Honduras.svg' },
-  'jm': { label: 'Jamaica', flag: '/flag-images/North_America/SVG/Jamaica.svg' },
-  'mx': { label: 'Mexico', flag: '/flag-images/North_America/SVG/Mexico.svg' },
-  'ni': { label: 'Nicaragua', flag: '/flag-images/North_America/SVG/Nicaragua.svg' },
-  'pa': { label: 'Panama', flag: '/flag-images/North_America/SVG/Panama.svg' },
-  'kn': { label: 'St. Kitts & Nevis', flag: '/flag-images/North_America/SVG/Saint_Kitts_and_Nevis.svg' },
-  'lc': { label: 'St. Lucia', flag: '/flag-images/North_America/SVG/Saint_Lucia.svg' },
-  'vc': { label: 'St. Vincent', flag: '/flag-images/North_America/SVG/Saint_Vincent_and_the_Grenadines.svg' },
-  'tt': { label: 'Trinidad & Tobago', flag: '/flag-images/North_America/SVG/Trinidad_and_Tobago.svg' },
-  'us': { label: 'United States', flag: '/flag-images/North_America/SVG/United_States.svg' },
-  // ── South America ──
-  'ar': { label: 'Argentina', flag: '/flag-images/South_America/SVG/Argentina.svg' },
-  'bo': { label: 'Bolivia', flag: '/flag-images/South_America/SVG/Bolivia.svg' },
-  'br': { label: 'Brazil', flag: '/flag-images/South_America/SVG/Brazil.svg' },
-  'cl': { label: 'Chile', flag: '/flag-images/South_America/SVG/Chile.svg' },
-  'co': { label: 'Colombia', flag: '/flag-images/South_America/SVG/Colombia.svg' },
-  'ec': { label: 'Ecuador', flag: '/flag-images/South_America/SVG/Ecuador.svg' },
-  'gy': { label: 'Guyana', flag: '/flag-images/South_America/SVG/Guyana.svg' },
-  'py': { label: 'Paraguay', flag: '/flag-images/South_America/SVG/Paraguay.svg' },
-  'pe': { label: 'Peru', flag: '/flag-images/South_America/SVG/Peru.svg' },
-  'sr': { label: 'Suriname', flag: '/flag-images/South_America/SVG/Suriname.svg' },
-  'uy': { label: 'Uruguay', flag: '/flag-images/South_America/SVG/Uruguay.svg' },
-  've': { label: 'Venezuela', flag: '/flag-images/South_America/SVG/Venezuela.svg' },
-  // ── Oceania ──
-  'au': { label: 'Australia', flag: '/flag-images/Oceania/SVG/Australia.svg' },
-  'fj': { label: 'Fiji', flag: '/flag-images/Oceania/SVG/Fiji.svg' },
-  'ki': { label: 'Kiribati', flag: '/flag-images/Oceania/SVG/Kiribati.svg' },
-  'mh': { label: 'Marshall Islands', flag: '/flag-images/Oceania/SVG/Marshall_Islands.svg' },
-  'fm': { label: 'Micronesia', flag: '/flag-images/Oceania/SVG/Micronesia.svg' },
-  'nr': { label: 'Nauru', flag: '/flag-images/Oceania/SVG/Nauru.svg' },
-  'nz': { label: 'New Zealand', flag: '/flag-images/Oceania/SVG/New_Zealand.svg' },
-  'pw': { label: 'Palau', flag: '/flag-images/Oceania/SVG/Palau.svg' },
-  'pg': { label: 'Papua New Guinea', flag: '/flag-images/Oceania/SVG/Papua_New_Guinea.svg' },
-  'ws': { label: 'Samoa', flag: '/flag-images/Oceania/SVG/Samoa.svg' },
-  'sb': { label: 'Solomon Islands', flag: '/flag-images/Oceania/SVG/Solomon_Islands.svg' },
-  'to': { label: 'Tonga', flag: '/flag-images/Oceania/SVG/Tonga.svg' },
-  'tv': { label: 'Tuvalu', flag: '/flag-images/Oceania/SVG/Tuvalu.svg' },
-  'vu': { label: 'Vanuatu', flag: '/flag-images/Oceania/SVG/Vanuatu.svg' },
-};
+// Klein pakketje voor de lightbox in de browser
+const photosClient = photos.map((p) => ({ src: p.src, slug: p.slug, title: p.title, loc: p.loc, date: p.date, place: p.place }));
 
-const MONTHS = ['', 'Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-
-// Lees ALLE foto's in src/photos/ in (bij build).
-// query:'?url' geeft het definitieve pad naar elk bestand terug (geen Sharp nodig,
-// dus geen build-risico op Vercel). De foto's worden 1-op-1 mee gedeployed.
-const photoModules = import.meta.glob(
-  '/src/photos/*.{jpg,jpeg,JPG,JPEG,png,PNG,webp,WEBP}',
-  { eager: true, query: '?url', import: 'default' }
-);
-
-function parsePhoto(path, url) {
-  // path is bv /src/photos/2024-06_ch_Siviez_Chapel-in-the-drizzle_tall.jpg
-  const file = path.split('/').pop();                 // bestandsnaam
-  const base = file.replace(/\.[^.]+$/, '');          // zonder extensie
-  const parts = base.split('_');
-  // Verwacht: [datum, land, stad, bijschrift, grootte]  (grootte optioneel)
-  if (parts.length < 4) return null;                  // oude/foute naam → overslaan
-  const [datePart, land, stad, bijschrift, groottePart] = parts;
-
-  // Datum JJJJ-MM
-  const dm = /^(\d{4})-(\d{2})$/.exec(datePart);
-  if (!dm) return null;
-  const year = dm[1];
-  const monthNum = parseInt(dm[2], 10);
-  if (monthNum < 1 || monthNum > 12) return null;     // ongeldige maand → overslaan
-  const sortKey = year + dm[2];                       // "202406" voor sorteren
-  const dateLabel = dm[2] + '.' + year;               // "06.2024" zoals voorheen
-
-  // Land
-  const landCode = (land || '').toLowerCase();
-
-  // Titel: streepjes → spaties
-  const title = (bijschrift || '').replace(/-/g, ' ');
-
-  // Grootte: tall (default) / wide / sq
-  let size = 'tall';
-  if (groottePart) {
-    const g = groottePart.toLowerCase();
-    if (g === 'wide' || g === 'sq' || g === 'tall') size = g;
-  }
-
-  // Locatie-label: "Stad, Land"
-  const countryLabel = COUNTRIES[landCode]?.label || landCode.toUpperCase();
-  const loc = stad ? stad.replace(/-/g, ' ') + ', ' + countryLabel : countryLabel;
-
-  return {
-    src: url,                  // definitief pad naar het beeld
-    file,
-    size,
-    place: landCode,
-    title,
-    loc,
-    date: dateLabel,
-    sortKey,
-  };
-}
-
-// Alle foto's inlezen, ongeldige namen overslaan, sorteren nieuwste eerst
-const photos = Object.entries(photoModules)
-  .map(([path, url]) => parsePhoto(path, url))
-  .filter(Boolean)
-  .sort((a, b) => b.sortKey.localeCompare(a.sortKey));
-
-// Client-veilige versie voor de lightbox (identiek, maar expliciet los gehouden)
-const photosClient = photos.map(p => ({
-  src: p.src,
-  title: p.title,
-  loc: p.loc,
-  date: p.date,
-  place: p.place,
-}));
-
-// Filters automatisch opbouwen uit de landen die echt voorkomen
-const presentCountries = [...new Set(photos.map(p => p.place))];
+// Filters automatisch uit de landen die echt voorkomen
+const presentCountries = [...new Set(photos.map((p) => p.place))];
 const filters = [
   { key: 'all', label: 'All', flag: null, count: photos.length },
-  ...presentCountries.map(code => ({
+  ...presentCountries.map((code) => ({
     key: code,
-    label: COUNTRIES[code]?.label || code.toUpperCase(),
-    flag: COUNTRIES[code]?.flag || null,
-    count: photos.filter(p => p.place === code).length,
+    label: LANDEN[code]?.naam || code.toUpperCase(),
+    flag: LANDEN[code]?.vlag || null,
+    count: photos.filter((p) => p.place === code).length,
   })),
 ];
 
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'ImageGallery',
+  name: 'PUPVANH.jpg',
+  description: 'Travel photography by Puppy, shot on a Fujifilm X100F.',
+  url: site.paginas.jpg.url,
+  author: { '@type': 'Person', name: site.auteur },
+  numberOfItems: photos.length,
+};
 ---
 <!DOCTYPE html>
 <html lang="en" data-mode="light">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PUPVANH.jpg</title>
-<meta name="description" content="Loose photographs from travels and the way home. Made with a Fujifilm X100F. Part of PUPVANH Projects." />
-<link rel="icon" type="image/svg+xml" href="/favicons/jpg.svg" />
+<BaseHead
+  pagina="jpg"
+  title="PUPVANH.jpg · travel photography on a Fujifilm X100F"
+  description={`Loose travel photographs by Puppy from the Alps, Italy, France and the Baltics. ${photos.length} frames shot on a Fujifilm X100F. Part of PUPVANH.`}
+  favicon="/favicons/jpg.svg"
+  ogImage="/og/jpg-og.jpg"
+  jsonld={jsonld}
+/>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet" />
-<style>
-:root {
-  --bg:#F5F2EA;--text:#1a1a1a;--muted:#8a877e;--border:#d4d0c4;
-  --card-bg:#EBE5D4;--ember:#E85D2F;--swatch:#e8e3d4;
-}
-html[data-mode="dark"] {
-  --bg:#1E3A34;--text:#F4F0E8;--muted:#8a9e97;--border:#2c4c44;
-  --card-bg:#254c44;--swatch:#182f2a;
-}
-.pupsjpg-page * { box-sizing:border-box }
-.pupsjpg-page { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text); transition:background .35s ease,color .35s ease; min-height:100vh; -webkit-font-smoothing:antialiased; margin:0; padding:0; }
-.pupsjpg-page .grain { position:fixed; inset:0; pointer-events:none; opacity:0.03; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)'/%3E%3C/svg%3E"); z-index:1; }
-.pupsjpg-page .wrap { max-width:1400px; margin:0 auto; padding:0 40px; position:relative; z-index:2; }
-
-.pupsjpg-page .nav { display:flex; justify-content:space-between; align-items:center; padding:28px 0; border-bottom:0.5px solid var(--border); transition:border-color .35s; gap:20px; flex-wrap:wrap; }
-.pupsjpg-page .mini-nav { display:flex; gap:24px; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:1.5px; text-transform:lowercase; }
-.pupsjpg-page .mini-nav a { color:var(--muted); text-decoration:none; transition:color .2s; }
-.pupsjpg-page .mini-nav a:hover { color:var(--ember); }
-.pupsjpg-page .nav-r { display:flex; gap:20px; align-items:center; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; }
-.pupsjpg-page .intro-controls { display:flex; gap:20px; align-items:center; margin-top:20px; flex-wrap:wrap; }
-.pupsjpg-page .intro-socials { display:flex; gap:10px; align-items:center; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:1px; text-transform:uppercase; }
-.pupsjpg-page .intro-socials a { color:#0E6B6F; text-decoration:none; padding:7px 16px; border:1.5px solid #0E6B6F; border-radius:999px; transition:all .2s; font-weight:500; }
-.pupsjpg-page .intro-socials a:hover { background:#0E6B6F; color:#F4F0E8; }
-.pupsjpg-page .toggle { background:transparent; border:none; color:var(--text); font-size:18px; cursor:pointer; padding:6px 8px; line-height:1; transition:opacity .2s, color .35s; font-family:'JetBrains Mono',monospace; }
-.pupsjpg-page .toggle:hover { opacity:0.65; }
-html[data-mode="light"] .pupsjpg-page .toggle::before { content:'◐'; }
-html[data-mode="dark"] .pupsjpg-page .toggle::before { content:'◑'; }
-
-.pupsjpg-page .intro { padding:28px 0 20px; max-width:720px; }
-.pupsjpg-page .intro h1 { font-size:clamp(36px,5.5vw,68px); letter-spacing:-.04em; line-height:.95; margin:0 0 14px; font-weight:700; }
-.pupsjpg-page .intro h1 .hero-brand { color:var(--text); }
-.pupsjpg-page .intro h1 .hero-ext { color:var(--ember); }
-.pupsjpg-page .intro h1 .em { font-style:normal; color:var(--ember); }
-.pupsjpg-page .intro p { font-size:15px; line-height:1.6; color:var(--muted); max-width:540px; margin:0 0 6px; }
-.pupsjpg-page .intro-meta { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-top:14px; }
-.pupsjpg-page .intro-meta .em { color:var(--ember); }
-
-.pupsjpg-page .filters { display:flex; gap:10px; padding:24px 0; flex-wrap:wrap; align-items:center; border-top:0.5px solid var(--border); border-bottom:0.5px solid var(--border); transition:border-color .35s; }
-.pupsjpg-page .fl { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:2.5px; text-transform:uppercase; color:var(--muted); margin-right:12px; }
-.pupsjpg-page .chip { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1px; text-transform:uppercase; padding:7px 14px; border-radius:20px; cursor:pointer; border:0.5px solid var(--border); background:transparent; color:var(--muted); transition:all .2s; display:flex; align-items:center; gap:6px; }
-.pupsjpg-page .chip:hover { color:var(--text); }
-.pupsjpg-page .chip.on { background:var(--ember); color:white; border-color:var(--ember); }
-.pupsjpg-page .chip .cnt { font-size:9px; opacity:0.7; }
-.pupsjpg-page .chip-flag { width:16px; height:auto; max-height:12px; object-fit:cover; border-radius:2px; box-shadow:0 0 0 1px rgba(0,0,0,0.12); display:inline-block; vertical-align:middle; flex-shrink:0; }
-
-.pupsjpg-page .view { display:none; }
-.pupsjpg-page .view.on { display:block; }
-.pupsjpg-page .grid { padding:40px 0; display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; grid-auto-flow:dense; }
-.pupsjpg-page .photo { cursor:pointer; position:relative; overflow:hidden; border-radius:3px; transition:transform .25s ease, opacity .35s; background:var(--card-bg); }
-.pupsjpg-page .photo:hover { transform:translateY(-3px); }
-.pupsjpg-page .photo.hidden { display:none; }
-.pupsjpg-page .photo.wide { grid-column:span 2; aspect-ratio:3/2; }
-.pupsjpg-page .photo.tall { aspect-ratio:3/4; }
-.pupsjpg-page .photo.sq { aspect-ratio:1; }
-.pupsjpg-page .img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; transition:transform .8s ease; display:block; }
-.pupsjpg-page .photo:hover .img { transform:scale(1.04); }
-.pupsjpg-page .overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(6,6,6,0.85) 0%,rgba(6,6,6,0.35) 40%,rgba(0,0,0,0) 65%); opacity:0; transition:opacity .35s ease; display:flex; flex-direction:column; justify-content:flex-end; padding:22px; }
-.pupsjpg-page .photo:hover .overlay { opacity:1; }
-.pupsjpg-page .o-t { font-family:'Playfair Display',serif; font-style:italic; font-size:20px; color:#f8f6f0; margin-bottom:8px; letter-spacing:-0.3px; line-height:1.2; }
-.pupsjpg-page .o-m { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:1.8px; text-transform:uppercase; color:rgba(255,255,255,0.82); }
-.pupsjpg-page .o-exif { font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,0.55); margin-top:6px; }
-.pupsjpg-page .idx { position:absolute; top:12px; right:14px; font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:1px; color:white; background:rgba(0,0,0,0.5); padding:3px 8px; border-radius:2px; opacity:0; transition:opacity .35s; z-index:2; }
-.pupsjpg-page .photo:hover .idx { opacity:1; }
-
-.pupsjpg-page .lb { position:fixed; inset:0; background:rgba(8,8,8,0.97); display:none; align-items:center; justify-content:center; z-index:100; padding:40px; }
-.pupsjpg-page .lb.on { display:flex; }
-.pupsjpg-page .lb-close { position:absolute; top:24px; right:32px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:2px; color:#e8e6e0; background:transparent; border:0.5px solid #444; padding:8px 14px; border-radius:4px; cursor:pointer; text-transform:uppercase; }
-.pupsjpg-page .lb-close:hover { border-color:var(--ember); color:var(--ember); }
-.pupsjpg-page .lb-arrow { position:absolute; top:50%; transform:translateY(-50%); background:transparent; border:0.5px solid #444; color:#e8e6e0; width:48px; height:48px; border-radius:50%; cursor:pointer; font-size:22px; display:flex; align-items:center; justify-content:center; }
-.pupsjpg-page .lb-arrow:hover { border-color:var(--ember); color:var(--ember); }
-.pupsjpg-page .lb-prev { left:32px; } .pupsjpg-page .lb-next { right:32px; }
-.pupsjpg-page .lb-inner { max-width:80%; max-height:88vh; text-align:center; display:flex; flex-direction:column; align-items:center; }
-.pupsjpg-page .lb-img { max-width:100%; max-height:76vh; object-fit:contain; border-radius:2px; margin-bottom:20px; }
-.pupsjpg-page .lb-t { font-family:'Playfair Display',serif; font-style:italic; font-size:26px; color:#e8e6e0; margin-bottom:8px; }
-.pupsjpg-page .lb-m { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:2px; color:#888; text-transform:uppercase; }
-.pupsjpg-page .lb-hint { position:absolute; bottom:24px; left:0; right:0; text-align:center; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:2px; color:#555; text-transform:uppercase; }
-.pupsjpg-page .lb-hint .em { color:var(--ember); }
-
-.pupsjpg-page .foot { padding:32px 0; margin-top:40px; border-top:0.5px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); transition:border-color .35s; }
-.pupsjpg-page .foot .em { color:var(--ember); }
-.pupsjpg-page .foot a { color:inherit; text-decoration:none; }
-.pupsjpg-page .foot a:hover { color:var(--ember); }
-
-@media (max-width:900px) {
-  .pupsjpg-page .wrap { padding:0 24px; }
-  .pupsjpg-page .grid { grid-template-columns:1fr 1fr; gap:14px; grid-auto-flow:dense; }
-  .pupsjpg-page .photo.wide { grid-column:span 2; }
-  .pupsjpg-page .intro h1 { font-size:34px; }
-  .pupsjpg-page .intro { padding:20px 0 16px; }
-  .pupsjpg-page .nav-r { gap:12px; }
-  .pupsjpg-page .lb-inner { max-width:95%; }
-  .pupsjpg-page .lb-prev { left:12px; } .pupsjpg-page .lb-next { right:12px; }
-}
-@media (max-width:600px) {
-  .pupsjpg-page .grid { grid-template-columns:1fr; }
-  .pupsjpg-page .photo.wide { grid-column:span 1; aspect-ratio:3/2; }
-  .pupsjpg-page .intro h1 { font-size:28px; }
-}
-</style>
 </head>
 <body class="pupsjpg-page">
 <div class="grain"></div>
@@ -458,8 +74,7 @@ html[data-mode="dark"] .pupsjpg-page .toggle::before { content:'◑'; }
 
     <div class="intro-controls">
       <div class="intro-socials">
-        <a href="https://www.instagram.com/pepijnvanhauwere/" target="_blank" rel="noopener">Instagram ↗</a>
-        <a href="https://www.tiktok.com/@pups.jpg" target="_blank" rel="noopener">TikTok ↗</a>
+        {socials.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label} ↗</a>)}
       </div>
     </div>
   </section>
@@ -477,7 +92,7 @@ html[data-mode="dark"] .pupsjpg-page .toggle::before { content:'◑'; }
   <div id="view-grid">
     <div class="grid" id="grid-inner">
       {photos.map((p, i) => (
-        <div class={"photo " + p.size} data-place={p.place} data-idx={i}>
+        <div class={"photo " + p.size} id={p.slug} data-place={p.place} data-idx={i}>
           <img class="img" src={p.src} alt={p.title} loading="lazy" decoding="async" />
           <div class="idx">{String(i+1).padStart(3,'0')} / {String(photos.length).padStart(3,'0')}</div>
           <div class="overlay">
@@ -497,14 +112,9 @@ html[data-mode="dark"] .pupsjpg-page .toggle::before { content:'◑'; }
 </div>
 
 <PupvanhFooter
-  paginaNaam="PUPVANH.jpg"
-  built="AUG 2026"
-  updated="SEP 2026"
+  pagina="jpg"
   theme="default"
-  socials={[
-    { label: 'INSTAGRAM', href: 'https://instagram.com/pepijnvanhauwere' },
-    { label: 'TIKTOK', href: 'https://tiktok.com/@pups.jpg' },
-  ]}
+  socials={socials.map((s) => ({ label: s.label.toUpperCase(), href: s.href }))}
 />
 
 <div class="lb" id="lb">
@@ -551,6 +161,7 @@ html[data-mode="dark"] .pupsjpg-page .toggle::before { content:'◑'; }
   }
   function closeLb() {
     document.getElementById('lb').classList.remove('on');
+    if (location.hash) history.replaceState(null, '', location.pathname);
     document.body.style.overflow = '';
   }
   function prevLb() { cur = (cur - 1 + photos.length) % photos.length; renderLb(); }
@@ -560,6 +171,8 @@ html[data-mode="dark"] .pupsjpg-page .toggle::before { content:'◑'; }
     document.getElementById('lb-img').src = p.src;
     document.getElementById('lb-t').textContent = p.title;
     document.getElementById('lb-m').textContent = p.loc + ' · ' + p.date + '  ·  ' + (cur+1) + ' / ' + photos.length;
+    // Adres toont de open foto, zodat je de link kan delen
+    history.replaceState(null, '', '#' + p.slug);
   }
   document.querySelectorAll('.photo').forEach(el => {
     el.addEventListener('click', () => openLb(parseInt(el.dataset.idx)));
@@ -567,6 +180,15 @@ html[data-mode="dark"] .pupsjpg-page .toggle::before { content:'◑'; }
   document.querySelector('[data-lb-close]').addEventListener('click', closeLb);
   document.querySelector('[data-lb-prev]').addEventListener('click', prevLb);
   document.querySelector('[data-lb-next]').addEventListener('click', nextLb);
+  // Link naar één foto (bv. pupvanh.com/jpg#along-the-somme) opent meteen die foto
+  function openFromHash() {
+    const slug = decodeURIComponent(location.hash.slice(1));
+    const i = photos.findIndex(p => p.slug === slug);
+    if (i >= 0) openLb(i);
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+
   document.addEventListener('keydown', e => {
     if (!document.getElementById('lb').classList.contains('on')) return;
     if (e.key === 'Escape') closeLb();
@@ -574,6 +196,5 @@ html[data-mode="dark"] .pupsjpg-page .toggle::before { content:'◑'; }
     if (e.key === 'ArrowRight') nextLb();
   });
 </script>
-<Analytics />
 </body>
 </html>

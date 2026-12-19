@@ -1,0 +1,21 @@
+---
+// "Meet the pack": alle designs. Lijst: src/data/pups/designs.json
+import { t, designs } from '../../lib/pups';
+---
+<section class="section" id="collection">
+  <div class="section-header">
+    <div>
+      <div class="section-kicker" data-i18n="collection.kicker" set:html={t('collection.kicker')} />
+      <h2 class="section-title" data-i18n="collection.title" set:html={t('collection.title')} />
+    </div>
+    <div class="section-meta" data-i18n="collection.meta" set:html={t('collection.meta')} />
+  </div>
+  <div class="design-grid">
+    {designs.map((d) => (
+      <div class="design-card" data-tilt>
+        <div class="design-image"><img src={d.beeld} alt={d.naam} loading="lazy" decoding="async"></div>
+        <div class="design-body"><div class="design-name">{d.naam}</div><div class="design-tag">{d.tag}</div></div>
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,50 @@
+{
+  "_uitleg": "Alle foto's van pups.pupvanh.com (behalve merch en designs). Bestanden staan in public/pups/photos/. 'alt' = korte beschrijving voor Google en schermlezers. 'vorm' = tall (hoog), wide (breed) of leeg (normaal). 'positie' = welk deel van de foto zichtbaar blijft bij bijsnijden (bv. \"center 10%\" = bovenkant). Bij de Vinnie-feiten is 'tekst' de sleutel van het label in teksten.json.",
+
+  "hero": { "foto": "/pups/photos/bono_hero_new.jpg", "alt": "Golden retriever Bono met een groene Pups-pet" },
+
+  "lookbook": [
+    { "foto": "/pups/photos/g_couple.jpg", "vorm": "tall", "alt": "Twee vrienden in zwarte Pups-hoodies" },
+    { "foto": "/pups/photos/g_group5.jpg", "vorm": "wide", "positie": "center 10%", "alt": "Vijf vrienden in Pups-hoodies met twee honden" },
+    { "foto": "/pups/photos/g_trio1.jpg", "alt": "Drie vriendinnen in Pups-shirts en -hoodies" },
+    { "foto": "/pups/photos/v_hero.jpg", "alt": "Vinnie de Australian Shepherd naast een Pups-tote bag" },
+    { "foto": "/pups/photos/g_two_men.jpg", "alt": "Twee mannen in zwarte Pups-hoodies" },
+    { "foto": "/pups/photos/g_man_cap.jpg", "alt": "Groepje vrienden op de trap in Pups-merch" },
+    { "foto": "/pups/photos/v_kneel.jpg", "alt": "Vinnie met zijn baasje en een Pups-tote bag" },
+    { "foto": "/pups/photos/g_girl_cap.jpg", "alt": "Vrouw met zwarte Pups-pet en -hoodie" },
+    { "foto": "/pups/photos/solo_portret.jpg", "alt": "Puppy lachend in Pups-hoodie en groene pet" },
+    { "foto": "/pups/photos/v_stairs.jpg", "alt": "Vinnie op de trap met zijn baasje in een groene Pups-sweater" },
+    { "foto": "/pups/photos/g_trio2.jpg", "alt": "Man met beige Pups-pet en zwarte hoodie" },
+    { "foto": "/pups/photos/v_cap.jpg", "alt": "Vrouw met beige Pups-pet en groene sweater" },
+    { "foto": "/pups/photos/g_tees_black.jpg", "alt": "Zwart Pups-shirt aan een kledingrek" },
+    { "foto": "/pups/photos/v_extra.jpg", "alt": "Vrouw met een Pups-tote bag met Vinnie-print" },
+    { "foto": "/pups/photos/g_black_tee.jpg", "alt": "Golden retriever Bono met Pups-pet en zijn baasje" },
+    { "foto": "/pups/photos/v_tees.jpg", "vorm": "wide", "alt": "Groen Vinnie-shirt aan een kledingrek" },
+    { "foto": "/pups/photos/g_white_tee.jpg", "alt": "Wit en zwart Pups-shirt aan een kledingrek" }
+  ],
+
+  "dieren": {
+    "bono": { "foto": "/pups/photos/bono.jpg", "alt": "Bono als golden retriever-puppy" },
+    "vinnie": { "foto": "/pups/photos/v_hero.jpg", "alt": "Vinnie de Australian Shepherd" }
+  },
+
+  "verhaal": { "foto": "/pups/photos/story_man.jpg", "alt": "Puppy, de maker van Pups" },
+
+  "vinnie": {
+    "hero": { "foto": "/pups/photos/v_hero.jpg", "alt": "Vinnie de Australian Shepherd" },
+    "feiten": [
+      { "icoon": "👁️", "waarde": "💙💙", "tekst": "vinnie.fact1" },
+      { "icoon": "⚡", "waarde": "10/10", "tekst": "vinnie.fact2" },
+      { "icoon": "📸", "waarde": "18", "tekst": "vinnie.fact3" },
+      { "icoon": "🎾", "waarde": "∞", "tekst": "vinnie.fact4" }
+    ],
+    "galerij": [
+      { "foto": "/pups/photos/v_hero.jpg", "vorm": "tall", "alt": "Vinnie met een Pups-tote bag" },
+      { "foto": "/pups/photos/v_kneel.jpg", "alt": "Vinnie met zijn baasje" },
+      { "foto": "/pups/photos/v_extra.jpg", "alt": "Tote bag met Vinnie-print" },
+      { "foto": "/pups/photos/v_stairs.jpg", "alt": "Vinnie op de trap" },
+      { "foto": "/pups/photos/v_cap.jpg", "alt": "Beige Pups-pet" },
+      { "foto": "/pups/photos/v_tees.jpg", "vorm": "wide", "alt": "Groen Vinnie-shirt" }
+    ]
+  }
+}

@@ -1,39 +1,57 @@
 ---
+// Homepage — www.pupvanh.com
+// Teksten: src/data/home/home.json · Socials + footerdatum: src/config/site.json
 import Layout from '../layouts/Layout.astro';
-import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
-import Counters from '../components/Counters.astro';
-import FeaturedSplit from '../components/FeaturedSplit.astro';
-import FeedIndex from '../components/FeedIndex.astro';
-import WordMarquee from '../components/WordMarquee.astro';
-import AboutSection from '../components/AboutSection.astro';
-import ContactSection from '../components/ContactSection.astro';
-import PupvanhFooter from '../components/PupvanhFooter.astro';
+import Nav from '../components/home/Nav.astro';
+import Hero from '../components/home/Hero.astro';
+import Counters from '../components/home/Counters.astro';
+import FeaturedSplit from '../components/home/FeaturedSplit.astro';
+import FeedIndex from '../components/home/FeedIndex.astro';
+import WordMarquee from '../components/home/WordMarquee.astro';
+import AboutSection from '../components/home/AboutSection.astro';
+import ContactSection from '../components/home/ContactSection.astro';
+import PupvanhFooter from '../components/shared/PupvanhFooter.astro';
+import site from '../config/site.json';
+
+const socials = Object.entries(site.socials)
+  .filter(([k]) => !k.startsWith('_'))
+  .map(([, s]: [string, any]) => ({ label: s.label.toUpperCase(), href: s.href }));
+
+// Structured data: vertelt Google wie Puppy is en welke accounts bij hem horen
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'PUPVANH',
+    alternateName: "Puppy's creative hub",
+    url: site.domein + '/',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Puppy',
+    url: site.domein + '/',
+    sameAs: Object.entries(site.socials).filter(([k]) => !k.startsWith('_')).map(([, s]: [string, any]) => s.href),
+  },
+];
 ---
 
 <Layout
-  title="Puppy's creative hub: website projects, photography, merch & more"
-  description="A personal creative hub by Puppy — learning to build with AI. Website projects, travel photography on a Fujifilm X100F, Pups merch, FC Ariba and more."
+  pagina="home"
+  title="PUPVANH · Puppy's creative hub: sites, photography & merch"
+  description="A personal creative hub by Puppy, learning to build with AI. Website projects, travel photography on a Fujifilm X100F, Pups merch, FC Ariba and a flag quiz."
   favicon="/favicons/homepage.svg"
-  canonicalPath="/"
+  jsonld={jsonld}
 >
   <Nav />
-  <Hero />
-  <Counters />
-  <FeaturedSplit />
-  <FeedIndex />
-  <WordMarquee />
-  <AboutSection />
-  <ContactSection />
-
-  <PupvanhFooter
-    paginaNaam="Home"
-    built="AUG 2026"
-    updated="AUG 2026"
-    theme="default"
-    socials={[
-      { label: 'INSTAGRAM', href: 'https://instagram.com/pepijnvanhauwere' },
-      { label: 'TIKTOK', href: 'https://tiktok.com/@pups.jpg' },
-    ]}
-  />
+  <main>
+    <Hero />
+    <Counters />
+    <FeaturedSplit />
+    <FeedIndex />
+    <WordMarquee />
+    <AboutSection />
+    <ContactSection />
+  </main>
+  <PupvanhFooter pagina="home" theme="default" socials={socials} />
 </Layout>

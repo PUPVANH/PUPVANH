@@ -1,0 +1,116 @@
+{
+  "_uitleg": "De merch (hoodies, tees, caps, …). familie = og of vinnie (vinnie-producten staan ook op de Vinnie-pagina). Per kleur: naam, kleurcode voor het bolletje, beeld (eerste foto) en optioneel views (extra foto's: klik op de foto wisselt). Eerste kleur = wat je eerst ziet. Foto's staan in public/pups/merch/.",
+  "producten": [
+    {
+      "id": "og-hoodie",
+      "familie": "og",
+      "naam": {"nl": "OG Pup Hoodie", "en": "OG Pup Hoodie"},
+      "tag": {"nl": "Heavy blend hoodie · geborduurd", "en": "Heavy blend hoodie · embroidered"},
+      "kleuren": [
+        {"naam": "Black", "kleur": "#1a1a1a", "beeld": "/pups/merch/og-hoodie-black.webp"},
+        {"naam": "Azalea", "kleur": "#F4A6C4", "beeld": "/pups/merch/og-hoodie-azalea.webp"},
+        {"naam": "Carolina Blue", "kleur": "#7BB3D9", "beeld": "/pups/merch/og-hoodie-carolina.webp"},
+        {"naam": "Forest Green", "kleur": "#1E3A34", "beeld": "/pups/merch/og-hoodie-forest.webp"},
+        {"naam": "Navy", "kleur": "#14213D", "beeld": "/pups/merch/og-hoodie-navy.webp"}
+      ]
+    },
+    {
+      "id": "og-tee",
+      "familie": "og",
+      "naam": {"nl": "OG Pup Tee", "en": "OG Pup Tee"},
+      "tag": {"nl": "Organic cotton t-shirt · print", "en": "Organic cotton t-shirt · print"},
+      "kleuren": [
+        {"naam": "White", "kleur": "#FFFFFF", "beeld": "/pups/merch/og-tee-white.webp"},
+        {"naam": "Black", "kleur": "#1a1a1a", "beeld": "/pups/merch/og-tee-black.webp"}
+      ]
+    },
+    {
+      "id": "og-cap",
+      "familie": "og",
+      "naam": {"nl": "OG Pup Cap", "en": "OG Pup Cap"},
+      "tag": {"nl": "Classic dad hat · geborduurd", "en": "Classic dad hat · embroidered"},
+      "kleuren": [
+        {"naam": "Black", "kleur": "#1a1a1a", "beeld": "/pups/merch/og-cap-black.webp", "views": ["/pups/merch/og-cap-black.webp", "/pups/merch/og-cap-black-side.webp", "/pups/merch/og-cap-black-back.webp"]},
+        {"naam": "Light Blue", "kleur": "#B8D6E8", "beeld": "/pups/merch/og-cap-lightblue.webp", "views": ["/pups/merch/og-cap-lightblue.webp", "/pups/merch/og-cap-lightblue-side.webp", "/pups/merch/og-cap-lightblue-back.webp"]},
+        {"naam": "Navy", "kleur": "#14213D", "beeld": "/pups/merch/og-cap-navy.webp", "views": ["/pups/merch/og-cap-navy.webp", "/pups/merch/og-cap-navy-side.webp", "/pups/merch/og-cap-navy-back.webp"]},
+        {"naam": "Pink", "kleur": "#F4C4CD", "beeld": "/pups/merch/og-cap-pink.webp", "views": ["/pups/merch/og-cap-pink.webp", "/pups/merch/og-cap-pink-side.webp", "/pups/merch/og-cap-pink-back.webp"]},
+        {"naam": "Stone", "kleur": "#D8CFC4", "beeld": "/pups/merch/og-cap-stone.webp", "views": ["/pups/merch/og-cap-stone.webp", "/pups/merch/og-cap-stone-side.webp", "/pups/merch/og-cap-stone-back.webp"]}
+      ]
+    },
+    {
+      "id": "og-corduroy",
+      "familie": "og",
+      "naam": {"nl": "OG Pup Corduroy", "en": "OG Pup Corduroy"},
+      "tag": {"nl": "Ribfluweel cap · geborduurd", "en": "Corduroy cap · embroidered"},
+      "kleuren": [
+        {"naam": "Dark Olive", "kleur": "#4A5D3F", "beeld": "/pups/merch/og-corduroy-olive.webp", "views": ["/pups/merch/og-corduroy-olive.webp", "/pups/merch/og-corduroy-olive-side.webp", "/pups/merch/og-corduroy-olive-back.webp"]},
+        {"naam": "Black", "kleur": "#1a1a1a", "beeld": "/pups/merch/og-corduroy-black.webp", "views": ["/pups/merch/og-corduroy-black.webp", "/pups/merch/og-corduroy-black-side.webp", "/pups/merch/og-corduroy-black-back.webp"]},
+        {"naam": "Camel", "kleur": "#C89968", "beeld": "/pups/merch/og-corduroy-camel.webp", "views": ["/pups/merch/og-corduroy-camel.webp", "/pups/merch/og-corduroy-camel-side.webp", "/pups/merch/og-corduroy-camel-back.webp"]},
+        {"naam": "Oxford Navy", "kleur": "#1F2E4E", "beeld": "/pups/merch/og-corduroy-oxfordnavy.webp", "views": ["/pups/merch/og-corduroy-oxfordnavy.webp", "/pups/merch/og-corduroy-oxfordnavy-side.webp", "/pups/merch/og-corduroy-oxfordnavy-back.webp"]}
+      ]
+    },
+    {
+      "id": "og-tote",
+      "familie": "og",
+      "naam": {"nl": "OG Pup Tote Bag", "en": "OG Pup Tote Bag"},
+      "tag": {"nl": "Eco tote · print · one size", "en": "Eco tote · print · one size"},
+      "kleuren": [
+        {"naam": "Oyster", "kleur": "#E8DCC1", "beeld": "/pups/merch/og-tote-oyster.webp"}
+      ]
+    },
+    {
+      "id": "vinnie-hoodie",
+      "familie": "vinnie",
+      "naam": {"nl": "Vinnie Hoodie", "en": "Vinnie Hoodie"},
+      "tag": {"nl": "Heavy blend hoodie · geborduurd", "en": "Heavy blend hoodie · embroidered"},
+      "kleuren": [
+        {"naam": "Military Green", "kleur": "#5B6142", "beeld": "/pups/merch/vinnie-hoodie-military.webp"},
+        {"naam": "Azalea", "kleur": "#F4A6C4", "beeld": "/pups/merch/vinnie-hoodie-azalea.webp"},
+        {"naam": "Black", "kleur": "#1a1a1a", "beeld": "/pups/merch/vinnie-hoodie-black.webp"},
+        {"naam": "Carolina Blue", "kleur": "#7BB3D9", "beeld": "/pups/merch/vinnie-hoodie-carolina.webp"},
+        {"naam": "Navy", "kleur": "#14213D", "beeld": "/pups/merch/vinnie-hoodie-navy.webp"}
+      ]
+    },
+    {
+      "id": "vinnie-tee",
+      "familie": "vinnie",
+      "naam": {"nl": "Vinnie Tee", "en": "Vinnie Tee"},
+      "tag": {"nl": "Organic cotton t-shirt · print", "en": "Organic cotton t-shirt · print"},
+      "kleuren": [
+        {"naam": "White", "kleur": "#FFFFFF", "beeld": "/pups/merch/vinnie-tee-white.webp"},
+        {"naam": "Black", "kleur": "#1a1a1a", "beeld": "/pups/merch/vinnie-tee-black.webp"},
+        {"naam": "Khaki", "kleur": "#7A7550", "beeld": "/pups/merch/vinnie-tee-khaki.webp"}
+      ]
+    },
+    {
+      "id": "vinnie-cap",
+      "familie": "vinnie",
+      "naam": {"nl": "Vinnie Cap", "en": "Vinnie Cap"},
+      "tag": {"nl": "Classic dad hat · geborduurd", "en": "Classic dad hat · embroidered"},
+      "kleuren": [
+        {"naam": "Stone", "kleur": "#D8CFC4", "beeld": "/pups/merch/vinnie-cap-stone.webp", "views": ["/pups/merch/vinnie-cap-stone.webp", "/pups/merch/vinnie-cap-stone-side.webp", "/pups/merch/vinnie-cap-stone-back.webp"]},
+        {"naam": "Black", "kleur": "#1a1a1a", "beeld": "/pups/merch/vinnie-cap-black.webp", "views": ["/pups/merch/vinnie-cap-black.webp", "/pups/merch/vinnie-cap-black-side.webp", "/pups/merch/vinnie-cap-black-back.webp"]},
+        {"naam": "Light Blue", "kleur": "#B8D6E8", "beeld": "/pups/merch/vinnie-cap-lightblue.webp", "views": ["/pups/merch/vinnie-cap-lightblue.webp", "/pups/merch/vinnie-cap-lightblue-side.webp", "/pups/merch/vinnie-cap-lightblue-back.webp"]},
+        {"naam": "Navy", "kleur": "#14213D", "beeld": "/pups/merch/vinnie-cap-navy.webp", "views": ["/pups/merch/vinnie-cap-navy.webp", "/pups/merch/vinnie-cap-navy-side.webp", "/pups/merch/vinnie-cap-navy-back.webp"]}
+      ]
+    },
+    {
+      "id": "vinnie-tote",
+      "familie": "vinnie",
+      "naam": {"nl": "Vinnie Tote Bag", "en": "Vinnie Tote Bag"},
+      "tag": {"nl": "Eco tote · print · one size", "en": "Eco tote · print · one size"},
+      "kleuren": [
+        {"naam": "Oyster", "kleur": "#E8DCC1", "beeld": "/pups/merch/vinnie-tote-oyster.webp", "views": ["/pups/merch/vinnie-tote-oyster.webp", "/pups/merch/vinnie-tote-oyster-back.webp"]}
+      ]
+    },
+    {
+      "id": "vinnie-case",
+      "familie": "vinnie",
+      "naam": {"nl": "Vinnie iPhone Case", "en": "Vinnie iPhone Case"},
+      "tag": {"nl": "Clear case · Vinnie print", "en": "Clear case · Vinnie print"},
+      "kleuren": [
+        {"naam": "Clear", "kleur": "#EFEFEF", "beeld": "/pups/merch/vinnie-case-clear.webp", "views": ["/pups/merch/vinnie-case-clear.webp", "/pups/merch/vinnie-case-clear-alt.webp"]}
+      ]
+    }
+  ]
+}

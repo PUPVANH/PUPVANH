@@ -1,0 +1,26 @@
+---
+// Hero bovenaan + de bewegende band met alle designs.
+import { t, designs, fotos } from '../../lib/pups';
+---
+<section class="hero">
+  <div>
+    <div class="hero-kicker" data-i18n="hero.kicker" set:html={t('hero.kicker')} />
+    <h1 class="hero-title">Pups<br><span class="serif">by</span> <span class="accent">Puppy</span></h1>
+    <p class="hero-lead" data-i18n="hero.lead" set:html={t('hero.lead')} />
+    <div class="hero-ctas">
+      <a href="#collection" class="hero-cta" data-i18n="hero.cta1" set:html={t('hero.cta1')} />
+      <a href="#" class="hero-cta secondary" data-view="vinnie" data-i18n="hero.cta2" set:html={t('hero.cta2')} />
+    </div>
+  </div>
+  <div class="hero-image">
+    <span class="hero-sticker top-right" data-i18n="hero.sticker1" set:html={t('hero.sticker1')} />
+    <span class="hero-sticker bottom-left" data-i18n="hero.sticker2" set:html={t('hero.sticker2')} />
+    <img src={fotos.hero.foto} alt={fotos.hero.alt} fetchpriority="high">
+  </div>
+</section>
+
+<div class="pup-wall" aria-hidden="true">
+  <div class="pup-wall-track">
+    {[...designs, ...designs].map((d) => <img src={d.beeld} alt="" loading="lazy" decoding="async">)}
+  </div>
+</div>

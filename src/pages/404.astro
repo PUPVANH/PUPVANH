@@ -1,0 +1,52 @@
+---
+// 404 — wat bezoekers zien bij een link die niet (meer) bestaat.
+import BaseHead from '../components/shared/BaseHead.astro';
+import PupvanhFooter from '../components/shared/PupvanhFooter.astro';
+import '../styles/global.css';
+import home from '../data/home/home.json';
+const links = home.menu.links;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <BaseHead
+    pagina="home"
+    title="404 · this pup got lost · PUPVANH"
+    description="This page doesn't exist (anymore). Head back to PUPVANH, Puppy's creative hub."
+    favicon="/favicons/homepage.svg"
+    noindex
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="grain"></div>
+  <main class="lost">
+    <p class="kicker">// error 404</p>
+    <div class="dog" aria-hidden="true">🐕</div>
+    <h1>This pup got <em>lost.</em></h1>
+    <p class="lead">The page you're looking for doesn't exist, or wandered off. Try one of these instead:</p>
+    <nav class="links">
+      <a href="https://www.pupvanh.com/" class="home">← home</a>
+      {links.map((l) => <a href={l.href.startsWith('/') ? 'https://www.pupvanh.com' + l.href : l.href}>{l.label}</a>)}
+    </nav>
+  </main>
+  <PupvanhFooter pagina="home" theme="default" />
+</body>
+</html>
+
+<style>
+  .lost{min-height:78vh;max-width:900px;margin:0 auto;padding:140px 32px 60px;display:flex;flex-direction:column;justify-content:center;}
+  .kicker{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ember);letter-spacing:.05em;text-transform:uppercase;margin-bottom:24px;}
+  .dog{font-size:56px;animation:snuffel 3.5s ease-in-out infinite;width:max-content;margin-bottom:12px;}
+  @keyframes snuffel{0%,100%{transform:translateX(0) scaleX(1);}45%{transform:translateX(160px) scaleX(1);}50%{transform:translateX(160px) scaleX(-1);}95%{transform:translateX(0) scaleX(-1);}}
+  h1{font-size:clamp(44px,8vw,110px);font-weight:800;letter-spacing:-.045em;line-height:.95;margin-bottom:28px;}
+  h1 em{color:var(--accent);font-style:italic;font-weight:400;}
+  .lead{font-size:17px;color:var(--muted);max-width:520px;line-height:1.6;margin-bottom:32px;}
+  .links{display:flex;flex-wrap:wrap;gap:10px;}
+  .links a{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text);text-decoration:none;border:1px solid var(--line);padding:9px 14px;border-radius:2px;transition:all .2s;}
+  .links a:hover{border-color:var(--ember);color:var(--ember);}
+  .links a.home{background:var(--text);color:var(--bg);border-color:var(--text);}
+  @media (prefers-reduced-motion:reduce){.dog{animation:none;}}
+</style>

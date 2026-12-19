@@ -1,0 +1,23 @@
+{
+  "_uitleg": "De collectie: alle Pups-designs. Volgorde = volgorde op de site. Ze verschijnen in 'Meet the pack', in de bewegende band en in rain mode. Beeld = pad in public/pups/designs/. Het aantal designs op de site telt automatisch mee.",
+  "designs": [
+    { "naam": "OG Pup", "tag": "The original", "beeld": "/pups/designs/og.png" },
+    { "naam": "Perro", "tag": "Where it all starts", "beeld": "/pups/designs/puppy_self.png" },
+    { "naam": "DJ Pup", "tag": "Music makes it", "beeld": "/pups/designs/dj.png" },
+    { "naam": "Football Pup", "tag": "For the field", "beeld": "/pups/designs/soccer.png" },
+    { "naam": "Sleepy Pup", "tag": "Naps only", "beeld": "/pups/designs/sleeping.png" },
+    { "naam": "Chill Pup", "tag": "Green edition", "beeld": "/pups/designs/skate.png" },
+    { "naam": "Vacation Pup", "tag": "Summer state of mind", "beeld": "/pups/designs/cocktail.png" },
+    { "naam": "Mango", "tag": "Pups × Cats crossover", "beeld": "/pups/designs/kitty.png" },
+    { "naam": "Christmas Pup", "tag": "Holiday special", "beeld": "/pups/designs/christmas.png" },
+    { "naam": "Fujifilm Pup", "tag": "For the lens lovers", "beeld": "/pups/designs/photographer.png" },
+    { "naam": "Rich Pup", "tag": "Statement piece", "beeld": "/pups/designs/rich.png" },
+    { "naam": "Ski Pup", "tag": "Alpine drop", "beeld": "/pups/designs/ski.png" },
+    { "naam": "Drinking Pup", "tag": "Weekend uniform", "beeld": "/pups/designs/beer.png" },
+    { "naam": "High Pup", "tag": "Take it easy", "beeld": "/pups/designs/smoking.png" },
+    { "naam": "Malou", "tag": "Frenchie noir", "beeld": "/pups/designs/frenchie_black.png" },
+    { "naam": "Ciske", "tag": "Frenchie fawn", "beeld": "/pups/designs/frenchie_fawn.png" },
+    { "naam": "Bernard", "tag": "The gentle giant", "beeld": "/pups/designs/grey_pup.png" },
+    { "naam": "Vinnie", "tag": "The aussie tribute", "beeld": "/pups/designs/vinnie.png" }
+  ]
+}

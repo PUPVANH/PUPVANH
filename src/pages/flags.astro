@@ -2,25 +2,37 @@
 // VLAGGENREIS — vlaggenquiz in een paspoort op het bureau van een wereldreiziger.
 // Alle CSS/JS staat als gewone bestanden (ES-modules, geen buildstap) in public/vlaggenreis/.
 // Uitleg: vlaggenreis/README.md
-import Analytics from '@vercel/analytics/astro';
+// SEO-tags (title, description, deelafbeelding): hieronder in <BaseHead>.
+import BaseHead from '../components/shared/BaseHead.astro';
 const V = '/vlaggenreis';
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Vlaggenreis',
+  url: 'https://flags.pupvanh.com/',
+  applicationCategory: 'GameApplication',
+  operatingSystem: 'Any (browser)',
+  inLanguage: ['nl', 'en'],
+  description: 'Vlaggenquiz met 197 landen: raad de vlag, verzamel stempels in je paspoort en leer een weetje over elk land.',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  author: { '@type': 'Person', name: 'Puppy', url: 'https://www.pupvanh.com/' },
+};
 ---
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vlaggenreis</title>
-<meta name="description" content="Vlaggenreis: raad de vlag en verzamel stempels in je paspoort. Na elk antwoord zoomt de kaart in en vertelt de ontdekkingsreiziger een weetje.">
-<meta property="og:title" content="Vlaggenreis">
-<meta property="og:description" content="Raad de vlag en verzamel stempels in je paspoort.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://flags.pupvanh.com/vlaggenreis/assets/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#17433f">
-<link rel="icon" type="image/svg+xml" href={`${V}/assets/favicon.svg`}>
+<BaseHead
+  pagina="flags"
+  title="Vlaggenreis · vlaggenquiz met 197 landen van de wereld"
+  description="Raad de vlag en verzamel stempels in je paspoort. Na elk antwoord zoomt de kaart in op het land en vertelt de ontdekkingsreiziger een weetje. Gratis, in NL en EN."
+  favicon={`${V}/assets/favicon.svg`}
+  ogImage={`${V}/assets/og.jpg`}
+  locale="nl_BE"
+  siteName="Vlaggenreis"
+  themeColor="#17433f"
+  jsonld={jsonld}
+/>
 <link rel="preload" as="image" href={`${V}/assets/bg-desk.webp`} type="image/webp" fetchpriority="high">
 <link rel="preload" as="image" href={`${V}/assets/passport-open.webp`} type="image/webp" fetchpriority="high">
 <link rel="preload" as="fetch" href={`${V}/assets/world.svg`} crossorigin="anonymous">
@@ -29,8 +41,8 @@ const V = '/vlaggenreis';
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@700;800&family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href={`${V}/css/vlaggenreis.css`}>
 <link rel="stylesheet" href={`${V}/css/no-ambient-motion.css`}>
-    <link rel="stylesheet" href={`${V}/css/kip.css`}>
-    <link rel="stylesheet" href={`${V}/css/extras.css`}>
+<link rel="stylesheet" href={`${V}/css/kip.css`}>
+<link rel="stylesheet" href={`${V}/css/extras.css`}>
 <link rel="modulepreload" href={`${V}/js/main.js`}>
 </head>
 <body class="is-loading">
@@ -226,6 +238,5 @@ const V = '/vlaggenreis';
 <noscript><p class="noscript">Vlaggenreis heeft JavaScript nodig.</p></noscript>
 
 <script is:inline type="module" src={`${V}/js/main.js`}></script>
-<Analytics />
 </body>
 </html>

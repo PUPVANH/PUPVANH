@@ -1,0 +1,83 @@
+---
+// BaseHead.astro — de <head>-tags die ELKE pagina nodig heeft voor Google en social previews.
+// -----------------------------------------------------------------------------
+// Zet dit bovenaan in <head> van een pagina:
+//   <BaseHead pagina="jpg" title="..." description="..." ogImage="/og/jpg-og.jpg" />
+//
+// - pagina   = sleutel uit src/config/site.json → bepaalt het officiële adres (canonical)
+// - title    = 50–60 tekens: wat het is + merk
+// - description = 140–160 tekens, in de taal van de pagina
+// - ogImage  = deelafbeelding 1200×630 (in public/og/ of de map van de site)
+// - favicon, lang, locale, siteName, jsonld, themeColor = optioneel
+//
+// Fonts en de eigen stijl van een pagina blijven gewoon in die pagina zelf staan.
+// -----------------------------------------------------------------------------
+import Analytics from '@vercel/analytics/astro';
+import site from '../../config/site.json';
+
+interface Props {
+  pagina: string;
+  title: string;
+  description: string;
+  ogImage?: string;
+  favicon?: string;
+  faviconType?: string;
+  locale?: string;          // bv. 'en_US' of 'nl_BE'
+  siteName?: string;
+  jsonld?: object | object[];
+  themeColor?: string;
+  noindex?: boolean;
+}
+
+const {
+  pagina, title, description,
+  ogImage = site.ogStandaard,
+  favicon = '/favicon.svg',
+  faviconType,
+  locale = 'en_US',
+  siteName = site.merk,
+  jsonld,
+  themeColor,
+  noindex = false,
+} = Astro.props;
+
+const p = (site.paginas as Record<string, any>)[pagina];
+if (!p) throw new Error(`BaseHead: pagina "${pagina}" staat niet in src/config/site.json`);
+
+const canonical: string = p.url;
+// Deelafbeelding: altijd een volledig adres, op het domein van deze pagina
+const origin = new URL(canonical).origin;
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : origin + ogImage;
+const iconType = faviconType ?? (favicon.endsWith('.png') ? 'image/png' : 'image/svg+xml');
+const ldList = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
+---
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{!noindex && <link rel="canonical" href={canonical} />}
+<meta name="author" content={site.auteur} />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+{themeColor && <meta name="theme-color" content={themeColor} />}
+
+<link rel="icon" type={iconType} href={favicon} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:locale" content={locale} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+{ldList.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
+
+<Analytics />

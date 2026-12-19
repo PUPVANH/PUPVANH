@@ -1,0 +1,22 @@
+---
+// Lookbook-raster. Foto's en volgorde: src/data/pups/fotos.json → "lookbook".
+import { t, fotos } from '../../lib/pups';
+---
+<section class="lookbook">
+  <div class="lookbook-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker" data-i18n="lookbook.kicker" set:html={t('lookbook.kicker')} />
+        <h2 class="section-title" data-i18n="lookbook.title" set:html={t('lookbook.title')} />
+      </div>
+      <div class="section-meta" data-i18n="lookbook.meta" set:html={t('lookbook.meta')} />
+    </div>
+    <div class="lookbook-grid">
+      {fotos.lookbook.map((f: any) => (
+        <div class={`lookbook-item${f.vorm ? ' ' + f.vorm : ''}`}>
+          <img src={f.foto} alt={f.alt} loading="lazy" decoding="async" style={f.positie ? `object-position:${f.positie};` : undefined}>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

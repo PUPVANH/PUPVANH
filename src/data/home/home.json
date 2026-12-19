@@ -1,0 +1,84 @@
+{
+  "_uitleg": "ALLE TEKSTEN van de homepage (www.pupvanh.com). Pas hier aan, niet in de componenten. Foto's verwijzen naar een bestandsnaam in src/photos/. HTML zoals <em> of <span class=\"accent\"> mag in titels.",
+
+  "menu": {
+    "_uitleg": "Links in de bovenbalk. 'groep' 1 = eigen pagina's, 2 = losse sites (na de •••). extern = opent in nieuw tabblad.",
+    "links": [
+      { "label": "notes", "href": "/notes", "groep": 1 },
+      { "label": "bookmarks", "href": "/bookmarks", "groep": 1 },
+      { "label": "jpg", "href": "/jpg", "groep": 1 },
+      { "label": "ariba", "href": "https://fcariba.pupvanh.com/", "groep": 2 },
+      { "label": "siviez", "href": "https://siviez.com/", "groep": 2, "extern": true },
+      { "label": "flags", "href": "https://flags.pupvanh.com/", "groep": 2 },
+      { "label": "pups", "href": "https://pups.pupvanh.com/", "groep": 2 },
+      { "label": "gouden tijd", "href": "https://goudentijd.pupvanh.com/", "groep": 2 }
+    ],
+    "volume": "2026 · vol.01"
+  },
+
+  "hero": {
+    "_uitleg": "De typemachine. 'verb' = eerste woord, 'word' = gekleurd woord, kleur = accent (teal) of ember (oranje). De eerste zin staat meteen in de pagina (voor Google).",
+    "zinnen": [
+      { "verb": "Sharing ", "word": "photos.", "kleur": "accent" },
+      { "verb": "Building ", "word": "caps.", "kleur": "ember" },
+      { "verb": "Sharing ", "word": "poems.", "kleur": "accent" },
+      { "verb": "Building ", "word": "sites.", "kleur": "ember" },
+      { "verb": "Sharing ", "word": "thoughts.", "kleur": "accent" },
+      { "verb": "Building ", "word": "with AI.", "kleur": "ember" }
+    ],
+    "fotoGroot": { "foto": "2024-07_it_Alta-Badia_Alpenglow-Alta-Badia_tall.jpg", "label": "// dolomites, italy", "href": "/jpg" },
+    "fotoKlein": { "foto": "2024-06_ch_Siviez_The-valley-wakes_tall.jpg", "label": "// siviez, valais", "href": "https://siviez.com/", "extern": true }
+  },
+
+  "tellers": {
+    "_uitleg": "De cijfers worden automatisch geteld (foto's, notes, bookmarks, projecten uit de feed). Enkel de labels pas je hier aan.",
+    "fotos": "// photos",
+    "projecten": "// projects",
+    "notes": "// writings",
+    "bookmarks": "// bookmarks"
+  },
+
+  "uitgelicht": {
+    "_uitleg": "Blok 'featured today': elke dag automatisch een andere foto uit src/photos/.",
+    "kicker": "// featured today",
+    "titel": "PUPVANH.jpg — <em>photographs on the road.</em>",
+    "tekst": "An ongoing pile of travel frames. No theme, no plan — just a Fujifilm X100F that follows me around, amazing places, and a lot of fun. Zero expertise, still figuring out the perfect recipe and what makes the perfect shot.",
+    "link": "→ open PUPVANH.jpg",
+    "reserveFoto": "2026-07_fr_Cappy_Along-the-Somme_tall.jpg"
+  },
+
+  "feed": {
+    "_uitleg": "De lijst 'index — the feed'. Bovenaan = nieuwste. type 'project' telt mee als project. 'foto' = bestandsnaam uit src/photos/, 'beeld' = pad in public/ (logo), 'symbool' = teken als er geen beeld is, 'passend' = beeld volledig tonen (logo's), 'stijl' = achtergrondkleur (photos, pups, siviez, ariba, flags, bookmarks, text). In 'datum' worden {fotos}, {bookmarks} en {notes} automatisch vervangen door het aantal.",
+    "titel": "[ index — the feed ]",
+    "sub": "// most recent first",
+    "items": [
+      { "titel": "De Gouden Tijd — <em>bruine kroeg in Gent</em>", "href": "https://goudentijd.pupvanh.com/", "stijl": "ariba", "type": "project", "datum": "dec 2026", "beeld": "/goudentijd/gevel-de-gouden-tijd-gent.jpg" },
+      { "titel": "Vlaggenreis — <em>flag quiz, 197 countries</em>", "href": "https://flags.pupvanh.com/", "stijl": "flags", "type": "project", "datum": "passport edition", "beeld": "/favicons/flags.png", "passend": true },
+      { "titel": "PUPVANH.jpg — <em>photographs on the road</em>", "href": "/jpg", "stijl": "photos", "type": "photos", "datum": "{fotos} frames", "foto": "2024-08_it_Venice_Grand-Canal-from-the-bridge_tall.jpg" },
+      { "titel": "pups by puppy — <em>dog-inspired streetwear</em>", "href": "https://pups.pupvanh.com/", "stijl": "pups", "type": "project", "datum": "via DM only", "beeld": "/pups/designs/og.png", "passend": true },
+      { "titel": "Rosablanche C34 — <em>Siviez, Swiss Alps</em>", "href": "https://siviez.com/", "extern": true, "stijl": "siviez", "type": "project", "datum": "live on siviez.com", "foto": "2024-06_ch_Siviez_The-valley-wakes_tall.jpg" },
+      { "titel": "FC Ariba — <em>MVBI Izegem, reeks 1</em>", "href": "https://fcariba.pupvanh.com/", "stijl": "ariba", "type": "project", "datum": "since 2022", "beeld": "/ariba/fc-ariba-logo.svg", "passend": true },
+      { "titel": "Bookmarks — <em>worth your click</em>", "href": "/bookmarks", "stijl": "bookmarks", "type": "bookmarks", "datum": "{bookmarks} links", "symbool": "★" },
+      { "titel": "Notes — <em>rants, building, learning</em>", "href": "/notes", "stijl": "text", "type": "writing", "datum": "{notes} notes", "symbool": "✎" }
+    ]
+  },
+
+  "woordenband": ["photos", "caps", "<em>build</em>", "poems", "ideas", "football"],
+
+  "over": {
+    "kicker": "// about",
+    "titel": "Ideas were never the problem — <span class=\"accent\">building them was.</span>",
+    "alineas": [
+      "For years I collected notebooks full of half-drawn caps, unwritten sites, photo series with no home. I was never the technical type.",
+      "Then AI arrived. Claude became a co-builder — catching up with me instead of thinking for me. This site is the first thing I made that way."
+    ],
+    "handtekening": "// signed, <span>Puppy</span> · 2026"
+  },
+
+  "contact": {
+    "_uitleg": "De knoppen komen uit de socials in src/config/site.json.",
+    "kicker": "// get in touch",
+    "titel": "Say <em>hello.</em>",
+    "tekst": "Reach out on Instagram or TikTok — that's where the real conversations happen."
+  }
+}

@@ -1,0 +1,54 @@
+---
+// De Vinnie-pagina (tweede "view" op dezelfde site). Foto's en feiten: src/data/pups/fotos.json → "vinnie".
+import PupsMerch from './PupsMerch.astro';
+import site from '../../config/site.json';
+import { t, fotos } from '../../lib/pups';
+const v = fotos.vinnie;
+const insta = site.paginas.pups.socials.instagramVinnie;
+---
+<section class="vinnie-hero">
+  <div class="vinnie-hero-inner">
+    <div class="vinnie-hero-photo">
+      <img src={v.hero.foto} alt={v.hero.alt} loading="lazy" decoding="async">
+    </div>
+    <div class="vinnie-hero-info">
+      <div class="v-kicker" data-i18n="vinnie.kicker" set:html={t('vinnie.kicker')} />
+      <h2 class="vinnie-name">Vinnie<br><em>the aussie.</em></h2>
+      <p class="vinnie-tagline" data-i18n="vinnie.tagline" set:html={t('vinnie.tagline')} />
+      <a href={insta.href} target="_blank" rel="noopener" class="vinnie-insta">📷 {insta.handle}</a>
+    </div>
+  </div>
+</section>
+
+<section class="vinnie-facts">
+  <div class="animals-header" style="margin-bottom:40px;">
+    <div class="animals-kicker" data-i18n="vinnie.facts.kicker" set:html={t('vinnie.facts.kicker')} />
+    <h2 class="animals-title" data-i18n="vinnie.facts.title" set:html={t('vinnie.facts.title')} />
+  </div>
+  <div class="vinnie-facts-grid">
+    {v.feiten.map((f) => (
+      <div class="fact-card"><span class="fact-icon">{f.icoon}</span><div class="fact-value">{f.waarde}</div><div class="fact-label" data-i18n={f.tekst} set:html={t(f.tekst)} /></div>
+    ))}
+  </div>
+</section>
+
+<PupsMerch id="vinnie-merch" gridId="productGridVinnie" familie="vinnie" tekstPrefix="vinnie.merch" />
+
+<section class="vinnie-gallery">
+  <div class="section-header">
+    <div>
+      <div class="section-kicker" data-i18n="vinnie.gallery.kicker" set:html={t('vinnie.gallery.kicker')} />
+      <h2 class="section-title" data-i18n="vinnie.gallery.title" set:html={t('vinnie.gallery.title')} />
+    </div>
+    <div class="section-meta" data-i18n="vinnie.gallery.meta" set:html={t('vinnie.gallery.meta')} />
+  </div>
+  <div class="vinnie-gallery-grid">
+    {v.galerij.map((f: any) => (
+      <div class={`vinnie-photo${f.vorm ? ' ' + f.vorm : ''}`}><img src={f.foto} alt={f.alt} loading="lazy" decoding="async"></div>
+    ))}
+  </div>
+</section>
+
+<div class="back-to-pups">
+  <a data-view="main" data-i18n="vinnie.back" set:html={t('vinnie.back')} />
+</div>

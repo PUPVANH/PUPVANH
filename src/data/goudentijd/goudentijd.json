@@ -1,0 +1,104 @@
+{
+  "_uitleg": "ALLES van de café-site De Gouden Tijd (goudentijd.pupvanh.com). Openingsuren, drankenlijst en teksten pas je hier aan. De pagina en de gegevens voor Google volgen automatisch.",
+
+  "info": {
+    "naam": "De Gouden Tijd",
+    "straat": "Hoogpoort 51",
+    "postcode": "9000",
+    "stad": "Gent",
+    "kicker": "BRUINE KROEG · GENT",
+    "titel": "De Gouden Tijd, bruine kroeg in Gent",
+    "slogan": "Een goed gesprek verbindt mensen. Good conversations bring people together. Vivere est convivere.",
+    "adresZin": "Hoogpoort, in het centrum van Gent."
+  },
+
+  "openingsuren": {
+    "_uitleg": "Eén regel per dag. datum = JJJJ-MM-DD. open/dicht = uur als \"16:00\", of null als het café gesloten is. De dagnaam (za, zo …) wordt automatisch berekend. Oude dagen mag je gewoon wissen.",
+    "uitleg": "Tot en met 31 december. Gesloten op maandag en rond Kerstmis en Nieuwjaar.",
+    "dagen": [
+      {"datum": "2026-12-19", "open": "16:00", "dicht": "22:00"},
+      {"datum": "2026-12-20", "open": "16:00", "dicht": "22:00"},
+      {"datum": "2026-12-21", "open": null, "dicht": null},
+      {"datum": "2026-12-22", "open": "16:00", "dicht": "22:00"},
+      {"datum": "2026-12-23", "open": "18:00", "dicht": "22:00"},
+      {"datum": "2026-12-24", "open": null, "dicht": null},
+      {"datum": "2026-12-25", "open": null, "dicht": null},
+      {"datum": "2026-12-26", "open": "16:00", "dicht": "22:00"},
+      {"datum": "2026-12-27", "open": "16:00", "dicht": "22:00"},
+      {"datum": "2026-12-28", "open": null, "dicht": null},
+      {"datum": "2026-12-29", "open": "16:00", "dicht": "22:00"},
+      {"datum": "2026-12-30", "open": "16:00", "dicht": "22:00"},
+      {"datum": "2026-12-31", "open": null, "dicht": null}
+    ]
+  },
+
+  "drankenlijst": {
+    "_uitleg": "Per categorie een lijst dranken met naam en prijs (als tekst, dus ook \"glas €5 · fles €25\" mag).",
+    "uitleg": "Prijzen in euro. Wijzigingen voorbehouden.",
+    "categorieen": [
+      {
+        "naam": "Koffie",
+        "dranken": [
+          { "naam": "American", "prijs": "€3" },
+          { "naam": "Espresso", "prijs": "€3" },
+          { "naam": "Cappuccino", "prijs": "€4" }
+        ]
+      },
+      {
+        "naam": "Frisdranken",
+        "dranken": [
+          { "naam": "Spa plat of bruis", "prijs": "€3" },
+          { "naam": "Coca Cola & Zero", "prijs": "€3" },
+          { "naam": "Lipton Ice Tea", "prijs": "€4" },
+          { "naam": "Schweppes Tonic", "prijs": "€4" },
+          { "naam": "Tönissteiner Orange / Citroen", "prijs": "€4" },
+          { "naam": "Strongbow Gold Apple", "prijs": "€5" },
+          { "naam": "Ginger Beer", "prijs": "€5" }
+        ]
+      },
+      {
+        "naam": "Bieren van 't vat",
+        "dranken": [
+          { "naam": "Cristal 25cl / 33cl", "prijs": "€3 / €4" },
+          { "naam": "Cristal 0% 25cl / 33cl", "prijs": "€3 / €4" },
+          { "naam": "Affligem Tripel", "prijs": "€5" }
+        ]
+      },
+      {
+        "naam": "Bieren op fles",
+        "dranken": [
+          { "naam": "Ypra 0%", "prijs": "€5" },
+          { "naam": "Hapkin", "prijs": "€5" },
+          { "naam": "Abdij Grimbergen Blond", "prijs": "€5" },
+          { "naam": "Kriek Mort Subite", "prijs": "€5" },
+          { "naam": "Omer", "prijs": "€5" },
+          { "naam": "Duvel", "prijs": "€6" },
+          { "naam": "Trappist Orval", "prijs": "€6" },
+          { "naam": "Trappist Westmalle Tripel / Bruin", "prijs": "€6" }
+        ]
+      },
+      {
+        "naam": "Huiswijn",
+        "dranken": [
+          { "naam": "Les Plants Nobles, wit of rood", "prijs": "glas €5 · fles €25" },
+          { "naam": "Chiaretto di Bardolino Rosé", "prijs": "glas €5 · fles €25" },
+          { "naam": "Côtes du Rhône Le Petit Tracteur, wit of rood", "prijs": "glas €6 · fles €30" }
+        ]
+      },
+      {
+        "naam": "Specialekes / Apéro",
+        "dranken": [
+          { "naam": "Gin Bombay Sapphire", "prijs": "€8" },
+          { "naam": "Schweppes met Gember & Citroen", "prijs": "€8" },
+          { "naam": "Rodenbach Grand Cru met Picon en Crème de Cassis", "prijs": "€10" }
+        ]
+      },
+      {
+        "naam": "Versnapering",
+        "dranken": [
+          { "naam": "Chips zout & paprika", "prijs": "€2" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,120 +1,114 @@
-# PUP VANH portfolio
+# PUPVANH
 
-Persoonlijke portfolio-site voor Pepijn Vanhauwere (Puppy).  
-Gebouwd met **Astro** — deploybaar op **Vercel**.
+De creative hub van Puppy: **www.pupvanh.com** en de losse sites op subdomeinen.
+Gebouwd met [Astro](https://astro.build), online via Vercel. Elke push naar `main` gaat vanzelf live.
+
+| Site | Adres | Pagina-bestand |
+|---|---|---|
+| Home | www.pupvanh.com | `src/pages/index.astro` |
+| Notes | www.pupvanh.com/notes | `src/pages/notes.astro` |
+| Foto's | www.pupvanh.com/jpg | `src/pages/jpg.astro` |
+| Bookmarks | www.pupvanh.com/bookmarks | `src/pages/bookmarks.astro` |
+| Pups | pups.pupvanh.com | `src/pages/pups.astro` |
+| FC Ariba | fcariba.pupvanh.com | `src/pages/ariba.astro` |
+| Vlaggenreis | flags.pupvanh.com | `src/pages/flags.astro` (spel zelf: `public/vlaggenreis/`, uitleg: `vlaggenreis/README.md`) |
+| De Gouden Tijd | goudentijd.pupvanh.com | `src/pages/goudentijd.astro` |
 
 ---
 
-## Wat is dit?
+## Waar pas ik wat aan?
 
-Statische portfolio-site met:
-- Homepage met typewriter, dark mode, grain-textuur, easter eggs
-- Volledig responsive (mobiel + desktop)
-- Geen backend, geen database — puur static
-- Zero build-time dependencies buiten Astro zelf
+**Gouden regel: inhoud staat in `src/data/` en `src/config/`, nooit in de pagina's zelf.**
+Elk databestand begint met een `"_uitleg"` die zegt wat erin hoort.
 
----
+| Ik wil… | Open dit bestand |
+|---|---|
+| een **foto** toevoegen aan /jpg | zet het bestand in `src/photos/` met de juiste naam (zie hieronder). Klaar. |
+| een **note** schrijven | `src/data/notes/posts.json` (nieuwste bovenaan) |
+| een **bookmark** toevoegen | `src/data/bookmarks/bookmarks.json` + foto's in `public/bookmarks/` |
+| teksten van de **homepage** wijzigen | `src/data/home/home.json` (menu, typemachine, feed, about, contact) |
+| een project in de **feed** zetten | `src/data/home/home.json` → `feed` → `items` |
+| **Ariba**: uitslag, klassement, spelers | `src/data/ariba/wedstrijden.json`, `klassementen.json`, `spelers.json` (topschutters worden berekend uit `spelers.json`) |
+| **Pups**: teksten NL/EN | `src/data/pups/teksten.json` |
+| **Pups**: designs, merch, foto's | `src/data/pups/designs.json`, `producten.json`, `fotos.json` |
+| **De Gouden Tijd**: uren, drankenlijst | `src/data/goudentijd/goudentijd.json` |
+| een **social** link wijzigen | `src/config/site.json` → `socials` (of per site onder `paginas`) |
+| de **"updated"-datum** in een footer | `src/config/site.json` → `paginas` → `<pagina>` → `updated` |
+| **kleuren of opmaak** | `src/styles/<pagina>.css` (huisstijl: `src/styles/global.css`) |
+| **titel en beschrijving voor Google** | bovenaan de pagina in `src/pages/`, bij `<BaseHead … />` of `<Layout … />` |
 
-## Voor Stijn — deploy in 4 stappen
+### Foto's voor /jpg
 
-### 1. Lokaal testen (optioneel maar aangeraden)
+Naam: `JJJJ-MM_land_Stad_Bijschrift-met-streepjes_grootte.jpg`
 
-```bash
-npm install
-npm run dev
+```
+2024-06_ch_Siviez_Chapel-in-the-drizzle_tall.jpg
+│       │  │      │                     └─ tall (staand) · wide (liggend) · sq (vierkant)
+│       │  │      └─ titel, streepjes worden spaties
+│       │  └─ stad
+│       └─ landcode (2 letters, zie src/data/landen.json)
+└─ jaar-maand
 ```
 
-Open http://localhost:4321 in je browser.
+Breedte ±1400 px is genoeg. Elke foto krijgt automatisch een eigen link: `pupvanh.com/jpg#chapel-in-the-drizzle`.
+De homepage (tellers, "featured today", feed) gebruikt dezelfde map.
 
-### 2. GitHub-repo aanmaken
+---
 
-```bash
-git init
-git add .
-git commit -m "Initial commit"
-git branch -M main
-git remote add origin https://github.com/<jouw-username>/pupvanh.git
-git push -u origin main
+## Mappen
+
+```
+src/
+  config/site.json      ← centrale instellingen: adressen, socials, footerdatums, sitemap
+  data/                 ← ALLE INHOUD, per site een map
+    home/  notes/  bookmarks/  ariba/  pups/  goudentijd/
+    landen.json         ← landcodes → naam + vlag (voor /jpg)
+  photos/               ← foto's van /jpg (en de homepage)
+  pages/                ← één bestand per pagina (+ 404.astro en sitemap.xml.ts)
+  components/
+    shared/             ← BaseHead (SEO-tags) en PupvanhFooter, op elke pagina
+    home/  ariba/  pups/← stukken van die pagina
+  layouts/              ← Layout (home, notes) en AribaLayout
+  lib/                  ← hulpcode: fotos.ts (leest src/photos), pups.ts
+  styles/               ← opmaak per pagina
+public/                 ← bestanden die 1-op-1 online gaan (logo's, merch, vlaggen, og-beelden)
+  og/                   ← deelafbeeldingen (1200×630) voor WhatsApp, Instagram, …
+scripts/afbeeldingen.mjs← afbeeldingen checken en kleiner maken
+middleware.ts           ← subdomeinen + doorverwijzingen (zie hieronder)
+docs/                   ← werkdocumenten (handleiding, roadbooks, SEO-teksten)
+vlaggenreis/            ← bronbestanden en uitleg van de vlaggenquiz
 ```
 
-### 3. Vercel koppelen
+---
 
-1. Ga naar https://vercel.com/new
-2. Klik "Import Git Repository" en kies de pupvanh-repo
-3. Vercel detecteert automatisch dat het Astro is — geen extra config nodig
-4. Klik **Deploy**
+## Subdomeinen en SEO
 
-De site staat online binnen 30 seconden op een `*.vercel.app` URL.
+- `fcariba.pupvanh.com` toont intern `/ariba` (zelfde voor `flags`, `pups`, `goudentijd`). Dat regelt `middleware.ts`.
+- Wie `www.pupvanh.com/ariba` opent, wordt doorgestuurd naar `fcariba.pupvanh.com`. Zo bestaat elke site maar op één adres.
+- Elke pagina krijgt via `src/components/shared/BaseHead.astro` dezelfde set tags: title, description, canonical, Open Graph (deelpreview), Twitter, structured data en Vercel Analytics.
+- `sitemap.xml` wordt automatisch gemaakt uit `src/config/site.json`.
 
-### 4. Custom domein koppelen (pupvanh.pixelslaves.com)
-
-1. In het Vercel-project → **Settings** → **Domains**
-2. Voeg toe: `pupvanh.pixelslaves.com`
-3. Vercel toont welke DNS-record je moet aanmaken bij pixelslaves.com — normaal een **CNAME** die wijst naar `cname.vercel-dns.com`
-4. Voeg die CNAME toe in het DNS-beheer van pixelslaves.com
-5. Wacht 5-30 minuten (soms 24u) — Vercel regelt automatisch SSL
-
-Klaar.
+**Nieuw subdomein toevoegen:** (1) blok in `src/config/site.json` → `paginas` met `url`, `pad` en `subdomein`, (2) regel in `SUBDOMAIN_MAP` in `middleware.ts`, (3) domein toevoegen in Vercel → Settings → Domains.
 
 ---
 
-## Nog te vervangen (placeholders)
+## Afbeeldingen
 
-### Foto's
+Hou bestanden in `public/` onder 500 KB.
 
-De site gebruikt momenteel gradient-blokken als placeholders. Vervang deze door echte foto's zodra Pepijn ze bezorgt. Plaats ze in `public/images/` en pas de referenties aan in de betreffende component-bestanden:
-
-| Waar | Component | Naam |
-|------|-----------|------|
-| Hero rechts (groot) | `src/components/Hero.astro` | `hero-1.jpg` |
-| Hero rechts (klein) | `src/components/Hero.astro` | `hero-2.jpg` |
-| Featured this week | `src/components/FeaturedSplit.astro` | `featured.jpg` |
-| Index thumbnail 01 | `src/components/FeedIndex.astro` | `thumb-ostend.jpg` |
-| Index thumbnail 03 | `src/components/FeedIndex.astro` | `thumb-popups.jpg` |
-| Index thumbnail 05 | `src/components/FeedIndex.astro` | `thumb-ghent.jpg` |
-
-Om een gradient te vervangen door een foto: verander de CSS `background: linear-gradient(...)` naar `background: url('/images/hero-1.jpg') center/cover no-repeat`.
-
-### Contact-email en social links
-
-Nog te vervangen op deze plekken (nu allemaal placeholders):
-- `src/components/ContactSection.astro` → `hello@pupvanh.com`
-- `src/components/Footer.astro` → Instagram/TikTok/Are.na links en email
+```bash
+npm run fotos:check                          # welke bestanden zijn te zwaar?
+npm run fotos:webp -- public/pups/merch 900  # zet een map om naar WebP (max. 900 px breed)
+```
 
 ---
 
-## Later toe te voegen (nog niet gebouwd)
+## Lokaal werken
 
-De homepage linkt naar `/index-all`, `/about`, `/bookmarks`, `/blog`. Die pagina's bestaan nog niet — geen probleem voor de eerste release, maar de links werken dus (nog) niet.
+```bash
+npm install       # eenmalig
+npm run dev       # → http://localhost:4321  (subdomeinen: localhost:4321/ariba, /flags, …)
+npm run build     # test of alles bouwt zonder fouten, vóór je pusht
+```
 
-Pepijn heeft ook plannen voor:
-- `/nachtwerk` (verstopte pagina met gedicht)
-- `/now` (met een klein art-detail)
-- Bench-PR lijntje op de about-pagina
-- Volledige projectpagina's voor po.pups, FC Ariba, darts league, deze website
-
-Die worden in fase 2 toegevoegd — voor nu volstaat de homepage.
-
----
-
-## Design-referentie
-
-**Kleuren**  
-Bg #F4F0E8 · Text #18211E · Muted #6B6B66  
-Alpine Teal #0E6B6F · Champagne Gold #C8A35F · Ember Orange #E85D2F  
-Deep forest #1E3A34 · Deepest forest #122522
-
-**Fonts** (Google Fonts, al gelinkt in Layout.astro)  
-Inter (400/500/600/700/800) — body & display  
-JetBrains Mono (400/500) — labels & meta-tekst
-
-**Easter eggs** (moeten blijven werken):
-1. Hover 1 seconde op "PUP VANH" logo → 🐕 loopt over de nav
-2. Tussen 21u–06u verschijnt "· working late again?" in de hero-meta
-3. Hover contact-knop → tekst wisselt naar "🧙 you shall not pass. (unless you email)"
-
----
-
-## Vragen?
-
-Contacteer Pepijn voor design-vragen of content-aanpassingen.
+Een fout in een JSON-bestand (vergeten komma, aanhalingsteken) geeft een rode foutmelding bij `npm run dev`. Die zegt welk bestand en welke regel.

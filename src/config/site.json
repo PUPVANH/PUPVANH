@@ -1,0 +1,72 @@
+{
+  "_uitleg": "CENTRALE INSTELLINGEN van de hele site. Alles wat op meerdere plekken terugkomt staat hier één keer: je socials, het adres van elke pagina, en de 'built/updated'-datum in de footers. Wijzig je hier iets, dan volgt de rest vanzelf (footer, SEO-tags, sitemap.xml). Nieuwe pagina? Kopieer een blok onder 'paginas', geef het een nieuwe sleutel en vul in.",
+
+  "domein": "https://www.pupvanh.com",
+  "merk": "PUPVANH",
+  "auteur": "Puppy",
+  "ogStandaard": "/og/pupvanh-og.jpg",
+
+  "socials": {
+    "_uitleg": "Je eigen accounts. 'href' = volledige link, 'label' = hoe het op de site staat.",
+    "instagram": { "label": "Instagram", "handle": "@pepijnvanhauwere", "href": "https://www.instagram.com/pepijnvanhauwere/" },
+    "tiktok": { "label": "TikTok", "handle": "@pups.jpg", "href": "https://www.tiktok.com/@pups.jpg" }
+  },
+
+  "paginas": {
+    "_uitleg": "Eén blok per pagina. url = het ENIGE officiële adres (wat Google moet tonen). pad = waar het bestand in de site zit. built/updated = verschijnt in de footer (formaat 'MMM JJJJ'). sitemap = hoe vaak Google moet komen kijken.",
+
+    "home": {
+      "naam": "Home", "url": "https://www.pupvanh.com/", "pad": "/",
+      "built": "AUG 2026", "updated": "DEC 2026",
+      "sitemap": { "changefreq": "weekly", "priority": 1.0 }
+    },
+    "notes": {
+      "naam": "Notes", "url": "https://www.pupvanh.com/notes", "pad": "/notes",
+      "built": "AUG 2026", "updated": "AUG 2026",
+      "sitemap": { "changefreq": "weekly", "priority": 0.8 }
+    },
+    "jpg": {
+      "naam": "PUPVANH.jpg", "url": "https://www.pupvanh.com/jpg", "pad": "/jpg",
+      "built": "AUG 2026", "updated": "SEP 2026",
+      "sitemap": { "changefreq": "weekly", "priority": 0.8 }
+    },
+    "bookmarks": {
+      "naam": "Bookmarks", "url": "https://www.pupvanh.com/bookmarks", "pad": "/bookmarks",
+      "built": "AUG 2026", "updated": "SEP 2026",
+      "sitemap": { "changefreq": "monthly", "priority": 0.6 }
+    },
+    "pups": {
+      "naam": "Pups", "url": "https://pups.pupvanh.com/", "pad": "/pups", "subdomein": "pups",
+      "built": "AUG 2026", "updated": "DEC 2026",
+      "socials": {
+        "instagramPups": { "label": "Instagram Pups", "handle": "@po.pups", "href": "https://www.instagram.com/po.pups/" },
+        "instagramVinnie": { "label": "Instagram Vinnie", "handle": "@vinnie_theaussie", "href": "https://www.instagram.com/vinnie_theaussie/" },
+        "facebook": { "label": "Facebook", "href": "https://www.facebook.com/profile.php?id=100095219786747" },
+        "tiktok": { "label": "TikTok", "handle": "@pixelslaves_", "href": "https://www.tiktok.com/@pixelslaves_" }
+      },
+      "sitemap": { "changefreq": "monthly", "priority": 0.6 }
+    },
+    "ariba": {
+      "naam": "FC Ariba", "url": "https://fcariba.pupvanh.com/", "pad": "/ariba", "subdomein": "fcariba",
+      "built": "AUG 2026", "updated": "DEC 2026",
+      "socials": {
+        "instagram": { "label": "Instagram", "handle": "@fc.ariba", "href": "https://www.instagram.com/fc.ariba" },
+        "facebook": { "label": "Facebook", "href": "https://www.facebook.com/p/FC-Ariba-100085398263472/" }
+      },
+      "sitemap": { "changefreq": "weekly", "priority": 0.7 }
+    },
+    "flags": {
+      "naam": "Vlaggenreis", "url": "https://flags.pupvanh.com/", "pad": "/flags", "subdomein": "flags",
+      "built": "AUG 2026", "updated": "DEC 2026",
+      "sitemap": { "changefreq": "monthly", "priority": 0.6 }
+    },
+    "goudentijd": {
+      "naam": "De Gouden Tijd", "url": "https://goudentijd.pupvanh.com/", "pad": "/goudentijd", "subdomein": "goudentijd",
+      "built": "DEC 2026", "updated": "DEC 2026",
+      "sitemap": { "changefreq": "weekly", "priority": 0.6 }
+    },
+    "siviez": {
+      "naam": "Siviez", "url": "https://siviez.com/", "extern": true
+    }
+  }
+}
