@@ -50,7 +50,7 @@ Naam: `JJJJ-MM_land_Stad_Bijschrift-met-streepjes_grootte.jpg`
 └─ jaar-maand
 ```
 
-Breedte ±1400 px is genoeg. Elke foto krijgt automatisch een eigen link: `pupvanh.com/jpg#chapel-in-the-drizzle`.
+Breedte ±1400 px is genoeg. Te zwaar? `npm run fotos:verklein` maakt elke foto boven 500 KB kleiner (zelfde naam, het origineel wordt overschreven: hou zelf een kopie). Elke foto krijgt automatisch een eigen link: `pupvanh.com/jpg#chapel-in-the-drizzle`.
 De homepage (tellers, "featured today", feed) gebruikt dezelfde map.
 
 ---
