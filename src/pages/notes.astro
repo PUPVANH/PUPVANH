@@ -1,6 +1,7 @@
 ---
 // /notes — de notes zelf staan in src/data/notes/posts.json (nieuwste bovenaan).
 import Layout from '../layouts/Layout.astro';
+import MiniNav from '../components/home/MiniNav.astro';
 import '../styles/notes.css';
 import postsData from '../data/notes/posts.json';
 const posts = postsData.posts;
@@ -18,11 +19,7 @@ const posts = postsData.posts;
   <div class="n-wrap">
 
     <div class="n-topbar">
-      <div class="mini-nav">
-        <a href="/">home</a>
-        <a href="/bookmarks">bookmarks</a>
-        <a href="/jpg">jpg</a>
-      </div>
+      <MiniNav huidig="notes" />
       <div class="right">
         <button class="toggle-btn" data-mode-toggle data-mode-icon aria-label="Toggle light/dark mode">◐</button>
       </div>

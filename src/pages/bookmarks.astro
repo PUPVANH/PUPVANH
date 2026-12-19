@@ -2,6 +2,7 @@
 // /bookmarks — de bookmarks zelf staan in src/data/bookmarks/bookmarks.json
 // Foto's van bookmarks: public/bookmarks/ · Opmaak: src/styles/bookmarks.css
 import BaseHead from '../components/shared/BaseHead.astro';
+import MiniNav from '../components/home/MiniNav.astro';
 import DarkMode from '../components/home/DarkMode.astro';
 import '../styles/pupvanh.css';
 import '../styles/bookmarks.css';
@@ -36,11 +37,7 @@ const themes = [...themeOrder.filter(t => themeCounts[t]), ...Object.keys(themeC
 
 <div class="topbar">
   <div class="topbar-inner">
-    <nav class="mini-nav" aria-label="Site navigation">
-      <a href="/">home</a>
-      <a href="/notes">notes</a>
-      <a href="/jpg">jpg</a>
-    </nav>
+    <MiniNav huidig="bookmarks" />
     <button class="mode-toggle" data-mode-toggle data-mode-icon aria-label="Toggle dark mode">◐</button>
   </div>
 </div>

@@ -6,6 +6,7 @@
 // Landcodes en vlaggen: src/data/jpg/landen.json · Inlezen: src/lib/jpg.ts · Opmaak: src/styles/jpg.css
 import BaseHead from '../components/shared/BaseHead.astro';
 import PupvanhFooter from '../components/shared/PupvanhFooter.astro';
+import MiniNav from '../components/home/MiniNav.astro';
 import DarkMode from '../components/home/DarkMode.astro';
 import '../styles/pupvanh.css';
 import '../styles/jpg.css';
@@ -60,11 +61,7 @@ const jsonld = {
 <div class="wrap">
 
   <div class="nav">
-    <div class="mini-nav">
-      <a href="/">home</a>
-      <a href="/notes">notes</a>
-      <a href="/bookmarks">bookmarks</a>
-    </div>
+    <MiniNav huidig="jpg" />
     <div class="nav-r">
       <button class="toggle" data-mode-toggle aria-label="Toggle dark mode"></button>
     </div>

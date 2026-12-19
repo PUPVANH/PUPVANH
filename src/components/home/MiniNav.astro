@@ -1,0 +1,22 @@
+---
+// MiniNav.astro — het kleine menu bovenaan notes, jpg en bookmarks.
+//
+// Gebruik:  <MiniNav huidig="notes" />
+// De links komen uit src/config/site.json → "menu" → "pupvanh".
+// Daar pas je de volgorde of de tekst aan; het adres komt uit "paginas".
+// De pagina waar je op staat, wordt weggelaten.
+// De opmaak (lettertype, kleur) blijft in het CSS-bestand van elke pagina (.mini-nav).
+import site from '../../config/site.json';
+
+interface Props {
+  huidig: string; // sleutel van de huidige pagina, bv. "notes"
+}
+const { huidig } = Astro.props;
+const paginas = site.paginas as Record<string, { pad: string }>;
+const links = site.menu.pupvanh
+  .filter((item) => item.pagina !== huidig)
+  .map((item) => ({ label: item.label, href: paginas[item.pagina].pad }));
+---
+<nav class="mini-nav" aria-label="Site navigation">
+  {links.map((l) => <a href={l.href}>{l.label}</a>)}
+</nav>
