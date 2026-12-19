@@ -1,0 +1,189 @@
+---
+// goudentijd.astro — losstaande site voor café De Gouden Tijd (Hoogpoort 51, Gent)
+// Bereikbaar via goudentijd.pupvanh.com (zie middleware.ts) en /goudentijd.
+// Openingsuren: pas de lijst hieronder aan; pagina en structured data volgen automatisch.
+import PupvanhFooter from '../components/PupvanhFooter.astro';
+
+const SITE = 'https://goudentijd.pupvanh.com';
+const MAPS = 'https://www.google.com/maps/search/?api=1&query=Hoogpoort+51+9000+Gent';
+
+// iso = datum, label = weergave, open/close = uren (null = gesloten)
+const uren = [
+  { iso: '2026-12-19', label: 'za 19.12', open: '16:00', close: '22:00' },
+  { iso: '2026-12-20', label: 'zo 20.12', open: '16:00', close: '22:00' },
+  { iso: '2026-12-21', label: 'ma 21.12', open: null, close: null },
+  { iso: '2026-12-22', label: 'di 22.12', open: '16:00', close: '22:00' },
+  { iso: '2026-12-23', label: 'wo 23.12', open: '18:00', close: '22:00' },
+  { iso: '2026-12-24', label: 'do 24.12', open: null, close: null },
+  { iso: '2026-12-25', label: 'vr 25.12', open: null, close: null },
+  { iso: '2026-12-26', label: 'za 26.12', open: '16:00', close: '22:00' },
+  { iso: '2026-12-27', label: 'zo 27.12', open: '16:00', close: '22:00' },
+  { iso: '2026-12-28', label: 'ma 28.12', open: null, close: null },
+  { iso: '2026-12-29', label: 'di 29.12', open: '16:00', close: '22:00' },
+  { iso: '2026-12-30', label: 'wo 30.12', open: '16:00', close: '22:00' },
+  { iso: '2026-12-31', label: 'do 31.12', open: null, close: null },
+];
+const uurTekst = (d) => d.open ? `${d.open.replace(':00','')}–${d.close.replace(':00','')}u` : null;
+
+const menu = [
+  ['Koffie', [['American','€3'],['Espresso','€3'],['Cappuccino','€4']]],
+  ['Frisdranken', [['Spa plat of bruis','€3'],['Coca Cola & Zero','€3'],['Lipton Ice Tea','€4'],['Schweppes Tonic','€4'],['Tönissteiner Orange / Citroen','€4'],['Strongbow Gold Apple','€5'],['Ginger Beer','€5']]],
+  ["Bieren van 't vat", [['Cristal 25cl / 33cl','€3 / €4'],['Cristal 0% 25cl / 33cl','€3 / €4'],['Affligem Tripel','€5']]],
+  ['Bieren op fles', [['Ypra 0%','€5'],['Hapkin','€5'],['Abdij Grimbergen Blond','€5'],['Kriek Mort Subite','€5'],['Omer','€5'],['Duvel','€6'],['Trappist Orval','€6'],['Trappist Westmalle Tripel / Bruin','€6']]],
+  ['Huiswijn', [['Les Plants Nobles, wit of rood','glas €5 · fles €25'],['Chiaretto di Bardolino Rosé','glas €5 · fles €25'],['Côtes du Rhône Le Petit Tracteur, wit of rood','glas €6 · fles €30']]],
+  ['Specialekes / Apéro', [['Gin Bombay Sapphire','€8'],['Schweppes met Gember & Citroen','€8'],['Rodenbach Grand Cru met Picon en Crème de Cassis','€10']]],
+  ['Versnapering', [['Chips zout & paprika','€2']]],
+];
+
+const title = 'De Gouden Tijd, bruine kroeg in Gent | Hoogpoort 51';
+const description = 'De Gouden Tijd is een bruine kroeg aan de Hoogpoort 51 in Gent. Cristal van het vat, trappisten, huiswijn en koffie. Bekijk de drankenlijst en de openingsuren.';
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'BarOrPub',
+  name: 'De Gouden Tijd',
+  description,
+  url: SITE + '/',
+  image: SITE + '/goudentijd/gevel-de-gouden-tijd-gent.jpg',
+  servesCuisine: 'Belgian',
+  address: { '@type': 'PostalAddress', streetAddress: 'Hoogpoort 51', postalCode: '9000', addressLocality: 'Gent', addressCountry: 'BE' },
+  hasMap: MAPS,
+  specialOpeningHoursSpecification: uren.map((d) => ({
+    '@type': 'OpeningHoursSpecification',
+    validFrom: d.iso, validThrough: d.iso,
+    opens: d.open ?? '00:00', closes: d.close ?? '00:00',
+  })),
+};
+---
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={SITE + '/'}>
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="De Gouden Tijd">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={SITE + '/'}>
+<meta property="og:image" content={SITE + '/goudentijd/og.jpg'}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" set:html={JSON.stringify(jsonld)}></script>
+<style is:global>
+.gt{--bg:#f7f5f0;--alt:#ece6d8;--ink:#2b1d14;--mut:#6b5a49;--acc:#8a5c12;--line:#d8cdb8;
+  margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+.gt *{box-sizing:border-box}
+.gt a{color:var(--acc)}.gt a:hover{color:var(--ink)}
+.gt .pad{padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px)}
+.gt header.top{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.gt .brand{font-size:20px;font-weight:700;letter-spacing:.16em;color:var(--ink);text-decoration:none}
+.gt nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:16px}
+.gt nav a{text-decoration:none}
+.gt .hero{display:flex;flex-wrap:wrap}
+.gt .hero-text{flex:1 1 440px;min-width:0;padding-top:clamp(40px,8vw,72px);padding-bottom:clamp(40px,8vw,72px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.gt .eyebrow{font-size:14px;letter-spacing:.3em;color:var(--acc);font-weight:700;margin:0}
+.gt h1{margin:0;font-size:clamp(34px,5.5vw,58px);line-height:1.1}
+.gt address{font-style:normal}
+.gt .hero address{font-size:22px;font-weight:700;line-height:1.4}
+.gt .lead{margin:0;font-size:20px;color:var(--mut);max-width:520px}
+.gt .btns{display:flex;flex-wrap:wrap;gap:12px}
+.gt .btn{background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;padding:14px 26px;font-size:17px;border:2px solid var(--ink)}
+.gt .btn:hover{color:var(--bg);opacity:.85}
+.gt .btn.alt{background:transparent;color:var(--ink)}
+.gt .btn.alt:hover{color:var(--ink)}
+.gt .photo{position:relative;min-height:380px;flex:1 1 440px;min-width:0}
+.gt .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gt section{padding-top:clamp(48px,8vw,80px);padding-bottom:clamp(48px,8vw,80px)}
+.gt section.alt{background:var(--alt)}
+.gt h2{margin:0 0 6px;font-size:clamp(30px,4.5vw,40px)}
+.gt .sub{margin:0 0 28px;font-size:16px;color:var(--mut)}
+.gt .uren{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,auto);grid-auto-flow:column;column-gap:clamp(20px,5vw,56px);max-width:780px;font-size:clamp(15px,2vw,18px);list-style:none;margin:0;padding:0}
+.gt .uren li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.gt .uren .dicht{color:var(--mut);font-style:italic}
+.gt .uren .open{font-weight:700}
+.gt .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px clamp(24px,5vw,64px);font-size:17px}
+.gt .menu h3{margin:0 0 6px;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.gt .menu ul{list-style:none;margin:0;padding:0}
+.gt .menu li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.gt .menu .p{color:var(--acc);font-weight:700;text-align:right}
+.gt .wide{position:relative;min-height:clamp(380px,48vw,680px)}
+.gt .wide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+.gt .adres{font-size:19px;line-height:1.6}
+.gt .adres .k{display:block;font-size:14px;letter-spacing:.2em;color:var(--acc);font-weight:700;margin-bottom:6px}
+</style>
+</head>
+<body class="gt">
+<header class="top pad">
+  <a class="brand" href="/">DE GOUDEN TIJD</a>
+  <nav aria-label="Hoofdmenu">
+    <a href="#drankenlijst">Drankenlijst</a>
+    <a href="#openingsuren">Openingsuren</a>
+    <a href="#adres">Adres</a>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <div class="hero-text pad">
+      <p class="eyebrow">BRUINE KROEG · GENT</p>
+      <h1>De Gouden Tijd, bruine kroeg in Gent</h1>
+      <address>Hoogpoort 51<br>9000 Gent</address>
+      <p class="lead">Een goed gesprek verbindt mensen. Good conversations bring people together. Vivere est convivere.</p>
+      <div class="btns">
+        <a class="btn" href="#drankenlijst">Drankenlijst</a>
+        <a class="btn alt" href={MAPS}>Route</a>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="/goudentijd/gevel-de-gouden-tijd-gent.jpg" width="1200" height="1600" alt="Gevel van bruine kroeg De Gouden Tijd aan de Hoogpoort in Gent" fetchpriority="high" style="object-position:50% 35%">
+    </div>
+  </div>
+
+  <section id="openingsuren" class="alt pad">
+    <h2>Openingsuren</h2>
+    <p class="sub">Tot en met 31 december. Gesloten op maandag en rond Kerstmis en Nieuwjaar.</p>
+    <ul class="uren">
+      {uren.map((d) => (
+        <li><span>{d.label}</span>{uurTekst(d) ? <span class="open">{uurTekst(d)}</span> : <span class="dicht">Gesloten</span>}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="drankenlijst" class="pad">
+    <h2>Drankenlijst</h2>
+    <p class="sub">Prijzen in euro. Wijzigingen voorbehouden.</p>
+    <div class="menu">
+      {menu.map(([naam, items]) => (
+        <div>
+          <h3>{naam}</h3>
+          <ul>
+            {items.map(([n, p]) => <li><span>{n}</span><span class="p">{p}</span></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <div class="wide">
+    <img src="/goudentijd/binnen-de-gouden-tijd-gent.jpg" width="1200" height="1600" alt="Binnen in De Gouden Tijd, bruine kroeg in Gent" loading="lazy">
+  </div>
+
+  <section id="adres" class="alt pad">
+    <h2>Adres</h2>
+    <p class="sub">Hoogpoort, in het centrum van Gent.</p>
+    <div class="adres">
+      <span class="k">ADRES</span>
+      <address>Hoogpoort 51<br>9000 Gent</address>
+      <p><a href={MAPS}><strong>Open in Google Maps</strong></a></p>
+    </div>
+  </section>
+</main>
+<PupvanhFooter paginaNaam="De Gouden Tijd" built="DEC 2026" updated="DEC 2026" theme="goudentijd" />
+</body>
+</html>

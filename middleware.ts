@@ -11,6 +11,7 @@ const SUBDOMAIN_MAP: Record<string, string> = {
   fcariba: '/ariba',
   flags: '/flags',
   pups: '/pups',
+  goudentijd: '/goudentijd',
 };
 
 export default function middleware(request: Request) {

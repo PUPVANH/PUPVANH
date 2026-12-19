@@ -27,7 +27,7 @@ interface Props {
   paginaNaam: string;              // bv. 'Bookmarks', 'FC Ariba', 'Notes'
   built: string;                   // bv. 'AUG 2026'
   updated: string;                 // bv. 'AUG 2026'
-  theme?: 'default' | 'ariba' | 'notes' | 'pups';
+  theme?: 'default' | 'ariba' | 'notes' | 'pups' | 'goudentijd';
   socials?: Social[];              // optioneel — verschijnt rechts op regel 1
   link?: string;                   // default pupvanh.com
   linkLabel?: string;              // default 'pupvanh.com →'
@@ -191,6 +191,12 @@ const {
   }
   .pv-theme-pups .pv-page {
     color: #E85D2F;
+  }
+
+  /* De Gouden Tijd — warm espressobruin met lichte tekst */
+  .pv-theme-goudentijd {
+    background: #2b1d14;
+    color: #f7f5f0;
   }
 
   /* Responsive — op mobiel elke regel eigen wrap toestaan */
