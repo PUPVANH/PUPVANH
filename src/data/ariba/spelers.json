@@ -1,12 +1,12 @@
 {
-  "_uitleg": "Centrale spelersdata. Per speler alle stats per seizoen. Deze data voedt zowel de selectie-sectie, de topschutters, als de speler-detail-modals. Kaarten (geel/rood) mag Pepijn bijhouden tijdens het seizoen. Roepnaam is de bijnaam die getoond wordt onder de naam en in de detail-modal. Foto komt in public/ariba/spelers/{slug}.jpg. Ari De Aap is de mascotte (nummer 69) en telt niet mee in stats/topschutters.",
+  "_uitleg": "Centrale spelersdata. Per speler alle stats per seizoen. Deze data voedt zowel de selectie-sectie, de topschutters, als de speler-detail-modals. Kaarten (geel/rood) mag Pepijn bijhouden tijdens het seizoen. Roepnaam is de bijnaam die getoond wordt onder de naam en in de detail-modal. Foto komt in public/ariba/spelers/{slug}.png (slug = naam in kleine letters met streepjes, bv. filmon-desmet.png). Geen rugnummer? Zet \"nummer\": null. Ari De Aap is de mascotte (nummer 69) en telt niet mee in stats/topschutters.",
   "spelers": [
     {
       "naam": "Robbie Espeel", "roepnaam": "The Iron Captain 🦾", "nummer": 2, "captain": true, "foto": null,
       "seizoenen": {
         "2024-25": { "games": null, "goals": 4, "geel": 0, "rood": 0 },
         "2025-26": { "games": 17, "goals": 9, "geel": 0, "rood": 0 },
-        "2026-27": { "games": 9, "goals": 5, "geel": 0, "rood": 0 }
+        "2026-27": { "games": 10, "goals": 6, "geel": 0, "rood": 0 }
       }
     },
     {
@@ -22,7 +22,7 @@
       "seizoenen": {
         "2024-25": { "games": null, "goals": 6, "geel": 0, "rood": 0 },
         "2025-26": { "games": 19, "goals": 11, "geel": 0, "rood": 0 },
-        "2026-27": { "games": 5, "goals": 0, "geel": 0, "rood": 0 }
+        "2026-27": { "games": 6, "goals": 1, "geel": 0, "rood": 0 }
       }
     },
     {
@@ -54,7 +54,7 @@
       "seizoenen": {
         "2024-25": { "games": null, "goals": 14, "geel": 0, "rood": 0 },
         "2025-26": { "games": 19, "goals": 40, "geel": 0, "rood": 0 },
-        "2026-27": { "games": 10, "goals": 20, "geel": 0, "rood": 0 }
+        "2026-27": { "games": 11, "goals": 23, "geel": 0, "rood": 0 }
       }
     },
     {
@@ -70,7 +70,7 @@
       "seizoenen": {
         "2024-25": { "games": null, "goals": 28, "geel": 0, "rood": 0 },
         "2025-26": { "games": 14, "goals": 30, "geel": 0, "rood": 0 },
-        "2026-27": { "games": 6, "goals": 26, "geel": 0, "rood": 0 }
+        "2026-27": { "games": 7, "goals": 33, "geel": 0, "rood": 0 }
       }
     },
     {
@@ -78,7 +78,7 @@
       "seizoenen": {
         "2024-25": { "games": null, "goals": 7, "geel": 0, "rood": 0 },
         "2025-26": { "games": 17, "goals": 17, "geel": 0, "rood": 0 },
-        "2026-27": { "games": 10, "goals": 13, "geel": 0, "rood": 0 }
+        "2026-27": { "games": 11, "goals": 17, "geel": 0, "rood": 0 }
       }
     },
     {
@@ -94,7 +94,7 @@
       "seizoenen": {
         "2024-25": { "games": null, "goals": 0, "geel": 0, "rood": 0 },
         "2025-26": { "games": 19, "goals": 0, "geel": 0, "rood": 0 },
-        "2026-27": { "games": 10, "goals": 1, "geel": 0, "rood": 0 }
+        "2026-27": { "games": 11, "goals": 1, "geel": 0, "rood": 0 }
       }
     },
     {
@@ -102,10 +102,21 @@
       "seizoenen": {
         "2024-25": { "games": null, "goals": 7, "geel": 0, "rood": 0 },
         "2025-26": { "games": 17, "goals": 18, "geel": 0, "rood": 0 },
-        "2026-27": { "games": 8, "goals": 17, "geel": 0, "rood": 0 }
+        "2026-27": { "games": 9, "goals": 19, "geel": 0, "rood": 0 }
       }
     },
-  
+    {
+      "naam": "Filmon Desmet", "roepnaam": "The Comeback Kid 🔙", "nummer": null, "foto": null,
+      "seizoenen": {
+        "2026-27": { "games": 1, "goals": 1, "geel": 0, "rood": 0 }
+      }
+    },
+    {
+      "naam": "Michiel Vandromme", "roepnaam": "The Rookie 🌱", "nummer": null, "foto": null,
+      "seizoenen": {
+        "2026-27": { "games": 0, "goals": 0, "geel": 0, "rood": 0 }
+      }
+    },
     {
       "naam": "Ari De Aap", "roepnaam": "The Mascotte 🐵", "nummer": 69, "mascotte": true, "foto": null,
       "seizoenen": {

@@ -81,19 +81,82 @@
       "uitslag": "12-2"
     },
     {
-      "datum": "2026-12-09T19:00:00",
-      "thuis": "BTW Boys",
-      "uit": "Fc Ariba",
-      "locatie": "Kachtem",
-      "uitslag": null
-  },
-    {
       "datum": "2026-12-14T20:55:00",
       "thuis": "FC Plectrum",
       "uit": "Fc Ariba",
       "locatie": "Kachtem",
+      "uitslag": "5-18"
+    },
+    {
+      "datum": "2027-01-04T20:00:00",
+      "thuis": "Korazon",
+      "uit": "Fc Ariba",
+      "locatie": "Kachtem",
       "uitslag": null
-        }
-    ]
+    },
+    {
+      "datum": "2027-01-14T18:00:00",
+      "thuis": "Fc Ariba",
+      "uit": "FC Elk 'T Zinne",
+      "locatie": "Izegem",
+      "uitslag": null
+    },
+    {
+      "datum": "2027-01-18T20:00:00",
+      "thuis": "Orthopedie Van Parys",
+      "uit": "Fc Ariba",
+      "locatie": "Kachtem",
+      "uitslag": null
+    },
+    {
+      "datum": "2027-01-25T19:30:00",
+      "thuis": "Fc Ariba",
+      "uit": "MVC Deportivo VDM",
+      "locatie": "Izegem",
+      "uitslag": null
+    },
+    {
+      "datum": "2027-02-01T21:30:00",
+      "thuis": "Fc Ariba",
+      "uit": "Plectrum - Maison Noire",
+      "locatie": "Izegem",
+      "uitslag": null
+    },
+    {
+      "datum": "2027-02-08T20:30:00",
+      "thuis": "BTW Boys",
+      "uit": "Fc Ariba",
+      "locatie": "Izegem",
+      "uitslag": null
+    },
+    {
+      "datum": "2027-02-22T20:55:00",
+      "thuis": "L'Abattoir",
+      "uit": "Fc Ariba",
+      "locatie": "Kachtem",
+      "uitslag": null
+    },
+    {
+      "datum": "2027-03-01T21:50:00",
+      "thuis": "Fc Ariba",
+      "uit": "Q-Team",
+      "locatie": "Kachtem",
+      "uitslag": null
+    },
+    {
+      "datum": "2027-03-10T19:00:00",
+      "thuis": "T'Bloemgat",
+      "uit": "Fc Ariba",
+      "locatie": "Kachtem",
+      "uitslag": null
+    },
+    {
+      "datum": "2027-03-15T20:55:00",
+      "thuis": "PayitFC",
+      "uit": "Fc Ariba",
+      "locatie": "Kachtem",
+      "uitslag": null
+    }
+  ]
 }
 

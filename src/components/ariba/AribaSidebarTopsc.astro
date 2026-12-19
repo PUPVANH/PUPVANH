@@ -46,7 +46,7 @@ const list = showFallback ? topPrev : topNow;
       <div class={`ariba-side-topsc-row ${i === 0 ? 'gold' : 'silver'}`}>
         <div class="ariba-side-topsc-rank">{i + 1}</div>
         <div class="ariba-side-topsc-avatar">
-          <img src={`/ariba/spelers/${slug(sp.naam)}.png`} alt={sp.naam} loading="lazy" />
+          <img src={`/ariba/spelers/${slug(sp.naam)}.png`} alt={sp.naam} loading="lazy" onerror="this.onerror=null;this.src='/ariba/spelers/_silhouet.svg'" />
         </div>
         <div class="ariba-side-topsc-info">
           <div class="ariba-side-topsc-name">{sp.naam}</div>
