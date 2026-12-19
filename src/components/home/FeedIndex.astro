@@ -88,20 +88,20 @@ const items = home.feed.items.map((it: any, i: number) => {
   .rn{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);transition:color .2s;}
   .index-row:hover .rn{color:var(--ember);}
   .rimg{width:60px;height:60px;border-radius:2px;transition:all .4s;}
-  .rimg.photos{background:linear-gradient(160deg,#3d5a5e,#0E6B6F);}
-  .rimg.pups{background:linear-gradient(140deg,#E85D2F,#F2A93D);}
-  .rimg.siviez{background:linear-gradient(200deg,#0E6B6F,#1E3A34);}
-  .rimg.ariba{background:linear-gradient(140deg,#C8A35F,#8b6d3a);}
-  .rimg.flags{background:linear-gradient(160deg,#008080,#1E3A34);}
+  .rimg.photos{background:linear-gradient(160deg,#3d5a5e,var(--merk-teal));}
+  .rimg.pups{background:linear-gradient(140deg,var(--merk-ember),#F2A93D);}
+  .rimg.siviez{background:linear-gradient(200deg,var(--merk-teal),var(--merk-bos));}
+  .rimg.ariba{background:linear-gradient(140deg,var(--merk-goud),#8b6d3a);}
+  .rimg.flags{background:linear-gradient(160deg,#008080,var(--merk-bos));}
   .rimg.bookmarks{
-    background:linear-gradient(140deg,#C8A35F,#E85D2F);
+    background:linear-gradient(140deg,var(--merk-goud),var(--merk-ember));
     display:flex;align-items:center;justify-content:center;
-    font-size:26px;color:#F4F0E8;
+    font-size:26px;color:var(--merk-ivoor);
   }
   .rimg.text{
-    background:#0E6B6F;
+    background:var(--merk-teal);
     display:flex;align-items:center;justify-content:center;
-    font-size:26px;color:#F4F0E8;
+    font-size:26px;color:var(--merk-ivoor);
   }
   .index-row:hover .rimg{
     transform:scale(2.2) translateX(25%);z-index:5;position:relative;

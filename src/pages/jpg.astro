@@ -6,6 +6,9 @@
 // Landcodes en vlaggen: src/data/jpg/landen.json · Inlezen: src/lib/jpg.ts · Opmaak: src/styles/jpg.css
 import BaseHead from '../components/shared/BaseHead.astro';
 import PupvanhFooter from '../components/shared/PupvanhFooter.astro';
+import MiniNav from '../components/home/MiniNav.astro';
+import DarkMode from '../components/home/DarkMode.astro';
+import '../styles/pupvanh.css';
 import '../styles/jpg.css';
 import site from '../config/site.json';
 import { fotos as photos, LANDEN } from '../lib/jpg';
@@ -48,6 +51,7 @@ const jsonld = {
   ogImage="/og/jpg-og.jpg"
   jsonld={jsonld}
 />
+<DarkMode />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet" />
@@ -57,13 +61,9 @@ const jsonld = {
 <div class="wrap">
 
   <div class="nav">
-    <div class="mini-nav">
-      <a href="/">home</a>
-      <a href="/notes">notes</a>
-      <a href="/bookmarks">bookmarks</a>
-    </div>
+    <MiniNav huidig="jpg" />
     <div class="nav-r">
-      <button class="toggle" data-toggle aria-label="Toggle dark mode"></button>
+      <button class="toggle" data-mode-toggle aria-label="Toggle dark mode"></button>
     </div>
   </div>
 
@@ -129,72 +129,10 @@ const jsonld = {
   <div class="lb-hint">← Prev <span class="em">·</span> → Next <span class="em">·</span> Esc to close</div>
 </div>
 
-<script is:inline define:vars={{ photos: photosClient }}>
-  // Dark/light met localStorage
-  const saved = localStorage.getItem('pupsjpg-mode');
-  if (saved) document.documentElement.dataset.mode = saved;
-  document.querySelector('[data-toggle]').addEventListener('click', () => {
-    const html = document.documentElement;
-    html.dataset.mode = html.dataset.mode === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('pupsjpg-mode', html.dataset.mode);
-  });
-
-  // Filter chips
-  function applyFilter(f) {
-    document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
-    document.querySelector(`.chip[data-filter="${f}"]`)?.classList.add('on');
-    document.querySelectorAll('.photo').forEach(p => {
-      if (f === 'all' || p.dataset.place === f) p.classList.remove('hidden');
-      else p.classList.add('hidden');
-    });
-  }
-  document.querySelectorAll('.chip').forEach(chip => {
-    chip.addEventListener('click', () => applyFilter(chip.dataset.filter));
-  });
-
-  // Lightbox
-  let cur = 0;
-  function openLb(i) {
-    cur = i; renderLb();
-    document.getElementById('lb').classList.add('on');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLb() {
-    document.getElementById('lb').classList.remove('on');
-    if (location.hash) history.replaceState(null, '', location.pathname);
-    document.body.style.overflow = '';
-  }
-  function prevLb() { cur = (cur - 1 + photos.length) % photos.length; renderLb(); }
-  function nextLb() { cur = (cur + 1) % photos.length; renderLb(); }
-  function renderLb() {
-    const p = photos[cur];
-    document.getElementById('lb-img').src = p.src;
-    document.getElementById('lb-t').textContent = p.title;
-    document.getElementById('lb-m').textContent = p.loc + ' · ' + p.date + '  ·  ' + (cur+1) + ' / ' + photos.length;
-    // Adres toont de open foto, zodat je de link kan delen
-    history.replaceState(null, '', '#' + p.slug);
-  }
-  document.querySelectorAll('.photo').forEach(el => {
-    el.addEventListener('click', () => openLb(parseInt(el.dataset.idx)));
-  });
-  document.querySelector('[data-lb-close]').addEventListener('click', closeLb);
-  document.querySelector('[data-lb-prev]').addEventListener('click', prevLb);
-  document.querySelector('[data-lb-next]').addEventListener('click', nextLb);
-  // Link naar één foto (bv. pupvanh.com/jpg#along-the-somme) opent meteen die foto
-  function openFromHash() {
-    const slug = decodeURIComponent(location.hash.slice(1));
-    const i = photos.findIndex(p => p.slug === slug);
-    if (i >= 0) openLb(i);
-  }
-  openFromHash();
-  window.addEventListener('hashchange', openFromHash);
-
-  document.addEventListener('keydown', e => {
-    if (!document.getElementById('lb').classList.contains('on')) return;
-    if (e.key === 'Escape') closeLb();
-    if (e.key === 'ArrowLeft') prevLb();
-    if (e.key === 'ArrowRight') nextLb();
-  });
+<script type="application/json" id="jpg-data" set:html={JSON.stringify(photosClient).replace(/</g, '\\u003c')} />
+<script>
+  // De code staat in src/scripts/jpg.js
+  import '../scripts/jpg.js';
 </script>
 </body>
 </html>

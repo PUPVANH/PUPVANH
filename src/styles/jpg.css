@@ -1,11 +1,9 @@
 /* Opmaak van /jpg (PUPVANH.jpg) */
+/* Kleuren komen uit pupvanh.css. Hieronder enkel de namen die /jpg gebruikt. */
 :root {
-  --bg:#F5F2EA;--text:#1a1a1a;--muted:#8a877e;--border:#d4d0c4;
-  --card-bg:#EBE5D4;--ember:#E85D2F;--swatch:#e8e3d4;
-}
-html[data-mode="dark"] {
-  --bg:#1E3A34;--text:#F4F0E8;--muted:#8a9e97;--border:#2c4c44;
-  --card-bg:#254c44;--swatch:#182f2a;
+  --border: var(--line);
+  --card-bg: var(--card);
+  --swatch: var(--card);
 }
 .pupsjpg-page * { box-sizing:border-box }
 .pupsjpg-page { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text); transition:background .35s ease,color .35s ease; min-height:100vh; -webkit-font-smoothing:antialiased; margin:0; padding:0; }
@@ -19,8 +17,8 @@ html[data-mode="dark"] {
 .pupsjpg-page .nav-r { display:flex; gap:20px; align-items:center; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; }
 .pupsjpg-page .intro-controls { display:flex; gap:20px; align-items:center; margin-top:20px; flex-wrap:wrap; }
 .pupsjpg-page .intro-socials { display:flex; gap:10px; align-items:center; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:1px; text-transform:uppercase; }
-.pupsjpg-page .intro-socials a { color:#0E6B6F; text-decoration:none; padding:7px 16px; border:1.5px solid #0E6B6F; border-radius:999px; transition:all .2s; font-weight:500; }
-.pupsjpg-page .intro-socials a:hover { background:#0E6B6F; color:#F4F0E8; }
+.pupsjpg-page .intro-socials a { color:var(--accent); text-decoration:none; padding:7px 16px; border:1.5px solid var(--accent); border-radius:999px; transition:all .2s; font-weight:500; }
+.pupsjpg-page .intro-socials a:hover { background:var(--accent); color:var(--bg); }
 .pupsjpg-page .toggle { background:transparent; border:none; color:var(--text); font-size:18px; cursor:pointer; padding:6px 8px; line-height:1; transition:opacity .2s, color .35s; font-family:'JetBrains Mono',monospace; }
 .pupsjpg-page .toggle:hover { opacity:0.65; }
 html[data-mode="light"] .pupsjpg-page .toggle::before { content:'◐'; }

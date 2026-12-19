@@ -34,7 +34,11 @@ Elk databestand begint met een `"_uitleg"` die zegt wat erin hoort.
 | **De Gouden Tijd**: uren, drankenlijst | `src/data/goudentijd/goudentijd.json` |
 | een **social** link wijzigen | `src/config/site.json` → `socials` (of per site onder `paginas`) |
 | de **"updated"-datum** in een footer | `src/config/site.json` → `paginas` → `<pagina>` → `updated` |
-| **kleuren of opmaak** | `src/styles/<pagina>.css` (huisstijl: `src/styles/global.css`) |
+| **kleuren** van home, notes, jpg, bookmarks | `src/styles/pupvanh.css` (één bestand, licht én donker) |
+| **opmaak** (afstanden, lettertypes) | `src/styles/<pagina>.css` (huisstijl: `src/styles/global.css`) |
+| het **menu** bovenaan notes, jpg, bookmarks | `src/config/site.json` → `menu` → `pupvanh` |
+| hoe **dark mode** werkt (home, notes, jpg, bookmarks) | `src/components/home/DarkMode.astro` |
+| wat een pagina **doet** (filters, pop-ups, lightbox) | `src/scripts/notes.js`, `jpg.js`, `bookmarks.js` |
 | **titel en beschrijving voor Google** | bovenaan de pagina in `src/pages/`, bij `<BaseHead … />` of `<Layout … />` |
 
 ### Foto's voor /jpg
@@ -50,7 +54,7 @@ Naam: `JJJJ-MM_land_Stad_Bijschrift-met-streepjes_grootte.jpg`
 └─ jaar-maand
 ```
 
-Breedte ±1400 px is genoeg. Elke foto krijgt automatisch een eigen link: `pupvanh.com/jpg#chapel-in-the-drizzle`.
+Breedte ±1400 px is genoeg. Te zwaar? `npm run fotos:verklein` maakt elke foto boven 500 KB kleiner (zelfde naam, het origineel wordt overschreven: hou zelf een kopie). Elke foto krijgt automatisch een eigen link: `pupvanh.com/jpg#chapel-in-the-drizzle`.
 De homepage (tellers, "featured today", feed) gebruikt dezelfde map.
 
 ---
@@ -70,6 +74,7 @@ src/
     home/  ariba/  pups/← stukken van die pagina
   layouts/              ← Layout (home, notes) en AribaLayout
   lib/                  ← hulpcode per site: jpg.ts (leest src/photos), pups.ts
+  scripts/              ← wat notes, jpg en bookmarks in de browser doen (filters, pop-ups)
   styles/               ← opmaak per pagina
 public/                 ← bestanden die 1-op-1 online gaan (logo's, merch, vlaggen, og-beelden)
   og/                   ← deelafbeeldingen (1200×630) voor WhatsApp, Instagram, …

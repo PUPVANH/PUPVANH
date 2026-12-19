@@ -19,7 +19,7 @@ const groep2 = links.filter((l) => l.groep !== 1);
   </div>
   <div class="nav-r">
     <span class="vol-label">{home.menu.volume}</span>
-    <button class="theme-toggle" id="tb" aria-label="Toggle dark mode">◐</button>
+    <button class="theme-toggle" id="tb" data-mode-toggle data-mode-icon aria-label="Toggle dark mode">◐</button>
     <button class="hamburger" id="hb" aria-label="Open menu" aria-expanded="false">☰</button>
   </div>
 </nav>
@@ -143,25 +143,7 @@ const groep2 = links.filter((l) => l.groep !== 1);
   }
 </style>
 <script>
-  // Dark mode toggle met localStorage persistence
-  const tb = document.getElementById('tb');
-  if (tb) {
-    // Load saved mode
-    const savedMode = localStorage.getItem('pupvanh-mode');
-    if (savedMode) {
-      document.documentElement.setAttribute('data-mode', savedMode);
-      tb.textContent = savedMode === 'dark' ? '◑' : '◐';
-    }
-    // Save on toggle
-    tb.addEventListener('click', () => {
-      const r = document.documentElement;
-      const c = r.getAttribute('data-mode');
-      const n = c === 'dark' ? 'light' : 'dark';
-      r.setAttribute('data-mode', n);
-      tb.textContent = n === 'dark' ? '◑' : '◐';
-      localStorage.setItem('pupvanh-mode', n);
-    });
-  }
+  // Dark mode: zie DarkMode.astro (staat in de <head> via Layout.astro)
   // Hamburger mobile menu
   const hb = document.getElementById('hb');
   const mm = document.getElementById('mm');

@@ -4,6 +4,7 @@
 // maar gebruiken dezelfde BaseHead voor alle SEO-tags.
 import '../styles/global.css';
 import BaseHead from '../components/shared/BaseHead.astro';
+import DarkMode from '../components/home/DarkMode.astro';
 
 interface Props {
   pagina: string;          // sleutel uit src/config/site.json
@@ -22,6 +23,7 @@ const { pagina, title, description, favicon = '/favicons/homepage.svg', ogImage,
 <html lang={lang}>
 <head>
   <BaseHead pagina={pagina} title={title} description={description} favicon={favicon} ogImage={ogImage} jsonld={jsonld} />
+  <DarkMode />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />

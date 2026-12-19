@@ -1,15 +1,21 @@
 ---
 // /notes — de notes zelf staan in src/data/notes/posts.json (nieuwste bovenaan).
 import Layout from '../layouts/Layout.astro';
+import MiniNav from '../components/home/MiniNav.astro';
 import '../styles/notes.css';
 import postsData from '../data/notes/posts.json';
+import site from '../config/site.json';
 const posts = postsData.posts;
+const pg = site.paginas.notes; // built/updated voor de footer
+const jaar = new Date().getFullYear();
+const telTekst = (n: number) => n + (n === 1 ? ' note' : ' notes');
 ---
 
 <Layout
   pagina="notes"
-  title="Notes by Puppy: building, learning & thinking out loud · PUPVANH"
-  description="Notes by Puppy: ideas, thoughts and learning curves while building PUPVANH and side projects with AI. Raw, in progress, out loud."
+  title="Notes by Puppy: building, learning, thinking aloud · PUPVANH"
+  description="Notes by Puppy: ideas, thoughts and learning curves while building PUPVANH and side projects with AI. Raw, in progress, out loud. Mistakes included, on purpose."
+  ogImage="/og/notes-og.jpg"
   favicon="/favicons/notes.svg"
 >
 
@@ -17,13 +23,9 @@ const posts = postsData.posts;
   <div class="n-wrap">
 
     <div class="n-topbar">
-      <div class="mini-nav">
-        <a href="/">home</a>
-        <a href="/bookmarks">bookmarks</a>
-        <a href="/jpg">jpg</a>
-      </div>
+      <MiniNav huidig="notes" />
       <div class="right">
-        <button class="toggle-btn" id="nModeToggle" aria-label="Toggle light/dark mode">◐</button>
+        <button class="toggle-btn" data-mode-toggle data-mode-icon aria-label="Toggle light/dark mode">◐</button>
       </div>
     </div>
 
@@ -39,10 +41,26 @@ const posts = postsData.posts;
       <span class="n-tag" data-filter="building">building</span>
       <span class="n-tag" data-filter="learning">learning</span>
       <span class="n-tag" data-filter="poems">poems</span>
-      <span class="n-count" id="nCount">6 notes</span>
+      <span class="n-count" id="nCount">{telTekst(posts.length)}</span>
     </div>
 
-    <div class="n-list" id="nList"></div>
+    <!-- De notes staan meteen in de HTML (goed voor Google). Filteren en openen: src/scripts/notes.js -->
+    <div class="n-list" id="nList">
+      {posts.map((p) => (
+        <div class="n-post has-body" data-num={p.num} data-tags={p.tags.join(' ')} role="button" tabindex="0">
+          <div class="n-num">#{p.num}{p.theme && <span class="n-theme">{p.theme}</span>}</div>
+          <div>
+            <h2><Fragment set:html={p.title_en} /><span class="n-open-hint">{p.body_en && p.body_en.trim() ? 'read more →' : 'expand →'}</span></h2>
+            <p class="snip" set:html={p.snip_en} />
+            <div class="row">
+              {p.tags.map((t) => <span class="pill">{t}</span>)}
+              <span>{p.readTime} min</span>
+            </div>
+          </div>
+          <div class="date">{p.date_en}</div>
+        </div>
+      ))}
+    </div>
 
     <!-- Modal voor uitgebreide posts (opent alleen als post een body_en heeft) -->
     <div class="n-modal" id="nModal" aria-hidden="true">
@@ -67,16 +85,16 @@ const posts = postsData.posts;
 
     <div class="n-footer">
       <div class="footer-line-1">
-        <span>© 2026 PUPVANH Projects</span>
+        <span>© {jaar} PUPVANH Projects</span>
         <span class="ember-dot">•</span>
         <span>all rights reserved</span>
       </div>
       <div class="footer-line-2">
-        <span>BUILT AUG 2026</span>
+        <span>BUILT {pg.built}</span>
         <span class="ember-dot">•</span>
-        <span>UPDATED AUG 2026</span>
+        <span>UPDATED {pg.updated}</span>
         <span class="ember-dot">•</span>
-        <span>NOTES</span>
+        <span>{pg.naam.toUpperCase()}</span>
         <span class="ember-dot">•</span>
         <a href="https://www.pupvanh.com">pupvanh.com →</a>
       </div>
@@ -85,112 +103,10 @@ const posts = postsData.posts;
   </div>
 </div>
 
-<script define:vars={{ postsData: posts }}>
-const posts = postsData;
-let currentFilter = 'all';
-
-function renderPosts() {
-  const list = document.getElementById('nList');
-  const filtered = currentFilter === 'all' ? posts : posts.filter(p => p.tags.includes(currentFilter));
-
-  list.innerHTML = filtered.map(p => {
-    const hasBody = !!(p.body_en && p.body_en.trim());
-    // Elke post is klikbaar. "read more →" hint als er extra body is,
-    // anders "expand →" om aan te geven dat er een uitgebreide view is.
-    const openHint = hasBody
-      ? '<span class="n-open-hint">read more →</span>'
-      : '<span class="n-open-hint">expand →</span>';
-    return `
-    <div class="n-post has-body" data-num="${p.num}">
-      <div class="n-num">#${p.num}${p.theme ? `<span class="n-theme">${p.theme}</span>` : ''}</div>
-      <div>
-        <h2>${p.title_en}${openHint}</h2>
-        <p class="snip">${p.snip_en}</p>
-        <div class="row">
-          ${p.tags.map(t => `<span class="pill">${t}</span>`).join('')}
-          <span>${p.readTime} min</span>
-        </div>
-      </div>
-      <div class="date">${p.date_en}</div>
-    </div>
-  `;
-  }).join('');
-
-  document.getElementById('nCount').textContent = filtered.length + (filtered.length === 1 ? ' note' : ' notes');
-
-  // Bind click handlers voor ALLE posts
-  document.querySelectorAll('.n-post').forEach(el => {
-    el.addEventListener('click', () => {
-      const num = el.getAttribute('data-num');
-      const post = posts.find(p => p.num === num);
-      if (post) openModal(post);
-    });
-  });
-}
-
-function openModal(p) {
-  document.getElementById('nModalNum').textContent = p.theme ? ('#' + p.num + ' · ' + p.theme) : ('#' + p.num);
-  document.getElementById('nModalDate').textContent = p.date_en;
-  document.getElementById('nModalRead').textContent = p.readTime + ' min';
-  document.getElementById('nModalTitle').innerHTML = p.title_en;
-  document.getElementById('nModalSnip').textContent = p.snip_en;
-  document.getElementById('nModalTags').innerHTML = p.tags.map(t => `<span class="pill">${t}</span>`).join('');
-  document.getElementById('nModalBody').innerHTML = p.body_en || '';
-
-  const modal = document.getElementById('nModal');
-  modal.classList.add('open');
-  modal.setAttribute('aria-hidden', 'false');
-  document.body.classList.add('n-modal-open');
-}
-
-function closeModal() {
-  const modal = document.getElementById('nModal');
-  modal.classList.remove('open');
-  modal.setAttribute('aria-hidden', 'true');
-  document.body.classList.remove('n-modal-open');
-}
-
-// Close via [data-close] elementen (overlay + × knop)
-document.querySelectorAll('#nModal [data-close]').forEach(el => {
-  el.addEventListener('click', closeModal);
-});
-
-// Close via Esc
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && document.getElementById('nModal').classList.contains('open')) {
-    closeModal();
-  }
-});
-
-function applyMode(mode) {
-  document.documentElement.setAttribute('data-mode', mode);
-  localStorage.setItem('notes-mode', mode);
-  const btn = document.getElementById('nModeToggle');
-  if (btn) btn.textContent = mode === 'dark' ? '◑' : '◐';
-}
-
-const savedMode = localStorage.getItem('notes-mode');
-const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-applyMode(savedMode || (prefersDark ? 'dark' : 'light'));
-
-renderPosts();
-
-const modeToggle = document.getElementById('nModeToggle');
-if (modeToggle) {
-  modeToggle.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-mode');
-    applyMode(current === 'dark' ? 'light' : 'dark');
-  });
-}
-
-document.querySelectorAll('.n-tag').forEach(tag => {
-  tag.addEventListener('click', () => {
-    document.querySelectorAll('.n-tag').forEach(t => t.classList.remove('active'));
-    tag.classList.add('active');
-    currentFilter = tag.getAttribute('data-filter');
-    renderPosts();
-  });
-});
+<script type="application/json" id="notes-data" set:html={JSON.stringify(posts).replace(/</g, '\\u003c')} />
+<script>
+  // De code staat in src/scripts/notes.js
+  import '../scripts/notes.js';
 </script>
 
 </Layout>

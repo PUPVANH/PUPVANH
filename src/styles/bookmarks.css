@@ -1,24 +1,8 @@
 /* Opmaak van /bookmarks */
+  /* Kleuren komen uit pupvanh.css. Hieronder enkel wat /bookmarks extra nodig heeft. */
   :root {
-    --teal: #0E6B6F;
-    --gold: #C8A35F;
-    --ember: #E85D2F;
-    --ivory: #F4F0E8;
-    --forest: #1E3A34;
-    --mute: #7a8580;
-    --bg: var(--ivory);
-    --text: var(--forest);
-    --card: #ffffff;
-    --line: rgba(30, 58, 52, 0.10);
-    --photo-bg: linear-gradient(135deg, #E8DFCF 0%, #DED2BC 100%);
-  }
-  html[data-mode="dark"] {
-    --bg: #14201C;
-    --text: #E8E4D7;
-    --card: #1B2A25;
-    --line: rgba(232, 228, 215, 0.10);
-    --mute: #8a958f;
-    --photo-bg: linear-gradient(135deg, #2A3A35 0%, #1F2C28 100%);
+    --mute: var(--muted);
+    --photo-bg: linear-gradient(135deg, var(--card) 0%, var(--line) 100%);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: var(--bg); color: var(--text); }
@@ -134,13 +118,13 @@
     font-size: clamp(56px, 9vw, 108px);
     line-height: 0.95;
     letter-spacing: -0.02em;
-    color: var(--forest);
+    color: var(--merk-bos);
     margin-bottom: 28px;
   }
-  html[data-mode="dark"] .hero h1 { color: var(--ivory); }
+  html[data-mode="dark"] .hero h1 { color: var(--merk-ivoor); }
   .hero h1 em {
     font-style: italic;
-    color: var(--teal);
+    color: var(--merk-teal);
   }
   html[data-mode="dark"] .hero h1 em { color: var(--gold); }
   .hero p.intro {
@@ -176,13 +160,13 @@
     color: var(--text);
   }
   .filter-pill.active {
-    background: var(--forest);
-    color: var(--ivory);
-    border-color: var(--forest);
+    background: var(--merk-bos);
+    color: var(--merk-ivoor);
+    border-color: var(--merk-bos);
   }
   html[data-mode="dark"] .filter-pill.active {
     background: var(--ember);
-    color: var(--forest);
+    color: var(--merk-bos);
     border-color: var(--ember);
   }
   .filter-pill .count {
@@ -236,8 +220,8 @@
   }
   .card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 20px 40px -20px rgba(30, 58, 52, 0.18);
-    border-color: color-mix(in srgb, var(--forest) 20%, transparent);
+    box-shadow: 0 20px 40px -20px color-mix(in srgb, var(--merk-bos) 18%, transparent);
+    border-color: color-mix(in srgb, var(--merk-bos) 20%, transparent);
   }
   .card:hover::before { height: 100%; }
 
@@ -275,13 +259,13 @@
     font-size: 34px;
     line-height: 1.1;
     letter-spacing: -0.01em;
-    color: var(--forest);
+    color: var(--merk-bos);
     margin: 4px 0 0;
   }
-  html[data-mode="dark"] .card-title { color: var(--ivory); }
+  html[data-mode="dark"] .card-title { color: var(--merk-ivoor); }
   .card-title em {
     font-style: italic;
-    color: var(--teal);
+    color: var(--merk-teal);
   }
   html[data-mode="dark"] .card-title em { color: var(--gold); }
   .card-desc {
@@ -330,11 +314,11 @@
   }
   .visit-pill:hover {
     background: var(--ember);
-    color: var(--ivory);
+    color: var(--merk-ivoor);
     border-color: var(--ember);
     transform: translateX(2px);
   }
-  html[data-mode="dark"] .visit-pill:hover { color: var(--forest); }
+  html[data-mode="dark"] .visit-pill:hover { color: var(--merk-bos); }
   .visit-pill .arrow {
     font-size: 12px;
     transition: transform 0.25s ease;
@@ -348,8 +332,8 @@
     opacity: 0.7;
     transition: opacity 0.25s, color 0.25s;
   }
-  .card:hover .card-hint { opacity: 1; color: var(--forest); }
-  html[data-mode="dark"] .card:hover .card-hint { color: var(--ivory); }
+  .card:hover .card-hint { opacity: 1; color: var(--merk-bos); }
+  html[data-mode="dark"] .card:hover .card-hint { color: var(--merk-ivoor); }
   .card-hint::before {
     content: '⤢';
     font-size: 13px;
@@ -358,7 +342,7 @@
   .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(30, 58, 52, 0.55);
+    background: color-mix(in srgb, var(--merk-bos) 55%, transparent);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     z-index: 100;
@@ -417,12 +401,12 @@
     font-weight: 400;
     font-size: 46px;
     line-height: 1.05;
-    color: var(--forest);
+    color: var(--merk-bos);
     margin-bottom: 10px;
     letter-spacing: -0.01em;
   }
-  .modal h2 em { font-style: italic; color: var(--teal); }
-  html[data-mode="dark"] .modal h2 { color: var(--ivory); }
+  .modal h2 em { font-style: italic; color: var(--merk-teal); }
+  html[data-mode="dark"] .modal h2 { color: var(--merk-ivoor); }
   html[data-mode="dark"] .modal h2 em { color: var(--gold); }
 
   .modal-byline {
@@ -432,7 +416,7 @@
     letter-spacing: 0.05em;
     margin-bottom: 28px;
   }
-  .modal-byline a { color: var(--teal); text-decoration: none; }
+  .modal-byline a { color: var(--merk-teal); text-decoration: none; }
   html[data-mode="dark"] .modal-byline a { color: var(--gold); }
 
   .actions {
@@ -459,21 +443,21 @@
     border: 1px solid transparent;
   }
   .btn-primary {
-    background: var(--forest);
-    color: var(--ivory);
+    background: var(--merk-bos);
+    color: var(--merk-ivoor);
   }
   html[data-mode="dark"] .btn-primary {
     background: var(--ember);
-    color: var(--forest);
+    color: var(--merk-bos);
   }
   .btn-primary:hover {
     background: var(--ember);
-    color: var(--ivory);
+    color: var(--merk-ivoor);
     transform: translateY(-2px);
   }
   html[data-mode="dark"] .btn-primary:hover {
     background: var(--gold);
-    color: var(--forest);
+    color: var(--merk-bos);
   }
   .btn-secondary {
     background: transparent;
@@ -600,7 +584,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
     font-size: 32px;
-    color: color-mix(in srgb, var(--forest) 20%, transparent);
+    color: color-mix(in srgb, var(--merk-bos) 20%, transparent);
   }
   .photo .cap {
     position: relative;
@@ -608,16 +592,16 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
     letter-spacing: 0.1em;
-    color: var(--forest);
+    color: var(--merk-bos);
     text-transform: uppercase;
-    background: var(--ivory);
+    background: var(--merk-ivoor);
     padding: 4px 8px;
     border-radius: 2px;
     opacity: 0.9;
   }
   html[data-mode="dark"] .photo .cap {
-    background: var(--forest);
-    color: var(--ivory);
+    background: var(--merk-bos);
+    color: var(--merk-ivoor);
   }
 
   .quote-block {
@@ -687,8 +671,8 @@
   }
 
   footer.pupvanh-footer {
-    background: var(--forest);
-    color: var(--ivory);
+    background: var(--merk-bos);
+    color: var(--merk-ivoor);
     padding: 26px 32px;
     text-align: center;
     font-family: 'JetBrains Mono', monospace;
@@ -701,7 +685,7 @@
   .pupvanh-footer .row2 { opacity: 0.75; }
   .pupvanh-footer .sep { color: var(--ember); margin: 0 10px; font-weight: bold; }
   .pupvanh-footer a {
-    color: var(--ivory);
+    color: var(--merk-ivoor);
     text-decoration: none;
     border-bottom: 1px solid transparent;
     transition: border-color 0.2s;

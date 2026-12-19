@@ -12,6 +12,16 @@
     "tiktok": { "label": "TikTok", "handle": "@pups.jpg", "href": "https://www.tiktok.com/@pups.jpg" }
   },
 
+  "menu": {
+    "_uitleg": "Het kleine menu bovenaan notes, jpg en bookmarks. 'pagina' = sleutel uit 'paginas' hieronder (daar haalt het menu het adres), 'label' = de tekst in het menu. De pagina waar je op staat, wordt vanzelf weggelaten. Volgorde hier = volgorde op de site.",
+    "pupvanh": [
+      { "pagina": "home", "label": "home" },
+      { "pagina": "notes", "label": "notes" },
+      { "pagina": "jpg", "label": "jpg" },
+      { "pagina": "bookmarks", "label": "bookmarks" }
+    ]
+  },
+
   "paginas": {
     "_uitleg": "Eén blok per pagina. url = het ENIGE officiële adres (wat Google moet tonen). pad = waar het bestand in de site zit. built/updated = verschijnt in de footer (formaat 'MMM JJJJ'). sitemap = hoe vaak Google moet komen kijken.",
 
@@ -22,17 +32,17 @@
     },
     "notes": {
       "naam": "Notes", "url": "https://www.pupvanh.com/notes", "pad": "/notes",
-      "built": "AUG 2026", "updated": "AUG 2026",
+      "built": "AUG 2026", "updated": "DEC 2026",
       "sitemap": { "changefreq": "weekly", "priority": 0.8 }
     },
     "jpg": {
       "naam": "PUPVANH.jpg", "url": "https://www.pupvanh.com/jpg", "pad": "/jpg",
-      "built": "AUG 2026", "updated": "SEP 2026",
+      "built": "AUG 2026", "updated": "DEC 2026",
       "sitemap": { "changefreq": "weekly", "priority": 0.8 }
     },
     "bookmarks": {
       "naam": "Bookmarks", "url": "https://www.pupvanh.com/bookmarks", "pad": "/bookmarks",
-      "built": "AUG 2026", "updated": "SEP 2026",
+      "built": "AUG 2026", "updated": "DEC 2026",
       "sitemap": { "changefreq": "monthly", "priority": 0.6 }
     },
     "pups": {

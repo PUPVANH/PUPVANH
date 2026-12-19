@@ -25,7 +25,7 @@ const knoppen = Object.entries(site.socials).filter(([k]) => !k.startsWith('_'))
 
 <style>
   .contact-sec{
-    background:var(--forest);color:#F4F0E8;padding:70px 32px;
+    background:var(--forest);color:var(--merk-ivoor);padding:70px 32px;
     position:relative;overflow:hidden;
     border-top:1px solid rgba(232,93,47,0.15);
   }
@@ -57,7 +57,7 @@ const knoppen = Object.entries(site.socials).filter(([k]) => !k.startsWith('_'))
   .contact-cta{
     display:inline-flex;align-items:center;gap:14px;
     font-family:'JetBrains Mono',monospace;font-size:14px;
-    color:#F4F0E8;text-decoration:none;padding:14px 24px;
+    color:var(--merk-ivoor);text-decoration:none;padding:14px 24px;
     border:1px solid rgba(244,240,232,.4);transition:all .3s;
   }
   :global(html[data-mode="dark"]) .contact-cta{color:var(--text);border-color:var(--line);}
@@ -69,10 +69,10 @@ const knoppen = Object.entries(site.socials).filter(([k]) => !k.startsWith('_'))
     margin-left:12px;transition:transform .3s;color:var(--ember);
   }
   .contact-cta:hover{
-    background:var(--ember);color:#F4F0E8;border-color:var(--ember);
+    background:var(--ember);color:var(--merk-ivoor);border-color:var(--ember);
   }
-  .contact-cta:hover .dot{background:#F4F0E8;transform:scale(1.5);}
-  .contact-cta:hover .arr{color:#F4F0E8;transform:translateX(6px);}
+  .contact-cta:hover .dot{background:var(--merk-ivoor);transform:scale(1.5);}
+  .contact-cta:hover .arr{color:var(--merk-ivoor);transform:translateX(6px);}
 
   @media(max-width:800px){
     .contact-sec{padding:60px 20px;}
