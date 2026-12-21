@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Niet laten opnemen door Google en andere zoekmachines -->
+<meta name="robots" content="noindex, nofollow">
+<title>The Office League Wrapped 2026</title>
+<meta name="claude:search" content="Jaaroverzicht in Spotify Wrapped-stijl van een dartcompetitie Around the World. Je tikt door felgekleurde verhaalschermen met het aantal partijen, de topspelers, beste duo's, rivaliteiten en kampioenen, en kiest daarna een speler voor een persoonlijk overzicht. Kleuren van een dartbord: rood, groen, zwart en crème.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E3262E;--green:#138A43;--black:#111;--cream:#F3E9D2;--gold:#F2B705}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#111;color:var(--cream);font:16px/1.4 Archivo,system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0;display:grid;place-items:center}
+#card{position:relative;width:min(100vw,calc(100dvh*0.5625),520px);height:min(100dvh,calc(min(100vw,520px)*1.7778));overflow:hidden;background:var(--bg);color:var(--fg);transition:background .4s,color .4s}
+#bars{position:absolute;top:10px;left:12px;right:12px;display:flex;gap:4px;z-index:5}
+#bars i{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,var(--fg) 30%,transparent);overflow:hidden}
+#bars i b{display:block;height:100%;width:0;background:var(--fg)}
+#bars i.done b{width:100%}
+#bars i.on b{width:100%;transition:width var(--dur) linear}
+#top{position:absolute;top:20px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;z-index:5;font-weight:700;font-size:13px}
+#top button{font:inherit;color:inherit;background:none;border:1.5px solid currentColor;border-radius:20px;padding:6px 12px;min-height:34px;cursor:pointer}
+#slide{position:absolute;inset:0;padding:70px 26px 70px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.tap{position:absolute;top:60px;bottom:0;width:35%;z-index:3;background:none;border:0;cursor:pointer}
+#prev{left:0}#next{right:0;width:65%}
+#hint{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:13px;opacity:.7;z-index:4;pointer-events:none}
+h1,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.95;margin:0;letter-spacing:.3px}
+h1{font-size:clamp(34px,10vw,50px)}
+.big{font-size:clamp(80px,30vw,150px)}
+.k{font-size:15px;font-weight:700;opacity:.85;margin:0}
+p{margin:0;font-size:17px;font-weight:500;max-width:30ch}
+.av{font-size:56px;line-height:1}
+.row{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.row .n{width:22px;font-family:Anton,sans-serif;font-size:22px}
+.row .bar{height:30px;background:var(--fg);border-radius:3px;display:flex;align-items:center;justify-content:flex-end;padding:0 8px;color:var(--bg);font-size:14px;width:0;transition:width .7s ease-out}
+.row .lab{width:92px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;text-align:center;gap:6px}
+.vs .big{font-size:clamp(64px,22vw,110px)}
+.pill{display:inline-block;border:2px solid currentColor;border-radius:30px;padding:4px 12px;font-weight:800;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grid div{border:2px solid currentColor;border-radius:10px;padding:10px}
+.grid b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:34px;line-height:1}
+.grid span{font-size:13px;font-weight:700}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;position:relative;z-index:6}
+.pick button{font:700 16px Archivo,sans-serif;min-height:48px;border-radius:10px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;text-align:left;padding:8px 12px}
+.pick button:hover,.pick button:focus-visible{background:var(--fg);color:var(--bg);outline:none}
+.in>*{animation:up .5s both}
+.in>*:nth-child(2){animation-delay:.12s}.in>*:nth-child(3){animation-delay:.24s}.in>*:nth-child(4){animation-delay:.36s}.in>*:nth-child(5){animation-delay:.48s}.in>*:nth-child(n+6){animation-delay:.6s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.ring{position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:repeating-radial-gradient(circle,var(--fg) 0 18px,transparent 18px 36px);opacity:.12;pointer-events:none}
+</style>
+<div id="stage"><div id="card">
+  <div class="ring"></div>
+  <div id="bars"></div>
+  <div id="top"><span id="who">The Office League Wrapped 2026</span><button id="pause" type="button">Pauze</button></div>
+  <button class="tap" id="prev" aria-label="Vorige"></button>
+  <button class="tap" id="next" aria-label="Volgende"></button>
+  <div id="slide"><h1>The Office League Wrapped 2026</h1></div>
+  <div id="hint">Tik rechts voor verder, links voor terug</div>
+</div></div>
+
+<script>
+// Vanaf deze datum toont de pagina enkel nog "afgelopen". Pas aan indien nodig (jaar-maand-dag).
+const EINDE = "2026-12-29";
+{
+const D={"G": {"total": 287, "duo": 253, "solo": 34, "days": 121, "first": "2026-04-23", "last": "2026-12-21", "bigday": {"d": "2026-11-23", "c": 10}, "wd": [["maandag", 61], ["dinsdag", 44], ["woensdag", 46], ["donderdag", 70], ["vrijdag", 66]], "months": [["april", 13], ["mei", 29], ["juni", 33], ["juli", 42], ["augustus", 26], ["september", 14], ["oktober", 51], ["november", 47], ["december", 32]], "nplayers": 17, "dummy": {"g": 73, "w": 24, "wc": 1}, "bestduo": {"n": ["Pepijn", "Wouter"], "g": 29, "w": 22}, "mostduo": {"n": ["Jolien", "Laurent"], "g": 52, "w": 17}, "worstduo": {"n": ["Jolien", "Julie"], "g": 19, "w": 0}, "riv": {"n": ["Laurent", "Pepijn"], "g": 147, "a": 44, "b": 86}, "close": {"n": ["Laurent", "Wouter"], "g": 130, "a": 46, "b": 50}, "wc": [["Pepijn", 16], ["Laurent", 8], ["Mathias", 5], ["Wouter", 3], ["Ilham", 2], ["Dummy", 1], ["Julie", 1], ["bieke", 1]], "mc": [["Pepijn", 6], ["Ilham", 1], ["Laurent", 1]], "mcs": [["Wouter", 1], ["Pepijn", 1]], "rank": ["Pepijn", "Laurent", "Wouter", "Mathias", "Julie", "Jolien", "Ilham", "Thijs", "Artyom", "bieke", "sophie", "Ingrid", "Marthe"], "nreg": 13}, "P": {"Jolien": {"av": "🎪", "g": 202, "w": 39, "r": 19, "exp": 76.3, "luck": -37.3, "streak": 3, "drought": 16, "favp": {"n": "Pepijn", "g": 34, "w": 13}, "mostp": {"n": "Laurent", "g": 52, "w": 17}, "nem": {"n": "Pepijn", "c": 73}, "vic": {"n": "Julie", "c": 23}, "bm": {"m": "juli", "w": 9, "g": 39}, "wd": "vrijdag", "first": "2026-04-23", "wc": 0, "mc": 0, "mcs": 0, "solo": [4, 0], "duo": [198, 39], "rank": 6}, "Ilham": {"av": "🚀", "g": 29, "w": 16, "r": 55, "exp": 11.7, "luck": 4.3, "streak": 3, "drought": 2, "favp": {"n": "Mathias", "g": 5, "w": 4}, "mostp": {"n": "Laurent", "g": 7, "w": 2}, "nem": {"n": "Pepijn", "c": 10}, "vic": {"n": "Jolien", "c": 14}, "bm": {"m": "mei", "w": 12, "g": 20}, "wd": "woensdag", "first": "2026-04-23", "wc": 2, "mc": 1, "mcs": 0, "solo": [0, 0], "duo": [29, 16], "rank": 7}, "Julie": {"av": "🌟", "g": 166, "w": 45, "r": 27, "exp": 62.3, "luck": -17.3, "streak": 7, "drought": 17, "favp": {"n": "Pepijn", "g": 40, "w": 21}, "mostp": {"n": "Pepijn", "g": 40, "w": 21}, "nem": {"n": "Laurent", "c": 57}, "vic": {"n": "Jolien", "c": 36}, "bm": {"m": "oktober", "w": 8, "g": 31}, "wd": "vrijdag", "first": "2026-04-23", "wc": 1, "mc": 0, "mcs": 0, "solo": [4, 0], "duo": [162, 45], "rank": 5}, "Artyom": {"av": "💫", "g": 20, "w": 7, "r": 35, "exp": 6.3, "luck": 0.7, "streak": 3, "drought": 3, "favp": {"n": "Julie", "g": 6, "w": 1}, "mostp": {"n": "Julie", "g": 6, "w": 1}, "nem": {"n": "Pepijn", "c": 7}, "vic": {"n": "Laurent", "c": 6}, "bm": {"m": "april", "w": 3, "g": 12}, "wd": "woensdag", "first": "2026-04-23", "wc": 0, "mc": 0, "mcs": 0, "solo": [0, 0], "duo": [20, 7], "rank": 9}, "sophie": {"av": "🐉", "g": 11, "w": 1, "r": 9, "exp": 3.7, "luck": -2.7, "streak": 1, "drought": 8, "favp": null, "mostp": {"n": "Laurent", "g": 3, "w": 1}, "nem": {"n": "Pepijn", "c": 7}, "vic": {"n": "Pepijn", "c": 1}, "bm": {"m": "juli", "w": 1, "g": 1}, "wd": "donderdag", "first": "2026-04-23", "wc": 0, "mc": 0, "mcs": 0, "solo": [0, 0], "duo": [11, 1], "rank": 11}, "Laurent": {"av": "🏹", "g": 252, "w": 109, "r": 43, "exp": 100.7, "luck": 8.3, "streak": 10, "drought": 8, "favp": {"n": "Pepijn", "g": 41, "w": 29}, "mostp": {"n": "Jolien", "g": 52, "w": 17}, "nem": {"n": "Pepijn", "c": 86}, "vic": {"n": "Jolien", "c": 69}, "bm": {"m": "juli", "w": 29, "g": 38}, "wd": "donderdag", "first": "2026-04-23", "wc": 8, "mc": 1, "mcs": 0, "solo": [32, 10], "duo": [220, 99], "rank": 2}, "Mathias": {"av": "🦅", "g": 191, "w": 71, "r": 37, "exp": 73.3, "luck": -2.3, "streak": 5, "drought": 12, "favp": {"n": "Ilham", "g": 5, "w": 4}, "mostp": {"n": "Laurent", "g": 35, "w": 17}, "nem": {"n": "Pepijn", "c": 73}, "vic": {"n": "Jolien", "c": 49}, "bm": {"m": "oktober", "w": 17, "g": 33}, "wd": "donderdag", "first": "2026-04-23", "wc": 5, "mc": 0, "mcs": 0, "solo": [5, 1], "duo": [186, 70], "rank": 4}, "Pepijn": {"av": "🎯", "g": 221, "w": 135, "r": 61, "exp": 85.2, "luck": 49.8, "streak": 8, "drought": 5, "favp": {"n": "Ilham", "g": 5, "w": 4}, "mostp": {"n": "Laurent", "g": 41, "w": 29}, "nem": {"n": "Laurent", "c": 44}, "vic": {"n": "Laurent", "c": 86}, "bm": {"m": "november", "w": 26, "g": 38}, "wd": "donderdag", "first": "2026-04-23", "wc": 16, "mc": 6, "mcs": 1, "solo": [19, 16], "duo": [202, 119], "rank": 1}, "Thijs": {"av": "⚡", "g": 30, "w": 10, "r": 33, "exp": 10.2, "luck": -0.2, "streak": 2, "drought": 5, "favp": {"n": "Pepijn", "g": 5, "w": 3}, "mostp": {"n": "Laurent", "g": 8, "w": 3}, "nem": {"n": "Laurent", "c": 9}, "vic": {"n": "Wouter", "c": 8}, "bm": {"m": "mei", "w": 3, "g": 10}, "wd": "vrijdag", "first": "2026-04-24", "wc": 0, "mc": 0, "mcs": 0, "solo": [1, 0], "duo": [29, 10], "rank": 8}, "Wouter": {"av": "🔥", "g": 175, "w": 76, "r": 43, "exp": 66.3, "luck": 9.7, "streak": 5, "drought": 9, "favp": {"n": "Pepijn", "g": 29, "w": 22}, "mostp": {"n": "Pepijn", "g": 29, "w": 22}, "nem": {"n": "Pepijn", "c": 54}, "vic": {"n": "Laurent", "c": 50}, "bm": {"m": "oktober", "w": 20, "g": 33}, "wd": "vrijdag", "first": "2026-04-24", "wc": 3, "mc": 0, "mcs": 1, "solo": [18, 7], "duo": [157, 69], "rank": 3}, "Ingrid": {"av": "🎳", "g": 13, "w": 0, "r": 0, "exp": 3.8, "luck": -3.8, "streak": 0, "drought": 13, "favp": null, "mostp": {"n": "Laurent", "g": 3, "w": 0}, "nem": {"n": "Pepijn", "c": 6}, "vic": [], "bm": {"m": "oktober", "w": 0, "g": 5}, "wd": "vrijdag", "first": "2026-04-29", "wc": 0, "mc": 0, "mcs": 0, "solo": [0, 0], "duo": [13, 0], "rank": 12}, "bieke": {"av": "🔥", "g": 30, "w": 5, "r": 17, "exp": 9.7, "luck": -4.7, "streak": 3, "drought": 10, "favp": {"n": "Mathias", "g": 9, "w": 2}, "mostp": {"n": "Mathias", "g": 9, "w": 2}, "nem": {"n": "Pepijn", "c": 16}, "vic": {"n": "Jolien", "c": 4}, "bm": {"m": "november", "w": 3, "g": 14}, "wd": "vrijdag", "first": "2026-09-09", "wc": 1, "mc": 0, "mcs": 0, "solo": [0, 0], "duo": [30, 5], "rank": 10}, "Marthe": {"av": "🌟", "g": 18, "w": 0, "r": 0, "exp": 5.6, "luck": -5.6, "streak": 0, "drought": 18, "favp": null, "mostp": {"n": "Mathias", "g": 4, "w": 0}, "nem": {"n": "Pepijn", "c": 11}, "vic": [], "bm": {"m": "november", "w": 0, "g": 10}, "wd": "vrijdag", "first": "2026-11-13", "wc": 0, "mc": 0, "mcs": 0, "solo": [0, 0], "duo": [18, 0], "rank": 13}}};
+const G=D.G,P=D.P;
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const nm=n=>e(cap(n));
+const av=n=>e(P[n]?.av||'🎯');
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+const datum=iso=>{const[y,m,d]=iso.split('-');return `${+d} ${['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'][m-1]}`};
+const C={red:['#E3262E','#F3E9D2'],green:['#138A43','#F3E9D2'],black:['#111111','#F3E9D2'],cream:['#F3E9D2','#111111'],gold:['#F2B705','#111111']};
+const bars=(rows,max)=>rows.map(([l,v,s],i)=>`<div class="row"><span class="lab">${l}</span><div style="flex:1"><div class="bar" data-w="${Math.max(8,100*v/max)}">${s??v}</div></div></div>`).join('');
+
+const group=()=>{
+  const top=G.rank.slice(0,5),mw=P[top[0]].w;
+  const mMax=Math.max(...G.months.map(m=>m[1]));
+  const bm=G.months.reduce((a,b)=>b[1]>a[1]?b:a);
+  const wdMax=Math.max(...G.wd.map(w=>w[1]));
+  const bwd=G.wd.reduce((a,b)=>b[1]>a[1]?b:a);
+  const luck=Object.entries(P).sort((a,b)=>b[1].luck-a[1].luck)[0];
+  const r=G.riv,c=G.close,bd=G.bestduo,md=G.mostduo,wd=G.worstduo;
+  const wc=G.wc.filter(x=>x[0]!=='Dummy');
+  return [
+  ['black',`<p class="k">Middagpauze Darts · Around the World</p><h1 style="font-size:clamp(52px,16vw,84px)">The Office<br>League<br>Wrapped<br>2026</h1><p>Een jaar pijlen gooien, samengevat. Tik om te beginnen.</p>`],
+  ['red',`<p class="k">Dit jaar speelden jullie</p><div class="big">${G.total}</div><h1>partijen</h1><p>verspreid over ${G.days} middagpauzes, van ${datum(G.first)} tot ${datum(G.last)}. ${G.duo} in duo, ${G.solo} solo.</p>`],
+  ['cream',`<p class="k">Drukste maand</p><h1>${cap(bm[0])}</h1><div>${bars(G.months.map(m=>[cap(m[0]).slice(0,3),m[1]]),mMax)}</div><p>Recorddag: ${datum(G.bigday.d)}, met ${G.bigday.c} partijen op één middag. Werd er die dag nog gewerkt?</p>`],
+  ['green',`<p class="k">Favoriete dag om te gooien</p><h1>${cap(bwd[0])}</h1><div>${bars(G.wd.map(w=>[cap(w[0]),w[1]]),wdMax)}</div><p>${bwd[1]} partijen op ${bwd[0]}. Dinsdag is met ${G.wd[1][1]} de rustigste dag.</p>`],
+  ['black',`<p class="k">Meeste overwinningen</p><h1>De top 5</h1><div>${bars(top.map(n=>[`${av(n)} ${nm(n)}`,P[n].w,P[n].w+' W']),mw)}</div><p>${G.nplayers} mensen gooiden minstens één pijl dit jaar.</p>`],
+  ['gold',`<p class="k">Speler van het jaar</p><div class="av">${av(G.rank[0])}</div><h1 style="font-size:clamp(52px,16vw,84px)">${nm(G.rank[0])}</h1><div class="grid"><div><b>${P[G.rank[0]].w}</b><span>overwinningen</span></div><div><b>${P[G.rank[0]].r}%</b><span>winratio</span></div><div><b>${P[G.rank[0]].wc}</b><span>weektitels</span></div><div><b>${P[G.rank[0]].mc}</b><span>maandtitels</span></div></div>`],
+  ['red',`<p class="k">Weekkampioen, het vaakst</p><div>${bars(wc.slice(0,5).map(x=>[`${av(x[0])} ${nm(x[0])}`,x[1],x[1]+'×']),wc[0][1])}</div><p>Maandtitels duo: ${G.mc.map(x=>`${nm(x[0])} ${x[1]}×`).join(', ')}. Solo: ${G.mcs.map(x=>`${nm(x[0])} ${x[1]}×`).join(', ')}.</p>`],
+  ['green',`<p class="k">Droomduo van het jaar</p><div class="av">${av(bd.n[0])} ${av(bd.n[1])}</div><h1>${nm(bd.n[0])} &amp; ${nm(bd.n[1])}</h1><div class="big">${pct(bd.w,bd.g)}%</div><p>${bd.w} gewonnen van de ${bd.g} keer samen. Niemand anders komt in de buurt (min. 8 partijen).</p>`],
+  ['cream',`<p class="k">Onafscheidelijk</p><h1>${nm(md.n[0])} &amp; ${nm(md.n[1])}</h1><div class="big">${md.g}×</div><p>samen in één duo geloot of gekozen. Daarvan ${md.w} keer gewonnen. Trouw boven resultaat.</p>`],
+  ['black',`<p class="k">Werk in uitvoering</p><h1>${nm(wd.n[0])} &amp; ${nm(wd.n[1])}</h1><div class="big">${wd.w}/${wd.g}</div><p>${wd.g} partijen samen, nog geen enkele gewonnen. De statistiek zegt: 2027 moet het jaar worden.</p>`],
+  ['red',`<p class="k">Rivaliteit van het jaar</p><div class="vs"><div><div class="av">${av(r.n[0])}</div><div class="big">${r.a}</div><b>${nm(r.n[0])}</b></div><h1>vs</h1><div><div class="av">${av(r.n[1])}</div><div class="big">${r.b}</div><b>${nm(r.n[1])}</b></div></div><p>${r.g} keer tegenover elkaar. Bij de rest van de ontmoetingen won een ander team.</p>`],
+  ['green',`<p class="k">Spannendste duel</p><div class="vs"><div><div class="av">${av(c.n[0])}</div><div class="big">${c.a}</div><b>${nm(c.n[0])}</b></div><h1>vs</h1><div><div class="av">${av(c.n[1])}</div><div class="big">${c.b}</div><b>${nm(c.n[1])}</b></div></div><p>${c.g} ontmoetingen en amper ${Math.abs(c.a-c.b)} overwinningen verschil.</p>`],
+  ['gold',`<p class="k">Boven verwachting</p><h1>${av(luck[0])} ${nm(luck[0])}</h1><div class="big">+${Math.round(luck[1].luck)}</div><p>Wie toevallig wint, wint 1 op 2 tegen één team en 1 op 3 tegen twee teams. Daarmee zat ${nm(luck[0])} aan ${Math.round(luck[1].exp)} zeges. Het werden er ${luck[1].w}.</p>`],
+  ['cream',`<p class="k">Eervolle vermelding</p><div class="av">🏆</div><h1>Dummy</h1><div class="big">${G.dummy.g}</div><p>partijen als invaller, ${G.dummy.w} keer gewonnen en zelfs ${G.dummy.wc}× weekkampioen. Niet slecht voor een invaller.</p>`],
+  ['black',`<p class="k">Nu jij</p><h1>Kies je eigen Wrapped</h1><div class="pick">${G.rank.map(n=>`<button type="button" data-p="${e(n)}">${av(n)} ${nm(n)}</button>`).join('')}</div>`],
+  ];
+};
+
+const personal=n=>{
+  const p=P[n],N=G.rank.length,s=[],nn=nm(n);
+  s.push(['black',`<p class="k">The Office League Wrapped 2026</p><div class="av">${av(n)}</div><h1 style="font-size:clamp(52px,16vw,84px)">${nn}</h1><p>Eerste pijl gegooid op ${datum(p.first)}. Dit is jouw jaar.</p>`]);
+  s.push(['red',`<p class="k">Jij speelde</p><div class="big">${p.g}</div><h1>partijen</h1><p>${p.duo[0]} in duo, ${p.solo[0]} solo. Meestal op ${p.wd}.</p>`]);
+  s.push([p.w?'green':'cream',p.w?`<p class="k">Je won er</p><div class="big">${p.w}</div><h1>${p.r}% winratio</h1><p>Nummer ${p.rank} van ${N} in het jaarklassement.</p>`:`<p class="k">Je won er</p><div class="big">0</div><h1>nog geen</h1><p>Maar je bleef komen, ${p.g} keer. Dat is de echte sportiviteit.</p>`]);
+  s.push(['gold',`<p class="k">Tegen de kansen in</p><div class="big">${p.luck>0?'+':''}${Math.round(p.luck)}</div><h1>${p.luck>=0.5?'boven':p.luck<=-0.5?'onder':'precies op'} verwachting</h1><p>Op puur geluk had je ${Math.round(p.exp)} zeges gehaald. Het werden er ${p.w}.</p>`]);
+  s.push(['cream',`<p class="k">Reeksen</p><div class="grid"><div><b>${p.streak}</b><span>langste winreeks</span></div><div><b>${p.drought}</b><span>langste droogte</span></div></div><p>Beste maand: ${p.bm.m}, met ${p.bm.w} zeges in ${p.bm.g} partijen.</p>`]);
+  if(p.mostp)s.push(['green',`<p class="k">Vaakste partner</p><div class="av">${av(p.mostp.n)}</div><h1>${nm(p.mostp.n)}</h1><div class="big">${p.mostp.g}×</div><p>samen gespeeld, ${p.mostp.w} keer gewonnen.${p.favp&&p.favp.n!==p.mostp.n?` Maar je beste match? ${nm(p.favp.n)}: ${p.favp.w} op ${p.favp.g}.`:''}</p>`]);
+  if(p.nem)s.push(['black',`<p class="k">Je nemesis</p><div class="av">${av(p.nem.n)}</div><h1>${nm(p.nem.n)}</h1><div class="big">${p.nem.c}×</div><p>stond die in het winnende team toen jij verloor.${p.vic&&p.vic.n?` Wraak: ${nm(p.vic.n)} versloeg jij ${p.vic.c} keer.`:''}</p>`]);
+  if(p.wc||p.mc||p.mcs)s.push(['gold',`<p class="k">Trofeeënkast</p><h1>Kampioen</h1><div class="grid"><div><b>${p.wc}</b><span>weektitels</span></div><div><b>${p.mc+p.mcs}</b><span>maandtitels</span></div></div>`]);
+  s.push(['red',`<p class="k">The Office League Wrapped 2026</p><div class="row" style="font-size:22px"><span class="av" style="font-size:40px">${av(n)}</span>${nn}</div><div class="grid"><div><b>${p.g}</b><span>partijen</span></div><div><b>${p.w}</b><span>zeges</span></div><div><b>${p.r}%</b><span>winratio</span></div><div><b>#${p.rank}</b><span>klassement</span></div><div><b>${p.streak}</b><span>winreeks</span></div><div><b>${p.wc}</b><span>weektitels</span></div></div><div class="pick"><button type="button" data-p="">Terug naar de groep</button></div>`]);
+  return s;
+};
+
+const $=id=>document.getElementById(id);
+const card=$('card'),slide=$('slide'),barsEl=$('bars');
+let deck=[],i=0,timer=0,paused=false,who='';
+const DUR=6500;
+const show=k=>{
+  i=Math.max(0,Math.min(deck.length-1,k));
+  const[col,html]=deck[i];const[bg,fg]=C[col];
+  card.style.setProperty('--bg',bg);card.style.setProperty('--fg',fg);card.style.setProperty('--dur',DUR+'ms');
+  slide.className='';void slide.offsetWidth;slide.innerHTML=html;slide.className='in';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>slide.querySelectorAll('.bar').forEach(b=>b.style.width=b.dataset.w+'%')));
+  barsEl.innerHTML=deck.map((_,j)=>`<i class="${j<i?'done':''}"><b></b></i>`).join('');
+  const last=i===deck.length-1;
+  $('hint').style.display=i===0?'':'none';
+  clearTimeout(timer);
+  if(!paused&&!last){requestAnimationFrame(()=>requestAnimationFrame(()=>barsEl.children[i]?.classList.add('on')));timer=setTimeout(()=>show(i+1),DUR)}
+  else barsEl.children[i]?.classList.add('done');
+  slide.querySelectorAll('[data-p]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();start(b.dataset.p)});
+  $('next').style.display=last?'none':'';
+};
+const start=n=>{who=n;deck=n?personal(n):group();$('who').textContent=n?'Wrapped · '+cap(n):'The Office League Wrapped 2026';show(0);};
+$('next').onclick=()=>show(i+1);
+$('prev').onclick=()=>show(i-1);
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Verder':'Pauze';show(i)};
+addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'||ev.key===' ')show(i+1);if(ev.key==='ArrowLeft')show(i-1)});
+const nu=new Date(),vandaag=`${nu.getFullYear()}-${String(nu.getMonth()+1).padStart(2,'0')}-${String(nu.getDate()).padStart(2,'0')}`;
+if(vandaag>=EINDE){
+  card.style.setProperty('--bg','#111111');card.style.setProperty('--fg','#F3E9D2');
+  ['bars','top','prev','next','hint'].forEach(x=>$(x).style.display='none');
+  slide.innerHTML='<h1 style="font-size:clamp(52px,16vw,84px)">The Office League Wrapped is afgelopen</h1><p>Tot volgend jaar aan het bord.</p>';
+} else start('');
+}
+</script>
+</body>
+</html>
