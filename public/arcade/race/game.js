@@ -13,6 +13,8 @@ const RIJ = {
   boostTop: 104,      // topsnelheid tijdens een boost
   optrekken: 24,      // hoger = sneller op snelheid
   remmen: 46,
+  achteruit: 12,      // snelheid achteruit
+  kerbRem: 30,        // hoe hard kerbstones je afremmen
   sturen: 2.7,        // hoger = scherper sturen
   grip: 78,           // lager = gladder
   driftGrip: 27,      // grip tijdens het driften
@@ -59,10 +61,11 @@ function stap() {
 
   if (!a.lucht) {
     const n = a.op, v0 = a.v.length();
-    a.drift = !!inv.rem && doel !== 0 && v0 > 22 && staat === "race";
+    a.drift = !!inv.rem && doel !== 0 && v0 > (a.drift ? 12 : 22) && staat === "race";
     // Sturen draait de neus rond de as loodrecht op de weg
     const tempo = RIJ.sturen * v0 / (v0 + 10) / (1 + .9 * (v0 / 88) ** 2) * (a.drift ? RIJ.driftSturen : 1);
-    a.voor.applyAxisAngle(n, -a.stuur * tempo * STAP);
+    const achteruit = a.v.dot(a.voor) < -.5;
+    a.voor.applyAxisAngle(n, (achteruit ? 1 : -1) * a.stuur * tempo * STAP);
     a.voor.addScaledVector(n, -a.voor.dot(n)).normalize();
     // Snelheid splitsen: vooruit en zijwaarts wegglijden
     const zij = _a.copy(a.voor).cross(n); let vv = a.v.dot(a.voor), vz = a.v.dot(zij);
@@ -71,7 +74,8 @@ function stap() {
     vv += Math.sign(vv || 1) * (voorheen - Math.hypot(vv, vz)) * (a.drift ? .72 : .85);   // bocht kost maar een beetje snelheid
     const top = a.boost > 0 ? RIJ.boostTop : RIJ.top;
     if (a.drift) vv -= 7 * STAP;
-    else if (inv.rem) vv = Math.max(vv > 0 ? 0 : vv, vv - RIJ.remmen * STAP);
+    else if (inv.rem && vv > .3) vv = Math.max(0, vv - RIJ.remmen * STAP);
+    else if (inv.rem) vv = staat === "race" ? Math.max(-RIJ.achteruit, vv - 16 * STAP) : 0;   // stilstaan en blijven remmen = achteruit
     else if (a.boost > 0 && vv < top) vv += 42 * STAP;
     else if (inv.gas && vv < top) vv += RIJ.optrekken * (1 - (Math.max(0, vv) / top) ** 2) * STAP;
     else vv -= (vv > top ? 9 : 5) * Math.sign(vv) * Math.min(1, Math.abs(vv)) * STAP;
@@ -98,26 +102,30 @@ function stap() {
       a.v.addScaledVector(F.n, -a.v.dot(F.n)); const l = a.v.length(); if (l > .01) a.v.multiplyScalar(snel / l);
       a.voor.addScaledVector(F.n, -a.voor.dot(F.n)).normalize();
     }
-  } else if (F.vast && h <= .02 && h > -1.5 && Math.abs(zijw) < H + .3) {                 // landen
+  } else if (F.vast && h <= .02 && h > -1.5 && Math.abs(zijw) < H + route.kerb + .3) {                 // landen
     const hard = -a.v.dot(F.n);
     if (hard > 4) { a.klap = klem(hard / 22, .2, 1); geluidKlap(a.klap); }
     a.p.addScaledVector(F.n, -h); a.op.copy(F.n); a.v.addScaledVector(F.n, -a.v.dot(F.n));
     a.voor.addScaledVector(F.n, -a.voor.dot(F.n)).normalize(); a.lucht = false;
   }
+  // Kerbstones: trillen en afremmen voor je de muur raakt
+  a.kerb = !a.lucht && route.kerb > 0 && Math.abs(zijw) > H - .4;
+  if (a.kerb) { const l = a.v.length(); if (l > 30) a.v.multiplyScalar((l - RIJ.kerbRem * STAP) / l); if (l > 8) a.klap = Math.max(a.klap, .22); }
   // Reling
-  const lim = H - 1.15;
+  const lim = H + route.kerb - 1.15;
   if ((!a.lucht || route.straat) && Math.abs(zijw) > lim) {               // in de stad houdt een onzichtbare muur je ook in de lucht binnen
     const k = Math.sign(zijw), uit = a.v.dot(F.r) * k;
     a.p.addScaledVector(F.r, k * lim - zijw);
     if (uit > 0) {
       a.v.addScaledVector(F.r, -k * uit * 1.1); a.v.multiplyScalar(1 - Math.min(.3, uit * .008));
-      const r = Math.sign(a.voor.dot(F.t)) || 1; a.voor.lerp(_a.copy(F.t).multiplyScalar(r), Math.min(.3, uit * .012)).normalize();
+      const r = Math.sign(a.voor.dot(F.t)) || 1; a.voor.lerp(_a.copy(F.t).multiplyScalar(r), Math.min(.3, .012 + uit * .012)).normalize();
       if (uit > 2 && !a.lucht) { if (uit > 9) a.klap = .35; vonk = { k, n: 3 }; }
     }
   }
   // Van de baan of in het gras
-  const bodem = route.straat ? F.p.y - 4 : route.zwevend ? F.p.y - 9 : .4;
-  if (a.p.y < bodem || (a.lucht && a.luchtTijd > 5)) { a.p.y = Math.max(a.p.y, bodem); a.v.multiplyScalar(.97); if (a.v.y < 0) a.v.y = 0; a.weg += STAP; if (a.weg > .5) { if (staat === "race") terugNaarCheckpoint(); else a.v.set(0, 0, 0); return; } }
+  // (op een schuine wand is de binnenkant laag, dus meten we loodrecht op de weg)
+  const zweeft = route.straat || route.zwevend, gevallen = zweeft ? a.lucht && h < (route.straat ? -4 : -9) : a.p.y < .4;
+  if (gevallen || (a.lucht && a.luchtTijd > 5)) { if (!zweeft) a.p.y = Math.max(a.p.y, .4); a.v.multiplyScalar(.97); if (a.v.y < 0) a.v.y = 0; a.weg += STAP; if (a.weg > .5) { if (staat === "race") terugNaarCheckpoint(); else a.v.set(0, 0, 0); return; } }
 
   if (!a.lucht) for (const b of route.boosts) if (a.s > b.van && a.s < b.tot && Math.abs(zijw - b.plek) < 2.9) a.boost = 1.1;
   if (staat !== "race") return;
@@ -270,7 +278,7 @@ function teken(dt) {
     cam.position.copy(a.p).addScaledVector(_a, smal ? 8.5 : 5.8).addScaledVector(a.op, 1.6); cam.up.set(0, 1, 0); cam.lookAt(_b.copy(a.p).addScaledVector(a.op, smal ? -.8 : .1)); cam.fov = 50;
   } else {
     const [ver0, hoogte0, kijk] = CAMERAS[camSoort], extra = AUTOS[soort].hoog || 0, ver = ver0 + (camSoort < 2 ? extra * 1.4 : 0), hoogte = hoogte0 + extra * .9, motorkap = camSoort === 2, sprong = !camKlaar || motorkap;
-    _a.copy(a.voor); if (v > 8 && !motorkap) _a.lerp(_b.copy(a.v).normalize(), .45).normalize();
+    _a.copy(a.voor); if (a.v.dot(a.voor) > 8 && !motorkap) _a.lerp(_b.copy(a.v).normalize(), .45).normalize();
     if (sprong) { camR.copy(a.voor); camOp.copy(a.op); camKlaar = true; } else { camR.lerp(_a, d(a.lucht ? 5 : 11)).normalize(); camOp.lerp(a.op, d(a.lucht ? 2 : F.soort === "looping" ? 16 : 8)).normalize(); }
     const rek = motorkap ? 0 : Math.min(1.5, v * .013) + (a.boost > 0 ? .5 : 0);
     camP.copy(a.p).addScaledVector(camR, -ver - rek).addScaledVector(camOp, hoogte); if (!route.straat && !route.zwevend && camP.y < .6) camP.y = .6;
@@ -325,11 +333,20 @@ addEventListener("keydown", e => {
   if (e.key === "Enter" && !opKnop) { e.preventDefault(); if (staat === "menu") begin(); else if (rijdt) terugNaarCheckpoint(); }
 });
 addEventListener("keyup", e => { if (TOETS[e.code]) invoer[TOETS[e.code]] = false; });
-addEventListener("blur", () => { for (const k in invoer) invoer[k] = false; });
-document.querySelectorAll("#knoppen button").forEach(b => {
-  const k = b.dataset.k; b.onpointerdown = e => { e.preventDefault(); b.setPointerCapture(e.pointerId); invoer[k] = true; };
-  b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => invoer[k] = false; b.oncontextmenu = e => e.preventDefault();
-});
+const allesLos = () => { vingers.clear(); for (const k in invoer) invoer[k] = false; };
+addEventListener("blur", allesLos); document.addEventListener("visibilitychange", allesLos);
+// Knoppen op gsm: we volgen elke vinger, dus je mag van Rem naar Gas schuiven zonder los te laten
+const vingers = new Map();
+function leesVingers() { for (const b of document.querySelectorAll("#knoppen button")) invoer[b.dataset.k] = [...vingers.values()].includes(b.dataset.k); }
+function knopOnder(e) {
+  let beste = null, afstand = 26;                            // een beetje naast de knop telt ook
+  for (const b of document.querySelectorAll("#knoppen button")) { const r = b.getBoundingClientRect(), d = Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom)); if (d < afstand) { afstand = d; beste = b.dataset.k; } }
+  return beste;
+}
+$("knoppen").addEventListener("pointerdown", e => { e.preventDefault(); if (e.target.releasePointerCapture && e.target.hasPointerCapture(e.pointerId)) e.target.releasePointerCapture(e.pointerId); vingers.set(e.pointerId, knopOnder(e)); leesVingers(); });
+addEventListener("pointermove", e => { if (!vingers.has(e.pointerId)) return; vingers.set(e.pointerId, knopOnder(e)); leesVingers(); });
+for (const soortje of ["pointerup", "pointercancel"]) addEventListener(soortje, e => { if (vingers.delete(e.pointerId)) leesVingers(); });
+$("knoppen").addEventListener("contextmenu", e => e.preventDefault());
 
 // ---------- 6. Geluid (staat uit tot je het aanzet) ----------
 $("geluid").onclick = () => {
@@ -349,7 +366,7 @@ function motor() {
   if (!audio) return;
   const t = audio.x.currentTime, v = auto.v.length() / RIJ.top, w = v * 4.6, toon = 50 + (w % 1) * 48 + w * 13 + (auto.lucht ? 25 : 0), aan = geluidAan && staat !== "menu" && !document.hidden ? 1 : 0;
   audio.o1.frequency.setTargetAtTime(toon, t, .04); audio.o2.frequency.setTargetAtTime(toon / 2, t, .04); audio.f.frequency.setTargetAtTime(380 + w * 210, t, .05);
-  audio.g.gain.setTargetAtTime(aan * (invoer.gas ? .075 : .045), t, .05); audio.wind.gain.setTargetAtTime(aan * v * v * .05, t, .1); audio.band.gain.setTargetAtTime(aan * (auto.drift && !auto.lucht ? .06 : 0), t, .04);
+  audio.g.gain.setTargetAtTime(aan * (invoer.gas ? .075 : .045), t, .05); audio.wind.gain.setTargetAtTime(aan * v * v * .05, t, .1); audio.band.gain.setTargetAtTime(aan * (!auto.lucht && (auto.drift || auto.kerb) ? .06 : 0), t, .04);
 }
 
 // ---------- 7. De lus ----------

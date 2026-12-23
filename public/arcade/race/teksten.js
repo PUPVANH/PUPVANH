@@ -5,7 +5,7 @@
 const TEKST = {
   nl: {
     naam: "Avondrace", start: "Start", laden: "Laden…", mb: "Laden", mislukt: "Laden mislukt",
-    toetsen: "Pijltjes of ZQSD: rijden. Rem of spatie + sturen: driften. Enter: terug naar checkpoint. R: herstart. C: camera. Esc: menu.",
+    toetsen: "Pijltjes of ZQSD: rijden. Rem of spatie + sturen: driften. Rem als je stilstaat: achteruit. Enter: terug naar checkpoint. R: herstart. C: camera. Esc: menu.",
     herstart: "Herstart", rem: "Rem", gas: "Gas", kmu: "km/u", nogeens: "Nog eens", geluidAan: "Geluid aan", geluidUit: "Geluid uit",
     goud: "goud", zilver: "zilver", brons: "brons", wonGoud: "Goud!", wonZilver: "Zilver", wonBrons: "Brons", klaar: "Gefinisht",
     beste: "Beste", eerste: "Eerste rit", ronde: "Ronde",
@@ -15,7 +15,7 @@ const TEKST = {
   },
   en: {
     naam: "Night race", start: "Start", laden: "Loading…", mb: "Loading", mislukt: "Loading failed",
-    toetsen: "Arrow keys or WASD: drive. Brake or space + steer: drift. Enter: back to checkpoint. R: restart. C: camera. Esc: menu.",
+    toetsen: "Arrow keys or WASD: drive. Brake or space + steer: drift. Brake when stopped: reverse. Enter: back to checkpoint. R: restart. C: camera. Esc: menu.",
     herstart: "Restart", rem: "Brake", gas: "Go", kmu: "km/h", nogeens: "Again", geluidAan: "Sound on", geluidUit: "Sound off",
     goud: "gold", zilver: "silver", brons: "bronze", wonGoud: "Gold!", wonZilver: "Silver", wonBrons: "Bronze", klaar: "Finished",
     beste: "Best", eerste: "First run", ronde: "Lap",
