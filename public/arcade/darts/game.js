@@ -153,36 +153,45 @@ function bord() {
   for (const r of [RING.drie1, RING.drie2, RING.twee1, RING.twee2]) { c.beginPath(); c.arc(0, 0, r, 0, 7); c.stroke(); } ov(0, 0, RING.groen, RING.groen, '#2f7d5b'); c.beginPath(); c.arc(0, 0, RING.groen, 0, 7); c.stroke(); ov(0, 0, RING.bull, RING.bull, '#d8382f'); c.beginPath(); c.arc(0, 0, RING.bull, 0, 7); c.stroke();
   c.fillStyle = '#fff3d9'; c.font = '27px "Lilita One",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; VAKKEN.forEach((v, i) => { const a = i * Math.PI / 10; c.fillText(v, Math.sin(a) * 195, -Math.cos(a) * 195 + 1); }); c.textBaseline = 'alphabetic';
 }
-function pijl(x, y, kleur, s = 1) {                  // punt van de pijl op (x, y), vleugels naar ons toe
-  op(x, y, () => { ov(9, 12, 7, 4, 'rgba(0,0,0,.25)', .8); lijn('M0 0L7 9', 1.6, '#e6e2ea'); lijn('M7 9L17 22', 5, '#d9a441'); lijn('M17 22L25 32', 2, '#2a1626'); vorm('M21 28L33 26L42 40L31 38z', kleur); vorm('M21 28L20 40L33 50L31 38z', kleur); lijn('M21 28L34 42', 1.2, '#fff3d9'); }, s);
+function pijl(x, y, set, s = 1) {                    // pijl in het bord: punt op (x, y), flights naar ons toe
+  op(x, y, () => { c.save(); c.translate(7, 5); c.rotate(-.5); lijn('M0 6V84', 9, 'rgba(0,0,0,.28)'); c.fillStyle = 'rgba(0,0,0,.28)'; c.fill(new Path2D(FLIGHT)); c.restore(); c.rotate(-.6); grotePijl(set); }, s * .46);
 }
 // De twee foto's: het podium en de hand
 const foto = naam => { const f = new Image(); f.src = naam; f.onload = () => { decor = null; }; return f; };
-let decor = null; const podium = foto('/arcade/darts/podium.webp'), handFoto = foto('/arcade/darts/hand.webp');
+let decor = null; const podium = foto('/arcade/darts/podium.webp'), handFoto = foto('/arcade/darts/hand.webp'), print = foto('/arcade/darts/flight.webp');   // print = de tekening op de flights
 // RAND = de onderkant van de wijsvinger. Alles daaronder (in pixels van de originele foto): daar komt de pijl naar ons toe
 const RAND = 'M128 60Q134 98 165 119Q200 137 298 150', ONDER = new Path2D(RAND.replace('M', 'M-900 60L') + 'L900 150V2600H-900z');
 function verloop(x0, y0, x1, y1, ...kl) { const g = c.createLinearGradient(x0, y0, x1, y1); kl.forEach((k, i) => g.addColorStop(i / (kl.length - 1), k)); return g; }
-function grotePijl(rood, licht, donker) {            // de pijl in de hand, punt op (0, 0)
-  c.fillStyle = verloop(-1.6, 0, 1.6, 0, '#7d8288', '#ffffff', '#8c9197'); c.beginPath(); c.moveTo(0, 0); c.lineTo(1.5, 26); c.lineTo(-1.5, 26); c.fill();
-  c.fillStyle = verloop(-4.6, 0, 4.6, 0, '#5b3d10', '#e9bd5c', '#fff0b8', '#c08a2c', '#54380e'); c.beginPath(); c.roundRect(-4.4, 25, 8.8, 42, 2.4); c.fill();
-  c.fillStyle = 'rgba(50,30,5,.45)'; for (let y = 32; y < 63; y += 3.4) c.fillRect(-4.4, y, 8.8, 1.3);
-  c.fillStyle = verloop(-2.4, 0, 2.4, 0, '#0c0c10', '#5a5a66', '#0c0c10'); c.fillRect(-2.3, 67, 4.6, 26);
-  c.fillStyle = verloop(-21, 0, 0, 0, licht, rood, donker); c.fill(new Path2D('M0 84C-9 87-19 94-21 103V126C-15 132-7 137 0 139z'));
-  c.fillStyle = verloop(0, 0, 21, 0, donker, rood, licht); c.fill(new Path2D('M0 84C9 87 19 94 21 103V126C15 132 7 137 0 139z'));
-  c.fillStyle = verloop(-5, 0, 5, 0, '#cfc8bd', '#ffffff', '#b9b0a4'); c.fill(new Path2D('M0 82C-4 92-5 100-5 108V131L0 141L5 131V108C5 100 4 92 0 82z')); lijn('M0 84V140', .9, 'rgba(0,0,0,.45)');
+// Professionele pijlen: stalen punt, vat van wolfraam met grip, zwarte schacht en flights met een rand. Set 0 = speler 1, set 1 = speler 2 of het dier
+const SETS = [{ accent: '#e3b04b', licht: '#ffe9ad', diep: '#7a5316', flight: '#17151c', flight2: '#3a3544' }, { accent: '#4fd0c4', licht: '#d8fffb', diep: '#17605a', flight: '#0f3f3d', flight2: '#1f7a73' }];
+const FLIGHT = 'M0 83L-7 85L-27 91Q-30 92-30 96V131Q-30 134-27 135L-5 143L0 144L5 143L27 135Q30 134 30 131V96Q30 92 27 91L7 85z';
+function grotePijl(nr) {                             // punt op (0, 0), flights onderaan
+  const k = SETS[nr], buis = (x, y, b, h, kl) => { c.fillStyle = verloop(-b, 0, b, 0, ...kl); c.beginPath(); c.roundRect(-b, y, b * 2, h, .8); c.fill(); };
+  const staal = ['#4d5259', '#c9ced4', '#ffffff', '#8d939b', '#3a3e45'], wolfraam = ['#23262b', '#7e858e', '#d5dae0', '#6a7079', '#1c1e22'], ring = [k.diep, k.accent, k.licht, k.accent, k.diep], zwart = ['#050507', '#3c3c46', '#77778a', '#24242c', '#050507'];
+  c.fillStyle = verloop(-1.3, 0, 1.3, 0, ...staal); c.beginPath(); c.moveTo(0, 0); c.lineTo(1.2, 7); c.lineTo(1.2, 25); c.lineTo(-1.2, 25); c.lineTo(-1.2, 7); c.fill();
+  c.fillStyle = verloop(-4, 0, 4, 0, ...wolfraam); c.fill(new Path2D('M-1.7 23H1.7L3.9 29V62L2.9 67H-2.9L-3.9 62V29z'));                    // vat, loopt taps toe
+  c.fillStyle = 'rgba(8,9,12,.55)'; for (let y = 36; y < 46; y += 1.7) c.fillRect(-3.9, y, 7.8, .8); for (let y = 51; y < 60; y += 1.7) c.fillRect(-3.9, y, 7.8, .8);   // fijne groeven voor de grip
+  buis(0, 31, 4.1, 2.4, ring); buis(0, 47.3, 4.1, 2.2, ring); buis(0, 61.5, 3.8, 1.8, ring);
+  buis(0, 66.5, 2.1, 25, zwart); buis(0, 68.5, 2.6, 1.6, ring); buis(0, 86, 2.7, 4, ring);
+  // flights: twee zichtbare vleugels en het ribbetje in het midden
+  c.fillStyle = verloop(-30, 86, 30, 144, k.flight2, k.flight, k.flight2); c.fill(new Path2D(FLIGHT)); lijn(FLIGHT, 1.5, k.accent);
+  if (print.naturalWidth) { const h = 51, b = h * print.naturalWidth / print.naturalHeight; c.imageSmoothingQuality = 'high'; c.drawImage(print, -b / 2, 88.5, b, h); }
+  c.save(); c.clip(new Path2D(FLIGHT)); c.fillStyle = verloop(-30, 0, 0, 0, 'rgba(255,255,255,.16)', 'rgba(255,255,255,0)', 'rgba(0,0,0,.28)'); c.fillRect(-30, 80, 30, 66); c.fillStyle = verloop(0, 0, 30, 0, 'rgba(255,255,255,.14)', 'rgba(255,255,255,0)', 'rgba(255,255,255,.08)'); c.fillRect(0, 80, 30, 66); c.restore();   // glans en vouw
+  c.fillStyle = verloop(-1, 0, 1, 0, 'rgba(0,0,0,.35)', 'rgba(255,255,255,.35)', 'rgba(0,0,0,.35)'); c.fillRect(-.7, 88, 1.4, 55);   // het ribbetje
+  c.fillStyle = verloop(-1.8, 0, 1.8, 0, k.diep, k.licht, k.diep); c.fill(new Path2D('M0 82L1.7 85V89L0 92L-1.7 89V85z'));
 }
 function arm(metPijl, tweede, k) {                    // k = hoe ver je uithaalt (0 tot 1). (0, 0) = de punt van de pijl
   if (!handFoto.naturalWidth) return; const m = .15, hoek = .2 - k * .08, greepPlek = 43;
   const kneep = { x: -Math.sin(hoek) * greepPlek, y: Math.cos(hoek) * greepPlek };     // hier houden de vingers het vat vast
   const hand = () => { c.translate(kneep.x, kneep.y); c.scale(m, m); c.translate(-205, -138); };
-  const pijl_ = () => { c.rotate(hoek); grotePijl(...(tweede ? ['#2f9d95', '#7fe0d8', '#14544f'] : ['#cf2b23', '#ff7a6b', '#7c120d'])); };
+  const pijl_ = () => { c.rotate(hoek); grotePijl(tweede ? 1 : 0); };
   if (metPijl) { c.save(); c.save(); c.rotate(hoek); c.beginPath(); c.rect(-30, -5, 60, greepPlek + 3); c.restore(); c.clip(); pijl_(); c.restore(); }      // 1. voorste helft, achter de wijsvinger
   c.save(); hand(); c.drawImage(handFoto, 0, 0, handFoto.naturalWidth / .6, handFoto.naturalHeight / .6); c.restore();                                     // 2. de hand
   if (!metPijl) return;
   c.save(); hand(); c.clip(ONDER); c.translate(205, 138); c.scale(1 / m, 1 / m); c.translate(-kneep.x, -kneep.y);                                             // 3. achterste helft, voor de duim
-  c.save(); c.translate(3.5, 3); c.rotate(hoek); lijn('M0 40V88', 9, 'rgba(70,25,5,.28)'); c.fillStyle = 'rgba(70,25,5,.22)'; c.fill(new Path2D('M0 84C9 87 21 94 23 103V126C15 132 7 137 0 139z')); c.restore();
+  c.save(); c.translate(3.5, 3); c.rotate(hoek); lijn('M0 40V88', 8, 'rgba(70,25,5,.28)'); c.fillStyle = 'rgba(70,25,5,.22)'; c.fill(new Path2D(FLIGHT)); c.restore();
   c.save(); pijl_(); c.restore();
-  c.save(); c.rotate(hoek); c.beginPath(); c.rect(-4.4, 25, 8.8, 42); c.restore(); c.clip(); hand(); for (const b of [60, 38, 18]) { c.strokeStyle = 'rgba(45,18,0,.22)'; c.lineWidth = b; c.stroke(new Path2D(RAND)); }      // schaduw van de wijsvinger op het vat
+  c.save(); c.rotate(hoek); c.beginPath(); c.rect(-4.1, 25, 8.2, 42); c.restore(); c.clip(); hand(); for (const b of [60, 38, 18]) { c.strokeStyle = 'rgba(45,18,0,.22)'; c.lineWidth = b; c.stroke(new Path2D(RAND)); }      // schaduw van de wijsvinger op het vat
   c.restore();
 }
 
@@ -220,14 +229,14 @@ function teken() {
   op(BX, BY, () => {
     bord();
     if (fase === 'mik' && rest_[beurt] <= 60) { const t = tip(rest_[beurt]), p = plek(t.v, t.k); c.strokeStyle = '#ffd97e'; c.lineWidth = 3; c.setLineDash([6, 5]); c.beginPath(); c.arc(p.x, p.y, 15 + (rustig ? 0 : Math.sin(tijd * 5) * 2), 0, 7); c.stroke(); c.setLineDash([]); }   // hint bij het uitgooien
-    pijlen.forEach(p => pijl(p.x, p.y, beurt ? '#6fb3ae' : '#d8382f'));
-    if (vlucht) { const t = Math.min(1, sinds / .22), k = 1 - t; pijl(vlucht.x + k * ((isBot() ? 40 : hand.x) - (isBot() ? 0 : vlucht.x)), vlucht.y + k * (isBot() ? 190 : hand.y + 50 - vlucht.y) - Math.sin(t * 3.14) * 26, beurt ? '#6fb3ae' : '#d8382f', 1 + k * 2.4); }
+    pijlen.forEach(p => pijl(p.x, p.y, beurt));
+    if (vlucht) { const t = Math.min(1, sinds / .22), k = 1 - t; pijl(vlucht.x + k * ((isBot() ? 40 : hand.x) - (isBot() ? 0 : vlucht.x)), vlucht.y + k * (isBot() ? 190 : hand.y + 50 - vlucht.y) - Math.sin(t * 3.14) * 26, beurt, 1 + k * 2.4); }
     if (doel && (greep || fase === 'uithaal' || fase === 'vlieg' && !isBot())) { const r = greep ? cirkel() : doel.r, d = (r - I.klein) / (I.groot - I.klein); c.lineWidth = 9; c.strokeStyle = 'rgba(23,18,26,.65)'; c.beginPath(); c.arc(doel.x, doel.y, r, 0, 7); c.stroke(); c.lineWidth = 5; c.strokeStyle = d < .12 ? '#4be08a' : d < .45 ? '#ffd23e' : '#ff3b30'; c.stroke(); ov(doel.x, doel.y, 2.5, 2.5, '#fff'); }   // rood = onzeker, groen = precies
   }, S);
   // de arm van de darter, of het hoofd van de tegenstander
   const eigen = !isBot() && fase !== 'menu' && fase !== 'einde', h = { x: hand.x, y: hand.y + (fase === 'mik' && !greep && !rustig ? Math.sin(tijd * 2) * 4 : 0) }, k = fase === 'uithaal' ? Math.min(1, sinds / .28) : fase === 'vlieg' ? 1 - sinds / .1 : 0, in_ = fase === 'mik' ? Math.max(0, 1 - sinds / .25) : 0, weg = fase === 'vlieg' ? sinds / .22 : 0;
   // je resterende pijlen
-  if (eigen) for (let i = 0; i < 3 - pijlen.length - (fase === 'mik' ? 1 : 0) - (fase === 'vlieg' || fase === 'uithaal' ? 1 : 0); i++) pijl(W - 48 - i * 26, breed ? H - 64 : BY + RING.rand * S + 10, beurt ? '#6fb3ae' : '#d8382f', .85);
+  if (eigen) for (let i = 0; i < 3 - pijlen.length - (fase === 'mik' ? 1 : 0) - (fase === 'vlieg' || fase === 'uithaal' ? 1 : 0); i++) pijl(W - 48 - i * 26, breed ? H - 64 : BY + RING.rand * S + 10, beurt, .85);
   if (eigen && (fase === 'mik' || fase === 'uithaal' || fase === 'vlieg')) op(BX + h.x * S, BY + h.y * S + (k * 70 * S) + (in_ * in_ + weg * weg) * H * .6, () => arm(fase !== 'vlieg', beurt, Math.max(0, k)), S * 1.45 * (1 + Math.max(0, k) * .1));
   if (fase !== 'menu' && fase !== 'einde' && isBot()) op(BX + (breed ? 0 : 60), H - (breed ? 62 : 150) - (rustig ? 0 : Math.abs(Math.sin(tijd * 4)) * 5) - (fase === 'vlieg' ? 16 : 0), () => { ov(0, 0, 1.2, 1.2, '#d8382f'); ov(0, 0, 1.06, 1.06, '#fff3d9'); KOP[dier()](pijlen.at(-1)?.k === 3); }, breed ? 58 : 46);
   if (uitslag && fase === 'mik' && !isBot()) { c.font = '20px "Lilita One",sans-serif'; c.textAlign = 'center'; c.lineWidth = 6; c.strokeStyle = '#17121a'; const uy = BY - RING.rand * S * .3; c.strokeText(uitslag, BX, uy); c.fillStyle = '#ffd97e'; c.fillText(uitslag, BX, uy); }
