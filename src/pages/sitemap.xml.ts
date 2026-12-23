@@ -1,10 +1,11 @@
 // sitemap.xml — wordt automatisch gemaakt uit src/config/site.json.
 // Nieuwe pagina? Voeg ze toe in site.json → paginas; ze komt hier vanzelf bij.
+// Pagina tijdelijk offline? Zet "offline": true in site.json, dan laat de sitemap ze weg.
 import site from '../config/site.json';
 
 export function GET() {
   const paginas = Object.entries(site.paginas)
-    .filter(([k, p]: [string, any]) => !k.startsWith('_') && !p.extern && p.url);
+    .filter(([k, p]: [string, any]) => !k.startsWith('_') && !p.extern && !p.offline && p.url);
 
   const urls = paginas.map(([, p]: [string, any]) => `  <url>
     <loc>${p.url}</loc>

@@ -16,7 +16,6 @@
     "_uitleg": "Het kleine menu bovenaan notes, jpg en bookmarks. 'pagina' = sleutel uit 'paginas' hieronder (daar haalt het menu het adres), 'label' = de tekst in het menu. De pagina waar je op staat, wordt vanzelf weggelaten. Volgorde hier = volgorde op de site.",
     "pupvanh": [
       { "pagina": "home", "label": "home" },
-      { "pagina": "notes", "label": "notes" },
       { "pagina": "jpg", "label": "jpg" },
       { "pagina": "bookmarks", "label": "bookmarks" }
     ]
@@ -31,7 +30,7 @@
       "sitemap": { "changefreq": "weekly", "priority": 1.0 }
     },
     "notes": {
-      "naam": "Notes", "url": "https://www.pupvanh.com/notes", "pad": "/notes",
+      "naam": "Notes", "url": "https://www.pupvanh.com/notes", "pad": "/notes", "offline": true,
       "built": "AUG 2026", "updated": "DEC 2026",
       "sitemap": { "changefreq": "weekly", "priority": 0.8 }
     },
