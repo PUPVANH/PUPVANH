@@ -101,10 +101,16 @@ function bouwStraat(baan, lijn) {
 
   // 1. Per meter: hoeveel hoger, hoeveel opzij en hoe schuin
   const loops = baan.loopings || [], punten0 = [];
+  // Automatische helling: hoe scherper de bocht, hoe schuiner de weg (autoHelling = het maximum in graden)
+  const kantel = basis.map(() => 0);
+  if (baan.autoHelling) {
+    const k = basis.map((q, s) => { const a = basis[(s + N0 - 8) % N0], b = basis[(s + 8) % N0], h1 = Math.atan2(q.z - a.z, q.x - a.x), h2 = Math.atan2(b.z - q.z, b.x - q.x); return Math.atan2(Math.sin(h2 - h1), Math.cos(h2 - h1)) / 8; });
+    for (let s = 0; s < N0; s++) { let t = 0, g = 0; for (let d = -30; d <= 30; d++) { const w = 1 + Math.cos(Math.PI * d / 31); t += w * klem(k[(s + d + N0) % N0] * 45, -1, 1); g += w; } kantel[s] = t / g * baan.autoHelling * Math.PI / 180; }
+  }
   const plateau = (s, van, tot, over) => glad((s - van) / over) * glad((tot - s) / over);
   for (let s = 0; s < N0; s++) {
     const a = basis[(s + N0 - 3) % N0], b = basis[(s + 3) % N0], f = b.clone().sub(a).setY(0).normalize(), r = f.clone().cross(OP);
-    let hoog = 0, opzij = 0, schuin = 0, soort = "", vast = true;
+    let hoog = half * Math.abs(Math.sin(kantel[s])), opzij = 0, schuin = kantel[s], soort = "", vast = true;
     for (const h of baan.bruggen || []) if (s > h.van && s < h.tot) hoog += h.hoog * plateau(s, h.van, h.tot, h.oprit);
     for (const h of baan.wanden || []) if (s > h.van && s < h.tot) { const g = h.helling * Math.PI / 180 * plateau(s, h.van, h.tot, Math.min(70, (h.tot - h.van) / 2)); schuin += g; hoog += half * Math.sin(Math.abs(g)); }
     for (const l of loops) { const d = s - l.op, k = l.zij / 2; if (Math.abs(d) < 75) opzij += d <= 0 ? -k * glad((d + 75) / 65) : k * glad((75 - d) / 65); }
@@ -140,7 +146,7 @@ function bouwStraat(baan, lijn) {
   });
   const R = baan.rondes || 1, start = 24, punten = Array.from({ length: R * N + 220 }, (_, i) => ronde[i % N]), keer = f => Array.from({ length: R }, (_, k) => f(k * N)).flat();
   const waar = m => ronde.findIndex(q => q.bij >= m);         // van meter op straat naar meter op de baan
-  return { punten, half, kerb: 0, straat: true, rondeLengte: N, rondes: R, start, finish: start + 5 + R * N,
+  return { punten, half, kerb: baan.kerb || 0, straat: true, waar, rondeLengte: N, rondes: R, start, finish: start + 5 + R * N,
     boosts: keer(o => baan.boosts.map(b => ({ van: waar(b.op) - 7 + o, tot: waar(b.op) + 7 + o, plek: b.plek }))),
     poorten: keer(o => [...(o ? [start + 5 + o] : []), ...baan.checkpoints.map(c => waar(c) + o)]) };
 }

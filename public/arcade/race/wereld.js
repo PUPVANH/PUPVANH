@@ -23,12 +23,12 @@ function trek(route, vorm, mat, { van = 0, tot = route.rondeLengte || route.punt
 }
 
 function maakWereld(route, BAAN, model) {
-  const neon = BAAN.wereld === "neon" ? model : null, stad = BAAN.wereld === "stad" ? model : null;
+  const neon = BAAN.wereld === "neon" ? model : null, stad = BAAN.wereld === "stad" ? model : null, spa = BAAN.wereld === "spa" ? model : null, nacht = neon || spa;
   const scene = new THREE.Scene(), klok = [];
   scene.fog = new THREE.Fog("#3a4a63", 200, 950);
 
   // --- Lucht: laatste avondlicht ---
-  const luchtKleur = neon ? `vec3 lucht(vec3 d){ float h=max(d.y,0.); vec3 k=mix(vec3(.30,.05,.16),vec3(.05,.07,.16),smoothstep(0.,.16,h)); k=mix(k,vec3(.008,.014,.04),smoothstep(.12,.6,h)); float w=max(0.,dot(normalize(d.xz+1e-4),normalize(vec2(-1.,.15)))); return mix(k,k+vec3(.0,.09,.13)*(1.-smoothstep(0.,.3,h)),w); }` : `vec3 lucht(vec3 d){ float h=max(d.y,0.); vec3 k=mix(vec3(.95,.46,.2),vec3(.42,.36,.42),smoothstep(0.,.13,h)); k=mix(k,vec3(.07,.17,.33),smoothstep(.08,.38,h)); k=mix(k,vec3(.015,.04,.11),smoothstep(.35,1.,h)); float w=max(0.,dot(normalize(d.xz+1e-4),normalize(vec2(-1.,.15)))); return mix(k*.62,k*1.15,w); }`;
+  const luchtKleur = nacht ? `vec3 lucht(vec3 d){ float h=max(d.y,0.); vec3 k=mix(vec3(.30,.05,.16),vec3(.05,.07,.16),smoothstep(0.,.16,h)); k=mix(k,vec3(.008,.014,.04),smoothstep(.12,.6,h)); float w=max(0.,dot(normalize(d.xz+1e-4),normalize(vec2(-1.,.15)))); return mix(k,k+vec3(.0,.09,.13)*(1.-smoothstep(0.,.3,h)),w); }` : `vec3 lucht(vec3 d){ float h=max(d.y,0.); vec3 k=mix(vec3(.95,.46,.2),vec3(.42,.36,.42),smoothstep(0.,.13,h)); k=mix(k,vec3(.07,.17,.33),smoothstep(.08,.38,h)); k=mix(k,vec3(.015,.04,.11),smoothstep(.35,1.,h)); float w=max(0.,dot(normalize(d.xz+1e-4),normalize(vec2(-1.,.15)))); return mix(k*.62,k*1.15,w); }`;
   const koepel = new THREE.Mesh(new THREE.SphereGeometry(900, 32, 20), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
     vertexShader: "varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
     fragmentShader: `varying vec3 d; ${luchtKleur} float r(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);} void main(){ vec3 n=normalize(d); vec3 k=lucht(n); vec2 g=floor(n.xz/(n.y+.3)*160.); k+=step(.9965,r(g))*smoothstep(.25,.7,n.y)*.55; gl_FragColor=vec4(pow(k,vec3(.4545)),1.); }` }));
@@ -37,11 +37,11 @@ function maakWereld(route, BAAN, model) {
   // Een eenvoudige kopie van de lucht met lampen, voor weerspiegelingen op de lak
   const spiegel = new THREE.Scene();
   spiegel.add(new THREE.Mesh(new THREE.SphereGeometry(50, 24, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: "varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }", fragmentShader: `varying vec3 d; ${luchtKleur} void main(){ vec3 n=normalize(d); vec3 k=n.y<0.?vec3(.03,.045,.04):lucht(n)*1.1; gl_FragColor=vec4(k,1.); }` })));
-  for (let i = 0; i < 8; i++) { const h = i / 8 * 6.283 + .3, m = new THREE.Mesh(new THREE.PlaneGeometry(7, 3), new THREE.MeshBasicMaterial({ color: neon ? [new THREE.Color(1, 9, 13), new THREE.Color(13, 1.5, 8), new THREE.Color(2.5, 2.2, 6)][i % 3] : new THREE.Color(14, 14.5, 15), side: THREE.DoubleSide })); m.position.set(Math.cos(h) * 30, 17, Math.sin(h) * 30); m.lookAt(0, 0, 0); spiegel.add(m); }
+  for (let i = 0; i < 8; i++) { const h = i / 8 * 6.283 + .3, m = new THREE.Mesh(new THREE.PlaneGeometry(7, 3), new THREE.MeshBasicMaterial({ color: nacht ? [new THREE.Color(1, 9, 13), new THREE.Color(13, 1.5, 8), new THREE.Color(2.5, 2.2, 6)][i % 3] : new THREE.Color(14, 14.5, 15), side: THREE.DoubleSide })); m.position.set(Math.cos(h) * 30, 17, Math.sin(h) * 30); m.lookAt(0, 0, 0); spiegel.add(m); }
 
   // --- Licht ---
-  scene.add(neon ? new THREE.HemisphereLight("#8fb4ff", "#5a3a78", 1.15) : new THREE.HemisphereLight("#a9c2e8", "#66756f", 1.25));
-  const zon = new THREE.DirectionalLight(neon ? "#cfe0ff" : "#fff4e2", neon ? 1.7 : 2.6); zon.castShadow = true; zon.shadow.mapSize.set(2048, 2048);
+  scene.add(nacht ? new THREE.HemisphereLight("#8fb4ff", "#5a3a78", 1.15) : new THREE.HemisphereLight("#a9c2e8", "#66756f", 1.25));
+  const zon = new THREE.DirectionalLight(nacht ? "#cfe0ff" : "#fff4e2", nacht ? 1.7 : 2.6); zon.castShadow = true; zon.shadow.mapSize.set(2048, 2048);
   Object.assign(zon.shadow.camera, { left: -48, right: 48, top: 48, bottom: -48, near: 1, far: 220 }); zon.shadow.bias = -.0004; zon.shadow.normalBias = .05; scene.add(zon, zon.target);
 
   const stadion = !model, einde = route.rondeLengte || route.punten.length;
@@ -65,16 +65,16 @@ function maakWereld(route, BAAN, model) {
     g.globalAlpha = .75; for (let i = 0; i < 2; i++) g.fillRect(b / 2 - 5, i * h / 2 + 60, 10, h / 4);
     g.globalAlpha = 1; for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? "#eceff2" : "#d2382b"; g.fillRect(0, i * h / 8, .032 * b, h / 8); g.fillRect(.968 * b, i * h / 8, .032 * b, h / 8); }
   }));
-  const plassen = neon && tex(doekje(512, 512, (g, b, h) => { g.fillStyle = "rgb(0,105,0)"; g.fillRect(0, 0, b, h); for (let i = 0; i < 16; i++) { const x = kans() * b, y = kans() * h, m = 60 + kans() * 90, q = g.createRadialGradient(x, y, 0, x, y, m); q.addColorStop(0, "rgba(0,48,0,.8)"); q.addColorStop(1, "rgba(0,105,0,0)"); g.fillStyle = q; g.fillRect(x - m, y - m, 2 * m, 2 * m); } }));
+  const plassen = nacht && tex(doekje(512, 512, (g, b, h) => { g.fillStyle = "rgb(0,105,0)"; g.fillRect(0, 0, b, h); for (let i = 0; i < 16; i++) { const x = kans() * b, y = kans() * h, m = 60 + kans() * 90, q = g.createRadialGradient(x, y, 0, x, y, m); q.addColorStop(0, "rgba(0,48,0,.8)"); q.addColorStop(1, "rgba(0,105,0,0)"); g.fillStyle = q; g.fillRect(x - m, y - m, 2 * m, 2 * m); } }));
   if (plassen) plassen.colorSpace = THREE.NoColorSpace;
-  scene.add(trek(route, Array.from({ length: 13 }, (_, i) => [-H + 2 * H * i / 12, 0, i / 12]), new THREE.MeshStandardMaterial({ map: asfalt, roughness: neon ? 1 : .62, roughnessMap: plassen || null, metalness: neon ? .25 : .05, envMapIntensity: neon ? 1.1 : .6, color: neon ? "#8f98ad" : "#ffffff", emissive: "#ffffff", emissiveMap: asfalt, emissiveIntensity: neon ? .17 : .09 }), { uvLengte: 16 }));
-  const beton = new THREE.MeshStandardMaterial({ color: neon ? "#20242f" : "#7f8894", roughness: neon ? .45 : .8, side: THREE.DoubleSide, envMapIntensity: .5 });
+  scene.add(trek(route, Array.from({ length: 13 }, (_, i) => [-H + 2 * H * i / 12, 0, i / 12]), new THREE.MeshStandardMaterial({ map: asfalt, roughness: nacht ? 1 : .62, roughnessMap: plassen || null, metalness: nacht ? .25 : .05, envMapIntensity: nacht ? 1.1 : .6, color: nacht ? "#8f98ad" : "#ffffff", emissive: "#ffffff", emissiveMap: asfalt, emissiveIntensity: nacht ? .17 : .09 }), { uvLengte: 16 }));
+  const beton = new THREE.MeshStandardMaterial({ color: nacht ? "#20242f" : "#7f8894", roughness: nacht ? .45 : .8, side: THREE.DoubleSide, envMapIntensity: .5 });
   const bak = trek(route, [[W, 0], [W + .5, 0], [W + .5, -.9], [-W - .5, -.9], [-W - .5, 0], [-W, 0]], beton); bak.castShadow = true; scene.add(bak);
-  const reling = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .45, metalness: .35, map: tex(doekje(512, 64, g => { g.fillStyle = neon ? "#1b1f2b" : "#e4e8ec"; g.fillRect(0, 0, 512, 64); g.fillStyle = neon ? "#d81e7a" : "#1a5fae"; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(i * 128, 64); g.lineTo(i * 128 + 40, 0); g.lineTo(i * 128 + 88, 0); g.lineTo(i * 128 + 48, 64); g.fill(); } })) });
-  reling.map.rotation = Math.PI / 2; if (neon) { reling.emissiveMap = reling.map; reling.emissive.set("#ffffff"); reling.emissiveIntensity = .55; }
+  const reling = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .45, metalness: .35, map: tex(doekje(512, 64, g => { g.fillStyle = nacht ? "#1b1f2b" : "#e4e8ec"; g.fillRect(0, 0, 512, 64); g.fillStyle = nacht ? "#d81e7a" : "#1a5fae"; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(i * 128, 64); g.lineTo(i * 128 + 40, 0); g.lineTo(i * 128 + 88, 0); g.lineTo(i * 128 + 48, 64); g.fill(); } })) });
+  reling.map.rotation = Math.PI / 2; if (nacht) { reling.emissiveMap = reling.map; reling.emissive.set("#ffffff"); reling.emissiveIntensity = .55; }
   for (const k of [-1, 1]) {
     const r = trek(route, [[k * W, .02], [k * (W + .1), .85], [k * (W + .4), .85], [k * (W + .5), 0]], reling, { uvLengte: 8 }); r.castShadow = true; scene.add(r);
-    scene.add(trek(route, [[k * (W + .1), .87], [k * (W + .4), .87]], new THREE.MeshBasicMaterial({ color: neon ? (k < 0 ? "#19f0ff" : "#ff2fa0") : k < 0 ? "#7fdcff" : "#ffd98a", side: THREE.DoubleSide, toneMapped: false })));
+    scene.add(trek(route, [[k * (W + .1), .87], [k * (W + .4), .87]], new THREE.MeshBasicMaterial({ color: nacht ? (k < 0 ? "#19f0ff" : "#ff2fa0") : k < 0 ? "#7fdcff" : "#ffd98a", side: THREE.DoubleSide, toneMapped: false })));
   }
   if (route.kerb) {                                          // brede kerbstones tussen de weg en de muur
     const kt = tex(doekje(128, 256, g => { for (let i = 0; i < 4; i++) { const v = g.createLinearGradient(0, i * 64, 0, i * 64 + 64); const [a, b] = i % 2 ? ["#f2f4f6", "#c3c8ce"] : ["#dc3a2c", "#a32419"]; v.addColorStop(0, a); v.addColorStop(.75, a); v.addColorStop(1, b); g.fillStyle = v; g.fillRect(0, i * 64, 128, 64); } }));
@@ -216,6 +216,36 @@ function maakWereld(route, BAAN, model) {
     // Straten diep beneden, met lichtjes
     const straat = tex(doekje(512, 512, g => { g.fillStyle = "#07080f"; g.fillRect(0, 0, 512, 512); for (const [x, y, b, h, kl] of [[240, 0, 5, 512, "#ff8a3c"], [262, 0, 5, 512, "#e9f2ff"], [0, 240, 512, 5, "#ff3c6e"], [0, 262, 512, 5, "#ffe2b0"]]) { g.fillStyle = kl; g.globalAlpha = .9; if (b > h) for (let q = 0; q < 512; q += 9) g.fillRect(q, y, 5, h); else for (let q = 0; q < 512; q += 9) g.fillRect(x, q, b, 5); } g.globalAlpha = 1; }), 40, 40);
     const bodem = new THREE.Mesh(new THREE.PlaneGeometry(2600, 2600), new THREE.MeshBasicMaterial({ map: straat })); bodem.rotation.x = -Math.PI / 2; bodem.position.set(mid.x, -.6, mid.z); scene.add(bodem);
+  }
+
+  // --- De stad rond Neon Spa: effen kleuren, felle lijnen en een skyline met ramen ---
+  if (spa) {
+    scene.fog = new THREE.Fog("#1f1836", 130, 1050);
+    const ramen = tex(doekje(512, 512, g => { g.fillStyle = "#04050a"; g.fillRect(0, 0, 512, 512); for (let x = 0; x < 32; x++) for (let y = 0; y < 32; y++) { if (kans() < .52) continue; g.globalAlpha = .25 + kans() * .75; g.fillStyle = ["#ffd9a0", "#9fdcff", "#ff9ad0", "#ffe9c9"][Math.floor(kans() * 4)]; g.fillRect(x * 16 + 4, y * 16 + 4, 8, 9); } g.globalAlpha = 1; }));
+    const klaar = new Map();
+    spa.traverse(o => { if (!o.isMesh) return; const oud = o.material; if (!klaar.has(oud)) {
+      const m = new THREE.MeshLambertMaterial({ color: oud.color, side: THREE.DoubleSide }), fel = oud.emissive.getHex() > 0;
+      if (oud.name === "ramen") { m.color.set("#0a0c16"); m.emissive.set("#ffffff"); m.emissiveMap = ramen; m.emissiveIntensity = .75; }
+      else if (fel) { m.color.set("#000000"); m.emissive.copy(oud.emissive); m.emissiveIntensity = 1.5; m.toneMapped = false; }
+      else if (oud.color.r > .9) m.color.set("#262b3d");            // witte vlakken worden donker plein
+      klaar.set(oud, m); }
+      o.material = klaar.get(oud); });
+    scene.add(spa);
+    const bodem = new THREE.Mesh(new THREE.CircleGeometry(1700, 48), new THREE.MeshLambertMaterial({ color: "#0d0f1a" })); bodem.rotation.x = -Math.PI / 2; bodem.position.set(mid.x, -1, mid.z); scene.add(bodem);
+    // Ranke pijlers met een lichtring
+    const lint = [new THREE.MeshBasicMaterial({ color: "#19f0ff", toneMapped: false }), new THREE.MeshBasicMaterial({ color: "#ff2fa0", toneMapped: false })];
+    for (let i = 20, n = 0; i < einde - 10; i += 44) { const q = L[i], h = q.p.y - 1.2; if (h < 4) continue; const m = new THREE.Mesh(new THREE.CylinderGeometry(.9, 1.5, h, 10), beton); m.position.set(q.p.x, h / 2 - .4, q.p.z); scene.add(m); const k = new THREE.Mesh(new THREE.TorusGeometry(1.25, .13, 6, 20), lint[n++ % 2]); k.rotation.x = Math.PI / 2; k.position.set(q.p.x, h * .72, q.p.z); scene.add(k); }
+    // De naam van elke bocht boven de weg
+    for (const [n, b] of BAAN.namen.entries()) {
+      const q = L[route.waar(b.op)], kl = n % 2 ? "#ff2fa0" : "#19f0ff", c = doekje(1024, 192, (g, w, h) => { g.fillStyle = "rgba(6,8,18,.9)"; g.fillRect(0, 0, w, h); g.strokeStyle = kl; g.lineWidth = 9; g.shadowColor = kl; g.shadowBlur = 20; g.strokeRect(12, 12, w - 24, h - 24); g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = 'italic 800 132px "Barlow Condensed","Arial Narrow",sans-serif'; for (let i = 0; i < 2; i++) g.fillText(b.tekst, w / 2, h / 2 + 8, w - 90); });
+      const g = new THREE.Group(), m = new THREE.Mesh(new THREE.PlaneGeometry(17, 3.2), new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, side: THREE.DoubleSide, toneMapped: false })); m.position.y = 9.2; g.add(m);
+      for (const k of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(.5, 11, .5), staal); p.position.set(k * (W + .9), 5.2, 0); g.add(p); }
+      const balk = new THREE.Mesh(new THREE.BoxGeometry(2 * W + 2.3, .4, .4), staal); balk.position.y = 10.9; g.add(balk);
+      basis.makeBasis(q.t.clone().setY(0).normalize().cross(V3(0, 1, 0)), V3(0, 1, 0), q.t.clone().setY(0).normalize().negate()); g.quaternion.setFromRotationMatrix(basis); g.position.copy(q.p); scene.add(g);
+    }
+  }
+
+  if (nacht) {
     // Lichtreclames naast de baan
     const woorden = ["PUPVANH", "VOLGAS", "NEON", "ARCADE", "NOODLES", "HOTEL 88", "KARAOKE", "24/7"], kleuren = ["#19f0ff", "#ff2fa0", "#ffd23c", "#7dff6a"];
     const bord = woorden.map((w, i) => { const kl = kleuren[i % 4], staand = i % 2 === 0, c = doekje(staand ? 160 : 768, staand ? 768 : 200, (g, b, h) => {
@@ -224,9 +254,9 @@ function maakWereld(route, BAAN, model) {
       else { g.font = 'italic 800 128px "Barlow Condensed","Arial Narrow",sans-serif'; for (let q = 0; q < 2; q++) g.fillText(w, b / 2, h / 2 + 6, b - 70); } });
       return { m: new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, side: THREE.DoubleSide, toneMapped: false }), b: staand ? 6.5 : 25, h: staand ? 31 : 6.5 }; });
     const pt = V3();
-    for (let i = 70, n = 0; i < L.length - 60; i += 34) {
+    for (let i = 70, n = 0; i < einde - 60; i += spa ? 90 : 34) {
       const q = L[i], z = n % 2 ? 1 : -1, plekken = [[z, 17], [-z, 17], [z, 23], [-z, 23]]; if (q.n.y < .75) continue;
-      const vrij = plekken.find(([k, a]) => { pt.set(q.p.x - q.t.z * k * (a + 4), q.p.y + 8, q.p.z + q.t.x * k * (a + 4)); return L.every((o, j) => (Math.abs(i - j) < 14) || pt.distanceTo(o.p) > 27); }); if (!vrij) continue;
+      const vrij = plekken.find(([k, a]) => { pt.set(q.p.x - q.t.z * k * (a + 4), q.p.y + 8, q.p.z + q.t.x * k * (a + 4)); return L.slice(0, einde).every((o, j) => (Math.abs(i - j) < 14) || pt.distanceTo(o.p) > 27); }); if (!vrij) continue;
       const w = bord[n++ % bord.length], m = new THREE.Mesh(new THREE.PlaneGeometry(w.b, w.h), w.m), [k, a] = vrij; m.position.set(q.p.x - q.t.z * k * a, q.p.y + (w.h > 20 ? 9 : 10), q.p.z + q.t.x * k * a); m.lookAt(m.position.x - q.t.x - q.t.z * -k * .5, m.position.y, m.position.z - q.t.z + q.t.x * -k * .5); scene.add(m); i += 40;
     }
     // Lichtringen rond de baan bij elke boost
@@ -234,7 +264,7 @@ function maakWereld(route, BAAN, model) {
     for (const b of route.boosts) for (let k = 0; k < 4; k++) { const q = L[b.tot + 4 + k * 9]; if (!q || !q.vast || q.n.y < .6) continue; const m = new THREE.Mesh(ring, rm[k % 2]); basis.makeBasis(q.r, q.n, q.t.clone().negate()); m.quaternion.setFromRotationMatrix(basis); m.position.copy(q.p).addScaledVector(q.n, 4); scene.add(m); }
     // Vliegend verkeer in vaste banen
     const N = 150, verkeer = new THREE.InstancedMesh(new THREE.BoxGeometry(4.5, 1.1, 1.8), new THREE.MeshBasicMaterial({ toneMapped: false }), N), vm = new THREE.Matrix4(), data = [], kl = new THREE.Color();
-    for (let i = 0; i < N; i++) { const langsX = i % 2 === 0, baan = Math.floor(kans() * 6), heen = baan % 2 ? 1 : -1; data.push({ langsX, a: kans(), v: (.012 + kans() * .008) * heen, vast: (langsX ? mid.z : mid.x) + (baan - 2.5) * 150 + 30, y: doos.min.y - 22 - baan % 3 * 9 }); verkeer.setColorAt(i, kl.set(heen > 0 ? "#ff3a4a" : "#eaf6ff")); }
+    for (let i = 0; i < N; i++) { const langsX = i % 2 === 0, baan = Math.floor(kans() * 6), heen = baan % 2 ? 1 : -1; data.push({ langsX, a: kans(), v: (.012 + kans() * .008) * heen, vast: (langsX ? mid.z : mid.x) + (baan - 2.5) * 150 + 30, y: spa ? doos.max.y + 34 + baan % 3 * 12 : doos.min.y - 22 - baan % 3 * 9 }); verkeer.setColorAt(i, kl.set(heen > 0 ? "#ff3a4a" : "#eaf6ff")); }
     verkeer.frustumCulled = false; scene.add(verkeer);
     klok.push(t => { for (let i = 0; i < N; i++) { const d = data[i], u = ((d.a + d.v * t) % 1 + 1) % 1 * 1700 - 850; d.langsX ? vm.makeTranslation(mid.x + u, d.y, d.vast) : vm.makeRotationY(Math.PI / 2).setPosition(d.vast, d.y, mid.z + u); verkeer.setMatrixAt(i, vm); } verkeer.instanceMatrix.needsUpdate = true; });
   }
