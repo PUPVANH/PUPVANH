@@ -19,9 +19,6 @@ const SUBDOMAIN_MAP: Record<string, string> = {
   flags: '/flags',
   pups: '/pups',
   goudentijd: '/goudentijd',
-  // Tijdelijk (Wrapped 2026), los HTML-bestand in public/officeleague/. Bewust NIET in site.json:
-  // die pagina mag niet in de sitemap. Weghalen = deze regel + die map verwijderen.
-  officeleague: '/officeleague',
 };
 
 // Hoofddomeinen waarop de doorverwijzing geldt (niet op *.vercel.app, zodat previews blijven werken)
