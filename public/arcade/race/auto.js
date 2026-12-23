@@ -23,7 +23,8 @@ const AUTOS = {
 };
 // Ook de stad is een model van iemand anders
 const WERELDEN = [{ maker: "golukumar", model: "city", licentie: "CC BY 4.0", bron: "https://sketchfab.com/3d-models/city-2e358ed084524a8f963c146a19637815" },
-  { maker: "Katydid", model: "Cyberpunk city", licentie: "CC BY 4.0", bron: "https://sketchfab.com/3d-models/cyberpunk-city-02edd77665eb470ead0729894a29975e" }];
+  { maker: "Katydid", model: "Cyberpunk city", licentie: "CC BY 4.0", bron: "https://sketchfab.com/3d-models/cyberpunk-city-02edd77665eb470ead0729894a29975e" },
+  { maker: "born2012", model: "Cyberpunk City - #1", licentie: "CC BY 4.0", bron: "https://sketchfab.com/3d-models/cyberpunk-city-1-14d2eaa145ee42938e004115871adf6c" }];
 const LICENTIES = { "CC BY 4.0": "by", "CC BY-NC 4.0": "by-nc", "CC BY-NC-SA 4.0": "by-nc-sa" };
 const KLEUREN = { zilver: "#8f959d", blauw: "#0b3fae", groen: "#07452c", rood: "#b0150f", oranje: "#e05a08", zwart: "#0c0d10" };
 

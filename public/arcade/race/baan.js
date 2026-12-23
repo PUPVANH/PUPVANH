@@ -187,3 +187,21 @@ BANEN.neon = {
     { blok: "recht", lengte: 130 },
   ],
 };
+
+// Spa-Francorchamps op 62% van de echte grootte, dwars door een neonstad.
+// Het verloop van de weg staat in spa-route.js. Plaatsen hieronder zijn in meter vanaf de start.
+BANEN.spa = {
+  naam: "Neon Spa",
+  naamEN: "Neon Spa",
+  wereld: "spa",
+  uitleg: "Eén ronde Francorchamps door een neonstad: rem voor La Source, vol gas door de Raidillon en hoog langs de daken naar Les Combes.",
+  uitlegEN: "One lap of Francorchamps through a neon city: brake for La Source, flat out through Raidillon and up past the rooftops to Les Combes.",
+  rondes: 1,
+  breedte: 14,
+  kerb: 2,             // kerbstones naast de weg
+  autoHelling: 16,     // hoe schuin de scherpste bochten liggen, in graden
+  medailles: { goud: 65, zilver: 72, brons: 88 },
+  boosts: [{ op: 300, plek: 0 }, { op: 860, plek: 0 }, { op: 2500, plek: 0 }, { op: 3240, plek: 0 }],
+  checkpoints: [480, 1180, 2060, 2600, 3180, 3860],
+  namen: [{ op: 90, tekst: "LA SOURCE" }, { op: 500, tekst: "EAU ROUGE" }, { op: 610, tekst: "RAIDILLON" }, { op: 960, tekst: "KEMMEL" }, { op: 1320, tekst: "LES COMBES" }, { op: 1480, tekst: "MALMEDY" }, { op: 1700, tekst: "BRUXELLES" }, { op: 2200, tekst: "POUHON" }, { op: 2650, tekst: "FAGNES" }, { op: 2890, tekst: "CAMPUS" }, { op: 3050, tekst: "STAVELOT" }, { op: 3460, tekst: "BLANCHIMONT" }, { op: 4000, tekst: "BUS STOP" }],
+};

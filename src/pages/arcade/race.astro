@@ -59,7 +59,7 @@ const V = '/arcade/race';
 import * as drie from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 window.THREE = { ...drie, GLTFLoader };
-for (const naam of ["teksten", "baan", "stad-route", "baanbouw", "auto", "wereld", "game"]) await new Promise((goed, fout) => { const s = document.createElement("script"); s.src = (window.MAP || "") + naam + ".js"; s.onload = goed; s.onerror = fout; document.body.append(s); });
+for (const naam of ["teksten", "baan", "stad-route", "spa-route", "baanbouw", "auto", "wereld", "game"]) await new Promise((goed, fout) => { const s = document.createElement("script"); s.src = (window.MAP || "") + naam + ".js"; s.onload = goed; s.onerror = fout; document.body.append(s); });
 </script>
 </body>
 </html>

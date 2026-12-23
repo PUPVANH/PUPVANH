@@ -154,7 +154,7 @@ let ronde = 0;
 function toonRonde() {
   const r = route.rondes ? klem(Math.floor((auto.s - route.start - 5) / route.rondeLengte) + 1, 1, route.rondes) : 0;
   if (r === ronde && r) return; ronde = r;
-  $("record").textContent = (r ? `${T("ronde")} ${r}/${route.rondes} · ` : "") + (beste ? T("beste") + " " + tijdTekst(beste.tijd) : T("eerste"));
+  $("record").textContent = (route.rondes > 1 ? `${T("ronde")} ${r}/${route.rondes} · ` : "") + (beste ? T("beste") + " " + tijdTekst(beste.tijd) : T("eerste"));
 }
 function begin() {
   if (!wagen || $("start").disabled) return;
@@ -195,7 +195,7 @@ async function kiesBaan(naam) {
   try {
     const stad = baan.wereld !== "stadion" ? await laadModel(`werelden/${baan.wereld}.glb`, b => { if (mijn === bezig) knop.textContent = `${T("mb")} ${(b / 1e6).toFixed(1)} MB`; }) : null;
     if (mijn !== bezig) return;
-    baanNaam = naam; BAAN = baan; route = baan.wereld === "stad" ? bouwStraat(baan, STADROUTE) : bouwBaan(baan); try { localStorage.setItem("avondstadion-baan", naam); } catch (e) {}
+    baanNaam = naam; BAAN = baan; route = baan.wereld === "stad" ? bouwStraat(baan, STADROUTE) : baan.wereld === "spa" ? bouwStraat(baan, SPAROUTE) : bouwBaan(baan); try { localStorage.setItem("avondstadion-baan", naam); } catch (e) {}
     const oud = wereld; wereld = maakWereld(route, baan, stad);
     if (!spiegeling) spiegeling = new THREE.PMREMGenerator(renderer).fromScene(wereld.spiegel, .015).texture; wereld.scene.environment = spiegeling;
     if (oud) oud.scene.traverse(o => { if (o.material && !(wagen && wagen.groep.getObjectById(o.id))) for (const m of [o.material].flat()) for (const k of ["map", "emissiveMap", "roughnessMap"]) if (m[k] && m[k].isCanvasTexture) m[k].dispose(); if (o.geometry && !o.isSprite && ![wagen, spook].some(w => w && w.groep.getObjectById(o.id))) o.geometry.dispose(); });
