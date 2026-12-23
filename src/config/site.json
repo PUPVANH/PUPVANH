@@ -75,6 +75,21 @@
       "built": "DEC 2026", "updated": "DEC 2026",
       "sitemap": { "changefreq": "weekly", "priority": 0.6 }
     },
+    "arcade": {
+      "naam": "Arcade", "url": "https://arcade.pupvanh.com/", "pad": "/arcade", "subdomein": "arcade",
+      "built": "DEC 2026", "updated": "DEC 2026",
+      "sitemap": { "changefreq": "monthly", "priority": 0.6 }
+    },
+    "arcadeSloth": {
+      "naam": "Luiaard lancering", "url": "https://arcade.pupvanh.com/sloth", "pad": "/arcade/sloth",
+      "built": "DEC 2026", "updated": "DEC 2026",
+      "sitemap": { "changefreq": "monthly", "priority": 0.5 }
+    },
+    "arcadeCoasters": {
+      "naam": "Viltjestoren", "url": "https://arcade.pupvanh.com/coasters", "pad": "/arcade/coasters",
+      "built": "DEC 2026", "updated": "DEC 2026",
+      "sitemap": { "changefreq": "monthly", "priority": 0.5 }
+    },
     "siviez": {
       "naam": "Siviez", "url": "https://siviez.com/", "extern": true
     }

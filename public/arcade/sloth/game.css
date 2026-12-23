@@ -1,0 +1,34 @@
+/* Opmaak van Luiaard lancering. Kleuren staan hieronder in :root. */
+:root{color-scheme:light;--ink:#3b1f33;--cream:#fff3d9;--red:#d8382f}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#f5a56b;color:var(--ink);font:700 16px/1.4 Nunito,system-ui,sans-serif}
+#spel{position:relative;height:100%;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+header{position:absolute;top:0;left:0;right:0;padding:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+h1,#afstand,#titel,button{font-family:"Lilita One",Nunito,sans-serif;font-weight:400}
+h1{margin:0;font-size:clamp(22px,4vw,34px);line-height:1;color:var(--cream)}
+#afstand{font-size:clamp(36px,8vw,64px);line-height:1;color:var(--cream);margin-top:6px;font-variant-numeric:tabular-nums}
+#rechts{text-align:right;display:grid;gap:8px;justify-items:end}
+#record{background:var(--cream);border-radius:12px;padding:8px 14px}
+button{font-size:18px;min-height:44px;border:0;border-radius:12px;padding:8px 16px;cursor:pointer;color:var(--ink);background:var(--cream)}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+#knoppen{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;pointer-events:auto}
+#knoppen button{font-size:16px}
+#gebied{color:var(--cream);font-size:17px;margin-top:4px}
+#worpen{display:flex;gap:5px;margin-top:10px}
+#worpen span{min-width:42px;height:28px;border-radius:8px;background:rgba(59,31,51,.45);color:var(--cream);font-size:14px;display:grid;place-items:center;padding:0 6px}
+#worpen .nu{outline:3px solid var(--cream)}#worpen .af{background:var(--cream);color:var(--ink)}
+#wind{background:var(--ink);color:var(--cream);border-radius:12px;padding:8px 14px}
+#roep{position:absolute;left:0;right:0;top:34%;text-align:center;font:400 clamp(30px,7vw,54px)/1 "Lilita One",Nunito,sans-serif;color:var(--cream);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;pointer-events:none;opacity:0;transition:opacity .25s}
+#roep.toon{opacity:1}
+#onder{position:absolute;left:16px;right:16px;bottom:20px;display:grid;justify-items:center;gap:10px;text-align:center}
+#kaart{background:var(--cream);border-radius:18px;padding:14px 22px;max-width:420px}
+#kaart[hidden]{display:none}
+#titel{font-size:30px;line-height:1.1}
+#knop{background:var(--red);color:#fff;font-size:24px;min-height:56px;padding:10px 34px;box-shadow:0 5px 0 #8f1f22}
+#knop:active{transform:translateY(4px);box-shadow:0 1px 0 #8f1f22}
+#knop[hidden]{display:none}
+#terug{pointer-events:auto;display:inline-block;color:var(--cream);text-decoration:none;font-size:16px;padding:12px 14px 10px 0;margin:-12px 0 0}
+#terug:hover{text-decoration:underline}#terug:focus-visible{outline:4px solid var(--cream)}
+/* gsm */
+@media(max-width:480px){#worpen span{min-width:34px;font-size:13px;padding:0 3px}#knoppen button{font-size:14px;padding:8px 10px}#record,#wind{font-size:14px;padding:8px 10px}}

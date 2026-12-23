@@ -1,0 +1,60 @@
+---
+// arcade.astro — startpagina van arcade.pupvanh.com (losse site, NL + EN)
+// Spel toevoegen of tekst wijzigen: src/data/arcade/games.json
+// Opmaak: src/styles/arcade.css · Beelden: public/arcade/
+import BaseHead from '../components/shared/BaseHead.astro';
+import '../styles/arcade.css';
+import data from '../data/arcade/games.json';
+import { arcadeLink } from '../lib/arcade';
+---
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<BaseHead
+  pagina="arcade"
+  title="Arcade · gratis spelletjes in je browser · Free mini games"
+  description="Kleine gratis spelletjes voor tussendoor: stapel bierviltjes, lanceer een luiaard of raad de vlag. Meteen spelen op gsm of computer, in het NL en EN."
+  favicon="/arcade/favicon.svg"
+  ogImage="/arcade/og.jpg"
+  locale="nl_BE"
+  siteName="Arcade"
+/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+  <h1>Arcade</h1>
+  <div id="talen" role="group" aria-label="Taal / Language">
+    <button type="button" id="nl" aria-pressed="true">NL</button><button type="button" id="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+<main>
+  {data.spellen.map((s) => (
+    <a class="tegel" href={arcadeLink(s.link)} style={`--voet:${s.kleur}`}>
+      <img src={`/arcade/${s.beeld}`} alt="" />
+      <div>
+        <h2 data-nl={s.nl.naam} data-en={s.en.naam}>{s.nl.naam}</h2>
+        <p data-nl={s.nl.tekst} data-en={s.en.tekst}>{s.nl.tekst}</p>
+      </div>
+    </a>
+  ))}
+</main>
+<footer><span data-nl="Gemaakt door" data-en="Made by">Gemaakt door</span> <a href="https://www.pupvanh.com">PUPVANH</a></footer>
+
+<script is:inline>
+  // Taalknop: elk stuk tekst draagt beide talen bij zich (data-nl en data-en).
+  // De keuze wordt onthouden, en de spellen nemen ze over.
+  function toon(taal) {
+    document.documentElement.lang = taal;
+    document.querySelectorAll('[data-nl]').forEach((el) => { el.textContent = el.dataset[taal]; });
+    for (const t of ['nl', 'en']) document.getElementById(t).setAttribute('aria-pressed', t === taal);
+  }
+  let taal = (navigator.language || 'nl').startsWith('nl') ? 'nl' : 'en';
+  try { taal = localStorage.getItem('arcade-taal') || taal; } catch {}
+  toon(taal);
+  for (const t of ['nl', 'en']) document.getElementById(t).onclick = () => { toon(t); try { localStorage.setItem('arcade-taal', t); } catch {} };
+</script>
+</body>
+</html>
