@@ -6,7 +6,7 @@ Gebouwd met [Astro](https://astro.build), online via Vercel. Elke push naar `mai
 | Site | Adres | Pagina-bestand |
 |---|---|---|
 | Home | www.pupvanh.com | `src/pages/index.astro` |
-| Notes | www.pupvanh.com/notes | `src/pages/notes.astro` |
+| Notes (⏸ offline) | www.pupvanh.com/notes | `src/pages/_notes.astro` — terugzetten: zie uitleg bovenaan dat bestand |
 | Foto's | www.pupvanh.com/jpg | `src/pages/jpg.astro` |
 | Bookmarks | www.pupvanh.com/bookmarks | `src/pages/bookmarks.astro` |
 | Pups | pups.pupvanh.com | `src/pages/pups.astro` |

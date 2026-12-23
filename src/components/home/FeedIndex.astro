@@ -3,12 +3,14 @@
 import home from '../../data/home/home.json';
 import notesData from '../../data/notes/posts.json';
 import bookmarksData from '../../data/bookmarks/bookmarks.json';
+import arcadeData from '../../data/arcade/games.json';
 import { fotos, fotoOpNaam } from '../../lib/jpg';
 
 const aantallen: Record<string, number> = {
   fotos: fotos.length,
   notes: notesData.posts.length,
   bookmarks: bookmarksData.bookmarks.length,
+  spellen: arcadeData.spellen.length,
 };
 const vul = (t: string) => t.replace(/\{(\w+)\}/g, (m, k) => (k in aantallen ? String(aantallen[k]) : m));
 
@@ -93,6 +95,7 @@ const items = home.feed.items.map((it: any, i: number) => {
   .rimg.siviez{background:linear-gradient(200deg,var(--merk-teal),var(--merk-bos));}
   .rimg.ariba{background:linear-gradient(140deg,var(--merk-goud),#8b6d3a);}
   .rimg.flags{background:linear-gradient(160deg,#008080,var(--merk-bos));}
+  .rimg.arcade{background:#3b1f33;} /* donkerpaars van de arcade */
   .rimg.bookmarks{
     background:linear-gradient(140deg,var(--merk-goud),var(--merk-ember));
     display:flex;align-items:center;justify-content:center;

@@ -4,12 +4,12 @@
   "menu": {
     "_uitleg": "Links in de bovenbalk. 'groep' 1 = eigen pagina's, 2 = losse sites (na de •••). extern = opent in nieuw tabblad.",
     "links": [
-      { "label": "notes", "href": "/notes", "groep": 1 },
       { "label": "bookmarks", "href": "/bookmarks", "groep": 1 },
       { "label": "jpg", "href": "/jpg", "groep": 1 },
       { "label": "ariba", "href": "https://fcariba.pupvanh.com/", "groep": 2 },
       { "label": "siviez", "href": "https://siviez.com/", "groep": 2, "extern": true },
       { "label": "flags", "href": "https://flags.pupvanh.com/", "groep": 2 },
+      { "label": "arcade", "href": "https://arcade.pupvanh.com/", "groep": 2 },
       { "label": "pups", "href": "https://pups.pupvanh.com/", "groep": 2 },
       { "label": "bar", "href": "https://goudentijd.pupvanh.com/", "groep": 2 }
     ],
@@ -31,10 +31,10 @@
   },
 
   "tellers": {
-    "_uitleg": "De cijfers worden automatisch geteld (foto's, notes, bookmarks, projecten uit de feed). Enkel de labels pas je hier aan.",
+    "_uitleg": "De cijfers worden automatisch geteld (foto's, projecten uit de feed, spelletjes van de arcade, bookmarks). Enkel de labels pas je hier aan.",
     "fotos": "// photos",
     "projecten": "// projects",
-    "notes": "// writings",
+    "spellen": "// games",
     "bookmarks": "// bookmarks"
   },
 
@@ -48,17 +48,17 @@
   },
 
   "feed": {
-    "_uitleg": "De lijst 'index — the feed'. Bovenaan = nieuwste. 'type' = het label rechts (project, bar, photos, …); alles behalve photos, bookmarks en writing telt mee als project. 'foto' = bestandsnaam uit src/photos/, 'beeld' = pad in public/ (logo), 'symbool' = teken als er geen beeld is, 'passend' = beeld volledig tonen (logo's), 'stijl' = achtergrondkleur (photos, pups, siviez, ariba, flags, bookmarks, text). In 'datum' worden {fotos}, {bookmarks} en {notes} automatisch vervangen door het aantal.",
+    "_uitleg": "De lijst 'index — the feed'. Bovenaan = nieuwste. 'type' = het label rechts (project, bar, photos, …); alles behalve photos, bookmarks en writing telt mee als project. 'foto' = bestandsnaam uit src/photos/, 'beeld' = pad in public/ (logo), 'symbool' = teken als er geen beeld is, 'passend' = beeld volledig tonen (logo's), 'stijl' = achtergrondkleur (photos, pups, siviez, ariba, flags, bookmarks, text). In 'datum' worden {fotos}, {bookmarks}, {notes} en {spellen} automatisch vervangen door het aantal. Stijl 'arcade' = donkerpaars (zoals de arcade).",
     "titel": "[ index — the feed ]",
     "sub": "// most recent first",
     "items": [
+      { "titel": "Arcade — <em>free mini games in your browser</em>", "href": "https://arcade.pupvanh.com/", "stijl": "arcade", "type": "games", "datum": "{spellen} games", "beeld": "/arcade/favicon.svg", "passend": true },
       { "titel": "De Gouden Tijd — <em>a classic bar in Ghent</em>", "href": "https://goudentijd.pupvanh.com/", "stijl": "ariba", "type": "bar", "datum": "since dec 2026", "beeld": "/goudentijd/gevel-de-gouden-tijd-gent.jpg" },
       { "titel": "PUPVANH.jpg — <em>photographs on the road</em>", "href": "/jpg", "stijl": "photos", "type": "photos", "datum": "{fotos} frames", "foto": "2024-08_it_Venice_Grand-Canal-from-the-bridge_tall.jpg" },
       { "titel": "pups by puppy — <em>dog-inspired streetwear</em>", "href": "https://pups.pupvanh.com/", "stijl": "pups", "type": "project", "datum": "via DM only", "beeld": "/pups/designs/og.png", "passend": true },
       { "titel": "Rosablanche C34 — <em>Siviez, Swiss Alps</em>", "href": "https://siviez.com/", "extern": true, "stijl": "siviez", "type": "project", "datum": "live on siviez.com", "foto": "2024-06_ch_Siviez_The-valley-wakes_tall.jpg" },
       { "titel": "FC Ariba — <em>MVBI Izegem, reeks 1</em>", "href": "https://fcariba.pupvanh.com/", "stijl": "ariba", "type": "project", "datum": "since 2022", "beeld": "/ariba/fc-ariba-logo.svg", "passend": true },
       { "titel": "Bookmarks — <em>worth your click</em>", "href": "/bookmarks", "stijl": "bookmarks", "type": "bookmarks", "datum": "{bookmarks} links", "symbool": "★" },
-      { "titel": "Notes — <em>rants, building, learning</em>", "href": "/notes", "stijl": "text", "type": "writing", "datum": "{notes} notes", "symbool": "✎" },
       { "titel": "Flagsquiz — <em>guess all 197 flags</em>", "href": "https://flags.pupvanh.com/", "stijl": "flags", "type": "project", "datum": "passport stamps", "beeld": "/favicons/flags.svg", "passend": true }
     ]
   },

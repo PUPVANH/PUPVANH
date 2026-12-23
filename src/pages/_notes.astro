@@ -1,4 +1,7 @@
 ---
+// OFFLINE: het "_" vooraan de bestandsnaam zorgt dat Astro deze pagina overslaat (/notes geeft een 404).
+// Terug online? Hernoem naar notes.astro, zet "offline" op false in site.json → paginas → notes,
+// en zet de links terug in home.json (menu + feed) en site.json (menu).
 // /notes — de notes zelf staan in src/data/notes/posts.json (nieuwste bovenaan).
 import Layout from '../layouts/Layout.astro';
 import MiniNav from '../components/home/MiniNav.astro';
