@@ -22,12 +22,13 @@ function trek(route, vorm, mat, { van = 0, tot = route.rondeLengte || route.punt
   const m = new THREE.Mesh(g, mat); m.receiveShadow = true; return m;
 }
 
-function maakWereld(route, BAAN, stad) {
+function maakWereld(route, BAAN, model) {
+  const neon = BAAN.wereld === "neon" ? model : null, stad = BAAN.wereld === "stad" ? model : null;
   const scene = new THREE.Scene(), klok = [];
   scene.fog = new THREE.Fog("#3a4a63", 200, 950);
 
   // --- Lucht: laatste avondlicht ---
-  const luchtKleur = `vec3 lucht(vec3 d){ float h=max(d.y,0.); vec3 k=mix(vec3(.95,.46,.2),vec3(.42,.36,.42),smoothstep(0.,.13,h)); k=mix(k,vec3(.07,.17,.33),smoothstep(.08,.38,h)); k=mix(k,vec3(.015,.04,.11),smoothstep(.35,1.,h)); float w=max(0.,dot(normalize(d.xz+1e-4),normalize(vec2(-1.,.15)))); return mix(k*.62,k*1.15,w); }`;
+  const luchtKleur = neon ? `vec3 lucht(vec3 d){ float h=max(d.y,0.); vec3 k=mix(vec3(.30,.05,.16),vec3(.05,.07,.16),smoothstep(0.,.16,h)); k=mix(k,vec3(.008,.014,.04),smoothstep(.12,.6,h)); float w=max(0.,dot(normalize(d.xz+1e-4),normalize(vec2(-1.,.15)))); return mix(k,k+vec3(.0,.09,.13)*(1.-smoothstep(0.,.3,h)),w); }` : `vec3 lucht(vec3 d){ float h=max(d.y,0.); vec3 k=mix(vec3(.95,.46,.2),vec3(.42,.36,.42),smoothstep(0.,.13,h)); k=mix(k,vec3(.07,.17,.33),smoothstep(.08,.38,h)); k=mix(k,vec3(.015,.04,.11),smoothstep(.35,1.,h)); float w=max(0.,dot(normalize(d.xz+1e-4),normalize(vec2(-1.,.15)))); return mix(k*.62,k*1.15,w); }`;
   const koepel = new THREE.Mesh(new THREE.SphereGeometry(900, 32, 20), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
     vertexShader: "varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
     fragmentShader: `varying vec3 d; ${luchtKleur} float r(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);} void main(){ vec3 n=normalize(d); vec3 k=lucht(n); vec2 g=floor(n.xz/(n.y+.3)*160.); k+=step(.9965,r(g))*smoothstep(.25,.7,n.y)*.55; gl_FragColor=vec4(pow(k,vec3(.4545)),1.); }` }));
@@ -36,14 +37,14 @@ function maakWereld(route, BAAN, stad) {
   // Een eenvoudige kopie van de lucht met lampen, voor weerspiegelingen op de lak
   const spiegel = new THREE.Scene();
   spiegel.add(new THREE.Mesh(new THREE.SphereGeometry(50, 24, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: "varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }", fragmentShader: `varying vec3 d; ${luchtKleur} void main(){ vec3 n=normalize(d); vec3 k=n.y<0.?vec3(.03,.045,.04):lucht(n)*1.1; gl_FragColor=vec4(k,1.); }` })));
-  for (let i = 0; i < 8; i++) { const h = i / 8 * 6.283 + .3, m = new THREE.Mesh(new THREE.PlaneGeometry(7, 3), new THREE.MeshBasicMaterial({ color: new THREE.Color(14, 14.5, 15), side: THREE.DoubleSide })); m.position.set(Math.cos(h) * 30, 17, Math.sin(h) * 30); m.lookAt(0, 0, 0); spiegel.add(m); }
+  for (let i = 0; i < 8; i++) { const h = i / 8 * 6.283 + .3, m = new THREE.Mesh(new THREE.PlaneGeometry(7, 3), new THREE.MeshBasicMaterial({ color: neon ? [new THREE.Color(1, 9, 13), new THREE.Color(13, 1.5, 8), new THREE.Color(2.5, 2.2, 6)][i % 3] : new THREE.Color(14, 14.5, 15), side: THREE.DoubleSide })); m.position.set(Math.cos(h) * 30, 17, Math.sin(h) * 30); m.lookAt(0, 0, 0); spiegel.add(m); }
 
   // --- Licht ---
-  scene.add(new THREE.HemisphereLight("#a9c2e8", "#66756f", 1.25));
-  const zon = new THREE.DirectionalLight("#fff4e2", 2.6); zon.castShadow = true; zon.shadow.mapSize.set(2048, 2048);
+  scene.add(neon ? new THREE.HemisphereLight("#8fb4ff", "#5a3a78", 1.15) : new THREE.HemisphereLight("#a9c2e8", "#66756f", 1.25));
+  const zon = new THREE.DirectionalLight(neon ? "#cfe0ff" : "#fff4e2", neon ? 1.7 : 2.6); zon.castShadow = true; zon.shadow.mapSize.set(2048, 2048);
   Object.assign(zon.shadow.camera, { left: -48, right: 48, top: 48, bottom: -48, near: 1, far: 220 }); zon.shadow.bias = -.0004; zon.shadow.normalBias = .05; scene.add(zon, zon.target);
 
-  const stadion = !stad, einde = route.rondeLengte || route.punten.length;
+  const stadion = !model, einde = route.rondeLengte || route.punten.length;
   // --- Grasveld ---
   const doos = new THREE.Box3(); route.punten.forEach(q => doos.expandByPoint(q.p));
   const mid = doos.getCenter(V3()), bx = (doos.max.x - doos.min.x) / 2 + 42, bz = (doos.max.z - doos.min.z) / 2 + 42; mid.y = 0; koepel.position.copy(mid);
@@ -64,14 +65,16 @@ function maakWereld(route, BAAN, stad) {
     g.globalAlpha = .75; for (let i = 0; i < 2; i++) g.fillRect(b / 2 - 5, i * h / 2 + 60, 10, h / 4);
     g.globalAlpha = 1; for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? "#eceff2" : "#d2382b"; g.fillRect(0, i * h / 8, .032 * b, h / 8); g.fillRect(.968 * b, i * h / 8, .032 * b, h / 8); }
   }));
-  scene.add(trek(route, Array.from({ length: 13 }, (_, i) => [-H + 2 * H * i / 12, 0, i / 12]), new THREE.MeshStandardMaterial({ map: asfalt, roughness: .62, metalness: .05, envMapIntensity: .6, emissive: "#ffffff", emissiveMap: asfalt, emissiveIntensity: .09 }), { uvLengte: 16 }));
-  const beton = new THREE.MeshStandardMaterial({ color: "#7f8894", roughness: .8, side: THREE.DoubleSide, envMapIntensity: .5 });
+  const plassen = neon && tex(doekje(512, 512, (g, b, h) => { g.fillStyle = "rgb(0,105,0)"; g.fillRect(0, 0, b, h); for (let i = 0; i < 16; i++) { const x = kans() * b, y = kans() * h, m = 60 + kans() * 90, q = g.createRadialGradient(x, y, 0, x, y, m); q.addColorStop(0, "rgba(0,48,0,.8)"); q.addColorStop(1, "rgba(0,105,0,0)"); g.fillStyle = q; g.fillRect(x - m, y - m, 2 * m, 2 * m); } }));
+  if (plassen) plassen.colorSpace = THREE.NoColorSpace;
+  scene.add(trek(route, Array.from({ length: 13 }, (_, i) => [-H + 2 * H * i / 12, 0, i / 12]), new THREE.MeshStandardMaterial({ map: asfalt, roughness: neon ? 1 : .62, roughnessMap: plassen || null, metalness: neon ? .25 : .05, envMapIntensity: neon ? 1.1 : .6, color: neon ? "#8f98ad" : "#ffffff", emissive: "#ffffff", emissiveMap: asfalt, emissiveIntensity: neon ? .17 : .09 }), { uvLengte: 16 }));
+  const beton = new THREE.MeshStandardMaterial({ color: neon ? "#20242f" : "#7f8894", roughness: neon ? .45 : .8, side: THREE.DoubleSide, envMapIntensity: .5 });
   const bak = trek(route, [[H, 0], [H + .5, 0], [H + .5, -.9], [-H - .5, -.9], [-H - .5, 0], [-H, 0]], beton); bak.castShadow = true; scene.add(bak);
-  const reling = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .45, metalness: .35, map: tex(doekje(512, 64, g => { g.fillStyle = "#e4e8ec"; g.fillRect(0, 0, 512, 64); g.fillStyle = "#1a5fae"; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(i * 128, 64); g.lineTo(i * 128 + 40, 0); g.lineTo(i * 128 + 88, 0); g.lineTo(i * 128 + 48, 64); g.fill(); } })) });
-  reling.map.rotation = Math.PI / 2;
+  const reling = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .45, metalness: .35, map: tex(doekje(512, 64, g => { g.fillStyle = neon ? "#1b1f2b" : "#e4e8ec"; g.fillRect(0, 0, 512, 64); g.fillStyle = neon ? "#d81e7a" : "#1a5fae"; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(i * 128, 64); g.lineTo(i * 128 + 40, 0); g.lineTo(i * 128 + 88, 0); g.lineTo(i * 128 + 48, 64); g.fill(); } })) });
+  reling.map.rotation = Math.PI / 2; if (neon) { reling.emissiveMap = reling.map; reling.emissive.set("#ffffff"); reling.emissiveIntensity = .55; }
   for (const k of [-1, 1]) {
     const r = trek(route, [[k * H, .02], [k * (H + .1), .85], [k * (H + .4), .85], [k * (H + .5), 0]], reling, { uvLengte: 8 }); r.castShadow = true; scene.add(r);
-    scene.add(trek(route, [[k * (H + .1), .87], [k * (H + .4), .87]], new THREE.MeshBasicMaterial({ color: k < 0 ? "#7fdcff" : "#ffd98a", side: THREE.DoubleSide, toneMapped: false })));
+    scene.add(trek(route, [[k * (H + .1), .87], [k * (H + .4), .87]], new THREE.MeshBasicMaterial({ color: neon ? (k < 0 ? "#19f0ff" : "#ff2fa0") : k < 0 ? "#7fdcff" : "#ffd98a", side: THREE.DoubleSide, toneMapped: false })));
   }
   // Schans: gestreepte strook, zodat je hem ziet aankomen
   const L = route.punten, streep = new THREE.MeshStandardMaterial({ roughness: .6, map: tex(doekje(256, 256, g => { g.fillStyle = "#f2c21c"; g.fillRect(0, 0, 256, 256); g.fillStyle = "#1b1c20"; for (let i = -1; i < 3; i++) { g.beginPath(); g.moveTo(0, i * 128); g.lineTo(128, i * 128 + 64); g.lineTo(256, i * 128); g.lineTo(256, i * 128 + 64); g.lineTo(128, i * 128 + 128); g.lineTo(0, i * 128 + 64); g.fill(); } })) });
@@ -89,6 +92,22 @@ function maakWereld(route, BAAN, stad) {
 
   // Poorten
   const staal = new THREE.MeshStandardMaterial({ color: "#2a3340", metalness: .6, roughness: .35 }), basis = new THREE.Matrix4();
+  const lichtstraal = (kleur, q, z) => {                      // hoge lichtstraal naast de finish
+    const c = doekje(8, 128, g => { const v = g.createLinearGradient(0, 128, 0, 0); v.addColorStop(0, "rgba(255,255,255,.75)"); v.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = v; g.fillRect(0, 0, 8, 128); });
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(1.1, .8, 75, 16, 1, true), new THREE.MeshBasicMaterial({ map: tex(c), color: kleur, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false })); m.position.copy(q.p).addScaledVector(q.r, z); m.position.y += 37; scene.add(m);
+  };
+  const eindpoort = (i, woord) => {                           // grote geblokte finish, met strepen op de weg ervoor
+    const q = L[i], blokjes = (b, h, nx, ny) => doekje(b, h, g => { for (let x = 0; x < nx; x++) for (let y = 0; y < ny; y++) { g.fillStyle = (x + y) % 2 ? "#0f1115" : "#f7f8fa"; g.fillRect(x * b / nx, y * h / ny, b / nx + 1, h / ny + 1); } });
+    const c = blokjes(2048, 512, 32, 8), g = c.getContext("2d"); g.fillStyle = "#d2382b"; g.fillRect(0, 128, 2048, 256); g.fillStyle = "#fff"; g.font = 'italic 800 250px "Barlow Condensed","Arial Narrow",sans-serif'; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(woord, 1024, 266, 1900);
+    const groep = new THREE.Group(), vlak = new THREE.MeshBasicMaterial({ map: tex(c), toneMapped: false }), zij = new THREE.MeshBasicMaterial({ map: tex(blokjes(64, 640, 2, 20)), toneMapped: false });
+    for (const k of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(1.6, 13, 1.6), zij); p.position.set(k * (H + 1.7), 6.2, 0); groep.add(p); lichtstraal(k < 0 ? "#ff4a3c" : "#ffffff", q, k * (H + 1.7)); }
+    const balk = new THREE.Mesh(new THREE.BoxGeometry(2 * H + 5, 4.6, 1.4), [staal, staal, staal, staal, vlak, vlak]); balk.position.y = 12; groep.add(balk);
+    basis.makeBasis(q.r, q.n, q.t.clone().negate()); groep.quaternion.setFromRotationMatrix(basis); groep.position.copy(q.p); scene.add(groep);
+    scene.add(trek(route, [[-H, 0, 0], [H, 0, 1]], new THREE.MeshBasicMaterial({ map: tex(blokjes(512, 512, 8, 8)), color: "#d8dbe0" }), { van: Math.max(0, i - 5), tot: i + 7, uvLengte: 2 * H, los: .025 }));
+    if (!route.rondes) for (const m of [100, 200]) { const v = L[i - m]; if (!v || !v.vast) continue;            // afstandsborden
+      const d = doekje(256, 160, g => { g.fillStyle = "#d2382b"; g.fillRect(0, 0, 256, 160); g.fillStyle = "#fff"; g.font = 'italic 800 120px "Barlow Condensed","Arial Narrow",sans-serif'; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(m + " m", 128, 86, 230); });
+      for (const k of [-1, 1]) { const b = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 2.75), new THREE.MeshBasicMaterial({ map: tex(d), side: THREE.DoubleSide, toneMapped: false })); basis.makeBasis(v.r, v.n, v.t.clone().negate()); b.quaternion.setFromRotationMatrix(basis); b.position.copy(v.p).addScaledVector(v.r, k * (H + 2.6)).addScaledVector(v.n, 3); scene.add(b); } }
+  };
   const poort = (i, woord, kleur) => {
     const q = L[i], g = new THREE.Group(), c = doekje(1024, 128, x => { x.fillStyle = kleur; x.fillRect(0, 0, 1024, 128); x.fillStyle = "#fff"; x.font = 'italic 800 96px "Barlow Condensed","Arial Narrow",sans-serif'; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(woord, 512, 70); });
     for (const k of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(.7, 7, .7), staal); p.position.set(k * (H + 1), 3.2, 0); p.castShadow = true; g.add(p); }
@@ -97,7 +116,7 @@ function maakWereld(route, BAAN, stad) {
     const blok = tex(doekje(64, 64, x => { x.fillStyle = "#f4f4f4"; x.fillRect(0, 0, 64, 64); x.fillStyle = "#17181b"; x.fillRect(0, 0, 32, 32); x.fillRect(32, 32, 32, 32); }), 7, 1);
     if (woord !== "CHECKPOINT") scene.add(trek(route, [[-H, 0, 0], [H, 0, 1]], new THREE.MeshStandardMaterial({ map: blok, roughness: .6 }), { van: i - 1, tot: i + 1, uvLengte: 2, los: .02 }));
   };
-  poort(route.start + 5, stadion ? "START" : "START / FINISH", stadion ? "#1f7a4d" : "#d2382b"); route.poorten.forEach(i => { if (i < einde) poort(i, "CHECKPOINT", "#1a5fae"); }); if (stadion) poort(route.finish, "FINISH", "#d2382b");
+  route.rondes ? eindpoort(route.start + 5, "START / FINISH") : poort(route.start + 5, "START", "#1f7a4d"); route.poorten.forEach(i => { if (i < einde) poort(i, "CHECKPOINT", "#1a5fae"); }); if (!route.rondes) eindpoort(route.finish, "FINISH");
 
   if (stadion) {
   // --- Tribunes rond het veld ---
@@ -151,6 +170,54 @@ function maakWereld(route, BAAN, stad) {
     }
   }
 
+  // --- De neonstad: één stadsblok dat zich herhaalt, met lichtreclames en vliegend verkeer ---
+  if (neon) {
+    scene.fog = new THREE.Fog("#1c1630", 80, 660);
+    const PX = 336.6, PZ = 447.6, blokken = [], klaar = new Map();         // afstand tussen twee blokken
+    neon.traverse(o => { if (!o.isMesh) return; const oud = o.material; if (!klaar.has(oud)) {
+      const m = new THREE.MeshLambertMaterial({ map: oud.map, color: oud.color, side: THREE.DoubleSide, transparent: oud.transparent, opacity: oud.opacity }); m.name = oud.name;
+      if (oud.name === "Lightsa1") {                         // de ramen: elke toren krijgt zijn eigen lichtkleur
+        m.map = null; m.color.set("#05060c"); m.emissiveMap = oud.map; m.emissive.set("#ffffff"); m.emissiveIntensity = 2.1;
+        m.onBeforeCompile = q => {
+          q.vertexShader = "varying vec3 vW;\n" + q.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vW = (modelMatrix * vec4(position, 1.)).xyz;");
+          q.fragmentShader = "varying vec3 vW;\n" + q.fragmentShader.replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+            vec2 c = floor(vW.xz / 41.); float r = fract(sin(dot(c, vec2(12.9, 78.2))) * 43758.5);
+            vec3 tint = r < .3 ? vec3(.45, 1.1, 1.25) : r < .5 ? vec3(1.3, .5, 1.) : r < .75 ? vec3(1.35, 1., .55) : vec3(1.);
+            totalEmissiveRadiance *= tint * (1. + .5 * smoothstep(120., 0., vW.y));`);
+        };
+      }
+      klaar.set(oud, m); }
+    });
+    const i0 = Math.floor((doos.min.x - 260) / PX + .5), i1 = Math.floor((doos.max.x + 260) / PX + .5), k0 = Math.floor((doos.min.z - 260) / PZ + .5), k1 = Math.floor((doos.max.z + 260) / PZ + .5);
+    for (let i = i0; i <= i1; i++) for (let k = k0; k <= k1; k++) { const c = neon.clone(true); c.traverse(o => { if (o.isMesh) { o.material = klaar.get(o.material) || o.material; } }); c.position.set(i * PX, 0, k * PZ); scene.add(c); blokken.push(c); }
+    // Blokken die volledig in de mist liggen, worden niet getekend
+    klok.push((t, dt, oog) => { for (const c of blokken) { const dx = Math.max(0, Math.abs(oog.x - c.position.x) - PX / 2), dz = Math.max(0, Math.abs(oog.z - c.position.z) - PZ / 2); c.visible = dx * dx + dz * dz < 640 * 640; } });
+    // Straten diep beneden, met lichtjes
+    const straat = tex(doekje(512, 512, g => { g.fillStyle = "#07080f"; g.fillRect(0, 0, 512, 512); for (const [x, y, b, h, kl] of [[240, 0, 5, 512, "#ff8a3c"], [262, 0, 5, 512, "#e9f2ff"], [0, 240, 512, 5, "#ff3c6e"], [0, 262, 512, 5, "#ffe2b0"]]) { g.fillStyle = kl; g.globalAlpha = .9; if (b > h) for (let q = 0; q < 512; q += 9) g.fillRect(q, y, 5, h); else for (let q = 0; q < 512; q += 9) g.fillRect(x, q, b, 5); } g.globalAlpha = 1; }), 40, 40);
+    const bodem = new THREE.Mesh(new THREE.PlaneGeometry(2600, 2600), new THREE.MeshBasicMaterial({ map: straat })); bodem.rotation.x = -Math.PI / 2; bodem.position.set(mid.x, -.6, mid.z); scene.add(bodem);
+    // Lichtreclames naast de baan
+    const woorden = ["PUPVANH", "VOLGAS", "NEON", "ARCADE", "NOODLES", "HOTEL 88", "KARAOKE", "24/7"], kleuren = ["#19f0ff", "#ff2fa0", "#ffd23c", "#7dff6a"];
+    const bord = woorden.map((w, i) => { const kl = kleuren[i % 4], staand = i % 2 === 0, c = doekje(staand ? 160 : 768, staand ? 768 : 200, (g, b, h) => {
+      g.fillStyle = "rgba(6,8,18,.86)"; g.fillRect(0, 0, b, h); g.strokeStyle = kl; g.lineWidth = 10; g.shadowColor = kl; g.shadowBlur = 22; g.strokeRect(14, 14, b - 28, h - 28); g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle"; g.shadowBlur = 30;
+      if (staand) { const l = [...w], st = (h - 70) / l.length; g.font = `800 ${Math.min(104, st * .95)}px "Barlow Condensed","Arial Narrow",sans-serif`; l.forEach((x, k) => { for (let q = 0; q < 2; q++) g.fillText(x, b / 2, 35 + st * (k + .55)); }); }
+      else { g.font = 'italic 800 128px "Barlow Condensed","Arial Narrow",sans-serif'; for (let q = 0; q < 2; q++) g.fillText(w, b / 2, h / 2 + 6, b - 70); } });
+      return { m: new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, side: THREE.DoubleSide, toneMapped: false }), b: staand ? 6.5 : 25, h: staand ? 31 : 6.5 }; });
+    const pt = V3();
+    for (let i = 70, n = 0; i < L.length - 60; i += 34) {
+      const q = L[i], z = n % 2 ? 1 : -1, plekken = [[z, 17], [-z, 17], [z, 23], [-z, 23]]; if (q.n.y < .75) continue;
+      const vrij = plekken.find(([k, a]) => { pt.set(q.p.x - q.t.z * k * (a + 4), q.p.y + 8, q.p.z + q.t.x * k * (a + 4)); return L.every((o, j) => (Math.abs(i - j) < 14) || pt.distanceTo(o.p) > 27); }); if (!vrij) continue;
+      const w = bord[n++ % bord.length], m = new THREE.Mesh(new THREE.PlaneGeometry(w.b, w.h), w.m), [k, a] = vrij; m.position.set(q.p.x - q.t.z * k * a, q.p.y + (w.h > 20 ? 9 : 10), q.p.z + q.t.x * k * a); m.lookAt(m.position.x - q.t.x - q.t.z * -k * .5, m.position.y, m.position.z - q.t.z + q.t.x * -k * .5); scene.add(m); i += 40;
+    }
+    // Lichtringen rond de baan bij elke boost
+    const ring = new THREE.TorusGeometry(H + 4.5, .28, 8, 48), rm = [new THREE.MeshBasicMaterial({ color: "#19f0ff", toneMapped: false }), new THREE.MeshBasicMaterial({ color: "#ff2fa0", toneMapped: false })];
+    for (const b of route.boosts) for (let k = 0; k < 4; k++) { const q = L[b.tot + 4 + k * 9]; if (!q || !q.vast || q.n.y < .6) continue; const m = new THREE.Mesh(ring, rm[k % 2]); basis.makeBasis(q.r, q.n, q.t.clone().negate()); m.quaternion.setFromRotationMatrix(basis); m.position.copy(q.p).addScaledVector(q.n, 4); scene.add(m); }
+    // Vliegend verkeer in vaste banen
+    const N = 150, verkeer = new THREE.InstancedMesh(new THREE.BoxGeometry(4.5, 1.1, 1.8), new THREE.MeshBasicMaterial({ toneMapped: false }), N), vm = new THREE.Matrix4(), data = [], kl = new THREE.Color();
+    for (let i = 0; i < N; i++) { const langsX = i % 2 === 0, baan = Math.floor(kans() * 6), heen = baan % 2 ? 1 : -1; data.push({ langsX, a: kans(), v: (.012 + kans() * .008) * heen, vast: (langsX ? mid.z : mid.x) + (baan - 2.5) * 150 + 30, y: doos.min.y - 22 - baan % 3 * 9 }); verkeer.setColorAt(i, kl.set(heen > 0 ? "#ff3a4a" : "#eaf6ff")); }
+    verkeer.frustumCulled = false; scene.add(verkeer);
+    klok.push(t => { for (let i = 0; i < N; i++) { const d = data[i], u = ((d.a + d.v * t) % 1 + 1) % 1 * 1700 - 850; d.langsX ? vm.makeTranslation(mid.x + u, d.y, d.vast) : vm.makeRotationY(Math.PI / 2).setPosition(d.vast, d.y, mid.z + u); verkeer.setMatrixAt(i, vm); } verkeer.instanceMatrix.needsUpdate = true; });
+  }
+
   // --- Rook, stof en bandensporen ---
   const pluis = []; for (let i = 0; i < 60; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: gloed, transparent: true, depthWrite: false, opacity: 0 })); s.visible = false; scene.add(s); pluis.push({ s, l: 0, v: V3() }); }
   let pi = 0;
@@ -162,5 +229,6 @@ function maakWereld(route, BAAN, stad) {
   const spoor = (w, a, b) => { const o = vorigSpoor[w]; if (o && a) { spoorPos.set([...o[0].toArray(), ...o[1].toArray(), ...a.toArray(), ...b.toArray()], (si++ % MAX) * 12); spoorG.attributes.position.needsUpdate = true; } vorigSpoor[w] = a ? [a, b] : null; };
   klok.push((t, dt) => { for (const q of pluis) if (q.l > 0) { q.l -= dt * (q.gl ? 2.6 : 1.3); q.s.position.addScaledVector(q.v, dt); q.s.scale.setScalar(q.g * (q.gl ? .5 : 1 + (1 - q.l) * 3)); q.s.material.opacity = Math.max(0, q.l) * (q.gl ? 1 : .32); if (q.l <= 0) q.s.visible = false; } });
 
-  return { scene, zon, spiegel, rook, spoor, bij: (t, dt) => klok.forEach(f => f(t, dt)) };
+  const warm = aan => { for (const q of pluis) if (q.l <= 0) q.s.visible = aan; };
+  return { scene, zon, warm, spiegel, rook, spoor, bij: (t, dt, oog) => klok.forEach(f => f(t, dt, oog)) };
 }

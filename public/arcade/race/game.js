@@ -116,7 +116,7 @@ function stap() {
     }
   }
   // Van de baan of in het gras
-  const bodem = route.straat ? F.p.y - 4 : .4;
+  const bodem = route.straat ? F.p.y - 4 : route.zwevend ? F.p.y - 9 : .4;
   if (a.p.y < bodem || (a.lucht && a.luchtTijd > 5)) { a.p.y = Math.max(a.p.y, bodem); a.v.multiplyScalar(.97); if (a.v.y < 0) a.v.y = 0; a.weg += STAP; if (a.weg > .5) { if (staat === "race") terugNaarCheckpoint(); else a.v.set(0, 0, 0); return; } }
 
   if (!a.lucht) for (const b of route.boosts) if (a.s > b.van && a.s < b.tot && Math.abs(zijw - b.plek) < 2.9) a.boost = 1.1;
@@ -156,7 +156,9 @@ function begin() {
 }
 function menu() { if (!route) return; zetOp(route.start, 0); tijd = 0; staat = "menu"; groot(""); scherm("menu"); }
 function finish() {
-  staat = "klaar";
+  staat = "klaar"; groot("FINISH"); setTimeout(() => { if ($("groot").textContent === "FINISH") groot(""); }, 1050);
+  const kl = ["#ff4a3c", "#ffd23c", "#19f0ff", "#ffffff", "#7dff6a"];       // confetti
+  for (let i = 0; i < 56; i++) wereld.rook(auto.p.clone().addScaledVector(auto.v, .12 + Math.random() * .25).addScaledVector(F.r, (Math.random() - .5) * 13).addScaledVector(auto.op, 1 + Math.random() * 7), auto.v.clone().multiplyScalar(.75).add(V3(Math.random() * 14 - 7, Math.random() * 9, Math.random() * 14 - 7)), kl[i % 5], .9, true);
   const m = BAAN.medailles, t = +tijd.toFixed(2), oud = beste && beste.tijd, record = !beste || t < oud;
   if (record) { beste = { tijd: t, auto: soort, splits: splits.slice(), pad: opname }; try { localStorage.setItem(sleutel(), JSON.stringify(beste)); } catch (e) {} }
   const volgend = t > m.brons ? ["brons", m.brons] : t > m.zilver ? ["zilver", m.zilver] : t > m.goud ? ["goud", m.goud] : null;
@@ -177,21 +179,33 @@ function startBeeld() {
 }
 
 // Baan kiezen: bouwt de weg en de wereld opnieuw op
-let spiegeling = null, bezig = 0;
+let spiegeling = null, bezig = 0, baanKlaar = false;
 async function kiesBaan(naam) {
-  const mijn = ++bezig, baan = BANEN[naam], knop = $("start"); knop.disabled = true; knop.textContent = T("laden");
+  const mijn = ++bezig, baan = BANEN[naam], knop = $("start"); baanKlaar = false; knop.disabled = true; knop.textContent = T("laden");
   document.querySelectorAll("#banen button").forEach(b => b.setAttribute("aria-pressed", b.dataset.n === naam));
   toonBaan(baan);
   try {
-    const stad = baan.wereld === "stad" ? await laadModel("werelden/stad.glb", b => { if (mijn === bezig) knop.textContent = `${T("mb")} ${(b / 1e6).toFixed(1)} MB`; }) : null;
+    const stad = baan.wereld !== "stadion" ? await laadModel(`werelden/${baan.wereld}.glb`, b => { if (mijn === bezig) knop.textContent = `${T("mb")} ${(b / 1e6).toFixed(1)} MB`; }) : null;
     if (mijn !== bezig) return;
-    baanNaam = naam; BAAN = baan; route = stad ? bouwStraat(baan, STADROUTE) : bouwBaan(baan); try { localStorage.setItem("avondstadion-baan", naam); } catch (e) {}
+    baanNaam = naam; BAAN = baan; route = baan.wereld === "stad" ? bouwStraat(baan, STADROUTE) : bouwBaan(baan); try { localStorage.setItem("avondstadion-baan", naam); } catch (e) {}
     const oud = wereld; wereld = maakWereld(route, baan, stad);
     if (!spiegeling) spiegeling = new THREE.PMREMGenerator(renderer).fromScene(wereld.spiegel, .015).texture; wereld.scene.environment = spiegeling;
-    if (oud) oud.scene.traverse(o => { if (o.geometry && !o.isSprite && ![wagen, spook].some(w => w && w.groep.getObjectById(o.id))) o.geometry.dispose(); });
+    if (oud) oud.scene.traverse(o => { if (o.material && !(wagen && wagen.groep.getObjectById(o.id))) for (const m of [o.material].flat()) for (const k of ["map", "emissiveMap", "roughnessMap"]) if (m[k] && m[k].isCanvasTexture) m[k].dispose(); if (o.geometry && !o.isSprite && ![wagen, spook].some(w => w && w.groep.getObjectById(o.id))) o.geometry.dispose(); });
     if (wagen) wereld.scene.add(wagen.groep); if (spook) wereld.scene.add(spook.groep);
-    leesBeste(); menu(); knop.disabled = !wagen; if (wagen) knop.textContent = T("start");
+    leesBeste(); menu(); await warmOp(); if (mijn !== bezig) return; baanKlaar = true; const klaar = wagen && wagen.soort === soort; knop.disabled = !klaar; if (klaar) knop.textContent = T("start");
   } catch (e) { console.error(e); if (mijn === bezig) { knop.textContent = T("mislukt"); $("melding").textContent = T("baanFout"); } }
+}
+
+// Alles één keer tekenen vóór de start. Anders doet de grafische kaart dat tijdens het rijden, en dan hapert het.
+async function warmOp() {
+  const s = wereld.scene, stap = Math.max(60, Math.round(route.punten.length / 14)); renderer.compile(s, cam);
+  s.traverse(o => { if (o.material) for (const m of [o.material].flat()) for (const k of ["map", "emissiveMap", "normalMap", "roughnessMap", "metalnessMap"]) if (m[k] && m[k].image) renderer.initTexture(m[k]); });
+  wereld.warm(true); if (wagen) { wagen.vlammen.forEach(f => f.visible = true); wagen.groep.visible = true; }
+  for (let i = 5; i < route.punten.length - 1; i += stap) {
+    const q = route.punten[i]; cam.position.copy(q.p).addScaledVector(q.n, 3); cam.up.copy(q.n); cam.lookAt(_b.copy(cam.position).add(q.t)); renderer.render(s, cam);
+    await new Promise(k => setTimeout(k, 0));
+  }
+  wereld.warm(false); if (wagen) wagen.vlammen.forEach(f => f.visible = false);
 }
 
 // Auto kiezen: het model wordt pas geladen als je het nodig hebt
@@ -204,7 +218,7 @@ async function kiesAuto(naam) {
     const nieuw = await maakAuto(naam, false, b => { if (soort === naam) knop.textContent = `${T("mb")} ${(b / 1e6).toFixed(1)} MB`; });
     if (soort !== naam) return;                              // intussen een andere auto gekozen
     if (wagen) wagen.groep.removeFromParent();
-    wagen = nieuw; wagen.groep.scale.setScalar(SCHAAL); wagen.verf(kleur); if (wereld) { wereld.scene.add(wagen.groep); knop.disabled = false; knop.textContent = T("start"); }
+    wagen = nieuw; wagen.groep.scale.setScalar(SCHAAL); wagen.verf(kleur); if (wereld) { wereld.scene.add(wagen.groep); if (baanKlaar) { renderer.compile(wereld.scene, cam); knop.disabled = false; knop.textContent = T("start"); } }
   } catch (e) { console.error(e); if (soort === naam) { knop.textContent = T("mislukt"); $("melding").textContent = T("autoFout"); } }
 }
 async function haalSpook() {                                 // de ghost rijdt met de auto van je record
@@ -257,9 +271,9 @@ function teken(dt) {
   } else {
     const [ver0, hoogte0, kijk] = CAMERAS[camSoort], extra = AUTOS[soort].hoog || 0, ver = ver0 + (camSoort < 2 ? extra * 1.4 : 0), hoogte = hoogte0 + extra * .9, motorkap = camSoort === 2, sprong = !camKlaar || motorkap;
     _a.copy(a.voor); if (v > 8 && !motorkap) _a.lerp(_b.copy(a.v).normalize(), .45).normalize();
-    if (sprong) { camR.copy(a.voor); camOp.copy(a.op); camKlaar = true; } else { camR.lerp(_a, d(a.lucht ? 5 : 11)).normalize(); camOp.lerp(a.op, d(a.lucht ? 2 : 8)).normalize(); }
+    if (sprong) { camR.copy(a.voor); camOp.copy(a.op); camKlaar = true; } else { camR.lerp(_a, d(a.lucht ? 5 : 11)).normalize(); camOp.lerp(a.op, d(a.lucht ? 2 : F.soort === "looping" ? 16 : 8)).normalize(); }
     const rek = motorkap ? 0 : Math.min(1.5, v * .013) + (a.boost > 0 ? .5 : 0);
-    camP.copy(a.p).addScaledVector(camR, -ver - rek).addScaledVector(camOp, hoogte); if (!route.straat && camP.y < .6) camP.y = .6;
+    camP.copy(a.p).addScaledVector(camR, -ver - rek).addScaledVector(camOp, hoogte); if (!route.straat && !route.zwevend && camP.y < .6) camP.y = .6;
     if (a.klap > 0) camP.addScaledVector(camOp, Math.sin(klokTijd * 60) * a.klap * .09);
     cam.position.copy(camP); cam.up.copy(camOp); cam.lookAt(_b.copy(a.p).addScaledVector(camR, 7).addScaledVector(camOp, kijk));
     const fov = (innerWidth < innerHeight ? 78 : 62) + Math.min(24, v * .2) + (a.boost > 0 ? 7 : 0); cam.fov += (fov - cam.fov) * d(5);
@@ -268,7 +282,7 @@ function teken(dt) {
   cam.updateProjectionMatrix();
   // Het schaduwlicht reist mee met de auto
   wereld.zon.target.position.copy(a.p).addScaledVector(a.voor, 22); wereld.zon.position.copy(wereld.zon.target.position).add(V3(-46, 92, 38));
-  wereld.bij(klokTijd, dt); renderer.render(wereld.scene, cam);
+  wereld.bij(klokTijd, dt, cam.position); renderer.render(wereld.scene, cam);
 }
 
 // ---------- 5. Bediening ----------
@@ -307,6 +321,7 @@ addEventListener("keydown", e => {
   if (e.key === "Escape") return menu();
   if (e.key.toLowerCase() === "r" && staat !== "menu") return begin();
   if (e.key.toLowerCase() === "c" && rijdt) return wissel();
+  if (e.key.toLowerCase() === "f") { meter = !meter; $("tip").hidden = !meter; return; }
   if (e.key === "Enter" && !opKnop) { e.preventDefault(); if (staat === "menu") begin(); else if (rijdt) terugNaarCheckpoint(); }
 });
 addEventListener("keyup", e => { if (TOETS[e.code]) invoer[TOETS[e.code]] = false; });
@@ -348,12 +363,14 @@ function tussenbeeld(deel, tekenen) {
   tijd = oud.tijd + (t - oud.tijd) * deel;
   try { tekenen(); } finally { for (const k in nieuw) auto[k].copy(nieuw[k]); tijd = t; }
 }
+let meter = false, mBeelden = 0, mTijd = 0, mTraagst = 0;     // toets F: toont beelden per seconde
 let vorig = 0, over = 0, traag = 0, gemeten = 0;
 function lus(nu) {
   const dt = Math.min(.1, (nu - vorig) / 1000 || 0); vorig = nu; over += dt;
   while (over >= STAP) { onthoud(); stap(); over -= STAP; }
   tussenbeeld(over / STAP, () => teken(dt)); motor();
   if (staat !== "menu") { $("tijd").textContent = tijdTekst(tijd); $("snel").firstChild.textContent = Math.round(auto.v.length() * 3.6); }
+  if (meter) { mBeelden++; mTijd += dt; mTraagst = Math.max(mTraagst, dt); if (mTijd >= 1) { $("tip").textContent = `${Math.round(mBeelden / mTijd)} fps · ${Math.round(mTraagst * 1000)} ms · ${renderer.domElement.width}×${renderer.domElement.height}`; mBeelden = mTijd = mTraagst = 0; } }
   // Hapert het? Dan gaat de beeldkwaliteit vanzelf omlaag
   if (staat === "race" && dt < .1) { traag += dt; if (++gemeten === 90) { if (traag / 90 > .024) { if (kwaliteit > .8) { kwaliteit *= .75; maat(); } else if (wereld.zon.castShadow) wereld.zon.castShadow = false; } traag = gemeten = 0; } }
   requestAnimationFrame(lus);
