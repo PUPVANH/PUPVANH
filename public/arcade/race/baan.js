@@ -1,7 +1,8 @@
 // ============================================================
 //  DE BANEN
 //  Dit is het bestand waar je zelf in mag knutselen.
-//  De baan is een rij blokken, van start naar finish.
+//  Het stadion is een rij blokken, van start naar finish.
+//  De stad volgt bestaande straten: daar kies je enkel waar iets ligt.
 // ============================================================
 //
 //  recht    lengte (meter), hoogte (stijgen + of dalen -)
@@ -61,4 +62,20 @@ BANEN.stadion = {
     { blok: "recht", lengte: 30, finish: true },
     { blok: "recht", lengte: 110 },
   ],
+};
+
+// Alle plaatsen hieronder zijn in meter vanaf het begin van de ronde (een ronde is ongeveer 1300 m).
+// Het verloop van de straten zelf staat in stad-route.js.
+BANEN.stad = {
+  naam: "Stadscircuit",
+  wereld: "stad",
+  naamEN: "City circuit",
+  uitleg: "Twee rondes door de stad, over heuvels, langs krappe straathoeken en met een sprong over de tunnel.",
+  uitlegEN: "Two laps through the city, over hills, around tight corners and with a jump over the tunnel.",
+  rondes: 2,
+  breedte: 14,
+  medailles: { goud: 39, zilver: 43, brons: 51 },
+  schansen: [{ op: 800, hoog: 2.2, gat: 35 }],      // gat = de open tunnel, niet groter of kleiner maken
+  boosts: [{ op: 130, plek: 0 }, { op: 560, plek: 0 }, { op: 1010, plek: -3 }],
+  checkpoints: [420, 660, 960],
 };

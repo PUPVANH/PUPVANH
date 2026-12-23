@@ -12,12 +12,18 @@ const AUTOS = {
         maker: "wallon", model: "Audi R8", licentie: "CC BY 4.0", bron: "https://sketchfab.com/3d-models/audi-r8-e17e438f076f4427a58d93aa779edaed" },
   f1: { naam: "Formulewagen", naamEN: "Formula car", bestand: "autos/f1.glb", vlam: [0, .62, -2.5], lampen: [[0, .47, -2.66]],
         maker: "chwashere123", model: "Gulf McLaren F1 2022", licentie: "CC BY 4.0", bron: "https://sketchfab.com/3d-models/gulf-mclaren-f1-2022-car-dabbf81921e94065bfadbb5fd1b2ee5b" },
+  roadster: { naam: "Roze roadster", naamEN: "Pink roadster", bestand: "autos/s2000.glb", vlam: [.5, .26, -2.1], remlicht: "red_glass",
+        maker: "Ddiaz Design", model: "2003 Suki's Veilside Honda S2000", licentie: "CC BY-NC-SA 4.0", bron: "https://sketchfab.com/3d-models/2003-sukis-veilside-honda-s2000-2f2f-1daea6b886c34945bbb54c74dd6ef362" },
+  coupe: { naam: "Oranje coupé", naamEN: "Orange coupe", bestand: "autos/supra.glb", vlam: [.55, .26, -2.2], remlicht: "red_glass",
+        maker: "Ddiaz Design", model: "1994 Toyota Supra MK IV Bomex", licentie: "CC BY-NC-SA 4.0", bron: "https://sketchfab.com/3d-models/1994-toyota-supra-mk-iv-bomex-fast-furious-126c185845724e0eadb35229677ba44b" },
   busje: { naam: "Politiebusje", naamEN: "Police van", bestand: "autos/busje.glb", vlam: [.6, .36, -2.4], remlicht: "phare_ar", hoog: 1, zwaai: [[.45, 2.33, .85], [-.45, 2.33, .85]],
         maker: "Mickael Boitte", model: "Police car - Belgian VW Transporter", licentie: "CC BY-NC 4.0", bron: "https://sketchfab.com/3d-models/police-car-belgian-vw-transporter-35eaf9505e13464385404402ad865508" },
   kever: { naam: "Roestkever", naamEN: "Rusty beetle", bestand: "autos/kever.glb", vlam: [.25, .3, -1.95], hoog: .4,
         maker: "les83machines", model: "Beetle toy car", licentie: "CC BY 4.0", bron: "https://sketchfab.com/3d-models/beetle-toy-car-5c2e39d9b3654acd94ad2dbb329577d8" },
 };
-const LICENTIES = { "CC BY 4.0": "by", "CC BY-NC 4.0": "by-nc" };
+// Ook de stad is een model van iemand anders
+const WERELDEN = [{ maker: "golukumar", model: "city", licentie: "CC BY 4.0", bron: "https://sketchfab.com/3d-models/city-2e358ed084524a8f963c146a19637815" }];
+const LICENTIES = { "CC BY 4.0": "by", "CC BY-NC 4.0": "by-nc", "CC BY-NC-SA 4.0": "by-nc-sa" };
 const KLEUREN = { zilver: "#8f959d", blauw: "#0b3fae", groen: "#07452c", rood: "#b0150f", oranje: "#e05a08", zwart: "#0c0d10" };
 
 const modellen = {};                                        // al geladen modellen
