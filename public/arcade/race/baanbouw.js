@@ -28,9 +28,9 @@ function bouwBaan(baan) {
       const mid = p.clone().addScaledVector(naarRechts(koers), kant * r);
       for (let i = 0; i < n; i++) {
         const t = i / n, k = koers + hoek * t, q = mid.clone().addScaledVector(naarRechts(k), -kant * r);
-        // Zwevende baan: kantelt om haar midden en geleidelijk, zodat je geen bult voelt
-        const over = baan.begin ? Math.min(.5, 70 / n) : 1 / 3.2, schuin = (b.helling || 0) * Math.PI / 180 * glad(t / over) * glad((1 - t) / over);
-        q.y = y0 + dy * (baan.begin ? t - Math.sin(2 * Math.PI * t) / (2 * Math.PI) : glad(t)) + (baan.begin ? 0 : half * Math.sin(schuin));
+        // De weg kantelt geleidelijk, zodat je geen bult voelt. Een zwevende baan kantelt om haar midden.
+        const over = Math.min(.5, 70 / n), schuin = (b.helling || 0) * Math.PI / 180 * glad(t / over) * glad((1 - t) / over);
+        q.y = y0 + dy * (t - Math.sin(2 * Math.PI * t) / (2 * Math.PI)) + (baan.begin ? 0 : (half + (baan.kerb || 0)) * Math.sin(schuin));
         zet(q, V3(0, Math.cos(schuin), 0).addScaledVector(naarRechts(k), kant * Math.sin(schuin)));
       }
       koers += hoek; p = mid.addScaledVector(naarRechts(koers), -kant * r); p.y = y0 + dy;
@@ -43,14 +43,6 @@ function bouwBaan(baan) {
         zet(q, V3(0, Math.cos(h), 0).addScaledVector(f, -Math.sin(h)), true, "looping");
       }
       p.addScaledVector(zij, b.zij);
-    }
-    if (b.blok === "kurkentrekker") {
-      const f = vooruit(koers), zij = naarRechts(koers), n = b.lengte, R = 5;   // R = afstand tot de draai-as
-      for (let i = 0; i < n; i++) {
-        const h = 2 * Math.PI * (i / n - Math.sin(2 * Math.PI * i / n) / (2 * Math.PI)), op = V3(0, Math.cos(h), 0).addScaledVector(zij, Math.sin(h));
-        const q = p.clone().addScaledVector(f, i).addScaledVector(op, -R); q.y += R; zet(q, op, true, "looping");
-      }
-      p.addScaledVector(f, n);
     }
     if (b.blok === "schans") {
       const f = vooruit(koers), l = 30, gat = b.gat, val = b.val || 0;
@@ -89,7 +81,7 @@ function bouwBaan(baan) {
   });
   const naarMeter = i => Math.min(punten.length - 1, Math.round(afstand[Math.min(i, afstand.length - 1)]));
 
-  const uit = { punten, half, zwevend: !!baan.begin, boosts: [], poorten: [], finish: punten.length - 40, start: 24 };
+  const uit = { punten, half, kerb: baan.kerb || 0, zwevend: !!baan.begin, boosts: [], poorten: [], finish: punten.length - 40, start: 24 };
   for (const m of merken) {
     const a = naarMeter(m.begin), e = naarMeter(m.eind), midden = Math.round((a + e) / 2);
     if (m.b.boost !== undefined) uit.boosts.push({ van: midden - 7, tot: midden + 7, plek: m.b.boost });
@@ -99,28 +91,58 @@ function bouwBaan(baan) {
   return uit;
 }
 
-// Een straatcircuit: volgt een vaste lijn punten en maakt er een gesloten ronde van
+// Een straatcircuit: volgt een vaste lijn punten en maakt er een gesloten ronde van.
+// Daar bovenop komen de stunts uit baan.js: bruggen, schuine wanden, loopings en schansen.
 function bouwStraat(baan, lijn) {
-  const n = lijn.length, ruw = lijn.map(([x, y, z]) => V3(x, y, z)), af = [0];
+  const n = lijn.length, ruw = lijn.map(([x, y, z]) => V3(x, y, z)), af = [0], half = baan.breedte / 2, OP = V3(0, 1, 0);
   for (let i = 1; i <= n; i++) af.push(af[i - 1] + ruw[i % n].distanceTo(ruw[i - 1]));
-  const N = Math.round(af[n]), ronde = [];
-  for (let s = 0, j = 0; s < N; s++) {
-    const m = s * af[n] / N; while (af[j + 1] < m) j++;
-    ronde.push({ p: ruw[j].clone().lerp(ruw[(j + 1) % n], (m - af[j]) / (af[j + 1] - af[j] || 1)), vast: true, soort: "" });
+  const N0 = Math.round(af[n]), basis = [];
+  for (let s = 0, j = 0; s < N0; s++) { const m = s * af[n] / N0; while (af[j + 1] < m) j++; basis.push(ruw[j].clone().lerp(ruw[(j + 1) % n], (m - af[j]) / (af[j + 1] - af[j] || 1))); }
+
+  // 1. Per meter: hoeveel hoger, hoeveel opzij en hoe schuin
+  const loops = baan.loopings || [], punten0 = [];
+  const plateau = (s, van, tot, over) => glad((s - van) / over) * glad((tot - s) / over);
+  for (let s = 0; s < N0; s++) {
+    const a = basis[(s + N0 - 3) % N0], b = basis[(s + 3) % N0], f = b.clone().sub(a).setY(0).normalize(), r = f.clone().cross(OP);
+    let hoog = 0, opzij = 0, schuin = 0, soort = "", vast = true;
+    for (const h of baan.bruggen || []) if (s > h.van && s < h.tot) hoog += h.hoog * plateau(s, h.van, h.tot, h.oprit);
+    for (const h of baan.wanden || []) if (s > h.van && s < h.tot) { const g = h.helling * Math.PI / 180 * plateau(s, h.van, h.tot, Math.min(70, (h.tot - h.van) / 2)); schuin += g; hoog += half * Math.sin(Math.abs(g)); }
+    for (const l of loops) { const d = s - l.op, k = l.zij / 2; if (Math.abs(d) < 75) opzij += d <= 0 ? -k * glad((d + 75) / 65) : k * glad((75 - d) / 65); }
+    for (const k of baan.schansen || []) {
+      const l = 26, d = s - k.op, top = basis[k.op + l].y + k.hoog, eind = basis[(k.op + l + k.gat) % N0].y;
+      if (d >= 0 && d <= l) { hoog += k.hoog * (d / l) ** 1.7; soort = "schans"; }
+      if (d > l && d < l + k.gat) { hoog = top + (eind - top) * (d - l) / k.gat - basis[s].y; vast = false; soort = "gat"; }
+    }
+    const p = basis[s].clone().addScaledVector(r, opzij); p.y += hoog;
+    punten0.push({ p, n: OP.clone().multiplyScalar(Math.cos(schuin)).addScaledVector(r, Math.sin(schuin)), vast, soort, bij: s, hoogte: hoog });
+    for (const l of loops) if (l.op === s) {                 // de looping zelf: rondje omhoog en opschuiven
+      const m = Math.round(2 * Math.PI * l.straal);
+      for (let i = 1; i < m; i++) { const h = 2 * Math.PI * i / m, q = p.clone().addScaledVector(f, Math.sin(h) * l.straal).addScaledVector(r, l.zij * glad(i / m)); q.y += l.straal * (1 - Math.cos(h)); punten0.push({ p: q, n: OP.clone().multiplyScalar(Math.cos(h)).addScaledVector(f, -Math.sin(h)), vast: true, soort: "looping", bij: s, hoogte: hoog }); }
+    }
   }
-  for (const b of baan.schansen || []) {
-    const l = 26, top = ronde[b.op + l].p.y + b.hoog, eind = ronde[(b.op + l + b.gat) % N].p.y;
-    for (let i = 0; i <= l; i++) { ronde[b.op + i].p.y += b.hoog * (i / l) ** 1.7; ronde[b.op + i].soort = "schans"; }
-    for (let i = 1; i < b.gat; i++) Object.assign(ronde[b.op + l + i], { vast: false, soort: "gat" }).p.y = top + (eind - top) * i / b.gat;
+  // 2. Overgangen gladder maken (de rand van een schans blijft scherp)
+  const M = punten0.length, op = i => punten0[(i + M) % M];
+  for (let ronde = 0; ronde < 10; ronde++) {
+    const oud = punten0.map(q => ({ p: q.p.clone(), n: q.n.clone() })), o = i => oud[(i + M) % M];
+    for (let i = 0; i < M; i++) { if ([-1, 0, 1, 2].some(d => !op(i + d).vast)) continue; punten0[i].p.copy(o(i - 1).p).add(o(i + 1).p).addScaledVector(o(i).p, 2).multiplyScalar(.25); punten0[i].n.copy(o(i - 1).n).add(o(i + 1).n).addScaledVector(o(i).n, 2).normalize(); }
+  }
+  // 3. Gelijk verdelen: één punt per meter
+  const lang = [0]; for (let i = 1; i <= M; i++) lang.push(lang[i - 1] + op(i).p.distanceTo(op(i - 1).p));
+  const N = Math.round(lang[M]), ronde = [];
+  for (let s = 0, j = 0; s < N; s++) {
+    const m = s * lang[M] / N; while (lang[j + 1] < m) j++;
+    const t = (m - lang[j]) / (lang[j + 1] - lang[j] || 1), a = op(j), b = op(j + 1);
+    ronde.push({ p: a.p.clone().lerp(b.p, t), n: a.n.clone().lerp(b.n, t).normalize(), vast: a.vast && b.vast, soort: a.soort, bij: a.bij, hoogte: a.hoogte });
   }
   ronde.forEach((q, i) => {
     const v = ronde[(i + N - 1) % N], w = ronde[(i + 1) % N], a = v.vast || !q.vast ? v : q, b = w.vast || !q.vast ? w : q;
-    q.t = b.p.clone().sub(a.p).normalize(); q.n = V3(0, 1, 0).addScaledVector(q.t, -q.t.y).normalize(); q.r = q.t.clone().cross(q.n);
+    q.t = b.p.clone().sub(a.p).normalize(); q.n.addScaledVector(q.t, -q.n.dot(q.t)).normalize(); q.r = q.t.clone().cross(q.n);
   });
   const R = baan.rondes || 1, start = 24, punten = Array.from({ length: R * N + 220 }, (_, i) => ronde[i % N]), keer = f => Array.from({ length: R }, (_, k) => f(k * N)).flat();
-  return { punten, half: baan.breedte / 2, straat: true, rondeLengte: N, rondes: R, start, finish: start + 5 + R * N,
-    boosts: keer(o => baan.boosts.map(b => ({ van: b.op - 7 + o, tot: b.op + 7 + o, plek: b.plek }))),
-    poorten: keer(o => [...(o ? [start + 5 + o] : []), ...baan.checkpoints.map(c => c + o)]) };
+  const waar = m => ronde.findIndex(q => q.bij >= m);         // van meter op straat naar meter op de baan
+  return { punten, half, kerb: 0, straat: true, rondeLengte: N, rondes: R, start, finish: start + 5 + R * N,
+    boosts: keer(o => baan.boosts.map(b => ({ van: waar(b.op) - 7 + o, tot: waar(b.op) + 7 + o, plek: b.plek }))),
+    poorten: keer(o => [...(o ? [start + 5 + o] : []), ...baan.checkpoints.map(c => waar(c) + o)]) };
 }
 
 // Waar zit punt P langs de baan? Zoekt verder vanaf de vorige plaats s.

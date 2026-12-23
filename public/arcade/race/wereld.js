@@ -55,7 +55,7 @@ function maakWereld(route, BAAN, model) {
   const veld = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), new THREE.MeshStandardMaterial({ map: gras, roughness: 1, envMapIntensity: .3 })); veld.rotation.x = -Math.PI / 2; veld.position.copy(mid); veld.receiveShadow = true; if (stadion) scene.add(veld);
 
   // --- De weg ---
-  const H = route.half;
+  const H = route.half, W = H + (route.kerb || 0);           // H = rand van het asfalt, W = plaats van de muur
   const asfalt = tex(doekje(1024, 1024, (g, b, h) => {
     g.fillStyle = "#50535a"; g.fillRect(0, 0, b, h);
     for (let i = 0; i < 42000; i++) { const v = 55 + kans() * 70; g.fillStyle = `rgba(${v},${v},${v + 5},.55)`; const m = 1 + kans() * 2; g.fillRect(kans() * b, kans() * h, m, m); }
@@ -69,12 +69,16 @@ function maakWereld(route, BAAN, model) {
   if (plassen) plassen.colorSpace = THREE.NoColorSpace;
   scene.add(trek(route, Array.from({ length: 13 }, (_, i) => [-H + 2 * H * i / 12, 0, i / 12]), new THREE.MeshStandardMaterial({ map: asfalt, roughness: neon ? 1 : .62, roughnessMap: plassen || null, metalness: neon ? .25 : .05, envMapIntensity: neon ? 1.1 : .6, color: neon ? "#8f98ad" : "#ffffff", emissive: "#ffffff", emissiveMap: asfalt, emissiveIntensity: neon ? .17 : .09 }), { uvLengte: 16 }));
   const beton = new THREE.MeshStandardMaterial({ color: neon ? "#20242f" : "#7f8894", roughness: neon ? .45 : .8, side: THREE.DoubleSide, envMapIntensity: .5 });
-  const bak = trek(route, [[H, 0], [H + .5, 0], [H + .5, -.9], [-H - .5, -.9], [-H - .5, 0], [-H, 0]], beton); bak.castShadow = true; scene.add(bak);
+  const bak = trek(route, [[W, 0], [W + .5, 0], [W + .5, -.9], [-W - .5, -.9], [-W - .5, 0], [-W, 0]], beton); bak.castShadow = true; scene.add(bak);
   const reling = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .45, metalness: .35, map: tex(doekje(512, 64, g => { g.fillStyle = neon ? "#1b1f2b" : "#e4e8ec"; g.fillRect(0, 0, 512, 64); g.fillStyle = neon ? "#d81e7a" : "#1a5fae"; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(i * 128, 64); g.lineTo(i * 128 + 40, 0); g.lineTo(i * 128 + 88, 0); g.lineTo(i * 128 + 48, 64); g.fill(); } })) });
   reling.map.rotation = Math.PI / 2; if (neon) { reling.emissiveMap = reling.map; reling.emissive.set("#ffffff"); reling.emissiveIntensity = .55; }
   for (const k of [-1, 1]) {
-    const r = trek(route, [[k * H, .02], [k * (H + .1), .85], [k * (H + .4), .85], [k * (H + .5), 0]], reling, { uvLengte: 8 }); r.castShadow = true; scene.add(r);
-    scene.add(trek(route, [[k * (H + .1), .87], [k * (H + .4), .87]], new THREE.MeshBasicMaterial({ color: neon ? (k < 0 ? "#19f0ff" : "#ff2fa0") : k < 0 ? "#7fdcff" : "#ffd98a", side: THREE.DoubleSide, toneMapped: false })));
+    const r = trek(route, [[k * W, .02], [k * (W + .1), .85], [k * (W + .4), .85], [k * (W + .5), 0]], reling, { uvLengte: 8 }); r.castShadow = true; scene.add(r);
+    scene.add(trek(route, [[k * (W + .1), .87], [k * (W + .4), .87]], new THREE.MeshBasicMaterial({ color: neon ? (k < 0 ? "#19f0ff" : "#ff2fa0") : k < 0 ? "#7fdcff" : "#ffd98a", side: THREE.DoubleSide, toneMapped: false })));
+  }
+  if (route.kerb) {                                          // brede kerbstones tussen de weg en de muur
+    const kt = tex(doekje(128, 256, g => { for (let i = 0; i < 4; i++) { const v = g.createLinearGradient(0, i * 64, 0, i * 64 + 64); const [a, b] = i % 2 ? ["#f2f4f6", "#c3c8ce"] : ["#dc3a2c", "#a32419"]; v.addColorStop(0, a); v.addColorStop(.75, a); v.addColorStop(1, b); g.fillStyle = v; g.fillRect(0, i * 64, 128, 64); } }));
+    for (const k of [-1, 1]) scene.add(trek(route, k < 0 ? [[-W, .1], [-H - .25, .1], [-H, .01]] : [[H, .01], [H + .25, .1], [W, .1]], new THREE.MeshStandardMaterial({ map: kt, roughness: .55, envMapIntensity: .5 }), { uvLengte: 5 }));
   }
   // Schans: gestreepte strook, zodat je hem ziet aankomen
   const L = route.punten, streep = new THREE.MeshStandardMaterial({ roughness: .6, map: tex(doekje(256, 256, g => { g.fillStyle = "#f2c21c"; g.fillRect(0, 0, 256, 256); g.fillStyle = "#1b1c20"; for (let i = -1; i < 3; i++) { g.beginPath(); g.moveTo(0, i * 128); g.lineTo(128, i * 128 + 64); g.lineTo(256, i * 128); g.lineTo(256, i * 128 + 64); g.lineTo(128, i * 128 + 128); g.lineTo(0, i * 128 + 64); g.fill(); } })) });
@@ -87,7 +91,11 @@ function maakWereld(route, BAAN, model) {
 
   // Pijlers onder hoge stukken
   const pijlers = [];
-  if (stadion) for (let i = 10; i < L.length; i += 16) { const q = L[i]; if (!q.vast || q.soort === "looping" || q.p.y < 3 || q.n.y < .5) continue; if (L.some((o, j) => Math.abs(i - j) > 40 && o.p.y < q.p.y - 2 && Math.hypot(o.p.x - q.p.x, o.p.z - q.p.z) < H + 3)) continue; pijlers.push(q); }
+  if (stad) for (let i = 10; i < einde; i += 20) {            // pijlers onder de brug, tot op de straat
+    const q = L[i]; if (q.hoogte < 5 || q.n.y < .8 || !q.vast || q.soort === "looping") continue;
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(.8, 1.1, q.hoogte, 12), beton); m.position.copy(q.p); m.position.y -= q.hoogte / 2 + .7; m.castShadow = true; scene.add(m);
+  }
+  if (stadion) for (let i = 10; i < L.length; i += 16) { const q = L[i]; if (!q.vast || q.soort === "looping" || q.p.y < 3 || q.n.y < .5) continue; if (L.some((o, j) => Math.abs(i - j) > 40 && o.p.y < q.p.y - 2 && Math.hypot(o.p.x - q.p.x, o.p.z - q.p.z) < 2 * W + 1)) continue; pijlers.push(q); }
   for (const q of pijlers) { const m = new THREE.Mesh(new THREE.CylinderGeometry(.7, 1, q.p.y - .5, 12), beton); m.position.set(q.p.x, (q.p.y - .8) / 2, q.p.z); m.castShadow = true; scene.add(m); }
 
   // Poorten
@@ -100,18 +108,18 @@ function maakWereld(route, BAAN, model) {
     const q = L[i], blokjes = (b, h, nx, ny) => doekje(b, h, g => { for (let x = 0; x < nx; x++) for (let y = 0; y < ny; y++) { g.fillStyle = (x + y) % 2 ? "#0f1115" : "#f7f8fa"; g.fillRect(x * b / nx, y * h / ny, b / nx + 1, h / ny + 1); } });
     const c = blokjes(2048, 512, 32, 8), g = c.getContext("2d"); g.fillStyle = "#d2382b"; g.fillRect(0, 128, 2048, 256); g.fillStyle = "#fff"; g.font = 'italic 800 250px "Barlow Condensed","Arial Narrow",sans-serif'; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(woord, 1024, 266, 1900);
     const groep = new THREE.Group(), vlak = new THREE.MeshBasicMaterial({ map: tex(c), toneMapped: false }), zij = new THREE.MeshBasicMaterial({ map: tex(blokjes(64, 640, 2, 20)), toneMapped: false });
-    for (const k of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(1.6, 13, 1.6), zij); p.position.set(k * (H + 1.7), 6.2, 0); groep.add(p); lichtstraal(k < 0 ? "#ff4a3c" : "#ffffff", q, k * (H + 1.7)); }
-    const balk = new THREE.Mesh(new THREE.BoxGeometry(2 * H + 5, 4.6, 1.4), [staal, staal, staal, staal, vlak, vlak]); balk.position.y = 12; groep.add(balk);
+    for (const k of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(1.6, 13, 1.6), zij); p.position.set(k * (W + 1.7), 6.2, 0); groep.add(p); lichtstraal(k < 0 ? "#ff4a3c" : "#ffffff", q, k * (W + 1.7)); }
+    const balk = new THREE.Mesh(new THREE.BoxGeometry(2 * W + 5, 4.6, 1.4), [staal, staal, staal, staal, vlak, vlak]); balk.position.y = 12; groep.add(balk);
     basis.makeBasis(q.r, q.n, q.t.clone().negate()); groep.quaternion.setFromRotationMatrix(basis); groep.position.copy(q.p); scene.add(groep);
     scene.add(trek(route, [[-H, 0, 0], [H, 0, 1]], new THREE.MeshBasicMaterial({ map: tex(blokjes(512, 512, 8, 8)), color: "#d8dbe0" }), { van: Math.max(0, i - 5), tot: i + 7, uvLengte: 2 * H, los: .025 }));
     if (!route.rondes) for (const m of [100, 200]) { const v = L[i - m]; if (!v || !v.vast) continue;            // afstandsborden
       const d = doekje(256, 160, g => { g.fillStyle = "#d2382b"; g.fillRect(0, 0, 256, 160); g.fillStyle = "#fff"; g.font = 'italic 800 120px "Barlow Condensed","Arial Narrow",sans-serif'; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(m + " m", 128, 86, 230); });
-      for (const k of [-1, 1]) { const b = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 2.75), new THREE.MeshBasicMaterial({ map: tex(d), side: THREE.DoubleSide, toneMapped: false })); basis.makeBasis(v.r, v.n, v.t.clone().negate()); b.quaternion.setFromRotationMatrix(basis); b.position.copy(v.p).addScaledVector(v.r, k * (H + 2.6)).addScaledVector(v.n, 3); scene.add(b); } }
+      for (const k of [-1, 1]) { const b = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 2.75), new THREE.MeshBasicMaterial({ map: tex(d), side: THREE.DoubleSide, toneMapped: false })); basis.makeBasis(v.r, v.n, v.t.clone().negate()); b.quaternion.setFromRotationMatrix(basis); b.position.copy(v.p).addScaledVector(v.r, k * (W + 2.6)).addScaledVector(v.n, 3); scene.add(b); } }
   };
   const poort = (i, woord, kleur) => {
     const q = L[i], g = new THREE.Group(), c = doekje(1024, 128, x => { x.fillStyle = kleur; x.fillRect(0, 0, 1024, 128); x.fillStyle = "#fff"; x.font = 'italic 800 96px "Barlow Condensed","Arial Narrow",sans-serif'; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(woord, 512, 70); });
-    for (const k of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(.7, 7, .7), staal); p.position.set(k * (H + 1), 3.2, 0); p.castShadow = true; g.add(p); }
-    const balk = new THREE.Mesh(new THREE.BoxGeometry(2 * H + 2.8, 1.9, .8), [staal, staal, staal, staal, ...[0, 1].map(() => new THREE.MeshBasicMaterial({ map: tex(c), toneMapped: false }))]); balk.position.y = 7; balk.castShadow = true; g.add(balk);
+    for (const k of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(.7, 7, .7), staal); p.position.set(k * (W + 1), 3.2, 0); p.castShadow = true; g.add(p); }
+    const balk = new THREE.Mesh(new THREE.BoxGeometry(2 * W + 2.8, 1.9, .8), [staal, staal, staal, staal, ...[0, 1].map(() => new THREE.MeshBasicMaterial({ map: tex(c), toneMapped: false }))]); balk.position.y = 7; balk.castShadow = true; g.add(balk);
     basis.makeBasis(q.r, q.n, q.t.clone().negate()); g.quaternion.setFromRotationMatrix(basis); g.position.copy(q.p); scene.add(g);
     const blok = tex(doekje(64, 64, x => { x.fillStyle = "#f4f4f4"; x.fillRect(0, 0, 64, 64); x.fillStyle = "#17181b"; x.fillRect(0, 0, 32, 32); x.fillRect(32, 32, 32, 32); }), 7, 1);
     if (woord !== "CHECKPOINT") scene.add(trek(route, [[-H, 0, 0], [H, 0, 1]], new THREE.MeshStandardMaterial({ map: blok, roughness: .6 }), { van: i - 1, tot: i + 1, uvLengte: 2, los: .02 }));
@@ -139,6 +147,19 @@ function maakWereld(route, BAAN, model) {
     g.rotation.y = hoek; g.position.copy(mid).add(V3(-Math.sin(hoek) * af, 0, -Math.cos(hoek) * af)); scene.add(g);
   }
   }
+  // --- Grote schermen op de lege plekken in het veld ---
+  if (stadion) {
+    const beeld = tex(doekje(1024, 512, g => { g.fillStyle = "#0b1626"; g.fillRect(0, 0, 1024, 512); g.fillStyle = "#1a5fae"; for (let i = 0; i < 9; i++) { g.globalAlpha = .25 + i * .05; g.beginPath(); g.moveTo(i * 130 - 200, 512); g.lineTo(i * 130, 0); g.lineTo(i * 130 + 50, 0); g.lineTo(i * 130 - 150, 512); g.fill(); } g.globalAlpha = 1; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff"; g.font = 'italic 800 210px "Barlow Condensed","Arial Narrow",sans-serif'; g.fillText("PUPVANH", 512, 210, 940); g.fillStyle = "#f2c21c"; g.font = 'italic 800 96px "Barlow Condensed","Arial Narrow",sans-serif'; g.fillText(BAAN.naam.toUpperCase(), 512, 390, 900); }));
+    const vrij = (x, z) => Math.min(...L.map(q => Math.hypot(q.p.x - x, q.p.z - z))), gekozen = [];
+    for (let i = 0; i < 4; i++) {                             // zoekt telkens de leegste plek
+      let top = [0]; for (let x = doos.min.x; x <= doos.max.x; x += 18) for (let z = doos.min.z; z <= doos.max.z; z += 18) { const d = Math.min(vrij(x, z), ...gekozen.map(g => Math.hypot(g[1] - x, g[2] - z) * .45)); if (d > top[0]) top = [d, x, z]; }
+      if (top[0] < 34) break; gekozen.push(top);
+      const g = new THREE.Group(), b = Math.min(46, top[0] * .9), h = b / 2, vm = new THREE.MeshBasicMaterial({ map: beeld, toneMapped: false });
+      const s = new THREE.Mesh(new THREE.BoxGeometry(b, h, 1.6), [staal, staal, staal, staal, vm, vm]); s.position.y = 9 + h / 2; s.castShadow = true; g.add(s);
+      for (const k of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(1.4, 10, 1.4), staal); p.position.set(k * b * .36, 5, 0); g.add(p); }
+      g.position.set(top[1], 0, top[2]); const n = L.reduce((a, q) => Math.hypot(q.p.x - top[1], q.p.z - top[2]) < Math.hypot(a.p.x - top[1], a.p.z - top[2]) ? q : a); g.lookAt(n.p.x - n.t.x * 130, 0, n.p.z - n.t.z * 130); scene.add(g);
+    }
+  }
   // --- Lichtmasten met gloed ---
   const gloed = new THREE.CanvasTexture(doekje(128, 128, g => { const q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, "rgba(255,255,255,1)"); q.addColorStop(.18, "rgba(225,240,255,.55)"); q.addColorStop(.5, "rgba(190,215,255,.13)"); q.addColorStop(1, "rgba(180,210,255,0)"); g.fillStyle = q; g.fillRect(0, 0, 128, 128); }));
   const lamp = new THREE.MeshBasicMaterial({ color: "#ffffff", toneMapped: false, fog: false });
@@ -161,7 +182,7 @@ function maakWereld(route, BAAN, model) {
     const paal = new THREE.CylinderGeometry(.09, .14, 8.5, 8), arm = new THREE.BoxGeometry(3, .12, .16), kop = new THREE.BoxGeometry(1.1, .12, .36), warm = new THREE.MeshBasicMaterial({ color: "#ffe2b0", toneMapped: false });
     const plas = new THREE.MeshBasicMaterial({ map: gloed, color: "#ffb765", transparent: true, opacity: .34, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 });
     for (let i = 12, k = 1; i < einde - 8; i += 38, k = -k) {
-      const q = L[i]; if (![-4, 0, 4].every(d => L[i + d].vast && L[i + d].soort !== "schans")) continue;
+      const q = L[i]; if (![-4, 0, 4].every(d => L[i + d].vast && !L[i + d].soort && L[i + d].hoogte < 1.5)) continue;
       const g = new THREE.Group(), zet = (geo, mat, x, y) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, 0); g.add(m); return m; };
       zet(paal, staal, k * (H + .9), 4.2); zet(arm, staal, k * (H - .5), 8.4); zet(kop, warm, k * (H - 1.7), 8.3);
       const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: gloed, color: "#ffc987", blending: THREE.AdditiveBlending, depthWrite: false, opacity: .8 })); s.scale.setScalar(5); s.position.set(k * (H - 1.7), 8.1, 0); g.add(s);
