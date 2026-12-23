@@ -90,11 +90,6 @@
       "built": "DEC 2026", "updated": "DEC 2026",
       "sitemap": { "changefreq": "monthly", "priority": 0.5 }
     },
-    "arcadeJustOne": {
-      "naam": "Eentje maar", "url": "https://arcade.pupvanh.com/just-one", "pad": "/arcade/just-one",
-      "built": "DEC 2026", "updated": "DEC 2026",
-      "sitemap": { "changefreq": "monthly", "priority": 0.5 }
-    },
     "arcadeHockey": {
       "naam": "Vijverhockey", "url": "https://arcade.pupvanh.com/hockey", "pad": "/arcade/hockey",
       "built": "DEC 2026", "updated": "DEC 2026",
