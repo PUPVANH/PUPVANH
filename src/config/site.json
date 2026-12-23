@@ -90,6 +90,11 @@
       "built": "DEC 2026", "updated": "DEC 2026",
       "sitemap": { "changefreq": "monthly", "priority": 0.5 }
     },
+    "arcadeJustOne": {
+      "naam": "Eentje maar", "url": "https://arcade.pupvanh.com/just-one", "pad": "/arcade/just-one",
+      "built": "DEC 2026", "updated": "DEC 2026",
+      "sitemap": { "changefreq": "monthly", "priority": 0.5 }
+    },
     "siviez": {
       "naam": "Siviez", "url": "https://siviez.com/", "extern": true
     }

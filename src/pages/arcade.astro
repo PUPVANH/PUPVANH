@@ -3,6 +3,7 @@
 // Spel toevoegen of tekst wijzigen: src/data/arcade/games.json
 // Opmaak: src/styles/arcade.css · Beelden: public/arcade/
 import BaseHead from '../components/shared/BaseHead.astro';
+import PupvanhFooter from '../components/shared/PupvanhFooter.astro';
 import '../styles/arcade.css';
 import data from '../data/arcade/games.json';
 import { arcadeLink } from '../lib/arcade';
@@ -21,7 +22,7 @@ import { arcadeLink } from '../lib/arcade';
 />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Lilita+One&family=Nunito:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
 <header>
@@ -41,7 +42,7 @@ import { arcadeLink } from '../lib/arcade';
     </a>
   ))}
 </main>
-<footer><span data-nl="Gemaakt door" data-en="Made by">Gemaakt door</span> <a href="https://www.pupvanh.com">PUPVANH</a></footer>
+<PupvanhFooter pagina="arcade" theme="arcade" />
 
 <script is:inline>
   // Taalknop: elk stuk tekst draagt beide talen bij zich (data-nl en data-en).
