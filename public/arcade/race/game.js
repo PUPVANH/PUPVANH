@@ -284,7 +284,7 @@ function zetTaal() {                                         // zet alle teksten
   $("banen").hidden = Object.keys(BANEN).length < 2;
   $("banen").innerHTML = Object.entries(BANEN).map(([n, b]) => `<button data-n="${n}" aria-pressed="${n === baanNaam}">${inTaal(b, "naam")}</button>`).join("");
   $("autos").innerHTML = Object.entries(AUTOS).map(([n, a]) => `<button data-n="${n}" aria-pressed="${n === soort}">${inTaal(a, "naam")}</button>`).join("");
-  $("bron").innerHTML = Object.values(AUTOS).map(a => `<li><a href="${a.bron}">${a.model}</a> ${T("van")} ${a.maker}, <a href="https://creativecommons.org/licenses/${LICENTIES[a.licentie]}/4.0/">${a.licentie}</a> (${taal === "nl" ? "aangepast" : "modified"})</li>`).join("");
+  $("bron").innerHTML = [...Object.values(AUTOS), ...WERELDEN].map(a => `<li><a href="${a.bron}">${a.model}</a> ${T("van")} ${a.maker}, <a href="https://creativecommons.org/licenses/${LICENTIES[a.licentie]}/4.0/">${a.licentie}</a> (${taal === "nl" ? "aangepast" : "modified"})</li>`).join("");
   toonBaan(BANEN[baanNaam]);
 }
 $("taal").onclick = () => { taal = taal === "nl" ? "en" : "nl"; try { localStorage.setItem("arcade-taal", taal); } catch (e) {} zetTaal(); };
@@ -338,11 +338,21 @@ function motor() {
 }
 
 // ---------- 7. De lus ----------
+// Het rijden rekent 120 keer per seconde, maar elk scherm toont een ander aantal beelden (60, 144, 165 …).
+// Daarom tekenen we de auto telkens precies tussen de vorige en de nieuwe plaats. Zo schokt het beeld niet.
+const oud = { p: V3(), voor: V3(), op: V3(), tijd: 0 }, nieuw = { p: V3(), voor: V3(), op: V3() };
+function onthoud() { oud.p.copy(auto.p); oud.voor.copy(auto.voor); oud.op.copy(auto.op); oud.tijd = tijd; }
+function tussenbeeld(deel, tekenen) {
+  if (oud.p.distanceTo(auto.p) > 3) return tekenen();        // net verplaatst (herstart of checkpoint)
+  const t = tijd; for (const k of ["p", "voor", "op"]) { nieuw[k].copy(auto[k]); auto[k].copy(oud[k]).lerp(nieuw[k], deel); if (k !== "p") auto[k].normalize(); }
+  tijd = oud.tijd + (t - oud.tijd) * deel;
+  try { tekenen(); } finally { for (const k in nieuw) auto[k].copy(nieuw[k]); tijd = t; }
+}
 let vorig = 0, over = 0, traag = 0, gemeten = 0;
 function lus(nu) {
   const dt = Math.min(.1, (nu - vorig) / 1000 || 0); vorig = nu; over += dt;
-  while (over >= STAP) { stap(); over -= STAP; }
-  teken(dt); motor();
+  while (over >= STAP) { onthoud(); stap(); over -= STAP; }
+  tussenbeeld(over / STAP, () => teken(dt)); motor();
   if (staat !== "menu") { $("tijd").textContent = tijdTekst(tijd); $("snel").firstChild.textContent = Math.round(auto.v.length() * 3.6); }
   // Hapert het? Dan gaat de beeldkwaliteit vanzelf omlaag
   if (staat === "race" && dt < .1) { traag += dt; if (++gemeten === 90) { if (traag / 90 > .024) { if (kwaliteit > .8) { kwaliteit *= .75; maat(); } else if (wereld.zon.castShadow) wereld.zon.castShadow = false; } traag = gemeten = 0; } }

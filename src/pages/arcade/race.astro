@@ -11,7 +11,7 @@ const V = '/arcade/race';
 <BaseHead
   pagina="arcadeRace"
   title="Avondrace · gratis 3D-racespel in je browser · Night race"
-  description="Race tegen de klok door een verlicht stadion, met een looping, een schans en een ghost van je beste rit. Gratis 3D-spel in je browser, in het NL en EN."
+  description="Race tegen de klok door een verlicht stadion of een grote stad, met een looping, sprongen en je eigen ghost. Gratis 3D-spel in je browser, in het NL en EN."
   favicon="/arcade/favicon.svg"
   ogImage={`${V}/og.jpg`}
   locale="nl_BE"
@@ -59,7 +59,7 @@ const V = '/arcade/race';
 import * as drie from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 window.THREE = { ...drie, GLTFLoader };
-for (const naam of ["teksten", "baan", "baanbouw", "auto", "wereld", "game"]) await new Promise((goed, fout) => { const s = document.createElement("script"); s.src = (window.MAP || "") + naam + ".js"; s.onload = goed; s.onerror = fout; document.body.append(s); });
+for (const naam of ["teksten", "baan", "stad-route", "baanbouw", "auto", "wereld", "game"]) await new Promise((goed, fout) => { const s = document.createElement("script"); s.src = (window.MAP || "") + naam + ".js"; s.onload = goed; s.onerror = fout; document.body.append(s); });
 </script>
 </body>
 </html>
