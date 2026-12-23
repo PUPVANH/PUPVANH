@@ -15,8 +15,8 @@ h1{font-size:clamp(36px,6vw,52px)}
 #talen [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 
 /* Tegels */
-main{flex:1;display:grid;gap:clamp(14px,2vw,22px);grid-template-columns:minmax(0,1fr);align-content:start}
-.tegel{display:flex;flex-direction:column;height:clamp(300px,62vh,560px);border-radius:26px;overflow:hidden;color:#fff;text-decoration:none;background:#1f7fa8}
+main{flex:1;display:flex;flex-wrap:wrap;gap:clamp(14px,2vw,22px);align-content:flex-start}
+.tegel{display:flex;flex-direction:column;height:clamp(300px,48vh,440px);border-radius:26px;overflow:hidden;color:#fff;text-decoration:none;background:#1f7fa8}
 .tegel img{flex:1;min-height:0;width:100%;object-fit:cover;transition:transform .35s}
 /* balk met naam, kleur komt uit games.json */
 .tegel div{position:relative;padding:18px 24px 22px;background:var(--voet)}
@@ -27,7 +27,6 @@ main{flex:1;display:grid;gap:clamp(14px,2vw,22px);grid-template-columns:minmax(0
 main{padding-bottom:28px}
 @media(max-width:1300px){.tegel p{min-height:2.9em}}
 @media(max-width:660px){.tegel{height:340px}.tegel p{min-height:0}}
-/* aantal tegels naast elkaar: gsm 1, tablet 2, computer 4 */
-@media(min-width:661px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1100px){main{grid-template-columns:repeat(4,minmax(0,1fr))}.tegel h2{font-size:30px}}
+/* tegels vullen elke rij: zoveel als er passen, met een minimumbreedte van 300px */
+.tegel{flex:1 1 300px}
 footer{font-weight:400;line-height:normal}/* zelfde letterdikte als op de andere sites */

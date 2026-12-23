@@ -23,6 +23,13 @@
       "en": { "naam": "Just the one", "tekst": "Feel what drink does to your driving." }
     },
     {
+      "link": "/hockey",
+      "beeld": "hockey.webp",
+      "kleur": "#24584f",
+      "nl": { "naam": "Vijverhockey", "tekst": "Air hockey op het ijs. Alleen of met twee." },
+      "en": { "naam": "Pond hockey", "tekst": "Air hockey on ice. Solo or for two." }
+    },
+    {
       "link": "https://flags.pupvanh.com/",
       "beeld": "flags.svg",
       "kleur": "#174f6e",
