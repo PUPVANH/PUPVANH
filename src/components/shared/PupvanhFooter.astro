@@ -23,7 +23,7 @@ interface Props {
   paginaNaam?: string;
   built?: string;
   updated?: string;
-  theme?: 'default' | 'ariba' | 'notes' | 'pups' | 'goudentijd';
+  theme?: 'default' | 'ariba' | 'notes' | 'pups' | 'goudentijd' | 'arcade';
   socials?: Social[];              // optioneel — verschijnt rechts op regel 1
   link?: string;
   linkLabel?: string;
@@ -196,6 +196,12 @@ const {
   .pv-theme-goudentijd {
     background: #2b1d14;
     color: #f7f5f0;
+  }
+
+  /* Arcade — donkerpaars met crème tekst */
+  .pv-theme-arcade {
+    background: #3b1f33;
+    color: #fff3d9;
   }
 
   /* Responsive — op mobiel elke regel eigen wrap toestaan */
