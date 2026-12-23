@@ -30,6 +30,13 @@
       "en": { "naam": "Pond hockey", "tekst": "Air hockey on ice. Solo or for two." }
     },
     {
+      "link": "/darts",
+      "beeld": "darts.webp",
+      "kleur": "#0b4a3c",
+      "nl": { "naam": "Dartsavond", "tekst": "301, en uitgooien op een dubbel. Succes." },
+      "en": { "naam": "Darts night", "tekst": "301, finishing on a double. Good luck." }
+    },
+    {
       "link": "https://flags.pupvanh.com/",
       "beeld": "flags.svg",
       "kleur": "#174f6e",
