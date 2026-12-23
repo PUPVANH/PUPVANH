@@ -22,7 +22,8 @@ const AUTOS = {
         maker: "les83machines", model: "Beetle toy car", licentie: "CC BY 4.0", bron: "https://sketchfab.com/3d-models/beetle-toy-car-5c2e39d9b3654acd94ad2dbb329577d8" },
 };
 // Ook de stad is een model van iemand anders
-const WERELDEN = [{ maker: "golukumar", model: "city", licentie: "CC BY 4.0", bron: "https://sketchfab.com/3d-models/city-2e358ed084524a8f963c146a19637815" }];
+const WERELDEN = [{ maker: "golukumar", model: "city", licentie: "CC BY 4.0", bron: "https://sketchfab.com/3d-models/city-2e358ed084524a8f963c146a19637815" },
+  { maker: "Katydid", model: "Cyberpunk city", licentie: "CC BY 4.0", bron: "https://sketchfab.com/3d-models/cyberpunk-city-02edd77665eb470ead0729894a29975e" }];
 const LICENTIES = { "CC BY 4.0": "by", "CC BY-NC 4.0": "by-nc", "CC BY-NC-SA 4.0": "by-nc-sa" };
 const KLEUREN = { zilver: "#8f959d", blauw: "#0b3fae", groen: "#07452c", rood: "#b0150f", oranje: "#e05a08", zwart: "#0c0d10" };
 

@@ -11,7 +11,8 @@ const glad = t => (1 - Math.cos(Math.PI * klem(t, 0, 1))) / 2;
 
 function bouwBaan(baan) {
   const half = baan.breedte / 2, ruw = [], merken = [];
-  let p = V3(0, 1.2, 0), koers = 0;                       // koers 0 = richting +x
+  const beg = baan.begin || { x: 0, z: 0, hoogte: 1.2, koers: 0 };
+  let p = V3(beg.x, beg.hoogte, beg.z), koers = beg.koers * Math.PI / 180;   // koers 0 = richting +x
   const vooruit = k => V3(Math.cos(k), 0, Math.sin(k)), naarRechts = k => V3(-Math.sin(k), 0, Math.cos(k));
   const zet = (punt, op, vast = true, soort = "") => ruw.push({ p: punt, op, vast, soort });
 
@@ -27,8 +28,9 @@ function bouwBaan(baan) {
       const mid = p.clone().addScaledVector(naarRechts(koers), kant * r);
       for (let i = 0; i < n; i++) {
         const t = i / n, k = koers + hoek * t, q = mid.clone().addScaledVector(naarRechts(k), -kant * r);
-        const schuin = (b.helling || 0) * Math.PI / 180 * glad(t * 3.2) * glad((1 - t) * 3.2);
-        q.y = y0 + dy * glad(t) + half * Math.sin(schuin);
+        // Zwevende baan: kantelt om haar midden en geleidelijk, zodat je geen bult voelt
+        const over = baan.begin ? Math.min(.5, 70 / n) : 1 / 3.2, schuin = (b.helling || 0) * Math.PI / 180 * glad(t / over) * glad((1 - t) / over);
+        q.y = y0 + dy * (baan.begin ? t - Math.sin(2 * Math.PI * t) / (2 * Math.PI) : glad(t)) + (baan.begin ? 0 : half * Math.sin(schuin));
         zet(q, V3(0, Math.cos(schuin), 0).addScaledVector(naarRechts(k), kant * Math.sin(schuin)));
       }
       koers += hoek; p = mid.addScaledVector(naarRechts(koers), -kant * r); p.y = y0 + dy;
@@ -42,11 +44,19 @@ function bouwBaan(baan) {
       }
       p.addScaledVector(zij, b.zij);
     }
+    if (b.blok === "kurkentrekker") {
+      const f = vooruit(koers), zij = naarRechts(koers), n = b.lengte, R = 5;   // R = afstand tot de draai-as
+      for (let i = 0; i < n; i++) {
+        const h = 2 * Math.PI * (i / n - Math.sin(2 * Math.PI * i / n) / (2 * Math.PI)), op = V3(0, Math.cos(h), 0).addScaledVector(zij, Math.sin(h));
+        const q = p.clone().addScaledVector(f, i).addScaledVector(op, -R); q.y += R; zet(q, op, true, "looping");
+      }
+      p.addScaledVector(f, n);
+    }
     if (b.blok === "schans") {
-      const f = vooruit(koers), l = 30, gat = b.gat;
+      const f = vooruit(koers), l = 30, gat = b.gat, val = b.val || 0;
       for (let i = 0; i <= l; i++) { const q = p.clone().addScaledVector(f, i); q.y += b.hoog * (i / l) ** 1.7; zet(q, V3(0, 1, 0), true, "schans"); }
-      for (let i = 1; i < gat; i++) { const q = p.clone().addScaledVector(f, l + i); q.y += b.hoog * (1 - i / gat); zet(q, V3(0, 1, 0), false, "gat"); }
-      p.addScaledVector(f, l + gat);
+      for (let i = 1; i < gat; i++) { const q = p.clone().addScaledVector(f, l + i); q.y += b.hoog - (b.hoog + val) * i / gat; zet(q, V3(0, 1, 0), false, "gat"); }
+      p.addScaledVector(f, l + gat); p.y -= val;
     }
     merken.push({ b, begin, eind: ruw.length });
   }
@@ -79,7 +89,7 @@ function bouwBaan(baan) {
   });
   const naarMeter = i => Math.min(punten.length - 1, Math.round(afstand[Math.min(i, afstand.length - 1)]));
 
-  const uit = { punten, half, boosts: [], poorten: [], finish: punten.length - 40, start: 24 };
+  const uit = { punten, half, zwevend: !!baan.begin, boosts: [], poorten: [], finish: punten.length - 40, start: 24 };
   for (const m of merken) {
     const a = naarMeter(m.begin), e = naarMeter(m.eind), midden = Math.round((a + e) / 2);
     if (m.b.boost !== undefined) uit.boosts.push({ van: midden - 7, tot: midden + 7, plek: m.b.boost });
