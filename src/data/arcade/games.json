@@ -2,6 +2,13 @@
   "_uitleg": "De tegels op arcade.pupvanh.com. Eén blok per spel, volgorde hier = volgorde op de site. link = '/sloth' voor een spel op de arcade zelf (pagina in src/pages/arcade/), of een volledig adres (https://…) voor een spel ergens anders. beeld = bestand in public/arcade/. kleur = achtergrond onder de naam. nl en en = naam en één zin per taal.",
   "spellen": [
     {
+      "link": "/race",
+      "beeld": "race.webp",
+      "kleur": "#0d1a29",
+      "nl": { "naam": "Avondrace", "tekst": "Looping, schans, volle tribunes. En jij tegen je eigen ghost." },
+      "en": { "naam": "Night race", "tekst": "A loop, a jump, a packed stadium. You against your own ghost." }
+    },
+    {
       "link": "/coasters",
       "beeld": "coasters.webp",
       "kleur": "#5f3226",

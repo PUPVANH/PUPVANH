@@ -35,6 +35,7 @@ Elk databestand begint met een `"_uitleg"` die zegt wat erin hoort.
 | **De Gouden Tijd**: uren, drankenlijst | `src/data/goudentijd/goudentijd.json` |
 | **Arcade**: tegel toevoegen, namen en zinnen NL/EN | `src/data/arcade/games.json` + beeld in `public/arcade/` |
 | **Arcade**: hoe moeilijk een spel is, of de teksten erin | bovenaan `public/arcade/<spel>/game.js` (`INSTELLINGEN` en `TEKST`) |
+| **Avondrace**: de baan, teksten NL/EN, rijgevoel, auto's | `public/arcade/race/`: `baan.js`, `teksten.js`, `game.js` (bovenaan `RIJ`), `auto.js` |
 | een **social** link wijzigen | `src/config/site.json` → `socials` (of per site onder `paginas`) |
 | de **"updated"-datum** in een footer | `src/config/site.json` → `paginas` → `<pagina>` → `updated` |
 | **kleuren** van home, notes, jpg, bookmarks | `src/styles/pupvanh.css` (één bestand, licht én donker) |

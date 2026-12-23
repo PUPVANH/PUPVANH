@@ -99,6 +99,11 @@
       "built": "DEC 2026", "updated": "DEC 2026",
       "sitemap": { "changefreq": "monthly", "priority": 0.5 }
     },
+    "arcadeRace": {
+      "naam": "Avondrace", "url": "https://arcade.pupvanh.com/race", "pad": "/arcade/race",
+      "built": "DEC 2026", "updated": "DEC 2026",
+      "sitemap": { "changefreq": "monthly", "priority": 0.5 }
+    },
     "siviez": {
       "naam": "Siviez", "url": "https://siviez.com/", "extern": true
     }

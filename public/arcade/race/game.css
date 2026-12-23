@@ -1,0 +1,48 @@
+/* Opmaak van het menu, de knoppen en de tijd op het scherm */
+:root{color-scheme:dark;--nacht:#0d1a29;--wit:#f3f6f9;--rood:#d2382b;--geel:#f2c21c;--blauw:#1a5fae}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--nacht);color:var(--wit);font:500 18px/1.35 "Barlow Condensed","Arial Narrow",sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas#spel{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid var(--geel);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#hud{position:fixed;inset:0;pointer-events:none;font-style:italic;font-weight:800;text-shadow:0 2px 3px #0009}
+#tijd{position:absolute;top:12px;left:50%;transform:translateX(-50%);font-size:clamp(38px,7vw,60px);line-height:1;font-variant-numeric:tabular-nums}
+#split{position:absolute;top:clamp(56px,9vw,78px);left:50%;transform:translateX(-50%);font-size:28px;padding:2px 14px;background:var(--nacht);text-shadow:none;white-space:nowrap}
+#split.goed{background:#1f7a4d}#split.slecht{background:var(--rood)}
+#snel{position:absolute;right:22px;bottom:16px;font-size:clamp(46px,8vw,78px);line-height:.9;text-align:right;font-variant-numeric:tabular-nums}
+#snel small{display:block;font-size:18px;font-weight:700;line-height:1.2}
+#record{position:absolute;right:20px;top:14px;font-size:20px}
+#groot{position:absolute;top:32%;left:50%;transform:translate(-50%,-50%);font-size:clamp(80px,18vw,170px);line-height:1}
+#tip{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:20px;font-weight:700;white-space:nowrap}
+.paneel{position:fixed;inset:0;overflow:auto;touch-action:pan-y;display:grid;align-content:safe end;padding:20px clamp(16px,4vw,48px) 28px;background:linear-gradient(0deg,#0d1a29f2 0,#0d1a29c0 40%,#0d1a2966 75%,#0d1a2900 100%)}
+h1,h2{font-style:italic;font-weight:800;font-size:clamp(44px,8vw,80px);line-height:.92;margin:0}
+.intro{margin:6px 0 12px;max-width:56ch}
+.rij{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:12px}
+.keuze{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.keuze button{background:#ffffff24;padding:6px 18px;font-size:21px;font-style:italic;font-weight:700}
+.keuze button[aria-pressed=true]{background:var(--geel);color:var(--nacht)}
+.start:disabled{opacity:.6;cursor:default}
+.bron{margin:8px 0 0;font-size:15px;max-width:90ch}.bron a{color:inherit}.bron summary{cursor:pointer;padding:6px 0}.bron ul{margin:0;padding-left:18px}
+.boven{display:flex;gap:10px;align-items:center;margin-bottom:8px}.boven a,.boven button{background:#0d1a29b8;color:var(--wit);text-decoration:none;font-weight:600;font-size:17px;padding:10px 14px;line-height:24px;min-height:44px}
+#kleuren{display:flex;gap:10px;flex-wrap:wrap}
+#kleuren button{width:52px;height:44px;border:3px solid #ffffff55}
+#kleuren button[aria-pressed=true]{border-color:var(--wit);box-shadow:0 0 0 3px var(--geel)}
+.start{background:var(--rood);font-size:26px;font-style:italic;font-weight:800;padding:8px 32px}
+.start:hover{background:#e84b3d}
+.tweede{background:var(--wit);color:var(--nacht);font-weight:600;padding:8px 18px}
+.med i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.med span{margin-right:14px;white-space:nowrap}
+.toets{margin:12px 0 0;max-width:80ch}
+#eindtijd{font-size:clamp(70px,16vw,130px);font-style:italic;font-weight:800;line-height:.95;font-variant-numeric:tabular-nums}
+#uitslag{font-size:24px;margin:8px 0 0}
+#knoppen{position:fixed;left:0;right:0;bottom:14px;display:none;justify-content:space-between;padding:0 12px;pointer-events:none}
+#knoppen div{display:flex;gap:10px;align-items:end}
+#knoppen button{pointer-events:auto;width:68px;height:68px;background:#0d1a29b0;font-weight:800;font-size:19px;touch-action:none}
+#hoek{position:fixed;left:16px;top:14px;display:flex;gap:8px;flex-wrap:wrap;max-width:46%}
+#hoek button{background:#0d1a29b8;padding:0 11px;font-weight:600;font-size:16px}
+@media (max-width:1180px){#hoek{flex-direction:column}}
+@media (pointer:coarse){#knoppen.aan{display:flex}.toets,#tip{display:none}#snel{bottom:96px}}
+@media (max-width:600px){#tijd{top:46px}#split{top:92px}#hoek{flex-direction:column;top:100px}}
