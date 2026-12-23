@@ -16,6 +16,13 @@
       "en": { "naam": "Sloth launch", "tekst": "Whack him as far as you can. He's asleep anyway." }
     },
     {
+      "link": "/just-one",
+      "beeld": "just-one.webp",
+      "kleur": "#1d2547",
+      "nl": { "naam": "Eentje maar", "tekst": "Voel wat drank met je stuur doet." },
+      "en": { "naam": "Just the one", "tekst": "Feel what drink does to your driving." }
+    },
+    {
       "link": "https://flags.pupvanh.com/",
       "beeld": "flags.svg",
       "kleur": "#174f6e",
