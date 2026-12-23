@@ -1,0 +1,65 @@
+---
+// race.astro — Avondrace, een 3D-racespel op arcade.pupvanh.com/race
+// Baan: public/arcade/race/baan.js · Teksten NL/EN: teksten.js · Rijgevoel: bovenaan game.js · Auto's: auto.js
+import BaseHead from '../../components/shared/BaseHead.astro';
+import { arcadeLink } from '../../lib/arcade';
+const V = '/arcade/race';
+---
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<BaseHead
+  pagina="arcadeRace"
+  title="Avondrace · gratis 3D-racespel in je browser · Night race"
+  description="Race tegen de klok door een verlicht stadion, met een looping, een schans en een ghost van je beste rit. Gratis 3D-spel in je browser, in het NL en EN."
+  favicon="/arcade/favicon.svg"
+  ogImage={`${V}/og.jpg`}
+  locale="nl_BE"
+  siteName="Arcade"
+  themeColor="#0d1a29"
+/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;1,700;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href={`${V}/game.css`}>
+</head>
+<body>
+<canvas id="spel" aria-label="Racebaan"></canvas>
+<div id="hud" hidden>
+  <div id="record"></div><div id="tijd">0.00</div><div id="split" hidden></div>
+  <div id="snel"><span>0</span><small data-t="kmu">km/u</small></div><div id="groot"></div><div id="tip" hidden></div>
+</div>
+<div id="hoek" hidden><button id="opnieuw" data-t="herstart">Herstart</button><button id="terug">Checkpoint</button><button id="camera">Camera</button><button id="geluid" aria-pressed="false">Geluid uit</button><button id="naarmenu">Menu</button></div>
+<div id="knoppen">
+  <div><button data-k="links" aria-label="Links">◀</button><button data-k="rechts" aria-label="Rechts">▶</button></div>
+  <div><button data-k="rem" data-t="rem">Rem</button><button data-k="gas" data-t="gas">Gas</button></div>
+</div>
+
+<section class="paneel" id="menu"><div>
+  <div class="boven"><a href={arcadeLink('/')}>‹ Arcade</a><button id="taal" type="button">EN</button></div>
+  <h1 id="naam">Avondrace</h1>
+  <p class="intro" id="melding">Een rit door het stadion, met een looping, een schans, een steile wand en een brug. Zo snel mogelijk naar de finish.</p>
+  <div class="keuze" id="banen" role="group" aria-label="Baan"></div>
+  <div class="keuze" id="autos" role="group" aria-label="Auto"></div>
+  <div id="kleuren" role="group" aria-label="Kleur van de auto"></div>
+  <div class="rij"><button class="start" id="start" disabled>Laden…</button><span class="med" id="medailles"></span></div>
+  <p class="toets" data-t="toetsen">Pijltjes of ZQSD: rijden. Rem of spatie + sturen: driften. Enter: terug naar checkpoint. R: herstart. C: camera. Esc: menu.</p>
+  <details class="bron"><summary data-t="makers">Makers van de 3D-modellen</summary><ul id="bron"></ul></details>
+</div></section>
+
+<section class="paneel" id="einde" hidden><div>
+  <h2 id="eindtitel"></h2><div id="eindtijd"></div><p id="uitslag"></p>
+  <div class="rij"><button class="start" id="nogeens" data-t="nogeens">Nog eens</button><button class="tweede" id="anders">Menu</button></div>
+</div></section>
+
+{/* Eerst de 3D-bibliotheek (Three.js) en de modellader, daarna onze eigen bestanden, in deze volgorde */}
+<script is:inline>window.MAP = "/arcade/race/";</script>
+<script is:inline type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.159.0/examples/jsm/"}}</script>
+<script is:inline type="module">
+import * as drie from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+window.THREE = { ...drie, GLTFLoader };
+for (const naam of ["teksten", "baan", "baanbouw", "auto", "wereld", "game"]) await new Promise((goed, fout) => { const s = document.createElement("script"); s.src = (window.MAP || "") + naam + ".js"; s.onload = goed; s.onerror = fout; document.body.append(s); });
+</script>
+</body>
+</html>

@@ -54,6 +54,6 @@ export default function middleware(request: Request) {
 export const config = {
   // Draait op elk verzoek, behalve statische bestanden (afbeeldingen, CSS, JS, xml, txt …)
   matcher: [
-    '/((?!_astro|favicon|api|.*\\.(?:svg|png|jpg|jpeg|gif|webp|css|js|json|ico|xml|txt|woff|woff2)).*)',
+    '/((?!_astro|favicon|api|.*\\.(?:svg|png|jpg|jpeg|gif|webp|css|js|json|ico|xml|txt|woff|woff2|glb)).*)',
   ],
 };
