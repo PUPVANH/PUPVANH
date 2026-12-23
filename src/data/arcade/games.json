@@ -1,0 +1,26 @@
+{
+  "_uitleg": "De tegels op arcade.pupvanh.com. Eén blok per spel, volgorde hier = volgorde op de site. link = '/sloth' voor een spel op de arcade zelf (pagina in src/pages/arcade/), of een volledig adres (https://…) voor een spel ergens anders. beeld = bestand in public/arcade/. kleur = achtergrond onder de naam. nl en en = naam en één zin per taal.",
+  "spellen": [
+    {
+      "link": "/coasters",
+      "beeld": "coasters.webp",
+      "kleur": "#5f3226",
+      "nl": { "naam": "Viltjestoren", "tekst": "Stapel zo hoog je kan. Tot in de ruimte?" },
+      "en": { "naam": "Beer mat tower", "tekst": "Stack as high as you can. All the way to space?" }
+    },
+    {
+      "link": "/sloth",
+      "beeld": "sloth.webp",
+      "kleur": "#7a3f22",
+      "nl": { "naam": "Luiaard lancering", "tekst": "Mep hem zo ver mogelijk. Hij slaapt toch." },
+      "en": { "naam": "Sloth launch", "tekst": "Whack him as far as you can. He's asleep anyway." }
+    },
+    {
+      "link": "https://flags.pupvanh.com/",
+      "beeld": "flags.svg",
+      "kleur": "#174f6e",
+      "nl": { "naam": "Flagsquiz", "tekst": "Hoeveel vlaggen herken jij?" },
+      "en": { "naam": "Flagsquiz", "tekst": "How many flags do you know?" }
+    }
+  ]
+}

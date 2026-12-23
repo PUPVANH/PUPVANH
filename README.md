@@ -13,6 +13,7 @@ Gebouwd met [Astro](https://astro.build), online via Vercel. Elke push naar `mai
 | FC Ariba | fcariba.pupvanh.com | `src/pages/ariba.astro` |
 | Flagsquiz | flags.pupvanh.com | `src/pages/flags.astro` (spel zelf: `public/flags/`, uitleg: `docs/flags/README.md`) |
 | De Gouden Tijd | goudentijd.pupvanh.com | `src/pages/goudentijd.astro` |
+| Arcade | arcade.pupvanh.com | `src/pages/arcade.astro` (spellen: `src/pages/arcade/` + `public/arcade/`) |
 
 ---
 
@@ -32,6 +33,8 @@ Elk databestand begint met een `"_uitleg"` die zegt wat erin hoort.
 | **Pups**: teksten NL/EN | `src/data/pups/teksten.json` |
 | **Pups**: designs, merch, foto's | `src/data/pups/designs.json`, `producten.json`, `fotos.json` |
 | **De Gouden Tijd**: uren, drankenlijst | `src/data/goudentijd/goudentijd.json` |
+| **Arcade**: tegel toevoegen, namen en zinnen NL/EN | `src/data/arcade/games.json` + beeld in `public/arcade/` |
+| **Arcade**: hoe moeilijk een spel is, of de teksten erin | bovenaan `public/arcade/<spel>/game.js` (`INSTELLINGEN` en `TEKST`) |
 | een **social** link wijzigen | `src/config/site.json` → `socials` (of per site onder `paginas`) |
 | de **"updated"-datum** in een footer | `src/config/site.json` → `paginas` → `<pagina>` → `updated` |
 | **kleuren** van home, notes, jpg, bookmarks | `src/styles/pupvanh.css` (één bestand, licht én donker) |
@@ -65,7 +68,7 @@ De homepage (tellers, "featured today", feed) gebruikt dezelfde map.
 src/
   config/site.json      ← centrale instellingen: adressen, socials, footerdatums, sitemap
   data/                 ← ALLE INHOUD, per site een map
-    home/  notes/  bookmarks/  ariba/  pups/  goudentijd/
+    home/  notes/  bookmarks/  ariba/  pups/  goudentijd/  arcade/
     jpg/landen.json     ← landcodes → naam + vlag (voor /jpg)
   photos/               ← foto's van /jpg (en de homepage)
   pages/                ← één bestand per pagina (+ 404.astro en sitemap.xml.ts)
@@ -88,10 +91,10 @@ package-lock.json       ← vaste versies van de pakketten (npm); niet met de ha
 ### Vaste regel
 
 Elke map is per site onderverdeeld, met overal dezelfde korte naam:
-`home` · `notes` · `jpg` · `bookmarks` · `pups` · `ariba` · `flags` · `goudentijd`.
+`home` · `notes` · `jpg` · `bookmarks` · `pups` · `ariba` · `flags` · `goudentijd` · `arcade`.
 Een site heeft alleen de mappen die hij nodig heeft, maar wat bestaat, staat altijd op dezelfde plek.
 
-**PUPVANH** (home, notes, jpg, bookmarks) is één site. **Losse sites** (pups, ariba, flags, goudentijd)
+**PUPVANH** (home, notes, jpg, bookmarks) is één site. **Losse sites** (pups, ariba, flags, goudentijd, arcade)
 staan op zichzelf: ze gebruiken alleen `components/shared/` en `config/site.json`, nooit iets van PUPVANH of van elkaar.
 
 ### Per site: waar staat alles
@@ -106,6 +109,7 @@ staan op zichzelf: ze gebruiken alleen `components/shared/` en `config/site.json
 | ariba | `pages/ariba.astro` | `data/ariba/` | `components/ariba/` | `styles/ariba.css` | — | `public/ariba/` |
 | flags | `pages/flags.astro` | in het spel: `public/flags/data/` | — | in het spel | in het spel | `public/flags/` (uitleg: `docs/flags/`) |
 | goudentijd | `pages/goudentijd.astro` | `data/goudentijd/` | — | `styles/goudentijd.css` | — | `public/goudentijd/` |
+| arcade | `pages/arcade.astro` + `pages/arcade/<spel>.astro` | `data/arcade/` (in een spel: `public/arcade/<spel>/game.js`) | — | `styles/arcade.css` (in een spel: `game.css`) | `lib/arcade.ts` | `public/arcade/` |
 
 Alle paden vanaf `src/`, behalve die met `public/` of `docs/`. Layouts: `layouts/Layout.astro` (home, notes) en `layouts/AribaLayout.astro`.
 
@@ -113,7 +117,7 @@ Alle paden vanaf `src/`, behalve die met `public/` of `docs/`. Layouts: `layouts
 
 ## Subdomeinen en SEO
 
-- `fcariba.pupvanh.com` toont intern `/ariba` (zelfde voor `flags`, `pups`, `goudentijd`). Dat regelt `middleware.ts`.
+- `fcariba.pupvanh.com` toont intern `/ariba` (zelfde voor `flags`, `pups`, `goudentijd`, `arcade`). Dat regelt `middleware.ts`.
 - Wie `www.pupvanh.com/ariba` opent, wordt doorgestuurd naar `fcariba.pupvanh.com`. Zo bestaat elke site maar op één adres.
 - Elke pagina krijgt via `src/components/shared/BaseHead.astro` dezelfde set tags: title, description, canonical, Open Graph (deelpreview), Twitter, structured data en Vercel Analytics.
 - `sitemap.xml` wordt automatisch gemaakt uit `src/config/site.json`.

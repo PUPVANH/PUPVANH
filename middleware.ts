@@ -19,6 +19,7 @@ const SUBDOMAIN_MAP: Record<string, string> = {
   flags: '/flags',
   pups: '/pups',
   goudentijd: '/goudentijd',
+  arcade: '/arcade',
 };
 
 // Hoofddomeinen waarop de doorverwijzing geldt (niet op *.vercel.app, zodat previews blijven werken)
