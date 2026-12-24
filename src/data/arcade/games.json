@@ -2,6 +2,13 @@
   "_uitleg": "De tegels op arcade.pupvanh.com. Eén blok per spel, volgorde hier = volgorde op de site. link = '/sloth' voor een spel op de arcade zelf (pagina in src/pages/arcade/), of een volledig adres (https://…) voor een spel ergens anders. beeld = bestand in public/arcade/. kleur = achtergrond onder de naam. nl en en = naam en één zin per taal.",
   "spellen": [
     {
+      "link": "https://fcariba.pupvanh.com/game",
+      "beeld": "ariba.webp",
+      "kleur": "#122522",
+      "nl": { "naam": "Ariba Game", "tekst": "Vijf tegen vijf in de kooi. Win jij het toernooi?" },
+      "en": { "naam": "Ariba Game", "tekst": "Five-a-side in the cage. Can you win the tournament?" }
+    },
+    {
       "link": "/race",
       "beeld": "race.webp",
       "kleur": "#0d1a29",

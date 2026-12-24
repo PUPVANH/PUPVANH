@@ -1,0 +1,57 @@
+---
+// game.astro — Ariba Game (in het spel: "Ariba Street"), straatvoetbal 5 tegen 5.
+// Adres: fcariba.pupvanh.com/game
+// Alles van het spel staat in public/ariba/game/:
+//   game.js  → bovenaan: INSTELLINGEN, SPELERS, SHIRTS, PLOEGEN, NIVEAUS, PLEINEN, GEVELS (sponsors), TEKST
+//   game.css → opmaak · koppen/<rugnummer>.webp, logos/, sponsors/ → beelden
+import BaseHead from '../../components/shared/BaseHead.astro';
+const V = '/ariba/game';
+// Link terug naar de Ariba-homepage: "/" op fcariba.pupvanh.com, "/ariba" in een preview
+const terug = process.env.VERCEL_ENV === 'production' ? '/' : '/ariba';
+---
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<BaseHead
+  pagina="aribaGame"
+  title="Ariba Game · gratis straatvoetbal 5 tegen 5 met Fc Ariba"
+  description="Speel straatvoetbal vijf tegen vijf met Fc Ariba in je browser. Kies je ploeg en shirt, win het toernooi of speel met twee. Gratis, op pc en gsm."
+  favicon="/ariba/fc-ariba-logo.svg"
+  ogImage={`${V}/og.jpg`}
+  locale="nl_BE"
+  siteName="Fc Ariba"
+  themeColor="#122522"
+/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href={`${V}/game.css`}>
+<style is:inline>.verborgen{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+</head>
+<body>
+<h1 class="verborgen">Ariba Game: straatvoetbal met Fc Ariba</h1>
+
+<div id="spel">
+  <canvas id="doek" role="img" aria-label="Een straatvoetbalkooi met FC Ariba tegen een andere ploeg"></canvas>
+  <header>
+    <div id="bord" hidden><img id="logo" src={`${V}/logo.webp`} alt="FC Ariba"><span id="stand">0 - 0</span><span id="tegen"></span><img id="tegenLogo" alt=""><span id="klok">2:00</span></div>
+    <div id="knoppen"><a id="terug" href={terug}>‹ Fc Ariba</a><button id="taal" type="button">EN</button><button id="geluid" type="button">Geluid aan</button><button id="stop" type="button" aria-label="Pauze" hidden>II</button></div>
+  </header>
+  <div id="meter" hidden><span id="meterNaam">Rook</span><div id="balk"><div id="vol"></div></div></div>
+  <canvas id="tifo" width="640" height="760" aria-hidden="true"></canvas>
+  <div id="roep" aria-live="polite"><div id="roepGroot"></div><div id="roepKlein"></div></div>
+  <div id="touch" hidden><div id="stok"><div id="bol"></div></div><div id="truc">Truc</div><div id="actie">Pass</div></div>
+  <div id="scherm" class="menu">
+    <img id="ari" src={`${V}/ari.webp`} alt="Ari de aap, de mascotte van FC Ariba">
+    <div id="kaart">
+      <div id="titel">Verover de straat</div>
+      <div id="kiezer"><div id="shirtLabel">Kies je shirt</div><div id="shirts"><button type="button"><canvas width="162" height="194"></canvas><span></span></button><button type="button"><canvas width="162" height="194"></canvas><span></span></button><button type="button"><canvas width="162" height="194"></canvas><span></span></button></div></div>
+      <div id="ploeg"><div id="ploegLabel"></div><div id="vijf"></div></div><div id="bank"></div><div id="schema"></div><div id="uitleg"></div><div id="tekst"></div>
+      <div id="keuze"><button id="knop" type="button">Start het toernooi</button><button id="knop2" type="button">Losse match</button><button id="knop3" type="button">2 spelers</button></div>
+    </div>
+  </div>
+</div>
+<script is:inline>window.MAP = "/ariba/game/";</script>
+<script is:inline src="/ariba/game/game.js"></script>
+</body>
+</html>
