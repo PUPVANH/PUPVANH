@@ -11,6 +11,8 @@ header{position:absolute;inset:0 0 auto;padding:12px;display:flex;justify-conten
 header>*{pointer-events:auto}
 #terug{color:var(--ivoor);background:var(--diep);border-radius:12px;padding:10px 14px;height:44px;text-decoration:none;font-weight:600}
 #knoppen{margin-left:auto;display:flex;gap:8px}
+#groot{width:44px;padding:0;display:grid;place-items:center}#groot svg{width:22px;height:22px}#groot .uit,#groot.aan .in{display:none}#groot.aan .uit{display:block}
+#appTip{font-size:14px;border-top:1px solid #d8d2c2;padding-top:10px}
 #stop{width:44px;padding:0;font-weight:800;letter-spacing:2px}
 #bord{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:stretch;height:44px;border-radius:12px;overflow:hidden;background:var(--diep);color:var(--ivoor);font:26px/46px var(--kop);white-space:nowrap;pointer-events:none}
 #bord span{padding:0 12px}
@@ -75,6 +77,7 @@ header>*{pointer-events:auto}
 @media(max-width:760px){
   #bord{font-size:20px;line-height:42px;height:40px;left:12px;transform:none}#bord span{padding:0 8px}#bord img{height:32px}#stand{font-size:26px;min-width:62px}#klok{min-width:48px}
   #meter{left:12px;top:58px;transform:none}
+  #knoppen{gap:6px}#knoppen>*{white-space:nowrap}#knoppen button:not(#stop,#groot),#terug{padding-left:11px;padding-right:11px;font-size:15px}
   #bank{grid-template-columns:repeat(4,minmax(0,1fr))}#vijf img,#bank img{height:44px}#vijf span{display:none}#vijf button,#bank button{padding:6px 0}#shirts button{padding:4px 2px 8px;gap:2px;grid-auto-flow:row}.ploeg{padding-top:12px!important;justify-content:flex-start!important}.ploeg #kaart{padding:16px}#schema{gap:6px;grid-template-columns:1.5fr 1fr 1fr}.duel{padding:3px 5px}.duel>div{font-size:13px;gap:4px}.duel img{width:22px}.ronde+.ronde span{display:none}
   #tifo{height:min(52vh,120vw);bottom:18vh}#tifo:not(.toon){transform:translate(-50%,160%)}
   #scherm{flex-direction:column}.menu{justify-content:flex-start!important}
