@@ -20,6 +20,14 @@ const AUTOS = {
         maker: "Mickael Boitte", model: "Police car - Belgian VW Transporter", licentie: "CC BY-NC 4.0", bron: "https://sketchfab.com/3d-models/police-car-belgian-vw-transporter-35eaf9505e13464385404402ad865508" },
   kever: { naam: "Roestkever", naamEN: "Rusty beetle", bestand: "autos/kever.glb", vlam: [.25, .3, -1.95], hoog: .4,
         maker: "les83machines", model: "Beetle toy car", licentie: "CC BY 4.0", bron: "https://sketchfab.com/3d-models/beetle-toy-car-5c2e39d9b3654acd94ad2dbb329577d8" },
+  rally: { naam: "Rallywagen", naamEN: "Rally car", bestand: "autos/impreza.glb", vlam: [.42, .3, -2.1], remlicht: "taillight",
+        maker: "Mateusz Woliński", model: "Subaru Impreza", licentie: "CC BY-NC 4.0", bron: "https://sketchfab.com/3d-models/subaru-impreza-7fb4298d5d8f4185b25bb2c43d7f3787" },
+  terrein: { naam: "Terreinwagen", naamEN: "Off-roader", bestand: "autos/niva.glb", vlam: [.42, .35, -1.95], hoog: .3, lampen: [[.6, .55, -1.86], [-.6, .55, -1.86]],
+        maker: "Uragan27", model: "Lada Niva 2121 tuning", licentie: "CC BY 4.0", bron: "https://sketchfab.com/3d-models/lada-niva-2121-tuning-75389b8a92be4c26a8f5ddd466180c98" },
+  bestel: { naam: "Oude bestelwagen", naamEN: "Vintage van", bestand: "autos/hy.glb", kleuren: true, vlam: [.6, .4, -2.35], remlicht: "rood_licht", hoog: 1.1,
+        maker: "hans1240", model: "1972 Citroen HY", licentie: "CC BY 4.0", bron: "https://sketchfab.com/3d-models/1972-citroen-hy-b646d6855b43453e8daa0f3aafdc5d8f" },
+  riksja: { naam: "Riksja", naamEN: "Rickshaw", bestand: "autos/riksja.glb", vlam: [.35, .55, -1.55], remlicht: "M_Reflector_Red", hoog: 1,
+        maker: "Arif | 3D Assets", model: "Realistic traditional Bangladeshi Rickshaw", licentie: "CC BY 4.0", bron: "https://sketchfab.com/3d-models/realistic-traditional-bangladeshi-rickshaw-d533072e0a564aafaa32fb1b55635fbb" },
 };
 // Ook de stad is een model van iemand anders
 const WERELDEN = [{ maker: "golukumar", model: "city", licentie: "CC BY 4.0", bron: "https://sketchfab.com/3d-models/city-2e358ed084524a8f963c146a19637815" },
@@ -74,7 +82,7 @@ async function maakAuto(soort, spook, bijVoortgang) {
       if (m.name === info.remlicht) { m.emissive.set("#ff1505"); m.toneMapped = false; if (m.map) { m.emissiveMap = m.map; m.emissive.set("#ff6050"); } remmen.push(m); }
       for (const t of [m.map, m.normalMap, m.roughnessMap]) if (t) t.anisotropy = 8;
     }
-    o.material = eigen.get(o.material); o.castShadow = !/glass|Window|vitres/.test(o.material.name); o.receiveShadow = false;
+    o.material = eigen.get(o.material); o.castShadow = !/glass|Window|vitres|opacity|Glass/.test(o.material.name); o.receiveShadow = false;
   });
   for (const [x, y, z] of info.lampen || []) {
     const m = new THREE.MeshStandardMaterial({ color: "#300", emissive: "#ff1505" }), l = new THREE.Mesh(new THREE.BoxGeometry(.08, .11, .03), m); l.position.set(x, y, z); groep.add(l); remmen.push(m);
