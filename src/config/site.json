@@ -104,6 +104,11 @@
       "built": "DEC 2026", "updated": "DEC 2026",
       "sitemap": { "changefreq": "monthly", "priority": 0.5 }
     },
+    "arcadeTouchdown": {
+      "naam": "Touchdown", "url": "https://arcade.pupvanh.com/touchdown", "pad": "/arcade/touchdown",
+      "built": "DEC 2026", "updated": "DEC 2026",
+      "sitemap": { "changefreq": "monthly", "priority": 0.5 }
+    },
     "arcadeRace": {
       "naam": "Avondrace", "url": "https://arcade.pupvanh.com/race", "pad": "/arcade/race",
       "built": "DEC 2026", "updated": "DEC 2026",

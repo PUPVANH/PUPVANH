@@ -1,0 +1,52 @@
+---
+// touchdown.astro — Touchdown, een spel op arcade.pupvanh.com/touchdown
+// Het spel zelf staat in public/arcade/touchdown/:
+//   game.js  → bovenaan: INSTELLINGEN, PLOEGEN, DIVISIES, AANVAL en VERDEDIGING (speelkaarten), TEKST (NL/EN)
+//   game.css → opmaak · logo*.webp/png = clublogo's · speler.png = lichaamsdelen · stadion.webp · tunnel*.webp
+import BaseHead from '../../components/shared/BaseHead.astro';
+import { arcadeLink } from '../../lib/arcade';
+const V = '/arcade/touchdown';
+---
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<BaseHead
+  pagina="arcadeTouchdown"
+  title="Touchdown · gratis American football voor 1 of 2 spelers"
+  description="American football, maar simpel: kies je ploeg, gooi, loop en tackel je door de play-offs en win de Champignon Bowl. Gratis in je browser, NL en EN."
+  favicon="/arcade/favicon.svg"
+  ogImage={`${V}/og.jpg`}
+  locale="nl_BE"
+  siteName="Arcade"
+  themeColor="#17121f"
+/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Graduate&family=Saira+Condensed:wght@800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href={`${V}/game.css`}>
+</head>
+<body>
+<div id="spel">
+  <canvas id="grond"></canvas>
+  <canvas id="doek" role="img" aria-label="Een footballveld van bovenaf, twee ploegen van zeven in een vol stadion"></canvas>
+  <div id="licht"></div>
+  <header>
+    <div id="links"><a id="terug" href={arcadeLink('/')}>‹ Arcade</a><h1 id="naam">Touchdown</h1></div>
+    <div id="bord"><div class="p" id="p0"></div><div id="klok"></div><div class="p" id="p1"></div><div id="stand"></div></div>
+    <div id="knoppen"><button id="taal" type="button">EN</button><button id="geluid" type="button">Geluid aan</button><button id="stop" type="button" aria-label="Pauze">II</button></div>
+  </header>
+  <div id="roep"></div>
+  <div id="onder"><div id="hint" hidden aria-live="polite"></div><div id="kaarten" hidden></div></div>
+  <button id="actie" type="button" hidden></button>
+  <button id="wissel" type="button" hidden></button>
+  <div id="joy" hidden><i></i></div>
+  <div id="menu"><div id="kader">
+    <canvas id="beker" width="200" height="200" hidden></canvas><div id="titel">Kies je ploeg</div><div id="tekst">American football, maar simpel. Je krijgt 4 beurten om 10 meter vooruit te raken. Lukt dat, dan krijg je er 4 nieuwe. Breng de bal tot in het eindvak.</div>
+    <div id="ploeg"><button id="min" type="button" aria-label="Vorige ploeg">‹</button><div><canvas id="pop" width="144" height="180"></canvas><img id="schild" alt=""></div><button id="plus" type="button" aria-label="Volgende ploeg">›</button></div>
+    <b id="ploegnaam"></b><div id="schema"></div>
+    <div id="keuze"><button id="knop" class="groot" type="button"></button><button id="knop2" class="groot twee" type="button"></button></div>
+  </div></div>
+</div>
+<script is:inline src={`${V}/game.js`}></script>
+</body>
+</html>
