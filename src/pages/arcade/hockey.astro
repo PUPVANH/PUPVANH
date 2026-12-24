@@ -1,41 +1,16 @@
 ---
-// hockey.astro — Vijverhockey, een spel op arcade.pupvanh.com/hockey
-// Het spel zelf (instellingen, teksten, tekeningen): public/arcade/hockey/game.js
-import BaseHead from '../../components/shared/BaseHead.astro';
+// hockey.astro — Vijverhockey is vervangen door Air Hockey. Wie het oude adres nog opent, gaat vanzelf door.
 import { arcadeLink } from '../../lib/arcade';
-const V = '/arcade/hockey';
+const naar = arcadeLink('/airhockey');
 ---
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
-<BaseHead
-  pagina="arcadeHockey"
-  title="Vijverhockey · gratis air hockey voor 1 of 2 spelers"
-  description="Air hockey op een bevroren vijver: speel tegen vijf dieren die steeds beter worden, of met twee op één gsm. Gratis in je browser, in het NL en EN."
-  favicon="/arcade/favicon.svg"
-  ogImage={`${V}/og.jpg`}
-  locale="nl_BE"
-  siteName="Arcade"
-  themeColor="#dbe6f7"
-/>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href={`${V}/game.css`}>
+<meta charset="utf-8">
+<title>Air Hockey</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://arcade.pupvanh.com/airhockey">
+<meta http-equiv="refresh" content={`0; url=${naar}`}>
 </head>
-<body>
-<div id="spel">
-  <canvas id="doek" role="img" aria-label="Een bevroren vijver van bovenaf, met een doel aan elke kant"></canvas>
-  <header>
-    <div id="links"><a id="terug" href={arcadeLink('/')}>‹ Arcade</a><h1 id="naam">Vijverhockey</h1><div id="punten">0:45</div><div id="plek"></div></div>
-    <div id="rechts"><div id="knoppen"><button id="taal" type="button">EN</button><button id="geluid" type="button">Geluid aan</button></div></div>
-  </header>
-  <div id="roep"></div>
-  <div id="onder">
-    <div id="kaart" aria-live="polite"><div id="titel">Wie durft op het ijs?</div><div id="tekst">Sleep je dier over je eigen helft en sla de puck in het doel. Wie na 45 seconden het meest scoorde, wint.</div></div>
-    <div id="keuze"><button id="knop" type="button">1 speler</button><button id="knop2" type="button">2 spelers</button></div>
-  </div>
-</div>
-<script is:inline src={`${V}/game.js`}></script>
-</body>
+<body><a href={naar}>Go to Air Hockey</a></body>
 </html>

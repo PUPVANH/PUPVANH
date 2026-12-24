@@ -44,13 +44,6 @@
       "en": { "naam": "Sloth launch", "tekst": "Whack him as far as you can. He's asleep anyway." }
     },
     {
-      "link": "/hockey",
-      "beeld": "hockey.webp",
-      "kleur": "#24584f",
-      "nl": { "naam": "Vijverhockey", "tekst": "Air hockey op het ijs. Alleen of met twee." },
-      "en": { "naam": "Pond hockey", "tekst": "Air hockey on ice. Solo or for two." }
-    },
-    {
       "link": "/darts",
       "beeld": "darts.webp",
       "kleur": "#0b4a3c",

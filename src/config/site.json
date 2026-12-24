@@ -94,11 +94,6 @@
       "built": "DEC 2026", "updated": "DEC 2026",
       "sitemap": { "changefreq": "monthly", "priority": 0.5 }
     },
-    "arcadeHockey": {
-      "naam": "Vijverhockey", "url": "https://arcade.pupvanh.com/hockey", "pad": "/arcade/hockey",
-      "built": "DEC 2026", "updated": "DEC 2026",
-      "sitemap": { "changefreq": "monthly", "priority": 0.5 }
-    },
     "arcadeDarts": {
       "naam": "Dartsavond", "url": "https://arcade.pupvanh.com/darts", "pad": "/arcade/darts",
       "built": "DEC 2026", "updated": "DEC 2026",
