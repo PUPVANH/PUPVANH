@@ -36,6 +36,7 @@ Elk databestand begint met een `"_uitleg"` die zegt wat erin hoort.
 | **De Gouden Tijd**: uren, drankenlijst | `src/data/goudentijd/goudentijd.json` |
 | **Arcade**: tegel toevoegen, namen en zinnen NL/EN | `src/data/arcade/games.json` + beeld in `public/arcade/` |
 | **Arcade**: hoe moeilijk een spel is, of de teksten erin | bovenaan `public/arcade/<spel>/game.js` (`INSTELLINGEN` en `TEKST`) |
+| **Arcade**: knopje volledig scherm (enkel op Android) | `src/components/arcade/VolledigScherm.astro`, in een spel gezet met `<VolledigScherm />` |
 | **Touchdown**: ploegen, kleuren, speelkaarten, moeilijkheid, teksten NL/EN | bovenaan `public/arcade/touchdown/game.js` (`PLOEGEN`, `AANVAL`, `TRUCS`, `INSTELLINGEN`, `TEKST`), logo's in dezelfde map |
 | **Air Hockey**: levels, tegenstanders, moeilijkheid, teksten, kleuren (Engels) | `public/arcade/airhockey/levels.js` · matchduur: bovenaan `regels.js` · hoedjes en effecten: `mallets.js` · velden: `arenas/` |
 | **NZ**: teksten van de homepage, woorden en vragen van de dag, postkaart | `src/data/nz/home.json` |

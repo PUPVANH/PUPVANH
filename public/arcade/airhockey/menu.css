@@ -26,3 +26,6 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#05070d
 .rij button:focus-visible{outline:4px solid var(--accent);outline-offset:6px}
 @media(max-width:560px){#maak{grid-template-columns:1fr;gap:6px}#maak canvas{margin:-6px auto 0}#maak h2{text-align:center}.rij{justify-content:center}}
 #terug{display:inline-flex;align-items:center;min-height:44px;color:#b9cde2;text-decoration:none}#terug:hover{color:#fff}
+
+/* knop volledig scherm (enkel op Android), rechtsboven in het menu */
+main{position:relative}.volscherm{position:absolute;right:16px;top:22px;height:44px;border:0;border-radius:10px;background:#12263c;color:inherit;cursor:pointer}

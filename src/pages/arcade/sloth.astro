@@ -3,6 +3,7 @@
 // Het spel zelf (instellingen, teksten, tekeningen): public/arcade/sloth/game.js
 import BaseHead from '../../components/shared/BaseHead.astro';
 import { arcadeLink } from '../../lib/arcade';
+import VolledigScherm from '../../components/arcade/VolledigScherm.astro';
 const V = '/arcade/sloth';
 ---
 <!DOCTYPE html>
@@ -28,7 +29,7 @@ const V = '/arcade/sloth';
   <canvas id="doek" role="img" aria-label="Savanne met een luiaard in een boom en een olifant"></canvas>
   <header>
     <div id="links"><a id="terug" href={arcadeLink('/')}>‹ Arcade</a><h1 id="naam">Luiaard lancering</h1><div id="afstand">0 m</div><div id="gebied">Savanne</div><div id="worpen"></div></div>
-    <div id="rechts"><div id="record">Verste: 0 m</div><div id="wind">Geen wind</div><div id="knoppen"><button id="taal" type="button">EN</button><button id="geluid" type="button">Geluid aan</button></div></div>
+    <div id="rechts"><div id="record">Verste: 0 m</div><div id="wind">Geen wind</div><div id="knoppen"><button id="taal" type="button">EN</button><button id="geluid" type="button">Geluid aan</button><VolledigScherm /></div></div>
   </header>
   <div id="roep"></div>
   <div id="onder">

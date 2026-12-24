@@ -3,6 +3,7 @@
 // Proeven: public/arcade/rally/baan.js · Teksten NL/EN: teksten.js · Spandoeken: publiek.js · Auto: clio.js + clio/
 import BaseHead from '../../components/shared/BaseHead.astro';
 import { arcadeLink } from '../../lib/arcade';
+import VolledigScherm from '../../components/arcade/VolledigScherm.astro';
 const V = '/arcade/rally';
 ---
 <!DOCTYPE html>
@@ -36,7 +37,7 @@ const V = '/arcade/rally';
   <div><button data-k="rem" data-t="rem">Rem</button><button data-k="gas" data-t="gas">Gas</button></div>
 </div>
 <section class="paneel" id="menu"><div>
-  <div class="boven"><a href={arcadeLink('/')}>‹ Arcade</a><button id="taal" type="button">EN</button></div>
+  <div class="boven"><a href={arcadeLink('/')}>‹ Arcade</a><button id="taal" type="button">EN</button><VolledigScherm /></div>
   <h1 id="naam">Djappe Rally</h1>
   <p class="intro" id="melding">Eén klassementsproef door de Vlaamse Ardennen.</p>
   <div class="keuze" id="banen" role="group" aria-label="Baan"></div>
