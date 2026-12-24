@@ -3,6 +3,7 @@
 // Adres: fcariba.pupvanh.com/game
 // Alles van het spel staat in public/ariba/game/:
 //   game.js  → bovenaan: INSTELLINGEN, SPELERS, SHIRTS, PLOEGEN, NIVEAUS, PLEINEN, GEVELS (sponsors), TEKST
+//   manifest.json en icoon-*.png → naam en icoon op het beginscherm van een gsm
 //   game.css → opmaak · koppen/<rugnummer>.webp, logos/, sponsors/ → beelden
 import BaseHead from '../../components/shared/BaseHead.astro';
 const V = '/ariba/game';
@@ -26,6 +27,10 @@ const terug = process.env.VERCEL_ENV === 'production' ? '/' : '/ariba';
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href={`${V}/game.css`}>
+<!-- Icoon en naam wanneer iemand het spel op zijn beginscherm zet -->
+<link rel="apple-touch-icon" sizes="180x180" href={`${V}/icoon-180.png`}>
+<link rel="manifest" href={`${V}/manifest.json`}>
+<meta name="apple-mobile-web-app-title" content="Ariba Game">
 <style is:inline>.verborgen{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
 </head>
 <body>
@@ -35,7 +40,7 @@ const terug = process.env.VERCEL_ENV === 'production' ? '/' : '/ariba';
   <canvas id="doek" role="img" aria-label="Een straatvoetbalkooi met FC Ariba tegen een andere ploeg"></canvas>
   <header>
     <div id="bord" hidden><img id="logo" src={`${V}/logo.webp`} alt="FC Ariba"><span id="stand">0 - 0</span><span id="tegen"></span><img id="tegenLogo" alt=""><span id="klok">2:00</span></div>
-    <div id="knoppen"><a id="terug" href={terug}>‹ Fc Ariba</a><button id="taal" type="button">EN</button><button id="geluid" type="button">Geluid aan</button><button id="stop" type="button" aria-label="Pauze" hidden>II</button></div>
+    <div id="knoppen"><a id="terug" href={terug}>‹ Fc Ariba</a><button id="taal" type="button">EN</button><button id="geluid" type="button">Geluid aan</button><button id="groot" type="button" aria-label="Volledig scherm" hidden><svg class="in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><svg class="uit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button><button id="stop" type="button" aria-label="Pauze" hidden>II</button></div>
   </header>
   <div id="meter" hidden><span id="meterNaam">Rook</span><div id="balk"><div id="vol"></div></div></div>
   <canvas id="tifo" width="640" height="760" aria-hidden="true"></canvas>
@@ -48,6 +53,7 @@ const terug = process.env.VERCEL_ENV === 'production' ? '/' : '/ariba';
       <div id="kiezer"><div id="shirtLabel">Kies je shirt</div><div id="shirts"><button type="button"><canvas width="162" height="194"></canvas><span></span></button><button type="button"><canvas width="162" height="194"></canvas><span></span></button><button type="button"><canvas width="162" height="194"></canvas><span></span></button></div></div>
       <div id="ploeg"><div id="ploegLabel"></div><div id="vijf"></div></div><div id="bank"></div><div id="schema"></div><div id="uitleg"></div><div id="tekst"></div>
       <div id="keuze"><button id="knop" type="button">Start het toernooi</button><button id="knop2" type="button">Losse match</button><button id="knop3" type="button">2 spelers</button></div>
+      <div id="appTip" hidden></div>
     </div>
   </div>
 </div>
