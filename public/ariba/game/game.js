@@ -14,6 +14,10 @@ const INSTELLINGEN = {
   effect: 150,         // hoe hard je een schot nog kan laten draaien
   muur: 0.72,          // hoe hard de bal terugkomt van de boarding (1 = even hard)
   trucRust: 1.6,       // seconden wachten tussen twee trucs
+  tackle: { bereik: 9.5, rust: 2, liggen: .35 },   // hoe dicht een sliding bij de bal moet komen, seconden wachten tussen twee slidings, en hoe lang de tackler zelf blijft liggen
+  rustNaPass: 0.28,    // zoveel seconden kan niemand de bal afpakken nadat je hem aanneemt
+  rug: 0.45,           // hoe goed je de bal afschermt met je rug naar de verdediger (0 = niet af te pakken, 1 = geen voordeel)
+  sprint: 1.14,        // hoe hard ploegmaats sprinten als ze zich vrijlopen
   keeper: { reactie: .2, snel: 66 }
 };
 // De spelers van FC Ariba. nr = rugnummer, en ook de naam van zijn kop in koppen/ (bv. koppen/9.webp).
@@ -54,11 +58,11 @@ const PLOEGEN = [
 ];
 // Hoe goed de tegenstander is: kwartfinale, halve finale, finale.
 // snel = loopsnelheid, druk = vanaf welke afstand hij je opjaagt, afpak = seconden om de bal af te pakken (lager = beter),
-// mik = hoe ver hij naast mikt, denk = seconden tussen twee beslissingen, reactie en keeper = hoe goed de keeper is, durf = hoe vaak hij een sliding of truc doet
+// mik = hoe ver hij naast mikt, denk = seconden tussen twee beslissingen, reactie en keeper = hoe goed de keeper is, durf = hoe vaak hij een sliding of truc doet, volg = hoeveel seconden hij achterloopt op zijn man (hoger = makkelijker vrijlopen)
 const NIVEAUS = [
-  { snel: 53, druk: 85,  afpak: .46, mik: 14, denk: .38, reactie: .32, keeper: 51, durf: .25 },
-  { snel: 58, druk: 115, afpak: .37, mik: 10, denk: .28, reactie: .25, keeper: 59, durf: .45 },
-  { snel: 61, druk: 135, afpak: .31, mik: 8,  denk: .23, reactie: .21, keeper: 64, durf: .6 }
+  { snel: 56, druk: 100, afpak: .35, mik: 13, denk: .35, reactie: .22, keeper: 68, durf: .25, volg: .5 },
+  { snel: 62, druk: 130, afpak: .26, mik: 10, denk: .26, reactie: .17, keeper: 78, durf: .42, volg: .34 },
+  { snel: 65, druk: 155, afpak: .2,  mik: 8,  denk: .2,  reactie: .13, keeper: 88, durf: .58, volg: .24 }
 ];
 const PLEIN_PER_RONDE = ['middag', 'avond', 'nacht'];
 // De sponsors: ze hangen op de gevels en lopen rond op de lichtreclame. logo = bestand in sponsors/, tekst = wat er na het logo komt.
@@ -81,7 +85,7 @@ const TEKST = {
     zonder: 'Zonder bal: spatie = tackle, X = andere speler.', zonderVinger: 'Zonder bal: grote knop = tackle, kleine knop = andere speler.', rookUitleg: 'Passes en panna\'s vullen de rookmeter. Vol? Dan is je volgende schot een Rookbom.', rondes: ['Kwartfinale', 'Halve finale', 'Finale'], shirt: 'Kies je shirt', vijf: 'Jouw vijf (tik om te wisselen)', kiesVijf: 'Kies je vijf', plaatsen: ['Keeper', 'Achter', 'Links', 'Rechts', 'Spits'], wie: 'Kies wie hier speelt: ', klaar: 'Klaar', opSlot: 'Win het toernooi om Ari op te stellen.', speelTegen: 'Speel tegen ', uitgeschakeld: 'Uitgeschakeld',
     goal: 'GOAL!', paal: 'Paal!', lat: 'Lat!', red: 'Redding!', panna: 'Panna!', bom: 'Rookbom!', vol: 'Rookbom klaar!', rust: 'Rust', goud: 'Volgende goal wint!', kort: 'Beslissend',
     gewonnen: 'Gewonnen!', verloren: 'Verloren', kampioen: 'De straat is van Ariba!', wint: ' wint', ariErbij: 'Je kan Ari nu zelf opstellen.', volgende: 'Volgende: ', pauze: 'Pauze', knopPas: 'Pass', knopTackle: 'Tackle', knopTruc: 'Truc', knopWissel: 'Wissel', meter: 'Rook', aan: 'Geluid aan', uit: 'Geluid uit', schoten: 'Schoten', tegen: 'Tegen',
-    tips: ['Tip: hou omhoog of omlaag in terwijl je schiet, dan mik je in de hoek.', 'Tip: speel de bal via de boarding rond je man.', 'Tip: een mislukte sliding kost tijd. Blijf liever voor je man.', 'Tip: doe je truc pas als hij vlakbij is.', 'Tip: je keeper speelt mee. Speel op hem terug of loop zelf met hem op, maar dan staat je goal leeg.']
+    tips: ['Tip: hou omhoog of omlaag in terwijl je schiet, dan mik je in de hoek.', 'Tip: speel de bal via de boarding rond je man.', 'Tip: een sliding kost tijd en na een sliding moet je even wachten. Blijf liever voor je man.', 'Tip: draai je rug naar je man, dan scherm je de bal af.', 'Tip: pas en kijk: wie de bal geeft, sprint meteen door voor een een-twee.', 'Tip: doe je truc pas als hij vlakbij is.', 'Tip: je keeper speelt mee. Speel op hem terug of loop zelf met hem op, maar dan staat je goal leeg.']
   },
   en: {
     naam: 'Ariba Street', start: 'Take over the street', beker: 'Start the tournament', ga: 'Continue the tournament', oefen: 'Single match', twee: '2 players', verder: 'See the bracket', revanche: 'New tournament', menu: 'Menu', nogeens: 'Again', speel: 'Resume', opnieuw: 'New tournament',
@@ -90,7 +94,7 @@ const TEKST = {
     zonder: 'Without the ball: space = tackle, X = switch player.', zonderVinger: 'Without the ball: big button = tackle, small button = switch player.', rookUitleg: 'Passes and pannas fill the smoke meter. Full? Then your next shot is a Smoke bomb.', rondes: ['Quarter-final', 'Semi-final', 'Final'], shirt: 'Pick your shirt', vijf: 'Your five (tap to swap)', kiesVijf: 'Pick your five', plaatsen: ['Keeper', 'Back', 'Left', 'Right', 'Striker'], wie: 'Pick a player for: ', klaar: 'Done', opSlot: 'Win the tournament to unlock Ari.', speelTegen: 'Play ', uitgeschakeld: 'Knocked out',
     goal: 'GOAL!', paal: 'Post!', lat: 'Bar!', red: 'Saved!', panna: 'Panna!', bom: 'Smoke bomb!', vol: 'Smoke bomb ready!', rust: 'Half-time', goud: 'Next goal wins!', kort: 'Decider',
     gewonnen: 'You win!', verloren: 'You lost', kampioen: 'Ariba owns the street!', wint: ' win', ariErbij: 'You can now pick Ari.', volgende: 'Next up: ', pauze: 'Paused', knopPas: 'Pass', knopTackle: 'Tackle', knopTruc: 'Trick', knopWissel: 'Switch', meter: 'Smoke', aan: 'Sound on', uit: 'Sound off', schoten: 'Shots', tegen: 'Against',
-    tips: ['Tip: hold up or down while you shoot to aim for the corner.', 'Tip: play the ball off the boards to get around your man.', 'Tip: a missed slide costs time. Stay goal side instead.', 'Tip: save your trick until he is right on you.', 'Tip: your keeper can play too. Pass back to him or run up with him, but then your goal is empty.']
+    tips: ['Tip: hold up or down while you shoot to aim for the corner.', 'Tip: play the ball off the boards to get around your man.', 'Tip: a slide costs time and you must wait before the next one. Stay goal side instead.', 'Tip: turn your back to your man to shield the ball.', 'Tip: pass and look up: the passer sprints on for a one-two.', 'Tip: save your trick until he is right on you.', 'Tip: your keeper can play too. Pass back to him or run up with him, but then your goal is empty.']
   }
 };
 
@@ -122,7 +126,7 @@ const HUIDEN = ['#eac9ad', '#a56a45', '#f1d3b8', '#6d4530', '#d9a985'], HAREN = 
 function straatspeler(n, ploeg) { const i = PLOEGEN.indexOf(ploeg) * 3 + n; return { naam: '', nr: [1, 4, 7, 8, 10][n], haar: ploeg.hoed && n % 2 === 0 ? ploeg.hoed : KOPPEN[(i * 2 + 1) % 7], kleur: HAREN[(i + 1) % 5], huid: HUIDEN[i % 5], baard: i % 4 === 2 ? HAREN[(i + 1) % 5] : null, stof: ploeg.hoedKleur || ploeg.rand }; }
 
 function nieuweSpelers() {
-  spelers = []; for (const t of [0, 1]) OPSTELLING.forEach((o, n) => { const wie = t ? straatspeler(n, tegen) : SPELERS.find(s => s.nr === vijf[n]); spelers.push({ t, n, wie, keeper: !n, bu: o[0], bv: o[1], u: eigenU(t, o[0] * L * .6), v: o[1] * B, du: 0, dv: 0, ku: richting(t), kv: 0, cd: 0, slide: 0, lig: 0, duik: 0, truc: 0, trucCd: 0, druk: 0, denk: Math.random() * .3, ru: 0, rv: 0, rt: 0, ani: Math.random() * 6, trap: 0, zag: 0, hoek: t ? -1.57 : 1.57 }); });
+  spelers = []; for (const t of [0, 1]) OPSTELLING.forEach((o, n) => { const wie = t ? straatspeler(n, tegen) : SPELERS.find(s => s.nr === vijf[n]); spelers.push({ t, n, wie, keeper: !n, bu: o[0], bv: o[1], u: eigenU(t, o[0] * L * .6), v: o[1] * B, du: 0, dv: 0, ku: richting(t), kv: 0, cd: 0, slide: 0, lig: 0, duik: 0, truc: 0, trucCd: 0, tackleCd: 0, schild: 0, sprint: 0, eenTwee: 0, su: 0, sv: 0, druk: 0, denk: Math.random() * .3, ru: 0, rv: 0, rt: 0, ani: Math.random() * 6, trap: 0, zag: 0, hoek: t ? -1.57 : 1.57 }); });
   bal = { u: L / 2, v: M, z: 0, vu: 0, vv: 0, vz: 0, eig: null, laatst: 0, schutter: null, schot: 0, naar: null, vast: 0, bom: 0, rol: 0 };
 }
 function begin(s) {
@@ -156,7 +160,7 @@ const ROL = 1.05, ZW = 260;     // rolweerstand en zwaartekracht
 function schop(p, vu, vv, vz) { bal.eig = null; bal.vast = 0; bal.vu = vu; bal.vv = vv; bal.vz = vz; bal.laatst = p.t; bal.schutter = p; bal.schot = 0; bal.bom = 0; bal.naar = null; p.cd = .3; p.trap = .22; dood = null; if (fase === 'dood') fase = 'spel'; }
 function pas(p, naar, fout = 0) {
   let d = Math.max(20, afst(p, naar)), t = d / 190; const u = klem(naar.u + naar.du * t * .8, 8, L - 8) + wil(-fout, fout), v = klem(naar.v + naar.dv * t * .8, 8, B - 8) + wil(-fout, fout); d = Math.hypot(u - p.u, v - p.v) || 1;
-  const k = d * ROL + 76; schop(p, (u - p.u) / d * k, (v - p.v) / d * k, 0); bal.naar = naar; tik(260, .07); if (ctrl[p.t].mens) { ctrl[p.t].sp = naar; ctrl[p.t].wissel = .5; }
+  const k = d * ROL + 76; schop(p, (u - p.u) / d * k, (v - p.v) / d * k, 0); bal.naar = naar; p.eenTwee = 1.2; tik(260, .07); if (ctrl[p.t].mens) { ctrl[p.t].sp = naar; ctrl[p.t].wissel = .5; }
 }
 function lob(p, u, v, naar) { u = klem(u, 10, L - 10); v = klem(v, 10, B - 10); const d = Math.hypot(u - p.u, v - p.v) || 1, t = .42 + d / 280; schop(p, (u - p.u) / t, (v - p.v) / t, ZW * t / 2); bal.naar = naar || null; tik(200, .1); if (naar && ctrl[p.t].mens) { ctrl[p.t].sp = naar; ctrl[p.t].wissel = .5; } }
 function schiet(p, mikV, kracht, fout) {
@@ -180,7 +184,7 @@ function neem(p) {
   const handen = p.keeper && bal.laatst !== p.t && inVak(p);      // terugspeelbal of buiten zijn vak: de keeper speelt gewoon met de voet
   if (!dood) { if (bal.naar === p) rook(p.t, .13); else if (bal.laatst !== p.t) rook(p.t, .16); }
   bal.eig = p; bal.laatst = p.t; bal.z = 0; bal.vz = 0; bal.schot = bal.bom = 0; bal.naar = null; p.druk = 0; p.denk = Math.max(p.denk, .12); for (const o of spelers) o.druk = 0;
-  bal.vast = handen ? 1 : 0; p.houdt = 0; if (ctrl[p.t].mens) { ctrl[p.t].sp = p; if (ctrl[p.t].knop) ctrl[p.t].gebruikt = true; ctrl[p.t].hou = 0; }
+  bal.vast = handen ? 1 : 0; p.houdt = 0; p.schild = I.rustNaPass; p.eenTwee = 0; if (ctrl[p.t].mens) { ctrl[p.t].sp = p; if (ctrl[p.t].knop) ctrl[p.t].gebruikt = true; ctrl[p.t].hou = 0; }
 }
 function balStap(dt) {
   const e = bal.eig; bal.bom = Math.max(0, bal.bom - dt);
@@ -190,8 +194,11 @@ function balStap(dt) {
     for (const p of spelers) {
       if (p.t === e.t || p.lig || p.cd > 0) continue; const d = Math.hypot(p.u - bal.u, p.v - bal.v);
       if (e.truc) { if (Math.min(d, afst(p, e)) < 13) { p.lig = .75; p.slide = 0; p.cd = .9; if (!p.keeper && fase === 'spel') { roep(T.panna); rook(e.t, .34); piep(400, 900, .16, 'triangle', .1); } stof(p.u, p.v, 6); } continue; }
-      if (p.slide && d < 12) { e.lig = .6; e.cd = .8; p.cd = 0; p.slide = Math.min(p.slide, .08); neem(p); tik(180, .09); schud = Math.max(schud, .3); stof(bal.u, bal.v, 8); return; }
-      if (d < 10.5) { p.druk += dt; if (p.druk > (ctrl[p.t].mens && ctrl[p.t].sp === p ? .24 : niveau[p.t].afpak)) { e.cd = .55; neem(p); tik(230, .05); return; } } else p.druk = Math.max(0, p.druk - dt * 2);
+      if (e.schild > 0) continue; const rug = (p.u - e.u) * e.ku + (p.v - e.v) * e.kv < -2;      // staat de verdediger achter je rug?
+      if (p.slide && d < I.tackle.bereik * (rug ? .6 : 1)) {                                      // geraakt: de bal schiet los en is voor wie er eerst bij is
+        const z = wil(-55, 55); bal.eig = null; bal.vu = p.ku * 75 - p.kv * z; bal.vv = p.kv * 75 + p.ku * z; bal.laatst = p.t; bal.schutter = p; bal.naar = null; e.cd = .3; e.lig = .28; p.slide = 0; p.lig = I.tackle.liggen; p.cd = .3; tik(180, .09); schud = Math.max(schud, .3); stof(bal.u, bal.v, 8); return;
+      }
+      if (d < 10.5) { p.druk += dt * (rug ? I.rug : 1); if (p.druk > (ctrl[p.t].mens && ctrl[p.t].sp === p ? .24 : niveau[p.t].afpak)) { e.cd = .55; neem(p); tik(230, .05); return; } } else p.druk = Math.max(0, p.druk - dt * 2);
     } return;
   }
   const v0 = Math.hypot(bal.vu, bal.vv); if (bal.schot > 0) bal.schot -= dt; bal.rol += v0 * dt * .3;
@@ -253,8 +260,11 @@ function denkZonderBal(p, s, dt) {
   }
   let [u, v] = plek(p, aanval);
   if (aanval) {                                        // vrijlopen: af en toe een nieuw, open plekje zoeken
-    p.rt -= dt; if (p.rt <= 0) { p.rt = wil(.7, 1.5); let bs = -1; for (let i = 0; i < 7; i++) { const a = wil(-34, 38) * richting(p.t), b = wil(-32, 32), q = { u: klem(u + a, 14, L - 14), v: klem(v + b, 10, B - 10) }, w = Math.min(50, vrij(q, p.t)) + (e ? Math.min(20, baanVrij(e, q, p.t)) : 0) + a * richting(p.t) * .2; if (w > bs) { bs = w; p.ru = q.u - u; p.rv = q.v - v; } } }
-    return naar(p, u + p.ru, v + p.rv, s * .92);
+    const r = richting(p.t); if (p.eenTwee > 0 && (e || bal.naar)) { const wie = e || bal.naar; return naar(p, klem(p.u + r * 45, 20, L - 20), klem(p.v + (p.v >= wie.v ? 14 : -14), 12, B - 12), s * I.sprint); }      // een-twee: wie past, sprint meteen door
+    p.rt -= dt; const gedekt = vrij(p, p.t) < 22; if (p.rt <= 0 || gedekt && p.sprint <= 0 && p.rt < .9) {      // gedekt? Dan vroeger een nieuwe loopactie, met een sprint
+      p.rt = wil(1, 1.7); p.sprint = gedekt ? .75 : .35; let bs = -1e9; for (let i = 0; i < 12; i++) { const a = wil(-40, 52) * r, b = wil(-44, 44), q = { u: klem(u + a, 14, L - 16), v: klem(v + b, 11, B - 11) }; let maat = 60; for (const o of maten) if (o !== p) maat = Math.min(maat, afst(o, q));
+        const w = Math.min(48, vrij(q, p.t)) + (e ? Math.min(24, baanVrij(e, q, p.t)) * 1.2 : 0) + a * r * .18 + Math.min(34, maat) * .5 + Math.min(30, afst(p, q)) * .35; if (w > bs) { bs = w; p.ru = q.u - u; p.rv = q.v - v; } } }
+    return naar(p, u + p.ru, v + p.rv, s * (p.sprint > 0 ? I.sprint : .95));
   }
   if (e) {
     const doel = { u: eigenU(p.t, 0), v: M }, mens = ctrl[p.t].mens ? ctrl[p.t].sp : null, rij = maten.filter(q => q !== mens && !q.lig).sort((a, b) => afst(a, e) + (eigenU(a.t, a.u) > eigenU(a.t, e.u) ? 30 : 0) - afst(b, e) - (eigenU(b.t, b.u) > eigenU(b.t, e.u) ? 30 : 0));
@@ -262,13 +272,13 @@ function denkZonderBal(p, s, dt) {
       const d = afst(p, e), dg = Math.max(1, afst(e, doel));
       if (mens) { const w = 11; return naar(p, e.u + (doel.u - e.u) / dg * w, e.v + (doel.v - e.v) / dg * w, s); }       // jouw ploegmaat dekt de weg naar doel af, jij jaagt zelf
       if (d < niveau[p.t].druk || eigenU(p.t, e.u) < 110) {
-        if (d < 24 && d > 11 && !p.lig && Math.random() < niveau[p.t].durf * dt * 1.1) { p.slide = .34; p.ku = (bal.u - p.u) / d; p.kv = (bal.v - p.v) / d; return [0, 0]; }
+        if (d < 24 && d > 11 && !p.lig && !p.tackleCd && !e.schild && Math.random() < niveau[p.t].durf * dt * 1.1) { p.slide = .3; p.tackleCd = I.tackle.rust; p.ku = (bal.u - p.u) / d; p.kv = (bal.v - p.v) / d; return [0, 0]; }
         const w = d > 30 ? 10 : 0; return naar(p, bal.u + e.du * .22 + (doel.u - e.u) / dg * w, bal.v + e.dv * .22 + (doel.v - e.v) / dg * w, s);
       }
     }
     // de anderen dekken hun man, aan de kant van het doel
     const man = spelers.filter(o => o.t !== p.t && !o.keeper && o !== e).sort((a, b) => Math.hypot(a.u - u, a.v - v) - Math.hypot(b.u - u, b.v - v))[0];
-    if (man && p.n < 4 && p.n) { const dg = Math.max(1, afst(man, doel)); u = u * .45 + (man.u + (doel.u - man.u) / dg * 16) * .55; v = v * .45 + (man.v + (doel.v - man.v) / dg * 16) * .55; }
+    if (man && p.n < 4 && p.n) { const dg = Math.max(1, afst(man, doel)); u = u * .45 + (man.su + (doel.u - man.u) / dg * 16) * .55; v = v * .45 + (man.sv + (doel.v - man.v) / dg * 16) * .55; }
   }
   return naar(p, u, v, s * .92);
 }
@@ -321,7 +331,7 @@ function wisselSpeler(t) { const k = ctrl[t], rij = ploegVan(t).filter(q => q !=
 function drukKnop(t) {                                // de knop gaat omlaag zonder bal
   const k = ctrl[t], p = k.sp; if (!p || p.lig || p.slide || dood) return; const d = Math.hypot(bal.u - p.u, bal.v - p.v);
   if (!bal.eig && d < 20 && bal.z < 26 && inBereik(p) && p.cd <= 0) { schiet(p, M + k.v * G * .8, .45, 6); k.gebruikt = true; return; }          // in één keer op doel, of met het hoofd
-  if (bal.eig && bal.eig.t !== t && d < 52 && !(bal.eig.keeper && bal.vast)) { p.slide = .34; if (!k.u && !k.v || d < 32) { const a = bal.u + bal.vu * .12 - p.u, b = bal.v + bal.vv * .12 - p.v, m = Math.hypot(a, b) || 1; p.ku = a / m; p.kv = b / m; } k.gebruikt = true; piep(300, 120, .15, 'sawtooth', .03); return; }
+  if (bal.eig && bal.eig.t !== t && d < 44 && !(bal.eig.keeper && bal.vast)) { k.gebruikt = true; if (p.tackleCd) return; p.slide = .3; p.tackleCd = I.tackle.rust; if (!k.u && !k.v || d < 32) { const a = bal.u + bal.vu * .12 - p.u, b = bal.v + bal.vv * .12 - p.v, m = Math.hypot(a, b) || 1; p.ku = a / m; p.kv = b / m; } k.gebruikt = true; piep(300, 120, .15, 'sawtooth', .03); return; }
   if (bal.naar?.t !== t) { wisselSpeler(t); k.gebruikt = true; }
 }
 function truc(p) { if (p.trucCd || p.lig || p.keeper && bal.vast || dood || bal.eig !== p) return; p.truc = .26; p.trucCd = I.trucRust; piep(260, 520, .14, 'triangle', .08); }
@@ -337,7 +347,8 @@ function bedien(t, dt) {
    6. ÉÉN STAPJE VAN HET SPEL (120 per seconde)
    ============================================================ */
 function beweeg(p, wu, wv, dt) {
-  p.trucCd = Math.max(0, p.trucCd - dt);
+  for (const k of ['trucCd', 'tackleCd', 'schild', 'sprint', 'eenTwee']) p[k] = Math.max(0, p[k] - dt);
+  const volg = Math.min(1, dt / niveau[1 - p.t].volg); p.su += (p.u - p.su) * volg; p.sv += (p.v - p.sv) * volg;      // waar zijn verdediger dénkt dat hij staat
   if (p.lig) { p.lig = Math.max(0, p.lig - dt); p.du *= .94; p.dv *= .94; }
   else if (p.slide) { p.slide -= dt; p.du = p.ku * 145; p.dv = p.kv * 145; if (Math.random() < .25) stof(p.u, p.v, 1); if (p.slide <= 0) { p.slide = 0; if (bal.eig !== p) p.lig = .38; } }
   else if (p.duik) { p.duik -= dt; p.du = 0; p.dv = p.duik > .2 ? p.duikV * 118 : 0; if (p.duik <= 0) p.duik = 0; }
