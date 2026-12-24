@@ -12,6 +12,9 @@ const INSTELLINGEN = {
   bal: 180,            // hoe snel een pass vliegt
   hard: 0.6,           // zo lang moet je de gooiknop inhouden voor een keiharde pass (seconden)
   opkomst: true,       // Tribez komt voor de match op door de opblaastunnel
+  sprint: 1.24,        // zoveel sneller loop je met de sprintknop
+  sprintDuur: 1.5,     // zo lang kan je sprinten per beurt (seconden)
+  trucKans: 0.6,       // kans dat er een truckaart bij je vier kaarten zit
   sprong: 0.45,        // hoe lang je over iemand springt (seconden)
   sprongPauze: 1.3     // zo lang wachten voor je opnieuw kan springen
 };
@@ -63,6 +66,16 @@ const AANVAL = [
   { nl: 'Schuin door boven', en: 'Off tackle top', loop: [2, -3.5] },
   { nl: 'Schuin door onder', en: 'Off tackle low', loop: [2, 3.5] }
 ];
+// Truckaarten. truc = wie de bal na elkaar krijgt: [vanaf seconde, wie] (qb, a, b of c). gooit = de laatste mag nog gooien.
+// pad = waar iemand eerst naartoe loopt: [meter voor (+) of achter (-) de lijn, plaats in de breedte van 0 boven tot 160 onder].
+// qb = route van de quarterback als hij zelf ontvanger wordt, geschreven zoals pad.
+const TRUCS = [
+  { nl: 'Vlooienbal', en: 'Flea flicker', plek: 'rb', gooit: true, truc: [[.25, 'c'], [.85, 'qb']], pad: { c: [[-2, 86]], qb: [[-6, 78]] }, a: [[34, 2]], b: [[13, 0], [10, 8]] },
+  { nl: 'Champignon Special', en: 'Champignon Special', plek: 'rb', gooit: true, truc: [[.25, 'c'], [.8, 'a']], pad: { c: [[-5, 58]], a: [[-6, 40], [-6, 74]] }, qb: [[9, 126], [28, 138]], b: [[24, 3]] },
+  { nl: 'Loper gooit', en: 'Halfback pass', plek: 'rb', gooit: true, truc: [[.25, 'c']], pad: { c: [[-5, 116]] }, a: [[14, 0], [14, 9]], b: [[8, 3], [22, -3]] },
+  { nl: 'Dubbele wissel', en: 'Reverse', plek: 'rb', truc: [[.25, 'c'], [.8, 'a']], pad: { c: [[-5, 56]], a: [[-6, 38], [-6, 92]] }, b: [[3, 0]] },
+  { nl: 'Vrijheidsbeeld', en: 'Statue of Liberty', plek: 'rb', truc: [[.95, 'c']], pad: { qb: [[-7, 78]], c: [[-6, 92]] }, a: [[26, 0]], b: [[26, 0]] }
+];
 // Verdedigingskaarten. diep = hoe ver de twee dekkers en de vrije man achter de lijn staan, lb = hoe ver de linebacker staat (meter).
 const VERDEDIGING = [
   { nl: 'Man op man',    en: 'Man to man',  soort: 'man',  diep: [4, 12], lb: 5 },
@@ -81,11 +94,11 @@ const TEKST = {
     verliesTekst: 'Je mag de match overdoen.', kampioen: 'De Champignon Bowl is van jou', kampioenTekst: 'Drie keer gewonnen, en de lekkerste beker van het land.', pauze: 'Pauze', speelDoor: 'Speel verder', stop: 'Stop de match',
     beurt: (n, m) => `Beurt ${n} van 4 · nog ${m}`, meter: n => n + ' meter', doel: 'tot het eindvak', verlengd: 'Extra',
     kiesA: 'Jij valt aan. Kies een spel.', kiesV: 'Jij verdedigt. Wat gaan zij doen?', kies2: 'Kies allebei een kaart: links ZQSD, G en E, rechts pijltjes, L en O.',
-    hQB: ['A of O: andere ontvanger. Spatie: tik = zachte boogbal, inhouden = harde pass.', 'Wissel: andere ontvanger. Gooi: tik = zachte boogbal, inhouden = harde pass.'],
-    hLoop: ['Loop met de pijltjes. Spatie: over een tegenstander springen.', 'Links: lopen. Spring: over een tegenstander springen.'],
+    hQB: ['Loop naar een ontvanger en druk op spatie: hij krijgt de bal. Tik = zacht, inhouden = hard.', 'Loop naar een ontvanger en druk op Gooi: hij krijgt de bal. Tik = zacht, inhouden = hard.'],
+    hLoop: ['Loop met de pijltjes. X inhouden: sprinten. Spatie: springen.', 'Links: lopen. Sprint: inhouden. Spring: over een tegenstander.'],
     hVer: ['Jij bent de speler met de ring. Spatie: duiken. O: andere speler.', 'Jij bent de speler met de ring. Duik: tackelen. Wissel: andere speler.'],
     hTrap: ['Spatie als de pijl tussen de palen staat.', 'Tik als de pijl tussen de palen staat.'],
-    gooi: 'Gooi', knopWissel: 'Wissel', spring: 'Spring', duik: 'Duik', trap: 'Trap', veldgoal: 'Trap op doel', wegtrappen: 'Wegtrappen', punten3: '3 punten',
+    gooi: 'Gooi', knopWissel: 'Wissel', sprint: 'Sprint', truc: 'Truc', schud: 'Andere kaarten', vuur: 'In vuur!', spring: 'Spring', duik: 'Duik', trap: 'Trap', veldgoal: 'Trap op doel', wegtrappen: 'Wegtrappen', punten3: '3 punten',
     td: 'Touchdown!', nieuw: '4 nieuwe beurten!', mis: 'Niet gevangen', int: 'Onderschept!', sack: 'Gevloerd!', wissel: 'Balverlies', goed: 'Raak!', ernaast: 'Ernaast', safety: 'Safety! 2 punten', rust: 'Rust', extra: 'Gelijk! Wie eerst scoort, wint', einde: 'Afgelopen'
   },
   en: {
@@ -96,11 +109,11 @@ const TEKST = {
     verliesTekst: 'You can replay the game.', kampioen: 'The Champignon Bowl is yours', kampioenTekst: 'Three wins and the tastiest trophy around.', pauze: 'Paused', speelDoor: 'Keep playing', stop: 'Leave the game',
     beurt: (n, m) => `Down ${n} of 4 · ${m} to go`, meter: n => n + (n === 1 ? ' yard' : ' yards'), doel: 'goal', verlengd: 'Extra',
     kiesA: "You're on offense. Pick a play.", kiesV: "You're on defense. What will they do?", kies2: 'Both pick a card: left WASD, G and E, right arrows, L and O.',
-    hQB: ['E or O: switch receiver. Space: tap = soft lob, hold = hard throw.', 'Switch: other receiver. Throw: tap = soft lob, hold = hard throw.'],
-    hLoop: ['Run with the arrows. Space: hurdle a defender.', 'Left: run. Jump: hurdle a defender.'],
+    hQB: ['Run towards a receiver and press space: he gets the ball. Tap = soft, hold = hard.', 'Run towards a receiver and press Throw: he gets the ball. Tap = soft, hold = hard.'],
+    hLoop: ['Run with the arrows. Hold X: sprint. Space: jump.', 'Left: run. Sprint: hold. Jump: over a defender.'],
     hVer: ["You're the player with the ring. Space: dive. O: switch player.", "You're the player with the ring. Dive: tackle. Switch: other player."],
     hTrap: ['Press space when the arrow is between the posts.', 'Tap when the arrow is between the posts.'],
-    gooi: 'Throw', knopWissel: 'Switch', spring: 'Jump', duik: 'Dive', trap: 'Kick', veldgoal: 'Field goal', wegtrappen: 'Punt', punten3: '3 points',
+    gooi: 'Throw', knopWissel: 'Switch', sprint: 'Sprint', truc: 'Trick', schud: 'New cards', vuur: 'On fire!', spring: 'Jump', duik: 'Dive', trap: 'Kick', veldgoal: 'Field goal', wegtrappen: 'Punt', punten3: '3 points',
     td: 'Touchdown!', nieuw: 'First down!', mis: 'Incomplete', int: 'Intercepted!', sack: 'Sacked!', wissel: 'Turnover', goed: "It's good!", ernaast: 'Missed', safety: 'Safety! 2 points', rust: 'Half time', extra: 'Tied! Next score wins', einde: 'Full time'
   }
 };
@@ -125,6 +138,9 @@ try { taal = localStorage.getItem('arcade-taal') || taal; mijn = klem(+localStor
 let T = TEKST[taal], geluid = true, demo = true, cpu = [true, true], ploeg = [0, 1], sterk = [.5, .5], punten = [0, 0], helft = 1, klok = 0, extra = false;
 let fase = 'fluit', sinds = 0, tijd = 0, wacht = 0, volgende = null, att = 0, los = 280, eerste = 360, beurt = 1;
 let P = [], bal = { x: 280, y: 80, wie: null, lucht: null }, spel = null, verd = null, stuur = [null, null], doelwit = null, sindsSnap = 0, overLijn = false, terug = false;
+let werper = null, trucNr = 0, trucKlaar = 99;          // wie mag gooien, hoe ver de truc zit, en wanneer ze rond is
+let tempo = 1, moment = 0;                             // snelheid van de tijd (slow motion) en hoe lang die nog duurt
+let energie = [1, 1], vuur = [0, 0], brand = [0, 0], vuurRoep = -1, vlammen = [], recent = [], geschud = false, kijkNu = null;
 let laad = 0;                                          // hoe lang de gooiknop al ingehouden wordt
 let kaarten = [[], []], gekozen = [null, null], cursor = [0, 0], trap = null, camX = 280, schud = 0, stof = [], ai = {}, hintTeller = {}, gewonnen = false;
 const invoer = [{ x: 0, y: 0, druk: false }, { x: 0, y: 0, druk: false }];
@@ -146,12 +162,12 @@ const andere = () => kies(PLOEGEN.map((_, i) => i).filter(i => i !== mijn));
 
 function begin(metTwee) {
   const r = metTwee ? 0 : rondeNu(), t = metTwee ? andere() : duel(r, mijnMatch(r)).find(i => i !== po.ik);
-  demo = false; pauze = false; cpu = [false, !metTwee]; punten = [0, 0]; helft = 1; klok = I.helft; extra = false; hintTeller = {}; bowl = !metTwee && r === 2; matchNaam = metTwee ? '' : T.ronden[r];
+  demo = false; pauze = false; cpu = [false, !metTwee]; punten = [0, 0]; vuur = [0, 0]; brand = [0, 0]; recent = []; helft = 1; klok = I.helft; extra = false; hintTeller = {}; bowl = !metTwee && r === 2; matchNaam = metTwee ? '' : T.ronden[r];
   ploeg = [mijn, t]; sterk = [.6, metTwee ? .6 : I.ronden[r]]; maakBeelden(); toonMenu(''); toeter(); if (I.opkomst) startOpkomst(); else balVoor(0);
 }
 let matchNaam = '';
 function demoMatch() {
-  demo = true; bowl = false; cpu = [true, true]; ploeg = [mijn, andere()]; sterk = [.6, .5]; punten = [0, 0]; helft = 1; klok = 1e9; extra = false; maakBeelden(); balVoor(0, 400);
+  demo = true; bowl = false; cpu = [true, true]; ploeg = [mijn, andere()]; sterk = [.6, .5]; punten = [0, 0]; vuur = [0, 0]; brand = [0, 0]; helft = 1; klok = 1e9; extra = false; maakBeelden(); balVoor(0, 400);
 }
 
 // ---- Opkomst: Tribez loopt een voor een uit de opblaastunnel (tunnel.webp = alles, tunnel-voor.webp = zonder de donkere opening, die komt over de spelers)
@@ -187,12 +203,18 @@ function nieuweBeurt() {
   if (extra && punten[0] !== punten[1]) return afgelopen();
   fase = 'kaart'; sinds = 0; gekozen = [null, null]; cursor = [0, 0];
   const v = 1 - att, afs = Math.round((dirVan(att) > 0 ? 960 - los : los) / M) + 7, trapKaart = afs <= 52 ? { trap: afs } : { punt: true };
-  const lopen = AANVAL.filter(k => k.loop).sort(() => rnd() - .5), pass = AANVAL.filter(k => !k.loop).sort(() => rnd() - .5);
-  kaarten[att] = [pass[0], lopen[0], pass[1], beurt === 4 ? trapKaart : pass[2]]; kaarten[v] = [VERDEDIGING[3], ...VERDEDIGING.filter((_, i) => i !== 3).sort(() => rnd() - .5).slice(0, 3)].sort(() => rnd() - .5);
-  stelOp(pass[0], VERDEDIGING[0]);
+  geschud = false; deelKaarten(trapKaart); kaarten[v] = [VERDEDIGING[3], ...VERDEDIGING.filter((_, i) => i !== 3).sort(() => rnd() - .5).slice(0, 3)].sort(() => rnd() - .5);
+  stelOp(AANVAL[3], VERDEDIGING[0]);
   if (cpu[att]) gekozen[att] = cpuAanval(trapKaart); if (cpu[v]) gekozen[v] = kies(VERDEDIGING);
   toonKaarten(); if (cpu[0] && cpu[1]) wacht = .5;
 }
+// Vier kaarten: een loopspel, twee of drie passen en soms een truc. Wat je net zag, komt niet meteen terug.
+function deelKaarten(trapKaart) {
+  const vers = l => { const n = l.filter(k => !recent.includes(k.nl)); return (n.length > 2 ? n : l).slice().sort(() => rnd() - .5); }, p = vers(AANVAL.filter(k => !k.loop)), l = [p[0], vers(AANVAL.filter(k => k.loop))[0], rnd() < I.trucKans ? vers(TRUCS)[0] : p[2], beurt === 4 ? trapKaart || kaarten[att][3] : p[1]];
+  kaarten[att] = l; recent = [...l.map(k => k.nl).filter(Boolean), ...recent].slice(0, 9);
+}
+function schudKaarten() { if (fase !== 'kaart' || geschud || cpu[att] || gekozen[att]) return; geschud = true; deelKaarten(); tik(700, .08); toonKaarten(); }     // een keer per beurt
+function vuurBij(t, x) { if (brand[t]) return; vuur[t] = Math.min(1, vuur[t] + x); if (vuur[t] >= 1) { brand[t] = 3; vuurRoep = t; } }     // vol = 3 beurten in vuur
 function cpuAanval(trapKaart) {
   const t = att, nog = Math.abs(eerste - los) / M;
   if (beurt === 4) {
@@ -200,6 +222,7 @@ function cpuAanval(trapKaart) {
     if (trapKaart.trap && trapKaart.trap < 48 && !(laat && achter > 3)) return trapKaart;
     if (!(laat && achter > 0) && nog > 1.5) return trapKaart;
   }
+  if (rnd() < .1) return kies(TRUCS);
   return rnd() < (nog < 4 ? .55 : .3) ? kies(AANVAL.filter(k => k.loop)) : kies(AANVAL.filter(k => !k.loop));
 }
 function kiesKaart(t, i) {
@@ -209,29 +232,31 @@ function kiesKaart(t, i) {
 
 function stelOp(kaart, vk) {                           // zet beide ploegen klaar rond de bal
   const d = dirVan(att), v = 1 - att, sA = I.loper, sV = I.verdediger; spel = kaart; verd = vk;
-  const mk = (t, rol, dx, y, sp, meer) => ({ t, rol, x: los + d * dx, y, vx: 0, vy: 0, sp: sp * (cpu[t] ? .9 + .13 * sterk[t] : 1), kijk: dirVan(t), loopt: rnd(9), neer: 0, suf: 0, spring: 0, duik: 0, pauze: 0, houd: 0, los: rnd(2.6, 1.1), huid: rnd(3) | 0, ...meer });
+  const mk = (t, rol, dx, y, sp, meer) => ({ t, rol, x: los + d * dx, y, vx: 0, vy: 0, sp: sp * (cpu[t] ? .9 + .13 * sterk[t] : 1), kijk: dirVan(t), loopt: rnd(9), neer: 0, suf: 0, spring: 0, duik: 0, pauze: 0, houd: 0, los: kaart.loop || kaart.truc ? rnd(3.6, 1.7) : rnd(2.7, 1.2), huid: rnd(3) | 0, ...meer });
   const loop = kaart.loop, bx = kaart.loop && kaart.loop[1] < 0 ? 1 : -1;
   const rb = !(kaart.plek || 'rb').startsWith('te'), draagt = !!loop && !kaart.zelf, druk = vk.soort === 'druk', plek = rb ? (loop ? [-48, 80 + bx * 8] : [-38, 96]) : [-10, kaart.plek === 'teb' ? 44 : 116];
   P = [
     mk(att, 'qb', loop ? -24 : -36, 80, kaart.zelf ? sA - 3 : 52, { drager: !!kaart.zelf }),
     mk(att, 'blok', -10, 62, 45), mk(att, 'blok', -10, 80, 45), mk(att, 'blok', -10, 98, 45),
     mk(att, 'vang', -8, 20, sA - 3, { kant: 'a' }), mk(att, 'vang', -8, 140, sA - 3, { kant: 'b' }),
-    mk(att, draagt || kaart.c ? 'vang' : 'blok', ...plek, sA - (rb ? 0 : 3), { kant: 'c', drager: draagt, zeven: true }),
+    mk(att, draagt || kaart.c || kaart.truc ? 'vang' : 'blok', ...plek, sA - (rb ? 0 : 3), { kant: 'c', drager: draagt, zeven: true }),
     mk(v, 'druk', 11, 62, 47), mk(v, 'druk', 11, 80, 47), mk(v, 'druk', 11, 98, 47),
     mk(v, 'dek', vk.diep[0] * M, 22, sV, { man: 4 }), mk(v, 'dek', vk.diep[0] * M, 138, sV, { man: 5 }),
     mk(v, druk ? 'dek' : 'vrij', vk.diep[1] * M, vk.soort === 'loop' ? 90 : 80, sV, { man: 6 }),
     mk(v, druk ? 'druk' : 'lb', vk.lb * M, druk ? 118 : vk.soort === 'loop' ? 70 : 81, sV - 2, { man: 6 })
   ];
   for (const p of P) if (p.rol === 'vang' && !loop && kaart[p.kant]) { let x = p.x, y = p.y; const bin = p.y < 80 ? 1 : -1; p.route = kaart[p.kant].map(([a, b]) => ({ x: x += d * a * M + (0), y: y = klem(y + bin * b * M, 7, 153) })); if (kaart[p.kant].length === 1) p.route.push({ x: x + d * 400, y }); }
+  const wie = { qb: P[0], a: P[4], b: P[5], c: P[6] }; for (const k in kaart.pad || {}) wie[k].pad = kaart.pad[k].map(([a, y]) => ({ x: los + d * a * M, y }));
+  if (kaart.truc && !kaart.gooit) P[5].route = null; werper = loop || kaart.truc ? null : P[0]; trucNr = 0; trucKlaar = kaart.truc ? 99 : 0; energie = [1, 1];
   bal = { x: los, y: 80, wie: null, lucht: null }; stuur = [null, null]; stuur[att] = P[0]; stuur[v] = P[13]; doelwit = P[4];
-  sindsSnap = laad = 0; overLijn = terug = false; stof = []; ai = { denk: rnd(1.5, .9) + (1 - sterk[att]) * .5, kijk: 0 };
+  sindsSnap = laad = 0; overLijn = terug = false; stof = []; ai = { denk: rnd(1.5, .9) + (1 - sterk[att]) * .5, kijk: 0, basis: 0 };
 }
 function naarLijn() {
   verbergKaarten(); const k = gekozen[att];
   if (k.trap) return startTrap(k.trap, 3);
   if (k.punt) { stelOp(AANVAL[3], VERDEDIGING[2]); fase = 'punt'; sinds = 0; const d = dirVan(att), x0 = los - d * 40; bal.lucht = { x0, y0: 80, x1: klem(los + d * rnd(46, 36) * M, 30, 930), y1: rnd(120, 40), t: 0, duur: 1.7, punt: true }; dof(); return; }
-  stelOp(k, gekozen[1 - att]); fase = 'klaar'; sinds = 0;
-  hint(cpu[att] ? 'hVer' : k.loop ? 'hLoop' : 'hQB', cpu[att] ? 'v' : k.loop ? 'l' : 'q');
+  stelOp(k, gekozen[1 - att]); fase = 'klaar'; sinds = 0; if (vuurRoep >= 0) { if (brand[vuurRoep]) { roep(T.vuur); ruis(1.2, .2, 500); juich(); } vuurRoep = -1; }
+  hint(cpu[att] ? 'hVer' : k.loop || k.truc && !k.gooit ? 'hLoop' : 'hQB', cpu[att] ? 'v' : k.loop || k.truc && !k.gooit ? 'l' : 'q');
 }
 
 /* ============================================================
@@ -240,6 +265,7 @@ function naarLijn() {
 function stap(dt) {
   tijd += dt; sinds += dt; schud = Math.max(0, schud - dt * 3);
   for (const s of stof) { s.t += dt; s.x += s.vx * dt; s.y += s.vy * dt; } stof = stof.filter(s => s.t < .5);
+  { const w = bal.wie || bal.lucht?.van; if (w && brand[w.t] && fase === 'spel' && !rustig && rnd() < dt * 60) vlammen.push({ x: (bal.lucht ? bal.x : w.x) + rnd(4, -4), y: (bal.lucht ? bal.y : w.y) + rnd(2, -2), h: bal.lucht ? 12 : rnd(16, 2), t: 0 }); } for (const v of vlammen) { v.t += dt; v.h += dt * 22; } vlammen = vlammen.filter(v => v.t < .45);
   leesInvoer(); for (const t of [0, 1]) { if (invoer[t].wissel) wissel(t, invoer[t].wissel); invoer[t].wissel = 0; }
   if (fase === 'kaart') {
     for (const t of [0, 1]) if (mens(t)) kaartToetsen(t);
@@ -253,26 +279,43 @@ function stap(dt) {
   else if (fase === 'fluit') { for (const p of P) { if (!p.neer) { p.vx *= .97; p.vy *= .97; p.x += p.vx * dt; p.y += p.vy * dt; } } if (sinds > wacht && volgende) { const f = volgende; volgende = null; wacht = 0; f(); } }
   for (const i of invoer) i.druk = false;
   for (const q of snippers) { q.h -= q.v * dt; q.f += dt * 5; q.x += Math.sin(q.f) * 9 * dt; } snippers = snippers.filter(q => q.h > 0);
-  const dicht = opk || feest, zd = dicht ? (VW > VH ? 1.75 : 1.7) : 1; zoom += (zd - zoom) * Math.min(1, dt * (dicht ? 3 : 6));
+  const dicht = opk || feest, mikt = magGooien() || (bal.lucht && !bal.lucht.punt), zd = dicht ? (VW > VH ? 1.75 : 1.7) : mikt ? (VW > VH ? .92 : .86) - (laad ? .05 : 0) : 1; zoom += (zd - zoom) * Math.min(1, dt * (dicht ? 3 : 5));
   if (dicht) { const x = opk ? CATA[opk.t] + dirVan(opk.t) * 20 : feest.x; kijkY = opk ? 12 : feest.y; camX += (x - camX) * Math.min(1, dt * 5); return; }
-  const f = bal.wie || bal, vooruit = fase === 'spel' ? dirVan(bal.wie ? bal.wie.t : att) * Math.min(50, VW * .16) : fase === 'kaart' || fase === 'klaar' ? dirVan(att) * Math.min(45, VW * .14) : 0;
+  const f = bal.wie || bal, vooruit = fase === 'spel' ? dirVan(bal.wie ? bal.wie.t : att) * (mikt ? Math.min(85, VW * .3) : Math.min(50, VW * .16)) : fase === 'kaart' || fase === 'klaar' ? dirVan(att) * Math.min(45, VW * .14) : 0;
   camX += (klem(f.x + vooruit, VW / 2 - 40, 1000 - VW / 2) - camX) * Math.min(1, dt * 5);
 }
-const vangers = () => P.slice(0, 7).filter(p => p.rol === 'vang');            // wie de bal kan krijgen
+const magGooien = () => fase === 'spel' && !!werper && bal.wie === werper && !overLijn && !terug;
+const vangers = () => P.slice(0, 7).filter(p => p.rol === 'vang' && p !== werper && (p.route || !spel.truc));            // wie de bal kan krijgen
 const vrijheid = p => Math.min(...P.filter(q => q.t !== p.t && !q.neer && !q.suf).map(q => Math.hypot(q.x - (p.x + p.vx * .3), q.y - (p.y + p.vy * .3))), 99);
 const op = p => p.neer <= 0 && p.suf <= 0;
 
+// Wie krijgt de bal? De ontvanger waar je het meest naartoe loopt. Sta je stil, dan blijft de laatste gekozen.
+// Loop je achteruit, dan telt enkel of je naar boven of naar onder gaat.
+function richt(inv, q, d) {
+  let x = inv.x, y = inv.y; if (x * d < 0) x = 0; const n = Math.hypot(x, y); if (n < .3) return;
+  const hoek = r => { const a = r.x + r.vx * .4 - q.x, b = r.y + r.vy * .4 - q.y; return (a * x + b * y) / n / (Math.hypot(a, b) || 1); }, b = vangers().sort((a, c) => hoek(c) - hoek(a))[0];
+  if (b && b !== doelwit && hoek(b) > hoek(doelwit) + .02) { doelwit = b; tik(600, .03); }
+}
 function speel(dt) {
   const dr = bal.wie, A = dr ? dr.t : att, d = dirVan(A);
   if (dr && !terug && !overLijn && (dr.x - los) * d > 2) overLijn = true;
   // overhandigen bij een loopspel
   if (spel.loop && dr === P[0] && sindsSnap > .28) { const b = P.find(p => p.drager); if (b !== dr && (afst(dr, b) < 13 || sindsSnap > .8)) { bal.wie = b; stuur[att] = b; tik(420, .05); } }
-  const isQB = dr === P[0] && !overLijn && !spel.loop;
+  // truckaart: de bal gaat van hand tot hand
+  if (spel.truc && trucNr < spel.truc.length && dr?.t === att && !overLijn) { const [vanaf, w] = spel.truc[trucNr], b = P[{ qb: 0, a: 4, b: 5, c: 6 }[w]]; if (sindsSnap > vanaf && (afst(dr, b) < 20 || sindsSnap > vanaf + .7)) {
+    bal.van = { x: dr.x, y: dr.y, t: 0 }; if (dr === P[0] && spel.qb) { dr.rol = 'vang'; dr.route = spel.qb.map(([a, y]) => ({ x: los + d * a * M, y })); } dr.pad = null; bal.wie = b; tik(420, .05);
+    if (++trucNr === spel.truc.length) { trucKlaar = sindsSnap; b.pad = null; stuur[att] = b; if (spel.gooit) { werper = b; b.route = null; ai.basis = sindsSnap; ai.denk = rnd(.9, .4); doelwit = vangers()[0]; } } } }
+  if (bal.van && (bal.van.t += dt) > .24) bal.van = null;
+  const isQB = magGooien();
   if (isQB && mens(att)) {
     const inv = invoer[att];
+    if (!vangers().includes(doelwit)) doelwit = vangers()[0];
     if (inv.tik) { doelwit = vangers().sort((a, b) => afst(a, inv.tik) - afst(b, inv.tik))[0]; inv.tik = null; gooi(doelwit, .4); }
-    else if (laad) { if (inv.vast) laad = Math.min(I.hard, laad + dt); else gooi(doelwit, laad / I.hard); }      // losgelaten = weg
-    else if (inv.druk && sindsSnap > .15) { laad = .001; inv.druk = false; }
+    else {
+      richt(inv, dr, d);
+      if (laad) { if (inv.vast) laad = Math.min(I.hard, laad + dt / tempo); else gooi(doelwit, laad / I.hard); }      // losgelaten = weg
+      else if (inv.druk && sindsSnap > .15) { laad = .001; inv.druk = false; }
+    }
   }
   for (const p of P) {
     p.neer = Math.max(0, p.neer - dt); p.suf = Math.max(0, p.suf - dt); p.spring = Math.max(0, p.spring - dt); p.pauze = Math.max(0, p.pauze - dt);
@@ -283,6 +326,8 @@ function speel(dt) {
     else if (p.t === A || !dr) [wx, wy, v] = p.t === A ? aanvaller(p, dr, A, d, isQB, dt) : verdediger(p, null, d, dt);
     else [wx, wy, v] = verdediger(p, dr, d, dt);
     const n = Math.hypot(wx, wy); if (n > 1) { wx /= n; wy /= n; }
+    if (brand[p.t]) v *= 1.07;
+    if (p === dr && !isQB && op(p) && p.duik <= 0) { const wil = mens(p.t) ? invoer[p.t].sprint : overLijn && energie[p.t] > .02; p.sprint = wil && energie[p.t] > 0 && Math.hypot(wx, wy) > .3; if (p.sprint) { v *= mens(p.t) ? I.sprint : 1 + (I.sprint - 1) * .55; if (!brand[p.t]) energie[p.t] = Math.max(0, energie[p.t] - dt / I.sprintDuur); if (rnd() < dt * 14) stofje(p, 1); } } else p.sprint = false;
     if (p.houd > 0) { v *= .16; }
     const k = Math.min(1, dt * (p.duik > 0 ? 30 : 9)); p.vx += (wx * v - p.vx) * k; p.vy += (wy * v - p.vy) * k;
     p.x = klem(p.x + p.vx * dt, 2, 958); p.y += p.vy * dt; if (p !== dr) p.y = klem(p.y, 3, 157);
@@ -298,16 +343,17 @@ function speel(dt) {
   if (w.y < 2 || w.y > BR - 2) return fluit(w.x);
   for (const q of P) {
     if (q.t === w.t || !op(q) || q.houd > 0) continue; const r = q.duik > 0 ? 10.5 : 7.5; if (afst(q, w) > r) continue;
-    if (w.spring > 0) { if (q.gerold !== w) { q.gerold = w; if (q.duik > 0 || rnd() < .55) { q.suf = .7; tik(700, .08); } } if (q.suf) continue; }
-    else if (rnd() < .08) { q.suf = .9; stofje(q, 5); tik(240, .08); continue; }
-    w.neer = 9; q.neer = 9; schud = .6; stofje(w, 9); bonk(); return fluit(w.x, w === P[0] && !overLijn && !terug);
+    if (w.spring > 0) { if (q.gerold !== w) { q.gerold = w; if (q.duik > 0 || rnd() < .55) { q.suf = .7; tik(700, .08); vuurBij(w.t, .12); moment = .18; } } if (q.suf) continue; }
+    else if (rnd() < .08 + (brand[w.t] ? .22 : 0) + (w.sprint ? .05 : 0)) { q.suf = .9; stofje(q, 5); tik(240, .08); continue; }
+    w.neer = 9; q.neer = 9; schud = .6; stofje(w, 9); bonk(); moment = .16; return fluit(w.x, w === (werper || P[0]) && !overLijn && !terug);
   }
 }
 function aanvaller(p, dr, A, d, isQB, dt) {
+  if (spel.truc && trucNr < spel.truc.length && !overLijn && !terug && (p.pad || p === dr)) { const w = p.pad?.[0]; if (!w) return [0, 0, 0]; if (Math.hypot(w.x - p.x, w.y - p.y) < 5) { if (p.pad.length > 1) p.pad.shift(); else return [0, 0, 0]; } return [p.pad[0].x - p.x, p.pad[0].y - p.y, p.sp]; }
   if (p === dr) return mens(A) ? stuurLoper(p, A, isQB) : isQB ? cpuQB(p, d, dt) : cpuLoper(p, d);
   if (bal.lucht && p === bal.lucht.naar) { const e = Math.hypot(bal.lucht.x1 - p.x, bal.lucht.y1 - p.y), rest = Math.max(.05, bal.lucht.duur - bal.lucht.t); return [bal.lucht.x1 - p.x, bal.lucht.y1 - p.y, Math.min(p.sp * 1.08, e / rest * 1.05)]; }
-  if (p.route && !terug && (!dr || dr === P[0] && !overLijn)) return volgRoute(p);
-  if (p.drager && dr === P[0]) return [P[0].x - p.x, P[0].y + (p.y > 80 ? 5 : -5) - p.y, p.sp];
+  if (p.route && !terug && !overLijn && !spel.loop) return volgRoute(p);
+  if (p.drager && dr === P[0] && spel.loop) return [P[0].x - p.x, P[0].y + (p.y > 80 ? 5 : -5) - p.y, p.sp];
   // blokken: tussen de bal en de dichtste verdediger gaan staan
   const b = dr || P[0]; let best = null, bs = 1e9;
   for (const q of P) if (q.t !== p.t && op(q) && !P.some(o => o !== p && o.t === p.t && o.blokt === q)) { const s = afst(q, b) + afst(q, p) * .8; if (s < bs) { bs = s; best = q; } }
@@ -330,11 +376,11 @@ function cpuLoper(p, d) {
 function cpuQB(p, d, dt) {
   let dicht = null, e = 1e9; for (const q of P) if (q.t !== p.t && op(q) && !q.houd && afst(q, p) < e) { e = afst(q, p); dicht = q; }
   ai.kijk -= dt;
-  if (ai.kijk < 0 && sindsSnap > .5) {
+  if (ai.kijk < 0 && sindsSnap - ai.basis > .4) {
     ai.kijk = .12; const o = vangers().map(r => ({ r, v: vrijheid(r) + ((r.x - los) * d > 4 ? 4 : -8) })).sort((a, b) => b.v - a.v)[0];
-    const drempel = 25 - Math.max(0, sindsSnap - ai.denk) * 9; if ((sindsSnap > ai.denk && o.v > drempel) || (e < 20 && o.v > 11)) { gooi(o.r); return [0, 0, 0]; }
+    const na_ = sindsSnap - ai.basis, drempel = 25 - Math.max(0, na_ - ai.denk) * 9; if ((na_ > ai.denk && o.v > drempel) || (e < 20 && o.v > 11)) { gooi(o.r); return [0, 0, 0]; }
   }
-  if (sindsSnap > 3.4 || (e < 24 && sindsSnap > 1)) return [d, dicht && dicht.y > p.y ? -1 : 1, p.sp];
+  if (sindsSnap - ai.basis > 3.4 || (e < 24 && sindsSnap - ai.basis > 1)) return [d, dicht && dicht.y > p.y ? -1 : 1, p.sp];
   return sindsSnap < .7 ? [-d, 0, p.sp * .55] : [0, dicht && e < 40 ? Math.sign(p.y - dicht.y) : 0, p.sp * .5];
 }
 function verdediger(p, dr, d, dt) {
@@ -342,10 +388,12 @@ function verdediger(p, dr, d, dt) {
   if (m && stuur[p.t] === p) { const i = invoer[p.t]; if (i.druk) duikNaar(p, i.x || i.y ? i.x : p.kijk, i.y); return [i.x, i.y, p.sp * 1.03]; }
   const L = bal.lucht, q = cpu[p.t] ? sterk[p.t] : .5;
   if (L) { if (p.rol === 'druk') return [0, 0, 0]; const e = Math.hypot(L.x1 - p.x, L.y1 - p.y); return L.t > .28 - .2 * q && e < 150 ? [L.x1 - p.x, L.y1 - p.y, p.sp] : [p.vx, p.vy, p.sp * .7]; }
-  const vast = !terug && dr === P[0] && !overLijn, herkend = overLijn || terug || (spel.loop && sindsSnap > (verd.soort === 'loop' ? .3 : p.rol === 'druk' ? 0 : p.rol === 'lb' ? .6 : .95)) || (!spel.loop && !vast);
+  const T0 = spel.truc ? trucKlaar : 0, bezig = spel.truc && sindsSnap < T0 + (spel.gooit ? .7 : 1.1) && !terug && (!overLijn || !spel.gooit) && !terug, pas = !spel.loop && (!spel.truc || spel.gooit);
+  if (bezig && (p.rol === 'lb' || p.rol === 'vrij')) return trucKlaar < 99 && !spel.gooit ? [p.vx, p.vy, p.sp * .35] : [dr.x + d * 16 - p.x, dr.y - p.y, p.sp * .85];      // trapt in de truc
+  const vast = !terug && (bezig || !overLijn && dr === werper), herkend = (overLijn && !bezig) || terug || (spel.loop && sindsSnap > (verd.soort === 'loop' ? .3 : p.rol === 'druk' ? 0 : p.rol === 'lb' ? .6 : .95)) || (!spel.loop && !vast) || (spel.truc && !spel.gooit && !bezig);
   if (p.rol === 'druk' || herkend) {
     const e = afst(p, dr), voor = Math.min(.55, e / p.sp * .55); 
-    if (e < 21 && e > 11 && !p.pauze && !p.houd && rnd() < dt * (.7 + 1.6 * q) * (dr === P[0] ? .3 : 1)) duikNaar(p, dr.x + dr.vx * .2 - p.x, dr.y + dr.vy * .2 - p.y);
+    if (e < 21 && e > 11 && !p.pauze && !p.houd && rnd() < dt * (.7 + 1.6 * q) * (dr === werper ? .3 : 1)) duikNaar(p, dr.x + dr.vx * .2 - p.x, dr.y + dr.vy * .2 - p.y);
     return [dr.x + dr.vx * voor - p.x, dr.y + dr.vy * voor - p.y, p.sp * (p.rol === 'druk' && verd.soort === 'druk' ? 1.06 : 1)];
   }
   if (p.rol === 'lb') {                                // linebacker: dekt de zevende man, en anders bewaakt hij het midden
@@ -370,7 +418,7 @@ function duikNaar(p, x, y) { if (p.pauze || p.duik > 0) return; const n = Math.h
 function blokken(dr, A, dt) {
   for (const p of P) p.houd = 0; if (!dr) return;
   for (const a of P) {
-    if (a.t !== A || a === dr || !op(a) || (a.rol === 'vang' && dr === P[0])) continue;
+    if (a.t !== A || a === dr || !op(a) || (a.route && !overLijn && !terug && !spel.loop) || (spel.truc && a.pad)) continue;
     for (const v of P) if (v.t !== A && op(v) && !v.duik && !v.houd && afst(a, v) < 10) {
       if (stuur[v.t] === v && mens(v.t) && v.wring === undefined) v.wring = 0;
       v.houd = 1; v.duw = (v.duw || 0) + dt * (a.rol === 'vang' ? 2.2 : 1) * (cpu[v.t] ? .75 + .5 * sterk[v.t] : 1);
@@ -382,14 +430,18 @@ function blokken(dr, A, dt) {
 // Wisselknop: als aanvaller de volgende ontvanger (van boven naar onder), als verdediger de speler het dichtst bij de bal
 function wissel(t, stapje) {
   if (cpu[t] || (fase !== 'spel' && fase !== 'klaar')) return;
-  if (t === att && !terug) { if (spel.loop || overLijn || bal.lucht) return; const o = vangers().sort((a, b) => a.y - b.y); doelwit = o[(o.indexOf(doelwit) + stapje + o.length) % o.length]; tik(600, .04); return; }
+  if (t === att && !terug) { if (!magGooien() && !(fase === 'klaar' && werper)) return; const o = vangers().sort((a, b) => a.y - b.y); doelwit = o[(o.indexOf(doelwit) + stapje + o.length) % o.length]; tik(600, .04); return; }
   if (bal.wie?.t === t) return; const b = bal.lucht ? { x: bal.lucht.x1, y: bal.lucht.y1 } : bal.wie || bal, n = P.filter(p => p.t === t && op(p) && p !== stuur[t]).sort((a, c) => afst(a, b) - afst(c, b))[0]; if (n) { stuur[t] = n; tik(600, .04); }
 }
-function gooi(r, kr = rnd(.8, .25)) {                   // kr = kracht: 0 = hoge, trage boogbal, 1 = strak en snel
-  const q = P[0], s = cpu[q.t] ? 13 - 8 * sterk[q.t] : 3 + 4 * kr, v0 = I.bal * (.76 + .62 * kr); let t = .4; laad = 0;
+function berekenPass(q, r, kr) {                 // waar en hoe hoog vliegt de bal als je nu loslaat?
+  const v0 = I.bal * (.76 + .62 * kr); let t = .4;
   for (let i = 0; i < 3; i++) t = Math.max(.28, Math.hypot(r.x + r.vx * t - q.x, r.y + r.vy * t - q.y) / v0);
-  const mik = s * (.4 + t); bal.wie = null;
-  bal.lucht = { x0: q.x, y0: q.y, x1: klem(r.x + r.vx * t * .97 + rnd(mik, -mik), 6, 954), y1: klem(r.y + r.vy * t * .97 + rnd(mik, -mik), 6, 154), t: 0, duur: t, naar: r, kr, top: 4 * (8 + t * 22) * (1.75 - 1.4 * kr), ver: Math.hypot(r.x - q.x, r.y - q.y) };
+  const x = r.x + r.vx * t * .97, y = r.y + r.vy * t * .97;
+  return { x: klem(x, 6, 954), y: klem(y, 6, 154), t, top: 4 * (8 + t * 22) * (1.75 - 1.4 * kr) };
+}
+function gooi(r, kr = rnd(.8, .25)) {             // kr = kracht: 0 = hoge, trage boogbal, 1 = strak en snel
+  const q = bal.wie, s = (cpu[q.t] ? 13 - 8 * sterk[q.t] : 2 + 3 * kr) * (brand[q.t] ? .4 : 1), b = berekenPass(q, r, kr), mik = s * (.4 + b.t); laad = 0; bal.wie = null; bal.van = null;
+  bal.lucht = { x0: q.x, y0: q.y, x1: klem(b.x + rnd(mik, -mik), 6, 954), y1: klem(b.y + rnd(mik, -mik), 6, 154), t: 0, duur: b.t, naar: r, van: q, kr, top: b.top, ver: Math.hypot(r.x - q.x, r.y - q.y) };
   piep(300, 900, .18, 'triangle', .1); const v = 1 - q.t;     // de speler die het dichtst bij de bal komt, wordt van jou
   stuur[v] = P.filter(p => p.t === v && p.rol !== 'druk').sort((a, b) => Math.hypot(a.x - bal.lucht.x1, a.y - bal.lucht.y1) - Math.hypot(b.x - bal.lucht.x1, b.y - bal.lucht.y1))[0] || stuur[v];
 }
@@ -398,8 +450,8 @@ function balVlucht(dt) {
   if (L.kr > .55 && !L.geraakt && k > .2 && k < .85) { const v = P.find(p => p.t !== L.naar.t && op(p) && !p.houd && afst(p, bal) < 5); if (v) { L.geraakt = true; if (rnd() < .4) { bal.lucht = null; tik(300, .08); stofje(v, 4); return fluit(null); } } }   // harde pass kan onderweg weggeslagen worden
   if (k < 1) return; const r = L.naar, dr = Math.hypot(r.x - L.x1, r.y - L.y1), v = P.filter(p => p.t !== r.t && op(p)).sort((a, b) => Math.hypot(a.x - L.x1, a.y - L.y1) - Math.hypot(b.x - L.x1, b.y - L.y1))[0];
   const dv = v ? Math.hypot(v.x - L.x1, v.y - L.y1) : 99, druk = klem((17 - dv) / 17, 0, 1); bal.lucht = null;
-  if (dr < 13 && rnd() < .97 - druk * .78 - (L.ver < 110 ? .22 * Math.max(0, L.kr - .5) : 0)) { neem(r); return; }
-  if (v && dv < 11 && rnd() < (dr < 13 ? .3 : .45)) { terug = true; overLijn = true; neem(v); roep(T.int); klank([330, 262, 196]); return; }
+  if (dr < 13 && rnd() < .97 + (brand[r.t] ? .2 : 0) - druk * .74 - (L.ver < 110 ? .22 * Math.max(0, L.kr - .5) : 0)) { neem(r); moment = .3; if (druk > .5) { roep(taal === 'nl' ? 'Wat een vangst!' : 'What a catch!'); vuurBij(r.t, .15); } return; }
+  if (v && dv < 11 && rnd() < (dr < 13 ? .3 : .45)) { terug = true; overLijn = true; neem(v); vuurBij(v.t, .6); vuur[1 - v.t] = brand[1 - v.t] = 0; roep(T.int); klank([330, 262, 196]); return; }
   stofje({ x: L.x1, y: L.y1 }, 4); fluit(null);
 }
 function neem(p) { bal.wie = p; p.duik = 0; p.pauze = 0; stuur[p.t] = p; overLijn = true; tik(560, .06); for (const q of P) q.zie = null; const v = 1 - p.t; if (mens(v)) stuur[v] = P.filter(q => q.t === v && op(q)).sort((a, b) => afst(a, p) - afst(b, p))[0] || stuur[v]; if (mens(p.t)) hint('hLoop', 'l'); }
@@ -408,15 +460,17 @@ function na(sec, f) { fase = 'fluit'; sinds = 0; wacht = demo ? Math.min(sec, 1.
 function fluit(x, sack) {                              // het spel ligt stil, x = waar de bal ligt (null = pass niet gevangen)
   const d = dirVan(att); piep(1900, 1850, .16, 'square', .04);
   if (terug) { const t = bal.wie.t; let nx = x, e = eigenX(t); if ((x - e) * dirVan(t) < M) nx = e + dirVan(t) * 20 * M; roep(T.wissel); return na(1.5, () => balVoor(t, nx)); }
+  for (const t of [0, 1]) if (brand[t] && !--brand[t]) vuur[t] = 0;
+  { const w = x === null ? 0 : (x - los) * d / M; if (x === null) vuurBij(1 - att, .1); else if (sack) vuurBij(1 - att, .4); else if (w >= 12) vuurBij(att, .4); else if (w >= 5) vuurBij(att, .18); else if (w < 1) vuurBij(1 - att, .18); }
   if (x === null) { roep(T.mis); x = los; }
   else if ((x - eigenX(att)) * d <= 0) { punten[1 - att] += 2; roep(T.safety); juich(); const t = 1 - att; return na(2, () => balVoor(t)); }
   else if (sack) roep(T.sack);
   const gehaald = (x - eerste) * d >= 0; los = klem(x, 84, 876);
-  if (gehaald) { beurt = 1; zetEerste(); roep(T.nieuw); klank([440, 587]); return na(1.4, nieuweBeurt); }
+  if (gehaald) { vuurBij(att, .15); beurt = 1; zetEerste(); roep(T.nieuw); klank([440, 587]); return na(1.4, nieuweBeurt); }
   if (++beurt > 4) { const t = 1 - att, nx = los; roep(T.wissel); return na(1.6, () => balVoor(t, nx)); }
   na(1.1, nieuweBeurt);
 }
-function touchdown(t) { punten[t] += 6; roep(T.td); schud = 1; juich(); klank([392, 523, 659, 784]); att = t; startFeest(t); }
+function touchdown(t) { punten[t] += 6; roep(T.td); schud = 1; juich(); klank([392, 523, 659, 784]); att = t; vuurBij(t, .5); vuur[1 - t] = brand[1 - t] = 0; startFeest(t); }
 function eindeHelft() {
   if (helft === 1) { helft = 2; klok = I.helft; toeter(); roep(T.rust); return na(2.2, () => balVoor(1)); }
   if (punten[0] === punten[1]) { extra = true; toeter(); roep(T.extra); return na(2.4, () => balVoor(rnd() < .5 ? 0 : 1)); }
@@ -532,7 +586,7 @@ function figuur(g, set, nr, h, kijk = 1) {              // (0,0) = grond onder d
 }
 // Van veldmaat naar scherm: wat verder weg ligt, wordt kleiner (s = schaal)
 const pr = (x, y, h = 0) => { const s = 1 / (1 + (110 - y) / 300); return [VW / 2 + (x - camX) * s, HOR + (HH - h) * s, s]; };
-const naarVeld = (x, y) => { const s = (y - HOR) / HH; return { x: camX + (x - VW / 2) / s, y: 110 - 300 * (1 / s - 1) }; };
+const naarVeld = (px, py) => { const k = kijkNu, x = px / k.s, y = py / k.s + 11, s = (y - k.HOR) / HH; return { x: camX + (x - k.VW / 2) / s, y: 110 - 300 * (1 / s - 1) }; };
 const zetPop = (t, i, h, x, y, s, kijk = 1, z = 0) => { const [a, b, q] = pr(x, y, z); c.save(); c.translate(a, b); s *= 1.1; c.scale(kijk * s * q, s * q); figuur(c, platen[t].klein[platen[t].huid[i]], NRS[i + t * 7], HOUDING[h], kijk); c.restore(); };
 function maakPop(pl) { const k = vlak(144, 180), g = k.getContext('2d'); g.imageSmoothingQuality = 'high'; g.setTransform(6.7, 0, 0, 6.7, 60, 174); figuur(g, maakSet(pl, 1, .5), 12, HOUDING[20]); return k; }
 
@@ -589,8 +643,9 @@ function achtergrond() {
 
 const schaduw = (x, y, rx, ry, a, s = 1) => { c.fillStyle = `rgba(4,12,4,${a})`; c.beginPath(); c.ellipse(x, y, rx * s, ry * s, 0, 0, 7); c.fill(); };
 const grondLijn = (x, b, k) => { const [a, y0, s] = pr(x, 0), [d, y1, q] = pr(x, 160); c.fillStyle = k; c.beginPath(); c.moveTo(a - b * s, y0); c.lineTo(a + b * s, y0); c.lineTo(d + b * q, y1); c.lineTo(d - b * q, y1); c.fill(); };
-function teken() {                                      // eerst eventueel inzoomen (opkomst, feestje), dan tekenen
-  const oud = [VW, VH, K, HOR]; if (zoom > 1.004 && !trap) { K *= zoom; VW /= zoom; VH /= zoom; const t = Math.min(1, (zoom - 1) * 2.5); HOR = HOR / zoom * (1 - t) + (VH * (opk && VW > VH ? .68 : .6) - HH / (1 + (110 - kijkY) / 300)) * t; } tekenBeeld(); [VW, VH, K, HOR] = oud;
+function teken() {                                      // eerst eventueel in- of uitzoomen, dan tekenen
+  const oud = [VW, VH, K, HOR]; if (Math.abs(zoom - 1) > .004 && !trap) { K *= zoom; VW /= zoom; VH /= zoom; const rand = VH * .3 - HH * .732, t = klem((zoom - 1) * 2.5, 0, 1); HOR = rand * (1 - t) + (VH * (opk && VW > VH ? .68 : .6) - HH / (1 + (110 - kijkY) / 300)) * t; }
+  kijkNu = { VW, HOR, s: doek._s * K / oud[2] }; tekenBeeld(); [VW, VH, K, HOR] = oud;
 }
 function tekenOpkomst() {
   const t = opk.t, X = CATA[t], [a, b, s] = pr(X, TUN.y), w = TUN.b * s, B = beeld.tunnel, h = w * B.height / B.width, x0 = a - w / 2, y0 = b - h + 2 * s;
@@ -602,7 +657,6 @@ function tekenOpkomst() {
   if (!rustig) { c.globalCompositeOperation = 'lighter'; for (const [u, v] of [[.557, .493], [.748, .493]]) { const r = w * (.05 + .018 * Math.sin(tijd * 5)), g = c.createRadialGradient(x0 + w * u, y0 + h * v, 0, x0 + w * u, y0 + h * v, r); g.addColorStop(0, 'rgba(255,40,90,.85)'); g.addColorStop(1, 'rgba(255,20,70,0)'); c.fillStyle = g; c.fillRect(x0 + w * u - r, y0 + h * v - r, 2 * r, 2 * r); } c.globalCompositeOperation = 'source-over'; }
   rook(0, .22); for (const m of opk.man.filter(m => m.y > TUN.y).sort((p, q) => p.y - q.y)) man(m); rook(.5, .1);
 }
-function vinkje(x, y, r) { c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, r + 1.1, 0, 7); c.fill(); c.fillStyle = '#25a83e'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); streepje(c, [[x - r * .45, y + r * .05], [x - r * .1, y + r * .42], [x + r * .5, y - r * .38]], r * .3, '#fff'); }
 function tekenBeeld() {
   if (!veld) return; c.setTransform(K, 0, 0, K, 0, 0); c.clearRect(0, 0, VW, VH); if (trap) return tekenTrap();
   const cam0 = camX, fees = fase === 'fluit' || fase === 'feest' || fase === 'opkomst'; if (schud > .3 && !rustig) camX += rnd(1.1, -1.1); achtergrond();
@@ -611,25 +665,29 @@ function tekenBeeld() {
   if ((fase === 'klaar' || fase === 'spel' || fase === 'kaart') && !terug) { grondLijn(los, .8, 'rgba(60,130,240,.75)'); if (eerste > 81 && eerste < 879) grondLijn(eerste, .8, 'rgba(255,206,58,.85)'); }
   const L = bal.lucht; if (L) { const r = 6 + (rustig ? 0 : Math.sin(tijd * 14)), [a, b, s] = pr(L.x1, L.y1); c.strokeStyle = '#fffbe0'; c.lineWidth = 1; c.beginPath(); c.ellipse(a, b, r * s, r * .42 * s, 0, 0, 7); c.stroke(); }
   if (opk) tekenOpkomst();
-  if (fase === 'spel' && bal.wie === P[0] && !overLijn && !spel.loop && mens(att)) for (const r of vangers()) { const [a, b, s] = pr(r.x, r.y); c.strokeStyle = vrijheid(r) > 17 ? '#7dff5c' : '#ff6a4d'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(a, b, 9.5 * s, 3.6 * s, 0, 0, 7); c.stroke(); }   // groen = vrij, rood = gedekt
   const lijst = [...P, { y: 80, paal: 0 }, { y: 80, paal: 960 }].sort((a, b) => a.y - b.y); for (const p of lijst) p.paal === undefined ? popje(p) : paal(p.paal);
   for (const s of stof) { const [a, b, q] = pr(s.x, s.y, s.t * 6); c.fillStyle = `rgba(150,160,95,${.5 - s.t})`; c.beginPath(); c.arc(a, b, (.8 + s.t * 3) * q, 0, 7); c.fill(); }
   if (L) { const k = L.t / L.duur, top = L.punt ? 220 : L.top, h = top * k * (1 - k) + 15 - 3 * k, [a, b, s] = pr(bal.x, bal.y); schaduw(a, b, 2.8, 1.1, .45, s); balVorm(c, a, b - h * s, Math.atan2((L.y1 - L.y0) / L.duur * .7 - top * (1 - 2 * k) / L.duur, (L.x1 - L.x0) / L.duur) + (L.punt ? tijd * 12 : Math.sin(tijd * 40) * .07), 1.3 * s); }
   else if (!bal.wie && fase !== 'fluit' && !opk) { const [a, b, s] = pr(bal.x, bal.y); schaduw(a, b, 2.8, 1, .4, s); balVorm(c, a, b - 1.2, 0, 1.1 * s); }
-  if ((fase === 'spel' && bal.wie === P[0] && !overLijn && !spel.loop || fase === 'klaar' && !spel.loop) && mens(att)) { const [a, b, q] = pr(doelwit.x, doelwit.y, 31); vinkje(klem(a, 9, VW - 9), b, 5.4); if (laad) { const [x, y, z] = pr(P[0].x, P[0].y, 33), k = laad / I.hard; c.fillStyle = INKT; c.fillRect(x - 13 * z, y - 2.6 * z, 26 * z, 5.2 * z); c.fillStyle = k < .45 ? '#ffe27a' : k < .8 ? '#ffae34' : '#ff4b2e'; c.fillRect(x - 12 * z, y - 1.7 * z, 24 * z * k, 3.4 * z); } }
+  { const w = bal.wie; if (w && fase === 'spel' && !magGooien() && mens(w.t) && trucNr >= (spel.truc?.length || 0)) { const [x, y, z] = pr(w.x, w.y), e = energie[w.t]; c.lineCap = 'round'; for (const [q, k] of [[1, 'rgba(23,18,31,.7)'], [e, brand[w.t] ? '#ff8a1f' : e > .3 ? '#ffd23a' : '#ff5a3c']]) if (q > .02) { c.strokeStyle = k; c.lineWidth = 2.2 * z; c.beginPath(); c.moveTo(x - 9 * z, y + 6 * z); c.lineTo(x - 9 * z + 18 * z * q, y + 6 * z); c.stroke(); } } }   // sprintbalkje
+  if (laad && magGooien()) { const q = bal.wie, m = berekenPass(q, doelwit, laad / I.hard); c.fillStyle = '#fff'; for (let i = 1; i < 16; i++) { const k = i / 16, [x, y, z] = pr(q.x + (m.x - q.x) * k, q.y + (m.y - q.y) * k, m.top * k * (1 - k) + 14 - 12 * k); c.globalAlpha = .35 + .65 * k; c.beginPath(); c.arc(x, y, 1.5 * z, 0, 7); c.fill(); } c.globalAlpha = 1; const [x, y, z] = pr(m.x, m.y); c.strokeStyle = c.fillStyle; c.lineWidth = 1.6; for (const r of [4, 9]) { c.beginPath(); c.ellipse(x, y, r * z, r * .4 * z, 0, 0, 7); c.stroke(); } }   // baan van de bal
+  for (const v of vlammen) { const [x, y, z] = pr(v.x, v.y, v.h), k = 1 - v.t / .45; c.fillStyle = `rgba(255,${90 + 130 * k | 0},30,${.75 * k})`; c.beginPath(); c.arc(x, y, (1.5 + 3 * k) * z, 0, 7); c.fill(); }
+  if (bal.van && bal.wie) { const k = bal.van.t / .24, w = bal.wie, [x, y, z] = pr(bal.van.x + (w.x - bal.van.x) * k, bal.van.y + (w.y - bal.van.y) * k, 10 + 14 * k * (1 - k)); balVorm(c, x, y, tijd * 20, 1.2 * z); }
+  if ((magGooien() || fase === 'klaar' && werper) && mens(att) && doelwit) { for (const r of vangers()) { const ik = r === doelwit, [a, b] = pr(r.x + r.kijk * 3.5, r.y, 27); pijl(klem(a, 6, VW - 6), b, fase === 'spel' && vrijheid(r) > 17 ? '#7dff5c' : '#ff7a5c', ik ? 3.6 : 1.9); }   // pijltje boven de ontvangers: groot = krijgt de bal, groen = vrij, rood = gedekt
+    if (laad) { const [x, y, z] = pr(bal.wie.x, bal.wie.y, 33), k = laad / I.hard; c.fillStyle = INKT; c.fillRect(x - 13 * z, y - 2.6 * z, 26 * z, 5.2 * z); c.fillStyle = k < .45 ? '#ffe27a' : k < .8 ? '#ffae34' : '#ff4b2e'; c.fillRect(x - 12 * z, y - 1.7 * z, 24 * z * k, 3.4 * z); } }
   for (const q of snippers) { const [x, y, z] = pr(q.x, q.y, q.h); c.fillStyle = q.k; c.fillRect(x, y, (1 + Math.abs(Math.sin(q.f)) * 1.6) * z, 1.6 * z); }
   if (feest && feest.k > 1.1) { const [x, y, z] = pr(feest.x + 9, feest.y + 5); balVorm(c, x, y - Math.abs(Math.sin(feest.k * 5)) * 14 * Math.max(0, 2.4 - feest.k) * z, feest.k * 6, 1.2 * z); }
   const [, yr] = pr(0, 178); if (yr < VH) { const v = c.createLinearGradient(0, yr, 0, Math.min(VH, yr + 60)); v.addColorStop(0, 'rgba(12,9,18,0)'); v.addColorStop(1, 'rgba(12,9,18,.94)'); c.fillStyle = v; c.fillRect(0, yr, VW, VH - yr); }   // onderaan rustig donker voor de knoppen
   camX = cam0;
 }
-function pijl(x, y, k, n) { c.fillStyle = k; c.strokeStyle = INKT; c.lineWidth = 1.6; c.lineJoin = 'round'; c.beginPath(); c.moveTo(x - n, y); c.lineTo(x + n, y); c.lineTo(x, y + n * 1.15); c.closePath(); c.stroke(); c.fill(); }
+function pijl(x, y, k, n) { c.fillStyle = k; c.strokeStyle = INKT; c.lineWidth = Math.min(1.6, n * .4); c.lineJoin = 'round'; c.beginPath(); c.moveTo(x - n, y); c.lineTo(x + n, y); c.lineTo(x, y + n * 1.15); c.closePath(); c.stroke(); c.fill(); }
 function paal(x) { const d = x ? 1 : -1, v = (a, y, h) => pr(a, y, h).slice(0, 2), s = pr(x, 80)[2], [a, b] = pr(x + d * 9, 80), geel = '#f2c81e'; schaduw(a, b, 7, 1.8, .4, s); lid(c, [v(x + d * 9, 80, 14), v(x + d * 9, 80, 24), v(x + d * 3, 80, 28)], 2 * s, geel); lid(c, [v(x + d * 9, 80, 0), v(x + d * 9, 80, 13)], 4.2 * s, '#7a1226'); lid(c, [v(x + d * 3, 58, 72), v(x + d * 3, 58, 28), v(x + d * 3, 102, 28), v(x + d * 3, 102, 72)], 1.5 * s, geel); }
 function popje(p) {
-  const s = Math.hypot(p.vx, p.vy), t = p.t, i = P.indexOf(p) % 7, metBal = bal.wie === p, L = bal.lucht, wachtend = fase === 'klaar' || fase === 'kaart', lijnman = p.rol === 'blok' || p.rol === 'druk';
+  const s = Math.hypot(p.vx, p.vy), t = p.t, i = P.indexOf(p) % 7, metBal = bal.wie === p && !bal.van, L = bal.lucht, wachtend = fase === 'klaar' || fase === 'kaart', lijnman = p.rol === 'blok' || p.rol === 'druk';
   const z = p.spring > 0 ? Math.sin(p.spring / I.sprong * Math.PI) * 13 : p.feest && !rustig ? Math.abs(Math.sin(tijd * 9)) * 5 : 0, pas = Math.floor(p.loopt * 1.8) % 10;
   const duwt = p.houd || (p.t === (bal.wie ? bal.wie.t : att) && p.blokt && op(p) && afst(p, p.blokt) < 12 && fase === 'spel');
-  const h = p.duik > 0 ? 24 : p.neer > 0 ? 25 : p.feest ? (feest && p === feest.w && feest.k < 1.1 ? 27 : [31, 32, 33, 32][Math.floor(tijd * 4.5 + (p === feest?.w ? 0 : i)) % 4]) : p.spring > 0 ? 26 : wachtend ? (lijnman && Math.abs(p.x - los) < 14 ? 21 : 20) : L && !L.punt && p === P[0] && L.t < .4 ? 23 : L && L.naar === p && L.duur - L.t < .28 ? 30 : duwt ? 28 + Math.floor(tijd * 5 + i) % 2 : metBal && p === P[0] && !overLijn && !spel.loop && s < 28 ? 22 : s > 6 ? pas + (metBal ? 10 : 0) : metBal ? 22 : 20;
-  const vast = !terug && !overLijn && (p === P[0] || p.rol === 'blok') && !spel.loop, kijk = vast ? dirVan(att) : p.kijk, plat = p.neer > 0 || p.duik > 0;
+  const h = p.duik > 0 ? 24 : p.neer > 0 ? 25 : p.feest ? (feest && p === feest.w && feest.k < 1.1 ? 27 : [31, 32, 33, 32][Math.floor(tijd * 4.5 + (p === feest?.w ? 0 : i)) % 4]) : p.spring > 0 ? 26 : wachtend ? (lijnman && Math.abs(p.x - los) < 14 ? 21 : 20) : L && !L.punt && p === L.van && L.t < .4 ? 23 : L && L.naar === p && L.duur - L.t < .28 ? 30 : duwt ? 28 + Math.floor(tijd * 5 + i) % 2 : metBal && p === werper && !overLijn && s < 28 ? 22 : s > 6 ? pas + (metBal ? 10 : 0) : metBal ? 22 : 20;
+  const vast = !terug && !overLijn && (p === werper || p.rol === 'blok') && !spel.loop, kijk = vast ? dirVan(att) : p.kijk, plat = p.neer > 0 || p.duik > 0;
   const [a, b, q] = pr(p.x, p.y); schaduw(a + 3 * q, b, plat ? 12 : 7.5 - z * .15, plat ? 2.6 : 2, .3, q); schaduw(a - 2.5 * q, b - .3, plat ? 11 : 6.5 - z * .1, 1.6, .25, q);
   if (mens(t) && stuur[t] === p && fase !== 'fluit' && !feest) { c.strokeStyle = t && !cpu[0] ? '#ffce3a' : '#fff'; c.lineWidth = 1.2; c.beginPath(); c.ellipse(a, b, 9.5 * q, 3.4 * q, 0, 0, 7); c.stroke(); }
   zetPop(t, i, h, p.x, p.y, lijnman ? 1.08 : 1, kijk, z);
@@ -683,9 +741,9 @@ function tekenBeker(g, w, h) {
 let vorigBord = '';
 function scorebord(nu) {
   if (demo) return; const s = Math.ceil(klok), kl = extra ? T.verlengd : Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'), m = Math.max(1, Math.round(Math.abs(eerste - los) / M));
-  const st = fase === 'opkomst' ? matchNaam || naam(0) + ' - ' + naam(1) : (T.beurt(Math.min(4, beurt), Math.abs(eerste - doelX(att)) < 1 ? T.meter(m) + ' ' + (taal === 'nl' ? T.doel : 'to the end zone') : T.meter(m))).replace(' to the end zone to go', ' to the end zone'), sleutel = [kl, punten, st, att, taal, ploeg].join();
+  const st = fase === 'opkomst' ? matchNaam || naam(0) + ' - ' + naam(1) : (T.beurt(Math.min(4, beurt), Math.abs(eerste - doelX(att)) < 1 ? T.meter(m) + ' ' + (taal === 'nl' ? T.doel : 'to the end zone') : T.meter(m))).replace(' to the end zone to go', ' to the end zone'), sleutel = [kl, punten, st, att, taal, ploeg, vuur, brand].join();
   if (sleutel === vorigBord && !nu) return; vorigBord = sleutel;
-  for (const t of [0, 1]) { const l = [schildje(ploeg[t]), maak('i', '', naam(t)), maak('span', '', punten[t])]; $('p' + t).replaceChildren(...(t ? l.reverse() : l)); $('p' + t).className = 'p' + (att === t && fase !== 'opkomst' ? ' bal' : ''); $('p' + t).style.setProperty('--club', clubKleur(t)[0]); }
+  for (const t of [0, 1]) { const l = [schildje(ploeg[t]), maak('i', '', naam(t)), maak('span', '', punten[t])]; $('p' + t).replaceChildren(...(t ? l.reverse() : l)); $('p' + t).className = 'p' + (att === t && fase !== 'opkomst' ? ' bal' : ''); $('p' + t).style.setProperty('--club', clubKleur(t)[0]); $('p' + t).style.setProperty('--vuur', vuur[t]); $('p' + t).classList.toggle('brand', brand[t] > 0); }
   $('klok').textContent = kl; $('stand').textContent = st;
 }
 const licht = k => parseInt(k.slice(1, 3), 16) * .3 + parseInt(k.slice(3, 5), 16) * .59 + parseInt(k.slice(5, 7), 16) * .11 > 140;
@@ -693,9 +751,10 @@ function toonKaarten() {
   if (demo) return; const vak = $('kaarten'); vak.hidden = false; vak.replaceChildren();
   for (const t of [0, 1]) if (mens(t)) {
     const rij = document.createElement('div'); rij.className = 'rij' + (gekozen[t] ? ' klaar' : '');
-    kaarten[t].forEach((k, i) => { const b = document.createElement('button'), n = document.createElement('b'), s = vlak(288, 160); b.type = 'button'; b.className = 'kaart' + (i === cursor[t] && !gekozen[t] && !aanraak ? ' op' : ''); n.textContent = k.trap ? T.veldgoal + ' (' + k.trap + ')' : k.punt ? T.wegtrappen : k[taal]; tekenKaart(s.getContext('2d'), k, t); b.append(s, n); b.onclick = () => { kiesKaart(t, i); document.activeElement.blur(); }; rij.append(b); });
+    kaarten[t].forEach((k, i) => { const b = document.createElement('button'), n = document.createElement('b'), s = vlak(288, 160); b.type = 'button'; b.className = 'kaart' + (i === cursor[t] && !gekozen[t] && !aanraak ? ' op' : ''); if (k.truc) b.classList.add('truc'); n.textContent = k.truc ? T.truc + ': ' + k[taal] : k.trap ? T.veldgoal + ' (' + k.trap + ')' : k.punt ? T.wegtrappen : k[taal]; tekenKaart(s.getContext('2d'), k, t); b.append(s, n); b.onclick = () => { kiesKaart(t, i); document.activeElement.blur(); }; rij.append(b); });
     vak.append(rij);
   }
+  if (mens(att) && !gekozen[att] && !geschud) { const b = maak('button', 'schud', T.schud + (aanraak || !cpu[1] ? '' : ' (R)')); b.type = 'button'; b.onclick = () => { los_(); schudKaarten(); }; vak.append(b); }
   if (!cpu[0] && !cpu[1]) toonHint(T.kies2); else toonHint(att === 0 ? T.kiesA : T.kiesV); $('actie').hidden = true;
 }
 function verbergKaarten() { $('kaarten').hidden = true; hintWeg(); }
@@ -708,6 +767,12 @@ function tekenKaart(x, k, t) {
   if (k.trap || k.punt) { R('#ffce3a', 28, 6, 2, 16); R('#ffce3a', 43, 6, 2, 16); R('#ffce3a', 28, 20, 17, 2); R('#ffce3a', 35, 22, 2, 9); if (k.punt) { R('#4a9443', 24, 4, 26, 28); lijn([[8, 32], [18, 14], [36, 6], [54, 12], [64, 28]], '#fff3d9'); } else R('#a5532a', 33, 31, 6, 4); return; }
   R('#fff3d9', X(20), 0, 1, 40);
   if (k.soort) { for (const y of [15, 20, 25]) { man(24, y, '#fff'); lijn([[22, y], [k.soort === 'druk' || k.soort === 'loop' ? 11 : 16, y + (20 - y) * .4]], mk); } const a = 20 + k.diep[0] * 2.2, b = 20 + k.diep[1] * 2.2; lijn([[a, 6], [a + (k.soort === 'diep' ? 18 : 8), 6]], mk); lijn([[a, 34], [a + (k.soort === 'diep' ? 18 : 8), 34]], mk); const l = 20 + k.lb * 2.2 + 3, ly = k.soort === 'druk' ? 31 : k.soort === 'loop' ? 16 : 20; if (k.soort === 'druk') lijn([[l, ly], [10, 22]], '#ff7a5c'); if (k.soort === 'loop') lijn([[l, ly], [17, 18]], '#ff7a5c'); if (k.soort === 'loop') lijn([[b, 20], [18, 20]], '#ff7a5c'); man(a, 6, '#fff'); man(a, 34, '#fff'); if (k.dubbel) lijn([[b, 20], [a + 14, k.dubbel === 4 ? 10 : 30]], '#ff7a5c'); man(b, 20, '#fff'); man(l, ly, '#ffb35c'); return; }
+  if (k.truc) {                                        // truckaart: gestippeld = de weg van de bal, geel = routes
+    const pl = { qb: [8, 20], a: [18, 5], b: [18, 35], c: [8, 27] }, naar = w => { const p = k.pad?.[w]?.at(-1); return p ? [20 + p[0] * 1.6, p[1] / 4] : pl[w]; };
+    for (const w of ['a', 'b']) if (k[w] && !k.pad?.[w]) { let [a, b] = pl[w]; const z = b < 20 ? 1 : -1; lijn([[a, b], ...k[w].map(([f, o]) => [a = Math.min(68, a + f * 1.75), b = klem(b + z * o * 1.6, 3, 37)])], mk); }
+    if (k.qb) lijn([[8, 20], [30, 31], [48, 34]], mk); if (!k.gooit) { const [a, b] = naar(k.truc.at(-1)[1]); lijn([[a, b], [22, b > 20 ? 31 : 20], [48, b > 20 ? 31 : 20]], mk); }
+    let v = pl.qb; for (const [, w] of k.truc) { const n = naar(w); x.setLineDash([1.6, 2.6]); streepje(x, [[X(v[0]), v[1]], [X(n[0]), n[1]]], 1.3, '#ff7a3c'); x.setLineDash([]); v = n; } for (const y of [15, 20, 25]) man(17, y, '#fff'); for (const w in pl) man(...pl[w], w === 'c' ? '#ffb35c' : '#fff'); return;
+  }
   if (k.schijn) lijn([[8, 20], [14, 20]], '#ff7a5c');
   // de zevende man is oranje; blijft hij blokken, dan krijgt hij een streepje voor zich
   const te = (k.plek || 'rb').startsWith('te'), zx = te ? 17 : k.loop ? 4 : 8, zy = k.plek === 'teb' ? 10 : te ? 30 : k.loop ? 20 : 26, zb = zy < 20 ? 1 : -1;
@@ -725,10 +790,10 @@ function hint(sleutel, soort, max = 3) { if (demo) return; hintTeller[soort] = (
 let roepTijd; function roep(t) { if (demo) return; const r = $('roep'); r.textContent = t; r.classList.add('toon'); clearTimeout(roepTijd); roepTijd = setTimeout(() => r.classList.remove('toon'), 1200); }
 function actieKnop() {
   const a = $('actie'); let t = '';
-  if (aanraak && !demo) { if (fase === 'spel' || fase === 'klaar') t = bal.lucht ? (att === 1 ? T.duik : '') : (bal.wie ? bal.wie.t : att) === 0 ? (spel.loop || overLijn ? T.spring : T.gooi) : T.duik; else if (fase === 'trap' && !cpu[att] && !trap.vlieg) t = T.trap; }
+  if (aanraak && !demo) { if (fase === 'spel' || fase === 'klaar') t = bal.lucht ? (att === 1 ? T.duik : '') : (bal.wie ? bal.wie.t : att) === 0 ? (werper && !overLijn && !terug || spel.gooit && !overLijn ? T.gooi : T.spring) : T.duik; else if (fase === 'trap' && !cpu[att] && !trap.vlieg) t = T.trap; }
   if (a.hidden !== !t) a.hidden = !t; if (t && a.textContent !== t) a.textContent = t;
-  const loopt = aanraak && !demo && cpu[1] && (fase === 'spel' || fase === 'klaar'), w = $('wissel'), kan = loopt && (bal.lucht ? att === 1 : bal.wie ? (bal.wie.t === 1 || (bal.wie === P[0] && !overLijn && !spel.loop)) : att === 1 || !spel.loop);
-  if ($('joy').hidden !== !loopt) $('joy').hidden = !loopt; if (w.hidden !== !kan) w.hidden = !kan; if (w.textContent !== T.knopWissel) w.textContent = T.knopWissel;
+  const loopt = aanraak && !demo && cpu[1] && (fase === 'spel' || fase === 'klaar'), w = $('wissel'), jij = bal.wie?.t === 0, loper = loopt && jij && !magGooien() && !(spel.gooit && !overLijn), kan = loper || (loopt && (bal.lucht ? att === 1 : bal.wie ? !jij : att === 1)), tk = loper ? T.sprint : T.knopWissel;
+  if ($('joy').hidden !== !loopt) $('joy').hidden = !loopt; if (w.hidden !== !kan) w.hidden = !kan; if (w.textContent !== tk) w.textContent = tk;
 }
 
 /* ============================================================
@@ -742,8 +807,10 @@ K = Math.min(W / 240, H / 250); VW = W / K; VH = H / K; $('grond').width = W; $(
 let vorige = 0, rest = 0;
 function lus(nu) {
   if (pauze) { vorige = nu; requestAnimationFrame(lus); return; }
-  rest += Math.min(.05, (nu - vorige) / 1000 || 0); vorige = nu; while (rest > 1 / 120) { stap(1 / 120); rest -= 1 / 120; }
-  scorebord(); actieKnop(); $('onder').className = !aanraak || !$('kaarten').hidden ? '' : fase === 'trap' ? 'trap' : 'hoger'; teken(); requestAnimationFrame(lus);
+  const echt = Math.min(.05, (nu - vorige) / 1000 || 0); vorige = nu; moment = Math.max(0, moment - echt);
+  const wil = rustig || demo ? 1 : moment > 0 ? .4 : 1; tempo += (wil - tempo) * Math.min(1, echt * 16); rest += echt * tempo;     // slow motion bij vangen en harde tackles
+  while (rest > 1 / 120) { stap(1 / 120); rest -= 1 / 120; }
+  scorebord(); actieKnop(); $('onder').className = !$('kaarten').hidden ? 'kiest' : !aanraak ? '' : fase === 'trap' ? 'trap' : 'hoger'; teken(); requestAnimationFrame(lus);
 }
 // Toetsen: 1 speler = pijltjes of WASD/ZQSD + spatie. 2 spelers = links WASD/ZQSD + G, rechts pijltjes + L.
 const toets = {}, SETS = { wasd: ['KeyA', 'KeyD', 'KeyW', 'KeyS'], pijl: ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'] }, joy = { id: null, x: 0, y: 0 };
@@ -762,8 +829,10 @@ addEventListener('keydown', e => {
   if (een ? ['Space', 'Enter', 'KeyG', 'KeyL'].includes(e1) : ['KeyG', 'Space'].includes(e1)) w = 0; else if (!een && ['KeyL', 'Enter'].includes(e1)) w = 1;
   if (w >= 0) { invoer[w].wil = invoer[w].vast = true; invoer[w].toets = e1; }
   if (e1 === 'KeyQ') invoer[0].wissel = -1; if (e1 === 'KeyE' || (een && e1 === 'KeyX')) invoer[0].wissel = 1; if (['KeyO', 'Digit0', 'Numpad0', 'KeyK'].includes(e1)) invoer[een ? 0 : 1].wissel = 1;   // KeyQ is de A op een azerty-klavier
+  const sp = een ? (['KeyX', 'KeyE', 'KeyO', 'ShiftLeft', 'ShiftRight'].includes(e1) ? 0 : -1) : e1 === 'KeyE' || e1 === 'ShiftLeft' ? 0 : ['KeyK', 'KeyO', 'ShiftRight'].includes(e1) ? 1 : -1; if (sp >= 0) { invoer[sp].sprint = true; invoer[sp].toets2 = e1; }
+  if (e1 === 'KeyR') schudKaarten();
 });
-addEventListener('keyup', e => { toets[e.code] = false; for (const i of invoer) if (i.toets === e.code) i.vast = false; }); addEventListener('blur', () => { for (const k in toets) toets[k] = false; for (const i of invoer) i.vast = false; joyLos(); zetPauze(true); });
+addEventListener('keyup', e => { toets[e.code] = false; for (const i of invoer) { if (i.toets === e.code) i.vast = false; if (i.toets2 === e.code) i.sprint = false; } }); addEventListener('blur', () => { for (const k in toets) toets[k] = false; for (const i of invoer) i.vast = i.sprint = false; joyLos(); zetPauze(true); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) zetPauze(true); });
 // Gsm: zelfde bediening als de Ariba Game. Linkerhelft = joystick, rechts de grote knop (actie) en de kleine (wissel).
 // Een korte tik op een ontvanger gooit meteen naar hem, ook terwijl je andere duim de joystick vasthoudt.
@@ -781,13 +850,14 @@ addEventListener('pointermove', e => {
 });
 addEventListener('pointerup', e => {
   const k = tikken[e.pointerId]; delete tikken[e.pointerId]; if (e.pointerId === joy.id) joyLos(); if (!k || !cpu[1] || Math.hypot(e.clientX - k.x, e.clientY - k.y) > 12 || performance.now() - k.t > 350) return;
-  const i = invoer[0], s = doek._s; if (fase === 'trap' || fase === 'opkomst' || fase === 'feest') { i.wil = true; return; }
-  if (fase === 'spel' && att === 0 && bal.wie === P[0] && !overLijn && !spel.loop) { const v = naarVeld(k.x / s, k.y / s + 11); if (vangers().some(p => afst(p, v) < 32)) i.tik = v; }
+  const i = invoer[0]; if (fase === 'trap' || fase === 'opkomst' || fase === 'feest') { i.wil = true; return; }
+  if (att === 0 && magGooien()) { const v = naarVeld(k.x, k.y); if (vangers().some(p => afst(p, v) < 32)) i.tik = v; }
   else if (e.pointerType === 'mouse') i.wil = true;
 }); addEventListener('pointercancel', e => { delete tikken[e.pointerId]; if (e.pointerId === joy.id) joyLos(); });
 let actieVinger = null; $('actie').addEventListener('pointerdown', e => { e.preventDefault(); actieVinger = e.pointerId; invoer[0].wil = invoer[0].vast = true; });
 for (const x of ['pointerup', 'pointercancel']) addEventListener(x, e => { if (e.pointerId === actieVinger) { actieVinger = null; invoer[0].vast = false; } });
-$('wissel').addEventListener('pointerdown', e => { e.preventDefault(); invoer[0].wissel = 1; });
+let sprintVinger = null; $('wissel').addEventListener('pointerdown', e => { e.preventDefault(); invoer[0].wissel = 1; invoer[0].sprint = true; sprintVinger = e.pointerId; });
+for (const x of ['pointerup', 'pointercancel']) addEventListener(x, e => { if (e.pointerId === sprintVinger) { sprintVinger = null; invoer[0].sprint = false; } });
 $('spel').addEventListener('contextmenu', e => e.preventDefault());
 const los_ = () => document.activeElement.blur();
 const wisselPloeg = n => { mijn = (mijn + n + PLOEGEN.length) % PLOEGEN.length; bewaar('touchdown-club', mijn); demoMatch(); zetTeksten(); };
