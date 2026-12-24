@@ -64,6 +64,11 @@
       },
       "sitemap": { "changefreq": "weekly", "priority": 0.7 }
     },
+    "aribaGame": {
+      "naam": "Ariba Game", "url": "https://fcariba.pupvanh.com/game", "pad": "/ariba/game",
+      "built": "DEC 2026", "updated": "DEC 2026",
+      "sitemap": { "changefreq": "monthly", "priority": 0.5 }
+    },
     "flags": {
       "naam": "Flagsquiz", "url": "https://flags.pupvanh.com/", "pad": "/flags", "subdomein": "flags",
       "built": "AUG 2026", "updated": "DEC 2026",

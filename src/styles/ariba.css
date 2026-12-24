@@ -67,6 +67,10 @@
 .ariba-hero-stat { display: flex; flex-direction: column; gap: 4px; align-items: center; }
 .ariba-hero-stat .num { font-family: 'Bebas Neue', sans-serif; font-size: 44px; color: var(--ar-accent); line-height: 1; letter-spacing: .02em; }
 .ariba-hero-stat .lbl { font-family: 'Bebas Neue', sans-serif; font-size: 12px; letter-spacing: .2em; color: var(--ar-muted); text-transform: uppercase; }
+/* Knop naar de Ariba Game */
+.ariba-hero-game { display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; padding: 14px 26px; background: var(--ar-accent); color: #F4F0E8; font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; border-radius: 4px; box-shadow: 0 6px 20px rgba(24, 33, 30, .18); transition: transform .2s, box-shadow .2s; }
+.ariba-hero-game:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(24, 33, 30, .25); }
+.ariba-hero-game-badge { background: var(--ar-gold); color: var(--ar-forest); font-size: 12px; letter-spacing: .15em; padding: 3px 8px; border-radius: 3px; }
 
 .ariba-scroll-hint { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
   font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: .2em; color: var(--ar-muted);
@@ -235,6 +239,7 @@
   .ariba-hero-blob { width: 500px; height: 500px; }
   .ariba-hero-stats { gap: 24px; }
   .ariba-hero-stat .num { font-size: 32px; }
+  .ariba-hero-game { font-size: 17px; padding: 12px 18px; white-space: nowrap; }
   .ariba-countdown, .ariba-section, .ariba-article, .ariba-history, .ariba-board { padding: 60px 20px; }
   .ariba-countdown-numbers { gap: 8px; }
   .ariba-cbox { padding: 16px 8px; }

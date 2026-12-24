@@ -1,0 +1,91 @@
+/* Opmaak van Ariba Street. Kleuren staan hieronder in :root. */
+:root{color-scheme:light;--teal:#0e6b6f;--diep:#122522;--ivoor:#f4f0e8;--goud:#c8a35f;--ink:#18211e;--kop:"Bebas Neue",Impact,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--diep);color:var(--ink);font:500 16px/1.45 Inter,system-ui,sans-serif}
+#spel{position:relative;height:100%;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#doek{position:absolute;inset:0;width:100%;height:100%;display:block}
+button{font:600 16px/1.2 Inter,system-ui,sans-serif;color:var(--teal);background:#fff;border:0;border-radius:12px;min-height:44px;padding:8px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--goud);outline-offset:2px}
+header{position:absolute;inset:0 0 auto;padding:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;z-index:2}
+header>*{pointer-events:auto}
+#terug{color:var(--ivoor);background:var(--diep);border-radius:12px;padding:10px 14px;height:44px;text-decoration:none;font-weight:600}
+#knoppen{margin-left:auto;display:flex;gap:8px}
+#stop{width:44px;padding:0;font-weight:800;letter-spacing:2px}
+#bord{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:stretch;height:44px;border-radius:12px;overflow:hidden;background:var(--diep);color:var(--ivoor);font:26px/46px var(--kop);white-space:nowrap;pointer-events:none}
+#bord span{padding:0 12px}
+#bord img{height:36px;margin:4px 0 0 8px}#bord #tegenLogo{margin:4px 8px 0 0}#bord #tegen{padding-right:8px}#bord #tegenVak{padding:0;display:flex}
+#stand{background:var(--ivoor);color:var(--ink);font-size:31px;min-width:78px;text-align:center}
+#klok{min-width:62px;text-align:center;color:var(--goud)}
+#meter{position:absolute;left:50%;top:62px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;width:190px;padding:4px 10px;border-radius:9px;background:rgba(18,37,34,.86);color:var(--ivoor);font-size:13px;font-weight:600}
+#balk{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
+#vol{height:100%;width:0;background:var(--goud);transition:width .25s}
+#meter.klaar{background:var(--goud);color:var(--diep)}#meter.klaar #vol{background:#fff}
+#roep{position:absolute;left:0;right:0;top:30%;text-align:center;opacity:0;pointer-events:none;transition:opacity .15s}
+#roepGroot{font:clamp(38px,7vw,68px)/1 var(--kop);color:var(--ivoor);-webkit-text-stroke:10px var(--diep);paint-order:stroke fill}
+#roepKlein{font:clamp(24px,4vw,38px)/1.2 var(--kop);color:var(--diep);background:var(--goud);display:inline-block;padding:4px 18px 0;border-radius:10px;margin-top:8px}
+#roepKlein:empty{display:none}
+#roep.toon{opacity:1;animation:in .28s cubic-bezier(.2,1.6,.4,1)}
+#roep.groot{top:84px}#roep.groot #roepGroot{font-size:clamp(90px,19vh,190px);line-height:.9}
+@keyframes in{from{transform:scale(.6)}}
+#scherm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:70px 16px 16px;background:rgba(18,37,34,.58);overflow:auto}
+#ari{height:min(74vh,600px);margin-right:-54px;z-index:1;pointer-events:none}
+#kaart{background:var(--ivoor);border-radius:22px;padding:24px 28px;width:min(500px,100%);display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:auto 0}
+#kaart *{min-width:0}
+.ploeg #tekst{order:-1}.ploeg #titel{order:-2}.ploeg #keuze{position:sticky;bottom:-16px;background:var(--ivoor);padding:8px 0 16px;margin-bottom:-16px}.ploeg #knop{grid-column:1/-1!important}
+.menu #kaart{padding-left:62px;width:min(580px,100%);gap:12px}
+.ploeg #kaart{width:min(720px,100%)}.schema #kaart{width:min(640px,100%)}
+#titel{font:clamp(44px,6vw,62px)/.92 var(--kop);color:var(--teal)}
+#shirtLabel,#ploegLabel{font-weight:600;margin-bottom:6px}
+#shirts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#shirts button{padding:4px 4px 8px;display:grid;justify-items:center;border:3px solid transparent}
+#shirts button[aria-pressed=true]{border-color:var(--teal)}
+#shirts button{grid-auto-flow:column;align-items:center;justify-content:center}#shirts canvas{width:54px;height:65px}
+#vijf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#vijf button,#bank button{display:grid;justify-items:center;align-content:start;gap:2px;padding:8px 4px;border:3px solid transparent;font-size:13px;font-weight:500;color:var(--ink);line-height:1.15}
+#vijf b,#bank b{color:var(--teal);font-weight:700}
+#vijf img,#bank img{height:52px;max-width:100%;object-fit:contain}
+#vijf button[aria-pressed=true]{border-color:var(--teal)}
+#bank{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;border-top:1px solid #d8d2c2;padding-top:14px}
+#bank button.speelt{background:#d9e6df}
+#bank button:disabled{cursor:default}#bank button:disabled img{filter:brightness(0) opacity(.45)}
+#schema{display:grid;grid-template-columns:1.35fr 1.1fr 1.1fr;gap:14px}
+.ronde{display:flex;flex-direction:column;justify-content:space-around;gap:8px}
+.duel{background:#fff;border-radius:10px;padding:4px 8px;border:3px solid transparent}
+.duel.nu{border-color:var(--goud)}
+.duel>div{display:flex;align-items:center;gap:7px;height:32px;font-size:14px;font-weight:600;white-space:nowrap}
+.duel img{width:26px;height:28px;object-fit:contain;flex:none}.duel span{overflow:hidden;text-overflow:ellipsis}.duel b{margin-left:auto;font:22px/1 var(--kop)}
+.duel .wij{color:var(--teal)}.duel .eruit{opacity:.45}.duel i{width:60%;height:8px;border-radius:4px;background:#e6e0d2}
+#tifo{position:absolute;left:50%;bottom:-4px;height:min(66vh,620px);aspect-ratio:640/760;transform:translate(-50%,110%);transition:transform .32s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
+#tifo.toon{transform:translate(-50%,0)}
+#uitleg{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+#uitleg b{color:var(--teal);margin-right:8px}
+#tekst{font-size:15px}
+#keuze{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#knop{grid-column:1/-1;min-height:56px;background:var(--teal);color:#fff;font-size:18px}
+#knop2:has(+#knop3[hidden]){grid-column:1/-1}
+#touch{pointer-events:none}
+#stok,#actie,#truc{position:absolute;border-radius:50%}
+#stok{width:108px;height:108px;left:78px;top:calc(100% - 92px);transform:translate(-50%,-50%);background:rgba(18,37,34,.3);border:2px solid rgba(255,255,255,.6)}
+#bol{position:absolute;inset:27px;border-radius:50%;background:rgba(255,255,255,.88)}
+#actie,#truc{display:grid;place-items:center;font-weight:700}
+#actie{right:22px;bottom:30px;width:98px;height:98px;background:var(--teal);color:#fff;font-size:18px;border:3px solid #fff}
+#truc{right:112px;bottom:108px;width:68px;height:68px;background:var(--goud);color:var(--diep);font-size:14px;border:3px solid #fff}
+#actie.in,#truc.in{transform:scale(.9)}
+@media(max-width:760px){
+  #bord{font-size:20px;line-height:42px;height:40px;left:12px;transform:none}#bord span{padding:0 8px}#bord img{height:32px}#stand{font-size:26px;min-width:62px}#klok{min-width:48px}
+  #meter{left:12px;top:58px;transform:none}
+  #bank{grid-template-columns:repeat(4,minmax(0,1fr))}#vijf img,#bank img{height:44px}#vijf span{display:none}#vijf button,#bank button{padding:6px 0}#shirts button{padding:4px 2px 8px;gap:2px;grid-auto-flow:row}.ploeg{padding-top:12px!important;justify-content:flex-start!important}.ploeg #kaart{padding:16px}#schema{gap:6px;grid-template-columns:1.5fr 1fr 1fr}.duel{padding:3px 5px}.duel>div{font-size:13px;gap:4px}.duel img{width:22px}.ronde+.ronde span{display:none}
+  #tifo{height:min(52vh,120vw);bottom:18vh}#tifo:not(.toon){transform:translate(-50%,160%)}
+  #scherm{flex-direction:column}.menu{justify-content:flex-start!important}
+  #ari{height:150px;margin:0 0 -26px}
+  #kaart,.menu #kaart{padding:20px;gap:12px;margin:0;flex:none}.menu #kaart{padding-top:32px}
+  #shirts canvas{width:62px;height:74px}
+}
+@media(max-height:480px){
+  #scherm{flex-direction:row;padding-top:10px}#ari{height:250px;margin:0 -40px 0 0}
+  #kaart,.menu #kaart{padding:12px 18px;gap:7px;width:min(600px,100%);font-size:14px}.menu #kaart{padding-left:50px}#titel{font-size:32px}#shirtLabel,#ploegLabel,.menu #uitleg{display:none!important}.ploeg #tekst{display:block}.ploeg #vijf span{display:none}#vijf img,#bank img{height:36px}.duel>div{height:21px;font-size:13px}.duel img{height:20px;width:18px}.menu #kaart,.ploeg #kaart,.schema #kaart{width:min(660px,100%)}#scherm{align-items:flex-start}#tifo{height:74vh;left:26%}#roep.groot{left:40%;top:70px}#shirts canvas{width:44px;height:53px}#uitleg{grid-template-columns:repeat(2,1fr)}
+  #shirts button{min-height:0;padding:2px;grid-auto-flow:column;align-items:center}#keuze{grid-template-columns:1fr 1fr}#knop,#knop2:has(+#knop3[hidden]){grid-column:auto;min-height:44px;font-size:15px}
+  #actie{bottom:20px}#truc{bottom:92px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
