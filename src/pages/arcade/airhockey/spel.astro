@@ -1,0 +1,33 @@
+---
+// airhockey/spel.astro — één level van Air Hockey. Het menu opent deze pagina in een venster, bv. spel#4-ff7a1f-fire
+// Spelregels: regels.js · tafel en camera: basis.js · velden: arenas/ · pushers en effecten: mallets.js
+const V = '/arcade/airhockey';
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Air Hockey level</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href={`${V}/spel.css`}>
+<script is:inline type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="spel">
+  <canvas id="doek"></canvas>
+  <div id="bord"><span class="j">You</span><b class="j" id="pj">0</b><span id="klok">0:45</span><b class="h" id="ph">0</b><span class="h" id="wie"></span></div>
+  <div id="paneel"><h1 id="titel">One moment</h1><p id="tekst">Setting up the table.</p><button id="start" hidden></button><button id="nog" hidden>Play again</button></div>
+  <div id="knoppen"><button id="menu">Levels</button><button id="sla" hidden>Skip</button><button id="geluid">Sound on</button></div>
+</div>
+<script is:inline src={`${V}/levels.js`}></script>
+<script is:inline src={`${V}/regels.js`}></script>
+<script is:inline type="module">
+// lettertype en kleuren van dit level, dan het decor laden
+const k = KOP[LEVEL.kop], st = document.documentElement.style, l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + k[0] + '&family=' + KOP.saira[0] + '&display=swap'; document.head.append(l);
+st.setProperty('--goud', MIJN.kleur); st.setProperty('--staal', LEVEL.stijl[0]); st.setProperty('--vlak', LEVEL.stijl[1]); st.setProperty('--kop', k[1]); st.setProperty('--dik', k[2]);
+document.getElementById('menu').onclick = () => parent.postMessage({ soort: 'menu' }, '*');
+import('/arcade/airhockey/arenas/' + LEVEL.bestand + '.js').catch(e => { console.error(e); document.getElementById('titel').textContent = 'That did not work'; document.getElementById('tekst').textContent = 'This level could not load. Reload the page or pick another level.'; });
+</script>
+</body>
+</html>

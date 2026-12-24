@@ -1,0 +1,35 @@
+---
+// airhockey/index.astro — het menu van Air Hockey op arcade.pupvanh.com/airhockey (Engels)
+// Levels, tegenstanders, teksten en kleuren: public/arcade/airhockey/levels.js
+// Het spel zelf opent in een venster: airhockey/spel.astro
+import BaseHead from '../../../components/shared/BaseHead.astro';
+import { arcadeLink } from '../../../lib/arcade';
+const V = '/arcade/airhockey';
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<BaseHead
+  pagina="arcadeAirhockey"
+  title="Air Hockey · free 3D air hockey game in your browser"
+  description="Play 3D air hockey on seven tables, from a street corner to a frozen lake under the northern lights. Pick your mallet and beat all seven opponents."
+  favicon="/arcade/favicon.svg"
+  ogImage={`${V}/og.jpg`}
+  locale="en_US"
+  siteName="Arcade"
+  themeColor="#0b1a2b"
+/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href={`${V}/menu.css`}>
+</head>
+<body>
+<main id="menu" data-spel={arcadeLink('/airhockey/spel')}><a id="terug" href={arcadeLink('/')}>‹ Arcade</a>
+<h1>Air Hockey</h1><p>Seven tables, seven opponents. Pick a level and play.</p>
+<section id="maak"><canvas id="proef" width="300" height="300" aria-hidden="true"></canvas><div><h2>Your mallet</h2><div class="rij" id="kleuren" role="group" aria-label="Colour"></div><div class="rij" id="effecten" role="group" aria-label="Effect"></div></div></section>
+<div id="lijst"></div></main>
+<script is:inline src={`${V}/levels.js`}></script>
+<script is:inline src={`${V}/menu.js`}></script>
+</body>
+</html>

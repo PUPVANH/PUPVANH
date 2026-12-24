@@ -2,6 +2,13 @@
   "_uitleg": "De tegels op arcade.pupvanh.com. Eén blok per spel, volgorde hier = volgorde op de site. link = '/sloth' voor een spel op de arcade zelf (pagina in src/pages/arcade/), of een volledig adres (https://…) voor een spel ergens anders. beeld = bestand in public/arcade/. kleur = achtergrond onder de naam. nl en en = naam en één zin per taal.",
   "spellen": [
     {
+      "link": "/airhockey",
+      "beeld": "airhockey.webp",
+      "kleur": "#0c3350",
+      "nl": { "naam": "Air Hockey", "tekst": "Zeven velden, van de straat tot Lapland. Klop jij ze allemaal?" },
+      "en": { "naam": "Air Hockey", "tekst": "Seven tables, from the street to Lapland. Can you beat them all?" }
+    },
+    {
       "link": "https://fcariba.pupvanh.com/game",
       "beeld": "ariba.webp",
       "kleur": "#122522",
