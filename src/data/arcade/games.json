@@ -9,6 +9,13 @@
       "en": { "naam": "Ariba Game", "tekst": "Five-a-side in the cage. Can you win the tournament?" }
     },
     {
+      "link": "/touchdown",
+      "beeld": "touchdown.webp",
+      "kleur": "#4a0a1a",
+      "nl": { "naam": "Touchdown", "tekst": "American football. Win jij de Champignon Bowl?" },
+      "en": { "naam": "Touchdown", "tekst": "American football. Can you win the Champignon Bowl?" }
+    },
+    {
       "link": "/race",
       "beeld": "race.webp",
       "kleur": "#0d1a29",
