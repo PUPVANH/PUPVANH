@@ -5,6 +5,7 @@
 //   game.css → opmaak · logo*.webp/png = clublogo's · speler.png = lichaamsdelen · stadion.webp · tunnel*.webp
 import BaseHead from '../../components/shared/BaseHead.astro';
 import { arcadeLink } from '../../lib/arcade';
+import VolledigScherm from '../../components/arcade/VolledigScherm.astro';
 const V = '/arcade/touchdown';
 ---
 <!DOCTYPE html>
@@ -33,7 +34,7 @@ const V = '/arcade/touchdown';
   <header>
     <div id="links"><a id="terug" href={arcadeLink('/')}>‹ Arcade</a><h1 id="naam">Touchdown</h1></div>
     <div id="bord"><div class="p" id="p0"></div><div id="klok"></div><div class="p" id="p1"></div><div id="stand"></div></div>
-    <div id="knoppen"><button id="taal" type="button">EN</button><button id="geluid" type="button">Geluid aan</button><button id="stop" type="button" aria-label="Pauze">II</button></div>
+    <div id="knoppen"><button id="taal" type="button">EN</button><button id="geluid" type="button">Geluid aan</button><VolledigScherm /><button id="stop" type="button" aria-label="Pauze">II</button></div>
   </header>
   <div id="roep"></div>
   <div id="onder"><div id="hint" hidden aria-live="polite"></div><div id="kaarten" hidden></div></div>

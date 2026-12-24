@@ -1,0 +1,45 @@
+---
+// VolledigScherm.astro — knopje om een arcade-spel zonder adresbalk te spelen.
+// Enkel zichtbaar op Android (gsm en tablet), nooit op Apple of pc.
+// Gebruik: zet <VolledigScherm /> in de knoppenrij van een spel. Alles van het knopje staat in dit ene bestand.
+const TEKST = { nl: ['Volledig scherm', 'Volledig scherm sluiten'], en: ['Full screen', 'Exit full screen'] };
+---
+<button class="volscherm" type="button" hidden aria-label={TEKST.nl[0]}>
+  <svg class="in" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+  <svg class="uit" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+</button>
+
+<style is:global>
+  .volscherm:not([hidden]) { display: grid; place-items: center; flex: none; width: 44px; padding: 0 !important; }
+  .volscherm[hidden] { display: none !important; }
+  .volscherm svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  .volscherm .uit, .volscherm.aan .in { display: none; }
+  .volscherm.aan .uit { display: block; }
+  /* smalle gsm: het knopje komt onder de geluidsknop, zodat alles in beeld blijft */
+  @media (max-width: 480px) {
+    #rechts #knoppen:has(.volscherm:not([hidden])) { display: grid; grid-template-columns: auto auto; justify-content: end; }
+    #rechts #knoppen .volscherm { grid-column: 2; justify-self: end; }
+  }
+</style>
+
+<script is:inline define:vars={{ TEKST }}>
+  {
+    const knop = document.querySelector('.volscherm'), pagina = document.documentElement;
+    const android = /Android/i.test(navigator.userAgent);
+    const alsApp = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;   // al zonder adresbalk geopend
+    const zet = () => {                                 // juiste icoon en juiste taal
+      const aan = !!document.fullscreenElement;
+      knop.classList.toggle('aan', aan);
+      knop.setAttribute('aria-label', (TEKST[pagina.lang] || TEKST.nl)[aan ? 1 : 0]);
+    };
+    if (android && !alsApp && document.fullscreenEnabled) {
+      knop.hidden = false; zet();
+      knop.addEventListener('click', () => {
+        const klaar = document.fullscreenElement ? document.exitFullscreen() : pagina.requestFullscreen({ navigationUI: 'hide' });
+        klaar.catch(() => {}); knop.blur();
+      });
+      document.addEventListener('fullscreenchange', zet);
+      new MutationObserver(zet).observe(pagina, { attributes: true, attributeFilter: ['lang'] });
+    }
+  }
+</script>
