@@ -53,7 +53,7 @@
     "titel": "[ index — the feed ]",
     "sub": "// most recent first",
     "items": [
-      { "titel": "Someday Aotearoa — <em>a dreamer's guide to New Zealand</em>", "href": "https://nz.pupvanh.com/", "stijl": "nz", "type": "project", "datum": "not been there (yet)", "beeld": "/nz/favicon.svg", "passend": true },
+      { "titel": "Someday Aotearoa — <em>a dreamer's guide to New Zealand</em>", "href": "https://nz.pupvanh.com/", "stijl": "nz", "type": "project", "datum": "someday", "beeld": "/nz/favicon.svg", "passend": true },
       { "titel": "Arcade — <em>free mini games in your browser</em>", "href": "https://arcade.pupvanh.com/", "stijl": "arcade", "type": "games", "datum": "{spellen} games", "beeld": "/arcade/favicon.svg", "passend": true },
       { "titel": "De Gouden Tijd — <em>a classic bar in Ghent</em>", "href": "https://goudentijd.pupvanh.com/", "stijl": "ariba", "type": "bar", "datum": "since dec 2026", "beeld": "/goudentijd/gevel-de-gouden-tijd-gent.jpg" },
       { "titel": "PUPVANH.jpg — <em>photographs on the road</em>", "href": "/jpg", "stijl": "photos", "type": "photos", "datum": "{fotos} frames", "foto": "2024-08_it_Venice_Grand-Canal-from-the-bridge_tall.jpg" },
