@@ -1,0 +1,232 @@
+/* nz.css — opmaak van nz.pupvanh.com (Someday Aotearoa)
+   Kleuren: landschapspalet. Wil je een kleur wijzigen? Pas ze hieronder bij :root aan. */
+
+:root {
+  --ivory: #F1EBDD;      /* achtergrond */
+  --inkt: #1C1F1D;       /* tekst */
+  --grijs: #3E433F;      /* lopende tekst */
+  --grijs-licht: #4D524E;/* kleine tekst */
+  --forest: #244C3D;     /* hoofdkleur */
+  --sage: #82947A;
+  --glacier: #729BA9;
+  --glacier-donker: #3F6775;
+  --clay: #BF8054;
+  --clay-donker: #93522A;
+  --zand: #E6E0D3;       /* achtergrond regio's */
+  --lijn: #B9B2A3;
+  --gletsjerblauw-donker: #2E4A53;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+  --hand: 'Caveat', cursive;
+}
+
+body.nz { margin: 0; background: var(--ivory); color: var(--inkt); font-family: var(--sans); }
+.nz a { color: var(--forest); }
+.nz a:hover { color: #183329; }
+.nz h1, .nz h2, .nz h3 { font-family: var(--serif); font-weight: 600; }
+.nz img { max-width: 100%; }
+.nz-binnen { max-width: 1180px; margin: 0 auto; padding-left: 32px; padding-right: 32px; box-sizing: border-box; }
+.nz-blok { padding-top: 80px; padding-bottom: 80px; }
+.nz h2 { margin: 0 0 14px; font-size: clamp(36px, 5vw, 64px); line-height: 1.02; }
+.nz-boven { margin: 0 0 10px; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--grijs-licht); }
+.nz-intro { margin: 0 0 36px; max-width: 640px; font-size: 18px; line-height: 1.55; color: var(--grijs); }
+.nz-klein { margin: 0; font-size: 12px; color: #5A5F5B; }
+.nz-credit { font-size: 12px; }
+
+/* ── Kop en menu ─────────────────────────────── */
+.nz-kop { border-bottom: 1px solid var(--inkt); }
+.nz-kop-binnen { padding-top: 18px; padding-bottom: 18px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; }
+.nz-merk { font-family: var(--serif); font-size: 28px; font-weight: 600; color: var(--inkt) !important; text-decoration: none; }
+.nz-kop nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.nz-kop nav a { padding: 6px 0; font-size: 15px; color: var(--inkt); text-underline-offset: 4px; }
+.nz-kop nav a[aria-current='page'] { font-weight: 600; text-decoration-thickness: 2px; }
+
+/* ── Grote foto bovenaan ─────────────────────── */
+.nz-hero { position: relative; min-height: 720px; overflow: hidden; background: var(--gletsjerblauw-donker); display: flex; }
+.nz-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+.nz-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(14,20,22,.82) 0%, rgba(14,20,22,.25) 48%, rgba(14,20,22,0) 70%); }
+.nz-hero-tekst { position: relative; z-index: 1; width: 100%; padding-top: 48px; padding-bottom: 56px; display: flex; flex-direction: column; justify-content: flex-end; }
+.nz-hero h1 { margin: 0; max-width: 880px; font-size: clamp(52px, 8vw, 112px); line-height: .95; letter-spacing: -.02em; color: #fff; }
+.nz-kernzin { margin: 0 0 16px; font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--ivory); }
+.nz-hero-onder { margin: 24px 0 0; max-width: 600px; font-size: 19px; line-height: 1.55; color: #ECE7DC; }
+.nz-hero-credit { margin: 28px 0 0; color: #C9C3B6; }
+.nz-hero-credit a { color: #fff !important; }
+.nz-hero-klein { min-height: 520px; }
+.nz-hero-klein::after { background: linear-gradient(0deg, rgba(14,20,22,.82) 0%, rgba(14,20,22,.2) 60%); }
+.nz-briefje { position: absolute; top: 56px; right: 40px; width: 250px; transform: rotate(3deg); background: #FBF8F1; padding: 20px 22px 18px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.nz-briefje::before { content: ''; position: absolute; top: -12px; left: 90px; width: 74px; height: 24px; background: rgba(214,196,150,.85); transform: rotate(-4deg); }
+.nz-briefje p { margin: 0; font-family: var(--hand); font-size: 25px; line-height: 1.2; color: #2B2E2C; }
+.nz-briefje .nz-briefje-naam { margin-top: 10px; font-size: 22px; color: var(--clay-donker); }
+
+/* ── Klok ─────────────────────────────────────── */
+.nz-nu { background: var(--inkt); color: var(--ivory); }
+.nz-nu-binnen { padding-top: 22px; padding-bottom: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; font-size: 16px; }
+.nz-nu-label { font-family: var(--serif); font-style: italic; font-size: 18px; color: #C9C3B6; }
+.nz-nu-uur { font-family: var(--serif); font-size: 34px; }
+.nz-nu-zon { color: #E7B862; }
+.nz-nu-noot { color: #C9C3B6; }
+
+/* ── Why go ───────────────────────────────────── */
+.nz-waarom { padding-bottom: 8px; padding-top: 72px; }
+.nz-waarom ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 32px; }
+.nz-waarom li { border-top: 3px solid var(--inkt); padding: 16px 0 8px; }
+.nz-waarom p { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--grijs); }
+.nz-waarom .nz-waarom-titel { margin: 0; font-family: var(--serif); font-size: 23px; line-height: 1.2; color: var(--inkt); }
+
+/* ── Tegels van de onderwerpen ───────────────── */
+.nz-tegels { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.nz-tegel { display: flex; flex-direction: column; gap: 10px; color: var(--inkt) !important; text-decoration: none; }
+.nz-tegel img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: opacity .2s; }
+.nz-tegel:hover img { opacity: .88; }
+.nz-tegel-titel { font-family: var(--serif); font-size: 26px; line-height: 1.1; }
+.nz-tegel-regel { font-size: 15px; line-height: 1.45; color: var(--grijs); }
+.nz-tegel-aantal { font-size: 13px; }
+
+/* ── Panorama en slot ────────────────────────── */
+.nz-pano { position: relative; margin: 0; background: var(--gletsjerblauw-donker); }
+.nz-pano img { display: block; width: 100%; height: auto; max-height: 760px; object-fit: cover; }
+.nz-pano figcaption { position: absolute; right: 20px; bottom: 16px; padding: 6px 12px; background: rgba(20,24,24,.65); color: #ECE7DC; }
+.nz-pano figcaption a, .nz-slot a { color: #fff !important; }
+.nz-slot { position: relative; overflow: hidden; background: #1E3138; color: var(--ivory); }
+.nz-slot > img { display: block; width: 100%; height: auto; max-height: 820px; object-fit: cover; }
+.nz-slot-tekst { padding-top: 56px; padding-bottom: 64px; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; }
+.nz-slot-tekst > div { flex: 2 1 480px; }
+.nz-slot h2 { color: #fff; margin: 0; }
+.nz-slot .nz-boven { color: #C9C3B6; }
+.nz-slot-tekst > div > p:last-child { margin: 18px 0 0; max-width: 560px; font-size: 18px; line-height: 1.55; color: #E1DCD0; }
+.nz-slot-credit { flex: 1 1 220px; margin: 0; color: #A9A497; }
+
+/* ── The Long Trip ───────────────────────────── */
+.nz-lijn { border-top: 1px solid var(--inkt); }
+.nz-trip { display: flex; flex-wrap: wrap; gap: 48px; }
+.nz-trip-tekst { flex: 1.3 1 420px; }
+.nz-kolommen { columns: 2 280px; column-gap: 40px; font-family: var(--serif); font-size: 19px; line-height: 1.6; }
+.nz-kolommen p { margin: 0 0 18px; }
+.nz-initiaal::first-letter { float: left; font-size: 78px; line-height: .85; padding: 6px 10px 0 0; color: var(--forest); }
+.nz-lees { margin: 0; font-family: var(--serif); font-size: 19px; line-height: 1.6; }
+.nz-trip-kant { flex: 1 1 380px; border-left: 1px solid var(--lijn); padding-left: 28px; display: flex; flex-direction: column; gap: 18px; }
+.nz-trip-kant p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--grijs); }
+.nz-trip-kant figure { margin: 0; }
+.nz-trip-kant figcaption { margin-top: 6px; font-size: 12px; color: var(--grijs-licht); }
+.nz-groot-getal { font-family: var(--serif); font-size: 64px !important; line-height: 1 !important; color: var(--forest) !important; }
+.nz-groot-getal span { font-size: 28px; color: var(--grijs-licht); }
+.nz-cijfers { flex: 1 1 260px; }
+.nz-cijfer { font-family: var(--serif); font-size: 44px !important; line-height: 1 !important; color: var(--forest) !important; margin-bottom: 6px !important; }
+.nz-zoomknop { display: block; position: relative; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.nz-zoomknop img { display: block; width: 100%; height: auto; }
+.nz-zoomknop span { position: absolute; right: 10px; bottom: 10px; padding: 6px 12px; background: rgba(28,31,29,.75); color: var(--ivory); font-size: 13px; }
+
+/* Kaart schermvullend */
+.nz-zoom { position: fixed; inset: 0; z-index: 50; background: var(--ivory); overflow: auto; }
+.nz-zoom[hidden] { display: none; }
+.nz-zoom-sluit { position: fixed; top: 16px; right: 16px; z-index: 51; padding: 10px 16px; border: 0; background: var(--forest); color: var(--ivory); font-size: 15px; cursor: pointer; }
+.nz-zoom-vlak { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+.nz-zoom-vlak img { display: block; max-height: calc(100vh - 48px); cursor: zoom-in; }
+.nz-zoom.ingezoomd .nz-zoom-vlak img { width: 2048px; max-width: none; max-height: none; cursor: zoom-out; }
+.nz-zoom-hint { position: fixed; left: 16px; bottom: 12px; margin: 0; font-size: 13px; color: var(--grijs); background: var(--ivory); padding: 4px 8px; }
+
+/* ── Regio's ─────────────────────────────────── */
+.nz-regios { background: var(--zand); border-top: 1px solid var(--inkt); border-bottom: 1px solid var(--inkt); }
+.nz-regios-rij { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+.nz-regios-kaart { flex: 1 1 340px; max-width: 520px; }
+.nz-eilanden { flex: 1 1 420px; display: flex; flex-wrap: wrap; gap: 32px; }
+.nz-eilanden > div { flex: 1 1 220px; }
+.nz-eiland { margin: 0 0 8px; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--forest); }
+.nz-eilanden ol { margin: 0; padding: 0; list-style: none; }
+.nz-eilanden li { border-top: 1px solid var(--lijn); padding: 12px 0; font-family: var(--serif); font-size: 20px; }
+
+/* Kaart-component */
+.nz-kaart { position: relative; width: 100%; aspect-ratio: 560 / 780; margin: 0; }
+.nz-kaart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nz-stip { position: absolute; width: 14px; height: 14px; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--ivory); box-sizing: content-box; }
+
+/* ── Woord en vraag van de dag ───────────────── */
+.nz-dag { display: flex; flex-wrap: wrap; gap: 48px; padding-top: 72px; padding-bottom: 64px; }
+.nz-woord, .nz-vraag { border-top: 3px solid var(--inkt); padding-top: 20px; }
+.nz-woord { flex: 1 1 360px; }
+.nz-vraag { flex: 1.3 1 420px; display: flex; flex-direction: column; gap: 12px; }
+.nz-woord .nz-boven, .nz-vraag .nz-boven { margin: 0; }
+.nz-woord-woord { margin: 10px 0 0; font-family: var(--serif); font-size: clamp(52px, 7vw, 88px); line-height: 1; color: var(--forest); }
+.nz-woord-betekenis { margin: 14px 0 0; font-size: 21px; font-weight: 500; }
+.nz-woord-gebruik { margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: var(--grijs-licht); }
+.nz-woord figure { margin: 24px 0 0; }
+.nz-woord img { display: block; width: 100%; height: auto; }
+.nz-woord figcaption { margin-top: 8px; color: var(--grijs-licht); }
+.nz-vraag-vraag { margin: 0; font-family: var(--serif); font-size: 28px; line-height: 1.25; }
+#nz-antwoorden { display: flex; flex-direction: column; gap: 12px; }
+#nz-antwoorden button { text-align: left; min-height: 50px; padding: 0 16px; border: 1.5px solid var(--inkt); background: transparent; font: inherit; font-size: 16px; color: var(--inkt); cursor: pointer; }
+#nz-antwoorden button.juist { border-color: var(--forest); background: #DCE3D6; }
+#nz-antwoorden button.fout { border-color: var(--clay); background: #F2E1D3; }
+.nz-vraag-uitslag { margin: 4px 0 0; font-size: 16px; line-height: 1.5; min-height: 1.5em; }
+
+/* ── Fotostrook ──────────────────────────────── */
+.nz-strook { border-top: 1px solid var(--inkt); padding: 64px 0 56px; }
+.nz-strook-kop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding-bottom: 24px; }
+.nz-strook-kop h2 { margin: 0; font-size: clamp(32px, 4.5vw, 56px); }
+.nz-pijlen { display: flex; gap: 10px; }
+.nz-pijlen button { width: 48px; height: 48px; border: 1.5px solid var(--inkt); background: transparent; font: inherit; font-size: 20px; color: var(--inkt); cursor: pointer; }
+.nz-pijlen button:last-child { background: var(--inkt); color: var(--ivory); }
+.nz-pijlen button:disabled { opacity: .35; cursor: default; }
+.nz-strook-baan { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.nz-strook-baan::-webkit-scrollbar { display: none; }
+.nz-strook-baan figure { flex: none; margin: 0; scroll-snap-align: start; width: calc(380px * var(--ratio)); max-width: 80vw; }
+.nz-strook-baan img { display: block; width: 100%; height: 380px; object-fit: cover; }
+.nz-strook-baan figcaption { margin-top: 8px; font-size: 13px; color: var(--grijs-licht); }
+.nz-strook-baan strong { font-family: var(--serif); font-size: 16px; font-weight: 600; color: var(--inkt); }
+@media (prefers-reduced-motion: reduce) { .nz-strook-baan { scroll-behavior: auto; } }
+
+/* ── Postkaart ───────────────────────────────── */
+.nz-postkaart { background: var(--forest); color: var(--ivory); }
+.nz-postkaart-rij { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; padding-bottom: 88px; }
+.nz-postkaart-keuze { flex: 1 1 340px; display: flex; flex-direction: column; gap: 22px; }
+.nz-postkaart-keuze .nz-boven { color: #C9D3C3; margin: 0; }
+.nz-postkaart h2 { margin: 0; color: #fff; }
+.nz-postkaart-keuze > p { margin: 0; font-size: 18px; line-height: 1.55; color: #E6EBE1; }
+.nz-postkaart-keuze .nz-stap { margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--ivory); }
+.nz-kaartjes, .nz-groeten { display: flex; flex-wrap: wrap; gap: 10px; }
+.nz-kaartjes button { padding: 0; width: 84px; height: 84px; border: 3px solid transparent; background: var(--inkt); cursor: pointer; }
+.nz-kaartjes button[aria-pressed='true'] { border-color: #E7B862; }
+.nz-kaartjes img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nz-groeten button { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--ivory); background: transparent; color: var(--ivory); font: inherit; font-size: 15px; cursor: pointer; }
+.nz-groeten button[aria-pressed='true'] { background: var(--ivory); color: var(--inkt); }
+.nz-kaart-voorbeeld { flex: 1.4 1 460px; margin: 0; background: #FBF8F1; color: var(--inkt); padding: 14px; box-shadow: 0 14px 30px rgba(0,0,0,.3); transform: rotate(-1.5deg); }
+.nz-kaart-beeld { position: relative; aspect-ratio: var(--ratio); overflow: hidden; background: #3F5A62; }
+.nz-kaart-beeld img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#nz-kaart-woord { position: absolute; left: 22px; bottom: 16px; margin: 0; font-family: var(--hand); font-size: 58px; line-height: 1; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+.nz-kaart-voorbeeld figcaption { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 14px 6px 4px; }
+.nz-kaart-voorbeeld figcaption p { margin: 4px 0 0; font-size: 14px; color: var(--grijs-licht); }
+.nz-kaart-voorbeeld .nz-kaart-van { margin: 0; font-family: var(--serif); font-size: 20px; color: var(--inkt); }
+.nz-zegel { flex: none; width: 64px; height: 76px; border: 2px dashed var(--clay); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 15px; color: var(--clay); }
+
+/* ── Onderwerppagina ─────────────────────────── */
+.nz-greatwalks { padding-top: 24px; padding-bottom: 24px; }
+.nz-gw-rij { display: flex; flex-wrap: wrap; gap: 24px 56px; }
+.nz-gw-rij > div { flex: 1 1 240px; }
+.nz-gw-rij ul { margin: 0; padding: 0; list-style: none; font-family: var(--serif); font-size: 22px; line-height: 1.9; }
+.nz-op-kaart { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; margin-top: 28px; }
+.nz-op-kaart-kaart { flex: 1 1 340px; max-width: 480px; position: sticky; top: 16px; }
+.nz-plekken { flex: 1.3 1 420px; }
+.nz-plek { display: flex; gap: 16px; padding: 18px 0; border-top: 1px solid var(--lijn); }
+.nz-plek img { flex: none; width: 120px; height: 120px; object-fit: cover; }
+.nz-plek h3 { margin: 0 0 4px; font-size: 22px; line-height: 1.2; }
+.nz-plek p { margin: 0 0 4px; font-size: 16px; line-height: 1.5; color: var(--grijs); }
+.nz-plek .nz-plek-meta { font-size: 13px; color: var(--grijs-licht); }
+
+/* ── Gsm ─────────────────────────────────────── */
+@media (max-width: 760px) {
+  .nz-binnen { padding-left: 20px; padding-right: 20px; }
+  .nz-blok { padding-top: 56px; padding-bottom: 56px; }
+  .nz-hero { min-height: 600px; }
+  .nz-hero-klein { min-height: 440px; }
+  .nz-briefje { position: static; transform: rotate(-2deg); width: auto; max-width: 240px; margin: 0 0 28px auto; padding: 14px 16px; }
+  .nz-briefje p { font-size: 21px; }
+  .nz-trip-kant { border-left: 0; padding-left: 0; border-top: 1px solid var(--lijn); padding-top: 24px; }
+  .nz-op-kaart-kaart { position: static; max-width: 360px; }
+  .nz-strook-baan img { height: 280px; }
+  .nz-strook-baan figure { width: calc(280px * var(--ratio)); }
+  .nz-kaart-voorbeeld { transform: none; }
+  .nz-plek img { width: 88px; height: 88px; }
+  .nz-tegels { grid-template-columns: 1fr 1fr; gap: 24px 14px; }
+  .nz-tegel-titel { font-size: 21px; }
+  .nz-tegel-regel { font-size: 14px; }
+}

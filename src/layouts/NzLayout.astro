@@ -1,0 +1,55 @@
+---
+// NzLayout.astro — vaste omkadering van elke pagina van nz.pupvanh.com:
+// <head> met SEO (BaseHead), menu bovenaan en de PUPVANH-footer onderaan.
+// Menu-items komen uit src/data/nz/onderwerpen.json.
+import BaseHead from '../components/shared/BaseHead.astro';
+import PupvanhFooter from '../components/shared/PupvanhFooter.astro';
+import { nzLink, onderwerpen } from '../lib/nz';
+import '../styles/nz.css';
+
+interface Props {
+  pagina: string;        // sleutel uit src/config/site.json
+  title: string;
+  description: string;
+  ogImage?: string;
+  huidig?: string;       // 'home' of de slug van een onderwerp
+  jsonld?: object | object[];
+}
+const { pagina, title, description, ogImage = '/nz/og.jpg', huidig = 'home', jsonld } = Astro.props;
+const menu = [{ slug: 'home', titel: 'Home', href: nzLink('/') }, ...onderwerpen.map((o) => ({ slug: o.slug, titel: o.titel, href: nzLink('/' + o.slug) }))];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<BaseHead
+  pagina={pagina}
+  title={title}
+  description={description}
+  ogImage={ogImage}
+  favicon="/nz/favicon.svg"
+  locale="en_NZ"
+  siteName="Someday Aotearoa"
+  themeColor="#244C3D"
+  jsonld={jsonld}
+/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+</head>
+<body class="nz">
+<header class="nz-kop">
+  <div class="nz-binnen nz-kop-binnen">
+    <a class="nz-merk" href={nzLink('/')}>Someday Aotearoa</a>
+    <nav aria-label="Main menu">
+      {menu.map((m) => (
+        <a href={m.href} aria-current={m.slug === huidig ? 'page' : undefined}>{m.titel}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+<main>
+  <slot />
+</main>
+<PupvanhFooter pagina={pagina} paginaNaam="Someday Aotearoa" />
+</body>
+</html>

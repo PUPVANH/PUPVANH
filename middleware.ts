@@ -20,6 +20,7 @@ const SUBDOMAIN_MAP: Record<string, string> = {
   pups: '/pups',
   goudentijd: '/goudentijd',
   arcade: '/arcade',
+  nz: '/nz',
 };
 
 // Hoofddomeinen waarop de doorverwijzing geldt (niet op *.vercel.app, zodat previews blijven werken)

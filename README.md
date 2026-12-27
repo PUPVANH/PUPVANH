@@ -14,6 +14,7 @@ Gebouwd met [Astro](https://astro.build), online via Vercel. Elke push naar `mai
 | Flagsquiz | flags.pupvanh.com | `src/pages/flags.astro` (spel zelf: `public/flags/`, uitleg: `docs/flags/README.md`) |
 | De Gouden Tijd | goudentijd.pupvanh.com | `src/pages/goudentijd.astro` |
 | Arcade | arcade.pupvanh.com | `src/pages/arcade.astro` (spellen: `src/pages/arcade/` + `public/arcade/`) |
+| Someday Aotearoa (NZ) | nz.pupvanh.com | `src/pages/nz.astro` + onderwerpen: `src/pages/nz/[onderwerp].astro` |
 
 ---
 
@@ -37,6 +38,10 @@ Elk databestand begint met een `"_uitleg"` die zegt wat erin hoort.
 | **Arcade**: hoe moeilijk een spel is, of de teksten erin | bovenaan `public/arcade/<spel>/game.js` (`INSTELLINGEN` en `TEKST`) |
 | **Touchdown**: ploegen, kleuren, speelkaarten, moeilijkheid, teksten NL/EN | bovenaan `public/arcade/touchdown/game.js` (`PLOEGEN`, `AANVAL`, `TRUCS`, `INSTELLINGEN`, `TEKST`), logo's in dezelfde map |
 | **Air Hockey**: levels, tegenstanders, moeilijkheid, teksten, kleuren (Engels) | `public/arcade/airhockey/levels.js` · matchduur: bovenaan `regels.js` · hoedjes en effecten: `mallets.js` · velden: `arenas/` |
+| **NZ**: teksten van de homepage, woorden en vragen van de dag, postkaart | `src/data/nz/home.json` |
+| **NZ**: een plek toevoegen (verschijnt vanzelf bij elk onderwerp) | `src/data/nz/plekken.json` (x en y op de kaart laten berekenen) |
+| **NZ**: een foto toevoegen | WebP onder 500 KB in `public/nz/photos/` + blok in `src/data/nz/fotos.json` (plaats, fotograaf, link) |
+| **NZ**: teksten en Google-titels van Walking, Middle-earth, Nature, Animals, Queenstown | `src/data/nz/onderwerpen.json` |
 | **Avondrace**: de baan, teksten NL/EN, rijgevoel, auto's | `public/arcade/race/`: `baan.js`, `teksten.js`, `game.js` (bovenaan `RIJ`), `auto.js` |
 | een **social** link wijzigen | `src/config/site.json` → `socials` (of per site onder `paginas`) |
 | de **"updated"-datum** in een footer | `src/config/site.json` → `paginas` → `<pagina>` → `updated` |
@@ -71,7 +76,7 @@ De homepage (tellers, "featured today", feed) gebruikt dezelfde map.
 src/
   config/site.json      ← centrale instellingen: adressen, socials, footerdatums, sitemap
   data/                 ← ALLE INHOUD, per site een map
-    home/  notes/  bookmarks/  ariba/  pups/  goudentijd/  arcade/
+    home/  notes/  bookmarks/  ariba/  pups/  goudentijd/  arcade/  nz/
     jpg/landen.json     ← landcodes → naam + vlag (voor /jpg)
   photos/               ← foto's van /jpg (en de homepage)
   pages/                ← één bestand per pagina (+ 404.astro en sitemap.xml.ts)
@@ -94,10 +99,10 @@ package-lock.json       ← vaste versies van de pakketten (npm); niet met de ha
 ### Vaste regel
 
 Elke map is per site onderverdeeld, met overal dezelfde korte naam:
-`home` · `notes` · `jpg` · `bookmarks` · `pups` · `ariba` · `flags` · `goudentijd` · `arcade`.
+`home` · `notes` · `jpg` · `bookmarks` · `pups` · `ariba` · `flags` · `goudentijd` · `arcade` · `nz`.
 Een site heeft alleen de mappen die hij nodig heeft, maar wat bestaat, staat altijd op dezelfde plek.
 
-**PUPVANH** (home, notes, jpg, bookmarks) is één site. **Losse sites** (pups, ariba, flags, goudentijd, arcade)
+**PUPVANH** (home, notes, jpg, bookmarks) is één site. **Losse sites** (pups, ariba, flags, goudentijd, arcade, nz)
 staan op zichzelf: ze gebruiken alleen `components/shared/` en `config/site.json`, nooit iets van PUPVANH of van elkaar.
 
 ### Per site: waar staat alles
@@ -112,9 +117,10 @@ staan op zichzelf: ze gebruiken alleen `components/shared/` en `config/site.json
 | ariba | `pages/ariba.astro` | `data/ariba/` | `components/ariba/` | `styles/ariba.css` | — | `public/ariba/` |
 | flags | `pages/flags.astro` | in het spel: `public/flags/data/` | — | in het spel | in het spel | `public/flags/` (uitleg: `docs/flags/`) |
 | goudentijd | `pages/goudentijd.astro` | `data/goudentijd/` | — | `styles/goudentijd.css` | — | `public/goudentijd/` |
+| nz | `pages/nz.astro` + `pages/nz/[onderwerp].astro` | `data/nz/` | `components/nz/` (kaart, fotovermelding) | `styles/nz.css` (klok, foto's van de dag, postkaart: `scripts/nz.js`) | `lib/nz.ts` | `public/nz/` |
 | arcade | `pages/arcade.astro` + `pages/arcade/<spel>.astro` | `data/arcade/` (in een spel: `public/arcade/<spel>/game.js`) | — | `styles/arcade.css` (in een spel: `game.css`) | `lib/arcade.ts` | `public/arcade/` |
 
-Alle paden vanaf `src/`, behalve die met `public/` of `docs/`. Layouts: `layouts/Layout.astro` (home, notes) en `layouts/AribaLayout.astro`.
+Alle paden vanaf `src/`, behalve die met `public/` of `docs/`. Layouts: `layouts/Layout.astro` (home, notes), `layouts/AribaLayout.astro` en `layouts/NzLayout.astro`.
 
 ---
 

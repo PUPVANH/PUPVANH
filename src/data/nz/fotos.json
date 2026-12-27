@@ -1,0 +1,248 @@
+{
+  "_uitleg": "ALLE FOTO'S van nz.pupvanh.com. Sleutel = korte naam die je elders gebruikt (bv. \"foto\": \"kea\"). bestand = staat in public/nz/photos/. Elke foto toont plaats en fotograaf met link naar Unsplash. Nieuwe foto: WebP onder 500 KB in public/nz/photos/ zetten en hier een blok toevoegen (breedte en hoogte in pixels).",
+  "fotos": {
+    "tekapo": {
+      "bestand": "tekapo.webp",
+      "plaats": "Lake Tekapo",
+      "fotograaf": "Tobias Keller",
+      "link": "https://unsplash.com/photos/73F4pKoUkM0",
+      "alt": "Lake Tekapo with snow-capped mountains at dusk",
+      "breedte": 2000,
+      "hoogte": 1333
+    },
+    "qtdusk": {
+      "bestand": "qtdusk.webp",
+      "plaats": "Queenstown",
+      "fotograaf": "Peter Luo",
+      "link": "https://unsplash.com/photos/i1EyNs_rvk8",
+      "alt": "Queenstown and Lake Wakatipu at dusk",
+      "breedte": 2000,
+      "hoogte": 1500
+    },
+    "roys": {
+      "bestand": "roys.webp",
+      "plaats": "Roys Peak, Wānaka",
+      "fotograaf": "Aaron Sebastian",
+      "link": "https://unsplash.com/photos/bfgEYpS0Znk",
+      "alt": "A hiker on Roys Peak above Lake Wānaka and snowy mountains",
+      "breedte": 2000,
+      "hoogte": 1125
+    },
+    "onahau": {
+      "bestand": "onahau.webp",
+      "plaats": "Ōnahau Bay, Marlborough Sounds",
+      "fotograaf": "Samuel Harrington",
+      "link": "https://unsplash.com/photos/V1BUsf4PHZk",
+      "alt": "Forested hills around calm bays under a pink sunrise sky",
+      "breedte": 2000,
+      "hoogte": 1500
+    },
+    "falls": {
+      "bestand": "falls.webp",
+      "plaats": "Milford Sound",
+      "fotograaf": "Zoltan Kovacs",
+      "link": "https://unsplash.com/photos/_c0NHSxW1Tg",
+      "alt": "Waterfalls pouring down forested cliffs under low cloud",
+      "breedte": 2000,
+      "hoogte": 1015
+    },
+    "mist": {
+      "bestand": "mist.webp",
+      "plaats": "Native forest in the mist",
+      "fotograaf": "Tobias Tullius",
+      "link": "https://unsplash.com/photos/RhjVGxILcqE",
+      "alt": "Mist drifting over a dense native forest",
+      "breedte": 2000,
+      "hoogte": 1330
+    },
+    "qthill": {
+      "bestand": "qthill.webp",
+      "plaats": "Queenstown Hill",
+      "fotograaf": "Ömer Faruk Bekdemir",
+      "link": "https://unsplash.com/photos/5BuxuWIJF1Q",
+      "alt": "Queenstown on the shore of a blue lake ringed by mountains",
+      "breedte": 2000,
+      "hoogte": 1125
+    },
+    "pukaki": {
+      "bestand": "pukaki.webp",
+      "plaats": "Lake Pukaki",
+      "fotograaf": "Casey Horner",
+      "link": "https://unsplash.com/photos/9HyVwpOOSBI",
+      "alt": "A road winding past turquoise Lake Pukaki towards a snowy peak",
+      "breedte": 1400,
+      "hoogte": 2097
+    },
+    "sisters": {
+      "bestand": "sisters.webp",
+      "plaats": "Three Sisters, Taranaki",
+      "fotograaf": "Raquel Moss",
+      "link": "https://unsplash.com/photos/NDN03RNTUGk",
+      "alt": "Sea stacks and cliffs on a dark-sand beach at sunset",
+      "breedte": 1400,
+      "hoogte": 1050
+    },
+    "boat": {
+      "bestand": "boat.webp",
+      "plaats": "Milford Sound",
+      "fotograaf": "Owen Roth",
+      "link": "https://unsplash.com/photos/NEz-7a5ikgA",
+      "alt": "A boat sailing past a waterfall below steep fjord walls",
+      "breedte": 1400,
+      "hoogte": 2137
+    },
+    "castle": {
+      "bestand": "castle.webp",
+      "plaats": "Castlepoint, Wairarapa",
+      "fotograaf": "James Coleman",
+      "link": "https://unsplash.com/photos/1l_VtlNKVa0",
+      "alt": "A white lighthouse on a grassy cliff above the ocean",
+      "breedte": 1400,
+      "hoogte": 932
+    },
+    "whites": {
+      "bestand": "whites.webp",
+      "plaats": "White’s Beach, Auckland",
+      "fotograaf": "Kyle Myburgh",
+      "link": "https://unsplash.com/photos/zWWq8J6igOo",
+      "alt": "Waves rolling onto a beach between green headlands at sunset",
+      "breedte": 1400,
+      "hoogte": 934
+    },
+    "shotover": {
+      "bestand": "shotover.webp",
+      "plaats": "Shotover River, Otago",
+      "fotograaf": "Werner Sevenster",
+      "link": "https://unsplash.com/photos/1Bkgk9mfuNo",
+      "alt": "A turquoise river in a deep rocky canyon lined with trees",
+      "breedte": 1125,
+      "hoogte": 1500
+    },
+    "cove": {
+      "bestand": "cove.webp",
+      "plaats": "Milford Sound",
+      "fotograaf": "Owen Roth",
+      "link": "https://unsplash.com/photos/_1TesrWR0M8",
+      "alt": "A waterfall cascading into a cove below a mountain",
+      "breedte": 1400,
+      "hoogte": 2100
+    },
+    "boon": {
+      "bestand": "boon.webp",
+      "plaats": "Wharariki Beach, Puponga",
+      "fotograaf": "Boon Panthalany",
+      "link": "https://unsplash.com/photos/uOszz6FdXGQ",
+      "alt": "Sheep on rolling green hills in golden morning mist",
+      "breedte": 1400,
+      "hoogte": 1400
+    },
+    "church": {
+      "bestand": "church.webp",
+      "plaats": "Lake Tekapo",
+      "fotograaf": "Ken Cheung",
+      "link": "https://unsplash.com/photos/Z5ARQ6WNEqA",
+      "alt": "A small stone church under a sky full of stars",
+      "breedte": 1400,
+      "hoogte": 933
+    },
+    "taranaki": {
+      "bestand": "taranaki.webp",
+      "plaats": "Mount Taranaki",
+      "fotograaf": "Sophie Turner",
+      "link": "https://unsplash.com/photos/LZVmvKlchM0",
+      "alt": "Mount Taranaki reflected in a still tarn",
+      "breedte": 1400,
+      "hoogte": 1180
+    },
+    "fiord": {
+      "bestand": "fiord.webp",
+      "plaats": "Milford Sound",
+      "fotograaf": "Pakata Goh",
+      "link": "https://unsplash.com/photos/HQK_tKMpvjg",
+      "alt": "Dark fjord walls rising from calm water with a thin waterfall",
+      "breedte": 1400,
+      "hoogte": 1750
+    },
+    "auckland": {
+      "bestand": "auckland.webp",
+      "plaats": "Auckland",
+      "fotograaf": "Sulthan Auliya",
+      "link": "https://unsplash.com/photos/oQrJ82Iekqk",
+      "alt": "The Auckland skyline and Sky Tower across the harbour at golden hour",
+      "breedte": 1400,
+      "hoogte": 2100
+    },
+    "forest": {
+      "bestand": "forest.webp",
+      "plaats": "Whangārei",
+      "fotograaf": "Casey Horner",
+      "link": "https://unsplash.com/photos/_aVKjJhFdn0",
+      "alt": "A rocky stream running through lush native forest",
+      "breedte": 1400,
+      "hoogte": 935
+    },
+    "roysfence": {
+      "bestand": "roysfence.webp",
+      "plaats": "Roys Peak, Wānaka",
+      "fotograaf": "Jade Gray",
+      "link": "https://unsplash.com/photos/fb035JMCHTw",
+      "alt": "A wooden fence overlooking a dark lake and pink-lit mountains",
+      "breedte": 1400,
+      "hoogte": 2100
+    },
+    "mangorei": {
+      "bestand": "mangorei.webp",
+      "plaats": "Mangorei Track, Taranaki",
+      "fotograaf": "Sulthan Auliya",
+      "link": "https://unsplash.com/photos/WNDXky02ds4",
+      "alt": "A wooden boardwalk crossing tussock above a sea of clouds at sunrise",
+      "breedte": 1400,
+      "hoogte": 2100
+    },
+    "hobbit": {
+      "bestand": "hobbit.webp",
+      "plaats": "Hobbiton Movie Set, Matamata",
+      "fotograaf": "Nate Johnston",
+      "link": "https://unsplash.com/photos/6ajf6BAyYt4",
+      "alt": "A round green hobbit door in a grassy hillside garden",
+      "breedte": 1400,
+      "hoogte": 2100
+    },
+    "kea": {
+      "bestand": "kea.webp",
+      "plaats": "Kea at Arthur’s Pass",
+      "fotograaf": "Pablo Heimplatz",
+      "link": "https://unsplash.com/photos/PSF2RhUBORs",
+      "alt": "A green kea parrot perched on a rock with snowy mountains behind",
+      "breedte": 1400,
+      "hoogte": 933
+    },
+    "taupo": {
+      "bestand": "taupo.webp",
+      "plaats": "Rock carving, Lake Taupō",
+      "fotograaf": "Callum Parker",
+      "link": "https://unsplash.com/photos/-Y4O7iBMAtU",
+      "alt": "A large carved face in a rock cliff above Lake Taupō",
+      "breedte": 1400,
+      "hoogte": 933
+    },
+    "tree": {
+      "bestand": "tree.webp",
+      "plaats": "Lake Wānaka",
+      "fotograaf": "Casey Horner",
+      "link": "https://unsplash.com/photos/V3nogrYsKiQ",
+      "alt": "A lone tree standing in calm Lake Wānaka at dusk",
+      "breedte": 1400,
+      "hoogte": 2097
+    },
+    "sutherland": {
+      "bestand": "sutherland.webp",
+      "plaats": "Sutherland Falls, Fiordland",
+      "fotograaf": "Sam Ferrara",
+      "link": "https://unsplash.com/photos/vih4k7EAf5o",
+      "alt": "Sutherland Falls dropping down a steep green valley",
+      "breedte": 1000,
+      "hoogte": 1500
+    }
+  }
+}

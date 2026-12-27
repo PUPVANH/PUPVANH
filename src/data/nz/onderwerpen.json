@@ -1,0 +1,105 @@
+{
+  "_uitleg": "De 5 onderwerpen. Elk onderwerp krijgt een eigen pagina: nz.pupvanh.com/<slug>. titel = naam in het menu en de H1, regel = korte zin op de tegel, intro = tekst bovenaan de pagina, foto = sleutel uit fotos.json, kleur = accentkleur. seoTitel (50–60 tekens) en seoBeschrijving (140–160 tekens) zijn voor Google. 'walking' onderaan = de extra blokken op de Walking-pagina (Te Araroa en de Great Walks).",
+  "onderwerpen": [
+    {
+      "slug": "walking",
+      "titel": "Walking",
+      "regel": "Te Araroa, eleven Great Walks and every view in between.",
+      "intro": "I’m not a long-distance hiker. But New Zealand might turn me into one, a few days at a time. Here are the walks that keep showing up in my saves.",
+      "foto": "mangorei",
+      "kleur": "#244C3D",
+      "seoTitel": "New Zealand walks: Te Araroa and the 11 Great Walks",
+      "seoBeschrijving": "Te Araroa, the eleven Great Walks and shorter day walks across New Zealand, on one map. A dreamer’s guide to walking in Aotearoa, from Cape Reinga to Bluff."
+    },
+    {
+      "slug": "middle-earth",
+      "titel": "Middle-earth",
+      "regel": "Where it all began for me.",
+      "intro": "The films put me inside a world, and that world turned out to be real. These are the filming locations you can actually visit.",
+      "foto": "hobbit",
+      "kleur": "#93522A",
+      "seoTitel": "Lord of the Rings filming locations in New Zealand",
+      "seoBeschrijving": "Hobbiton, Rivendell, Edoras and more: Lord of the Rings filming locations in New Zealand you can visit, on one map, with tips on how to respect each place."
+    },
+    {
+      "slug": "nature",
+      "titel": "Nature",
+      "regel": "Lakes, mountains, fiords and forests.",
+      "intro": "From subtropical bush in the north to glaciers and fiords in the south: this is why everyone’s camera roll fills up so fast.",
+      "foto": "falls",
+      "kleur": "#729BA9",
+      "seoTitel": "New Zealand nature: lakes, fiords, mountains, forests",
+      "seoBeschrijving": "Lakes, fiords, glaciers, volcanoes and native forest: the landscapes of Aotearoa New Zealand on one map, from the far north to Stewart Island."
+    },
+    {
+      "slug": "animals",
+      "titel": "Animals",
+      "regel": "What lives where, and what doesn’t.",
+      "intro": "Parrots in the mountains, penguins on the coast, whales offshore. And on land: not a single snake.",
+      "foto": "kea",
+      "kleur": "#56664F",
+      "seoTitel": "New Zealand animals: kea, penguins, whales, no snakes",
+      "seoBeschrijving": "Where to see kea, penguins, dolphins, whales and kiwi in New Zealand, and what you won’t find: not a single snake. Animals of Aotearoa on one map."
+    },
+    {
+      "slug": "queenstown",
+      "titel": "Queenstown",
+      "regel": "Adventure on every corner. Where I’d want to live.",
+      "intro": "If I ever lived in New Zealand, it would be here. A lake at the end of the street and mountains on every side.",
+      "foto": "qtdusk",
+      "kleur": "#3F6775",
+      "seoTitel": "Queenstown, New Zealand: lake, mountains and adventure",
+      "seoBeschrijving": "Queenstown and its surroundings: Lake Wakatipu, mountain views, Glenorchy, Arrowtown and Lord of the Rings spots. Adventure on every corner, on one map."
+    }
+  ],
+  "walking": {
+    "teAraroa": {
+      "boventitel": "The long one",
+      "titel": "Te Araroa, the Long Pathway",
+      "tekst": "Three thousand kilometres from Cape Reinga to Bluff, the full length of the country. Most people take four to six months. Many Kiwis walk it in pieces over the years, and that might be the only way I ever will.",
+      "cijfers": [
+        {
+          "cijfer": "3,000 km",
+          "uitleg": "Cape Reinga to Bluff"
+        },
+        {
+          "cijfer": "4–6 months",
+          "uitleg": "to walk the whole thing"
+        }
+      ]
+    },
+    "greatWalks": {
+      "boventitel": "The walks",
+      "titel": "Eleven Great Walks",
+      "tekst": "New Zealand’s premier multi-day tracks. Walking them is free; you only pay for the huts or campsites along the way.",
+      "groepen": [
+        {
+          "eiland": "North Island",
+          "walks": [
+            "Lake Waikaremoana",
+            "Tongariro Northern Circuit",
+            "Whanganui Journey (by canoe)"
+          ]
+        },
+        {
+          "eiland": "South Island",
+          "walks": [
+            "Abel Tasman Coast Track",
+            "Heaphy Track",
+            "Paparoa Track",
+            "Routeburn Track",
+            "Milford Track",
+            "Kepler Track",
+            "Hump Ridge Track"
+          ]
+        },
+        {
+          "eiland": "Stewart Island",
+          "walks": [
+            "Rakiura Track"
+          ]
+        }
+      ]
+    }
+  }
+}

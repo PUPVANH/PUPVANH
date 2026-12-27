@@ -1,0 +1,85 @@
+{
+  "_uitleg": "De 16 regio's van noord naar zuid. id = korte naam (gebruikt in plekken.json en in de kaart), eiland = North of South. Regiopagina's staan nog niet online.",
+  "regios": [
+    {
+      "id": "northland",
+      "naam": "Northland",
+      "eiland": "North"
+    },
+    {
+      "id": "auckland",
+      "naam": "Auckland",
+      "eiland": "North"
+    },
+    {
+      "id": "waikato",
+      "naam": "Waikato",
+      "eiland": "North"
+    },
+    {
+      "id": "bay-of-plenty",
+      "naam": "Bay of Plenty",
+      "eiland": "North"
+    },
+    {
+      "id": "gisborne",
+      "naam": "Gisborne",
+      "eiland": "North"
+    },
+    {
+      "id": "hawkes-bay",
+      "naam": "Hawke’s Bay",
+      "eiland": "North"
+    },
+    {
+      "id": "taranaki",
+      "naam": "Taranaki",
+      "eiland": "North"
+    },
+    {
+      "id": "manawatu-whanganui",
+      "naam": "Manawatū-Whanganui",
+      "eiland": "North"
+    },
+    {
+      "id": "wellington",
+      "naam": "Wellington",
+      "eiland": "North"
+    },
+    {
+      "id": "tasman",
+      "naam": "Tasman",
+      "eiland": "South"
+    },
+    {
+      "id": "nelson",
+      "naam": "Nelson",
+      "eiland": "South"
+    },
+    {
+      "id": "marlborough",
+      "naam": "Marlborough",
+      "eiland": "South"
+    },
+    {
+      "id": "west-coast",
+      "naam": "West Coast",
+      "eiland": "South"
+    },
+    {
+      "id": "canterbury",
+      "naam": "Canterbury",
+      "eiland": "South"
+    },
+    {
+      "id": "otago",
+      "naam": "Otago",
+      "eiland": "South"
+    },
+    {
+      "id": "southland",
+      "naam": "Southland (with Stewart Island)",
+      "eiland": "South"
+    }
+  ]
+}
