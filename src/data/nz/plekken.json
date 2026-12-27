@@ -1,0 +1,687 @@
+{
+  "_uitleg": "ALLE PLEKKEN. Elke plek verschijnt vanzelf op de pagina van elk onderwerp in 'onderwerpen' (walking, middle-earth, nature, animals, queenstown). tekst = 1 of 2 korte zinnen in het Engels. foto = sleutel uit fotos.json (mag weg). x en y = positie op de kaart (0–560 breed, 0–780 hoog); laat die voor een nieuwe plek door Claude berekenen uit de coördinaten. marker: start of end = begin- en eindpunt van The Long Trip.",
+  "plekken": [
+    {
+      "naam": "Cape Reinga / Te Rerenga Wairua",
+      "regio": "northland",
+      "onderwerpen": [
+        "walking",
+        "nature"
+      ],
+      "tekst": "The northern tip, where Te Araroa begins.",
+      "x": 290.1,
+      "y": 16.8,
+      "marker": "start"
+    },
+    {
+      "naam": "Bay of Islands",
+      "regio": "northland",
+      "onderwerpen": [
+        "nature",
+        "animals"
+      ],
+      "tekst": "Islands, boat trips and dolphins.",
+      "x": 352.9,
+      "y": 61
+    },
+    {
+      "naam": "Native forest near Whangārei",
+      "regio": "northland",
+      "onderwerpen": [
+        "nature"
+      ],
+      "tekst": "Streams running through lush native bush.",
+      "x": 361.6,
+      "y": 85.7,
+      "foto": "forest"
+    },
+    {
+      "naam": "Auckland",
+      "regio": "auckland",
+      "onderwerpen": [],
+      "tekst": "The biggest city, where most journeys begin.",
+      "x": 380.8,
+      "y": 146.9,
+      "foto": "auckland"
+    },
+    {
+      "naam": "White’s Beach",
+      "regio": "auckland",
+      "onderwerpen": [
+        "nature"
+      ],
+      "tekst": "Wild west-coast surf between green headlands.",
+      "x": 367.7,
+      "y": 150.1,
+      "foto": "whites"
+    },
+    {
+      "naam": "Hobbiton Movie Set",
+      "regio": "waikato",
+      "onderwerpen": [
+        "middle-earth"
+      ],
+      "tekst": "The Shire, still standing on a working sheep farm. Book tours ahead.",
+      "x": 421.1,
+      "y": 203,
+      "foto": "hobbit"
+    },
+    {
+      "naam": "Rock carving, Lake Taupō",
+      "regio": "waikato",
+      "onderwerpen": [],
+      "tekst": "A carved face in the cliffs above the lake.",
+      "x": 431.4,
+      "y": 254.6,
+      "foto": "taupo"
+    },
+    {
+      "naam": "Lake Waikaremoana Great Walk",
+      "regio": "hawkes-bay",
+      "onderwerpen": [
+        "walking"
+      ],
+      "tekst": "One of the eleven Great Walks.",
+      "x": 482.9,
+      "y": 252.9
+    },
+    {
+      "naam": "Mount Ngauruhoe",
+      "regio": "manawatu-whanganui",
+      "onderwerpen": [
+        "middle-earth",
+        "nature"
+      ],
+      "tekst": "The volcano that played Mount Doom. Its summit is sacred to Ngāti Hikairo ki Tongariro, so rangers ask visitors not to climb it.",
+      "x": 418.9,
+      "y": 274.7
+    },
+    {
+      "naam": "Tongariro Alpine Crossing",
+      "regio": "waikato",
+      "onderwerpen": [
+        "walking"
+      ],
+      "tekst": "A famous day hike past the volcanoes.",
+      "x": 420.1,
+      "y": 273.1
+    },
+    {
+      "naam": "Tongariro Northern Circuit",
+      "regio": "waikato",
+      "onderwerpen": [
+        "walking"
+      ],
+      "tekst": "One of the eleven Great Walks.",
+      "x": 417.5,
+      "y": 277.1
+    },
+    {
+      "naam": "Whanganui Journey",
+      "regio": "manawatu-whanganui",
+      "onderwerpen": [
+        "walking"
+      ],
+      "tekst": "A Great Walk you do by canoe.",
+      "x": 395.7,
+      "y": 282.7
+    },
+    {
+      "naam": "Mount Taranaki",
+      "regio": "taranaki",
+      "onderwerpen": [
+        "nature"
+      ],
+      "tekst": "A near-perfect volcanic cone.",
+      "x": 350.4,
+      "y": 282.5,
+      "foto": "taranaki"
+    },
+    {
+      "naam": "Mangorei Track",
+      "regio": "taranaki",
+      "onderwerpen": [
+        "walking",
+        "nature"
+      ],
+      "tekst": "Boardwalk steps above the clouds.",
+      "x": 351.1,
+      "y": 279.9,
+      "foto": "mangorei"
+    },
+    {
+      "naam": "Three Sisters",
+      "regio": "taranaki",
+      "onderwerpen": [
+        "nature"
+      ],
+      "tekst": "Sea stacks on a dark-sand beach.",
+      "x": 373.4,
+      "y": 255.7,
+      "foto": "sisters"
+    },
+    {
+      "naam": "Castlepoint",
+      "regio": "wellington",
+      "onderwerpen": [
+        "nature"
+      ],
+      "tekst": "A lighthouse on the wild Wairarapa coast.",
+      "x": 444.5,
+      "y": 374,
+      "foto": "castle"
+    },
+    {
+      "naam": "Wellington",
+      "regio": "wellington",
+      "onderwerpen": [],
+      "tekst": "The capital, at the bottom of the North Island.",
+      "x": 381.5,
+      "y": 396.4
+    },
+    {
+      "naam": "Ōnahau Bay, Marlborough Sounds",
+      "regio": "marlborough",
+      "onderwerpen": [
+        "nature"
+      ],
+      "tekst": "Forested hills around calm bays.",
+      "x": 352.9,
+      "y": 390.8,
+      "foto": "onahau"
+    },
+    {
+      "naam": "Abel Tasman Coast Track",
+      "regio": "tasman",
+      "onderwerpen": [
+        "walking",
+        "nature"
+      ],
+      "tekst": "Golden beaches on a Great Walk.",
+      "x": 304.9,
+      "y": 374
+    },
+    {
+      "naam": "Wharariki Beach",
+      "regio": "tasman",
+      "onderwerpen": [
+        "nature"
+      ],
+      "tekst": "Dunes, rock arches and rolling hills.",
+      "x": 290,
+      "y": 351,
+      "foto": "boon"
+    },
+    {
+      "naam": "Heaphy Track",
+      "regio": "tasman",
+      "onderwerpen": [
+        "walking"
+      ],
+      "tekst": "One of the eleven Great Walks.",
+      "x": 277.8,
+      "y": 376.9
+    },
+    {
+      "naam": "Paparoa Track",
+      "regio": "west-coast",
+      "onderwerpen": [
+        "walking"
+      ],
+      "tekst": "The tenth Great Walk, opened in 2019.",
+      "x": 238.5,
+      "y": 449.8
+    },
+    {
+      "naam": "Kea at Arthur’s Pass",
+      "regio": "canterbury",
+      "onderwerpen": [
+        "animals"
+      ],
+      "tekst": "The cheeky alpine parrot.",
+      "x": 241.2,
+      "y": 493.7,
+      "foto": "kea"
+    },
+    {
+      "naam": "Whales and seals, Kaikōura",
+      "regio": "canterbury",
+      "onderwerpen": [
+        "animals"
+      ],
+      "tekst": "Sperm whales offshore, fur seals on the rocks.",
+      "x": 333.7,
+      "y": 461.6
+    },
+    {
+      "naam": "Hector’s dolphins, Akaroa",
+      "regio": "canterbury",
+      "onderwerpen": [
+        "animals"
+      ],
+      "tekst": "Some of the world’s smallest dolphins.",
+      "x": 302.7,
+      "y": 545.3
+    },
+    {
+      "naam": "Mount Sunday (Edoras)",
+      "regio": "canterbury",
+      "onderwerpen": [
+        "middle-earth"
+      ],
+      "tekst": "Where Edoras was built. The set is gone, but the walk up gives the same view.",
+      "x": 217.6,
+      "y": 535.1
+    },
+    {
+      "naam": "Aoraki / Mount Cook",
+      "regio": "canterbury",
+      "onderwerpen": [
+        "nature"
+      ],
+      "tekst": "The country’s highest mountain.",
+      "x": 179.3,
+      "y": 532.9,
+      "foto": "pukaki"
+    },
+    {
+      "naam": "Hooker Valley Track",
+      "regio": "canterbury",
+      "onderwerpen": [
+        "walking"
+      ],
+      "tekst": "An easy walk to a glacier lake.",
+      "x": 177.4,
+      "y": 539.3
+    },
+    {
+      "naam": "Lake Tekapo",
+      "regio": "canterbury",
+      "onderwerpen": [
+        "nature"
+      ],
+      "tekst": "Turquoise by day, starry by night.",
+      "x": 193.9,
+      "y": 557.7,
+      "foto": "church"
+    },
+    {
+      "naam": "Lake Pukaki",
+      "regio": "canterbury",
+      "onderwerpen": [
+        "nature"
+      ],
+      "tekst": "Glacier-blue water below Aoraki.",
+      "x": 180.1,
+      "y": 563.5,
+      "foto": "pukaki"
+    },
+    {
+      "naam": "Roys Peak",
+      "regio": "otago",
+      "onderwerpen": [
+        "walking",
+        "nature"
+      ],
+      "tekst": "A steep climb to that famous view.",
+      "x": 131.5,
+      "y": 597.1,
+      "foto": "roys"
+    },
+    {
+      "naam": "That Wānaka Tree",
+      "regio": "otago",
+      "onderwerpen": [
+        "nature"
+      ],
+      "tekst": "A lone willow standing in the lake.",
+      "x": 134.6,
+      "y": 599.9,
+      "foto": "tree"
+    },
+    {
+      "naam": "Queenstown",
+      "regio": "otago",
+      "onderwerpen": [
+        "queenstown"
+      ],
+      "tekst": "Adventure on every corner. Where I’d want to live.",
+      "x": 114.7,
+      "y": 620.6,
+      "foto": "qtdusk"
+    },
+    {
+      "naam": "Queenstown Hill",
+      "regio": "otago",
+      "onderwerpen": [
+        "queenstown",
+        "walking"
+      ],
+      "tekst": "A short climb above town and lake.",
+      "x": 115.2,
+      "y": 620.2,
+      "foto": "qthill"
+    },
+    {
+      "naam": "Shotover River",
+      "regio": "otago",
+      "onderwerpen": [
+        "queenstown",
+        "nature"
+      ],
+      "tekst": "Turquoise water in a deep canyon.",
+      "x": 115.5,
+      "y": 617.4,
+      "foto": "shotover"
+    },
+    {
+      "naam": "Routeburn Track",
+      "regio": "otago",
+      "onderwerpen": [
+        "walking",
+        "nature"
+      ],
+      "tekst": "Alpine valleys on a Great Walk.",
+      "x": 94.5,
+      "y": 603.2
+    },
+    {
+      "naam": "Milford Sound",
+      "regio": "southland",
+      "onderwerpen": [
+        "nature"
+      ],
+      "tekst": "Fiords and waterfalls, deep in Fiordland.",
+      "x": 81.3,
+      "y": 596.6,
+      "foto": "boat"
+    },
+    {
+      "naam": "Milford Track & Sutherland Falls",
+      "regio": "southland",
+      "onderwerpen": [
+        "walking",
+        "nature"
+      ],
+      "tekst": "A Great Walk past one of the tallest falls.",
+      "x": 74,
+      "y": 606.3,
+      "foto": "sutherland"
+    },
+    {
+      "naam": "Kepler Track",
+      "regio": "southland",
+      "onderwerpen": [
+        "walking"
+      ],
+      "tekst": "One of the eleven Great Walks.",
+      "x": 68.3,
+      "y": 643.4
+    },
+    {
+      "naam": "Hump Ridge Track",
+      "regio": "southland",
+      "onderwerpen": [
+        "walking"
+      ],
+      "tekst": "The eleventh Great Walk.",
+      "x": 58.3,
+      "y": 688.4
+    },
+    {
+      "naam": "Yellow-eyed penguins, The Catlins",
+      "regio": "otago",
+      "onderwerpen": [
+        "animals",
+        "nature"
+      ],
+      "tekst": "A wild coast with rare penguins.",
+      "x": 149.9,
+      "y": 715.6
+    },
+    {
+      "naam": "Bluff",
+      "regio": "southland",
+      "onderwerpen": [
+        "walking"
+      ],
+      "tekst": "The southern end of Te Araroa.",
+      "x": 101.1,
+      "y": 718.8,
+      "marker": "end"
+    },
+    {
+      "naam": "Rakiura Track",
+      "regio": "southland",
+      "onderwerpen": [
+        "walking"
+      ],
+      "tekst": "The Great Walk on Stewart Island.",
+      "x": 91,
+      "y": 737.9
+    },
+    {
+      "naam": "Kiwi in the wild, Rakiura",
+      "regio": "southland",
+      "onderwerpen": [
+        "animals"
+      ],
+      "tekst": "One of the best places to see a kiwi in the wild.",
+      "x": 89.3,
+      "y": 739.2
+    },
+    {
+      "naam": "Tawhai Falls (Forbidden Pool)",
+      "regio": "manawatu-whanganui",
+      "onderwerpen": [
+        "middle-earth",
+        "nature"
+      ],
+      "tekst": "Where Frodo and Faramir capture Gollum. A 10-minute walk.",
+      "x": 415.5,
+      "y": 277.4
+    },
+    {
+      "naam": "Mangawhero Falls",
+      "regio": "manawatu-whanganui",
+      "onderwerpen": [
+        "middle-earth",
+        "nature"
+      ],
+      "tekst": "The spot of Gollum’s fishing scene, near Ohakune.",
+      "x": 413.1,
+      "y": 283.3
+    },
+    {
+      "naam": "Mount Victoria (Hobbiton Woods)",
+      "regio": "wellington",
+      "onderwerpen": [
+        "middle-earth",
+        "walking"
+      ],
+      "tekst": "Where the hobbits hid from the Black Riders, walkable from the city.",
+      "x": 382.3,
+      "y": 396.9
+    },
+    {
+      "naam": "Hutt River (River Anduin)",
+      "regio": "wellington",
+      "onderwerpen": [
+        "middle-earth"
+      ],
+      "tekst": "Played the River Anduin.",
+      "x": 393.5,
+      "y": 386.7
+    },
+    {
+      "naam": "Harcourt Park (Isengard gardens)",
+      "regio": "wellington",
+      "onderwerpen": [
+        "middle-earth"
+      ],
+      "tekst": "Turned into the gardens of Isengard.",
+      "x": 394.7,
+      "y": 385.3
+    },
+    {
+      "naam": "Kaitoke Regional Park (Rivendell)",
+      "regio": "wellington",
+      "onderwerpen": [
+        "middle-earth",
+        "nature"
+      ],
+      "tekst": "Rivendell, in native forest. A replica archway marks the spot.",
+      "x": 399.1,
+      "y": 383.3
+    },
+    {
+      "naam": "Queen Elizabeth Park (Pelennor battle)",
+      "regio": "wellington",
+      "onderwerpen": [
+        "middle-earth"
+      ],
+      "tekst": "Used for the Nazgûl and mûmakil scenes of the Pelennor battle.",
+      "x": 390,
+      "y": 377.5
+    },
+    {
+      "naam": "Waitarere Forest (Osgiliath Wood)",
+      "regio": "manawatu-whanganui",
+      "onderwerpen": [
+        "middle-earth"
+      ],
+      "tekst": "Where Frodo, Sam and Gollum walked after leaving Faramir.",
+      "x": 400,
+      "y": 353.9
+    },
+    {
+      "naam": "Putangirua Pinnacles (Paths of the Dead)",
+      "regio": "wellington",
+      "onderwerpen": [
+        "middle-earth",
+        "walking",
+        "nature"
+      ],
+      "tekst": "The Paths of the Dead. About 45 minutes’ walk from the car park.",
+      "x": 401.8,
+      "y": 405.9
+    },
+    {
+      "naam": "Wētā Cave",
+      "regio": "wellington",
+      "onderwerpen": [
+        "middle-earth"
+      ],
+      "tekst": "Not a filming site, but the workshop behind the props offers tours.",
+      "x": 383.9,
+      "y": 397.8
+    },
+    {
+      "naam": "Tākaka Hill (Chetwood Forest)",
+      "regio": "tasman",
+      "onderwerpen": [
+        "middle-earth"
+      ],
+      "tekst": "Chetwood Forest, where Strider led the hobbits east of Bree.",
+      "x": 297.9,
+      "y": 381.5
+    },
+    {
+      "naam": "Mount Owen (Dimrill Dale)",
+      "regio": "tasman",
+      "onderwerpen": [
+        "middle-earth"
+      ],
+      "tekst": "Dimrill Dale. Only reachable by helicopter.",
+      "x": 283.9,
+      "y": 411.7
+    },
+    {
+      "naam": "Pelennor Fields, near Twizel",
+      "regio": "canterbury",
+      "onderwerpen": [
+        "middle-earth"
+      ],
+      "tekst": "On private land; visits by tour from Twizel.",
+      "x": 177.4,
+      "y": 573.2
+    },
+    {
+      "naam": "Glenorchy & Mount Earnslaw",
+      "regio": "otago",
+      "onderwerpen": [
+        "middle-earth",
+        "nature",
+        "queenstown"
+      ],
+      "tekst": "Mount Earnslaw’s slopes open The Two Towers.",
+      "x": 102.8,
+      "y": 609.4
+    },
+    {
+      "naam": "Lothlórien, road to Paradise",
+      "regio": "otago",
+      "onderwerpen": [
+        "middle-earth",
+        "nature",
+        "queenstown"
+      ],
+      "tekst": "The beech forest of Lothlórien.",
+      "x": 99.7,
+      "y": 605.7
+    },
+    {
+      "naam": "Arrowtown (Ford of Bruinen)",
+      "regio": "otago",
+      "onderwerpen": [
+        "middle-earth",
+        "queenstown"
+      ],
+      "tekst": "Walk to the Ford of Bruinen on the Arrow River.",
+      "x": 122,
+      "y": 614.9
+    },
+    {
+      "naam": "Chard Farm (Anduin view)",
+      "regio": "otago",
+      "onderwerpen": [
+        "middle-earth",
+        "queenstown"
+      ],
+      "tekst": "Views of the Anduin. The Argonath pillars were added by computer.",
+      "x": 122.4,
+      "y": 619.2
+    },
+    {
+      "naam": "Crown Range viewpoint",
+      "regio": "otago",
+      "onderwerpen": [
+        "middle-earth",
+        "queenstown"
+      ],
+      "tekst": "A lookout over Anduin, Dimrill Dale and Amon Hen country.",
+      "x": 125.9,
+      "y": 616.2
+    },
+    {
+      "naam": "Waiau River (River Anduin)",
+      "regio": "southland",
+      "onderwerpen": [
+        "middle-earth"
+      ],
+      "tekst": "Where the Fellowship paddles south from Lothlórien.",
+      "x": 71.8,
+      "y": 650.9
+    },
+    {
+      "naam": "Takaro Road (Fangorn Forest)",
+      "regio": "southland",
+      "onderwerpen": [
+        "middle-earth"
+      ],
+      "tekst": "Both sides of the road played Fangorn Forest.",
+      "x": 72.7,
+      "y": 642.2
+    }
+  ]
+}

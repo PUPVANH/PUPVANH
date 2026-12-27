@@ -1,0 +1,277 @@
+{
+  "_uitleg": "TEKSTEN EN FOTO'S van de homepage van nz.pupvanh.com (Engels). Foto's zijn sleutels uit fotos.json. De hoofdfoto, de panorama en het slotbeeld wisselen om de 2 dagen in de volgorde van hun lijst. Het woord en de vraag van de dag wisselen elke dag.",
+  "seoTitel": "Someday Aotearoa · A dreamer’s guide to New Zealand",
+  "seoBeschrijving": "A dreamer’s guide to Aotearoa New Zealand: Great Walks, Lord of the Rings filming locations, nature, animals and Queenstown, collected region by region.",
+  "kernzin": "A dreamer’s guide to Aotearoa New Zealand",
+  "titel": "I’ve never been. Not yet.",
+  "ondertitel": "Places, walks, words and people I’ve saved along the way.",
+  "briefje": {
+    "tekst": "It all started with Lord of the Rings.",
+    "naam": "— Puppy"
+  },
+  "hoofdfotos": [
+    "tekapo",
+    "qtdusk",
+    "roys",
+    "onahau",
+    "falls"
+  ],
+  "panoramas": [
+    "roys",
+    "mist",
+    "falls"
+  ],
+  "slotfotos": [
+    "qthill",
+    "qtdusk"
+  ],
+  "waaromGaan": {
+    "titel": "Why go?",
+    "punten": [
+      {
+        "titel": "Landscapes that change by the hour",
+        "tekst": "Glaciers, fiords, beaches and volcanoes, often just a few hours’ drive apart."
+      },
+      {
+        "titel": "Walks for every pace",
+        "tekst": "From eleven Great Walks to ten minutes to a view."
+      },
+      {
+        "titel": "Nothing out to get you",
+        "tekst": "No snakes, no crocodiles, and just one rare native venomous spider."
+      },
+      {
+        "titel": "Skies full of stars",
+        "tekst": "Dark nights and a sky you won’t forget, especially around Lake Tekapo."
+      },
+      {
+        "titel": "Famously friendly",
+        "tekst": "Kiwi hospitality is part of the trip, from campsites to tiny towns."
+      }
+    ]
+  },
+  "onderwerpen": {
+    "boventitel": "What pulls me there",
+    "titel": "Five reasons to go",
+    "tekst": "Pick one and dive in."
+  },
+  "longTrip": {
+    "boventitel": "The Long Trip",
+    "titel": "From Cape Reinga to Bluff. Not walking all of it, but seeing all of it.",
+    "alineas": [
+      "It started with Lord of the Rings. Those films didn’t just tell a story, they put me inside one. Somewhere in the credits it hit me: that place is real.",
+      "Te Araroa runs 3,000 kilometres from Cape Reinga to Bluff. I’m not the person to walk all of it. But I can follow the same line, from the top of the country to the bottom, and learn everything in between.",
+      "The plan: go through every region, one by one, and build the trip as I go."
+    ],
+    "kaart": {
+      "bestand": "illustrated-map.webp",
+      "alt": "Illustrated map of Aotearoa New Zealand from Cape Reinga to Stewart Island, with the regions and main places",
+      "onderschrift": "Illustrated map · made with AI by PUPVANH"
+    },
+    "eersteRegio": "First up: Northland."
+  },
+  "regios": {
+    "boventitel": "North to south",
+    "titel": "Sixteen regions, north to south.",
+    "tekst": "Region by region, starting with Northland. The orange dots mark the start and end of the Long Trip."
+  },
+  "woorden": [
+    {
+      "woord": "Kia ora",
+      "betekenis": "Hello, be well. Also: thank you.",
+      "gebruik": "The greeting you’ll hear first, and most."
+    },
+    {
+      "woord": "Aroha",
+      "betekenis": "Love, compassion",
+      "gebruik": "Arohanui at the end of a message means lots of love."
+    },
+    {
+      "woord": "Whānau",
+      "betekenis": "Family, in the widest sense",
+      "gebruik": "Not just parents and kids, the whole extended family."
+    },
+    {
+      "woord": "Kai",
+      "betekenis": "Food",
+      "gebruik": "Look out for it on menus and signs."
+    },
+    {
+      "woord": "Moana",
+      "betekenis": "Sea, ocean",
+      "gebruik": "Never far away: no place in New Zealand is truly far from the coast."
+    },
+    {
+      "woord": "Maunga",
+      "betekenis": "Mountain",
+      "gebruik": "Aoraki is the maunga better known as Mount Cook."
+    },
+    {
+      "woord": "Roto",
+      "betekenis": "Lake",
+      "gebruik": "You’ll find it in Rotorua."
+    },
+    {
+      "woord": "Wai",
+      "betekenis": "Water",
+      "gebruik": "Waikato, Waitematā, Waitomo: it’s everywhere on the map."
+    },
+    {
+      "woord": "Tiaki",
+      "betekenis": "To care for, to protect",
+      "gebruik": "As in the Tiaki Promise every visitor is asked to make."
+    },
+    {
+      "woord": "Haere mai",
+      "betekenis": "Welcome, come in",
+      "gebruik": "A warm invitation you’ll see at the door."
+    },
+    {
+      "woord": "Ka kite anō",
+      "betekenis": "See you again",
+      "gebruik": "A goodbye that already plans the next visit."
+    }
+  ],
+  "woordFoto": "taupo",
+  "vragen": [
+    {
+      "vraag": "Which country was the first where women could vote in national elections?",
+      "antwoorden": [
+        "The United Kingdom",
+        "New Zealand",
+        "Finland"
+      ],
+      "juist": 1,
+      "weetje": "New Zealand, in 1893."
+    },
+    {
+      "vraag": "What does “Te Araroa” mean?",
+      "antwoorden": [
+        "The Long Pathway",
+        "The White Cloud",
+        "The Great Mountain"
+      ],
+      "juist": 0,
+      "weetje": "A 3,000 km trail from Cape Reinga to Bluff."
+    },
+    {
+      "vraag": "How many Great Walks does New Zealand have?",
+      "antwoorden": [
+        "Seven",
+        "Eleven",
+        "Fifteen"
+      ],
+      "juist": 1,
+      "weetje": "The Hump Ridge Track became the eleventh."
+    },
+    {
+      "vraag": "Which volcano played Mount Doom in the films?",
+      "antwoorden": [
+        "Mount Taranaki",
+        "Mount Ngauruhoe",
+        "Aoraki / Mount Cook"
+      ],
+      "juist": 1,
+      "weetje": "You pass it on the Tongariro Alpine Crossing."
+    },
+    {
+      "vraag": "What is the capital of New Zealand?",
+      "antwoorden": [
+        "Auckland",
+        "Christchurch",
+        "Wellington"
+      ],
+      "juist": 2,
+      "weetje": "Wellington, at the southern tip of the North Island. Auckland is just the biggest city."
+    },
+    {
+      "vraag": "How many snakes live on land in New Zealand?",
+      "antwoorden": [
+        "None",
+        "Three",
+        "Twelve"
+      ],
+      "juist": 0,
+      "weetje": "None at all. Not one."
+    },
+    {
+      "vraag": "What does “tiaki” mean?",
+      "antwoorden": [
+        "Welcome",
+        "To care for and protect",
+        "To travel"
+      ],
+      "juist": 1,
+      "weetje": "Visitors are asked to make the Tiaki Promise."
+    },
+    {
+      "vraag": "Roughly how many people living in New Zealand were born overseas?",
+      "antwoorden": [
+        "About 1 in 10",
+        "About 3 in 10",
+        "About half"
+      ],
+      "juist": 1,
+      "weetje": "Just under 30% in the 2023 census."
+    }
+  ],
+  "strook": {
+    "titel": "Nothing convinces like the views",
+    "fotos": [
+      "pukaki",
+      "sisters",
+      "boat",
+      "castle",
+      "onahau",
+      "whites",
+      "shotover",
+      "cove",
+      "boon",
+      "church",
+      "taranaki",
+      "fiord",
+      "auckland",
+      "forest",
+      "roysfence",
+      "mist"
+    ]
+  },
+  "postkaart": {
+    "boventitel": "Postcard",
+    "titel": "Send a little Aotearoa",
+    "tekst": "Pick a view and a greeting.",
+    "fotos": [
+      "tree",
+      "pukaki",
+      "taranaki",
+      "church",
+      "onahau",
+      "castle",
+      "qtdusk",
+      "boat"
+    ],
+    "groeten": [
+      {
+        "woord": "Kia ora",
+        "betekenis": "hello, be well"
+      },
+      {
+        "woord": "Arohanui",
+        "betekenis": "lots of love"
+      },
+      {
+        "woord": "Mā te wā",
+        "betekenis": "see you later"
+      },
+      {
+        "woord": "Ka kite anō",
+        "betekenis": "see you again"
+      }
+    ]
+  },
+  "slot": {
+    "boventitel": "If I ever lived there",
+    "titel": "It would be Queenstown.",
+    "tekst": "Adventure on the doorstep, a lake at the end of the street, and those views. Until then: see you there. One day."
+  }
+}

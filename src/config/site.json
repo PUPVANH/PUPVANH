@@ -114,6 +114,36 @@
       "built": "DEC 2026", "updated": "DEC 2026",
       "sitemap": { "changefreq": "monthly", "priority": 0.5 }
     },
+    "nz": {
+      "naam": "Someday Aotearoa", "url": "https://nz.pupvanh.com/", "pad": "/nz", "subdomein": "nz",
+      "built": "DEC 2026", "updated": "DEC 2026",
+      "sitemap": { "changefreq": "weekly", "priority": 0.7 }
+    },
+    "nzWalking": {
+      "naam": "Someday Aotearoa", "url": "https://nz.pupvanh.com/walking", "pad": "/nz/walking",
+      "built": "DEC 2026", "updated": "DEC 2026",
+      "sitemap": { "changefreq": "monthly", "priority": 0.6 }
+    },
+    "nzMiddleEarth": {
+      "naam": "Someday Aotearoa", "url": "https://nz.pupvanh.com/middle-earth", "pad": "/nz/middle-earth",
+      "built": "DEC 2026", "updated": "DEC 2026",
+      "sitemap": { "changefreq": "monthly", "priority": 0.6 }
+    },
+    "nzNature": {
+      "naam": "Someday Aotearoa", "url": "https://nz.pupvanh.com/nature", "pad": "/nz/nature",
+      "built": "DEC 2026", "updated": "DEC 2026",
+      "sitemap": { "changefreq": "monthly", "priority": 0.6 }
+    },
+    "nzAnimals": {
+      "naam": "Someday Aotearoa", "url": "https://nz.pupvanh.com/animals", "pad": "/nz/animals",
+      "built": "DEC 2026", "updated": "DEC 2026",
+      "sitemap": { "changefreq": "monthly", "priority": 0.6 }
+    },
+    "nzQueenstown": {
+      "naam": "Someday Aotearoa", "url": "https://nz.pupvanh.com/queenstown", "pad": "/nz/queenstown",
+      "built": "DEC 2026", "updated": "DEC 2026",
+      "sitemap": { "changefreq": "monthly", "priority": 0.6 }
+    },
     "siviez": {
       "naam": "Siviez", "url": "https://siviez.com/", "extern": true
     }

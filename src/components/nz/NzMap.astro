@@ -1,0 +1,21 @@
+---
+// NzMap.astro — kaart van Nieuw-Zeeland met de 16 regio's en stippen.
+// Gebruik: <NzMap stippen={[{ x, y, kleur, naam }]} kleuren={{ northland: '#A3B099' }} label="…" />
+// x en y komen uit src/data/nz/plekken.json (kaart van 560 breed en 780 hoog).
+import vormen from './kaart-vormen.json';
+
+interface Stip { x: number; y: number; kleur: string; naam?: string }
+interface Props { stippen?: Stip[]; kleuren?: Record<string, string>; label: string }
+const { stippen = [], kleuren = {}, label } = Astro.props;
+const standaard = ['#CDD3C2', '#C2CAB6'];
+---
+<figure class="nz-kaart" role="img" aria-label={label}>
+  <svg viewBox="0 0 560 780" aria-hidden="true">
+    {vormen.regios.map((r, i) => (
+      <path d={r.d} fill={kleuren[r.id] ?? standaard[i % 2]} stroke="#F1EBDD" stroke-width="0.8" />
+    ))}
+  </svg>
+  {stippen.map((s) => (
+    <span class="nz-stip" title={s.naam} style={`left:${(s.x / 5.6).toFixed(2)}%;top:${(s.y / 7.8).toFixed(2)}%;background:${s.kleur}`}></span>
+  ))}
+</figure>

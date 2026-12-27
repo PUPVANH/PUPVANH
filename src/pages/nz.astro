@@ -1,0 +1,237 @@
+---
+// nz.astro — homepage van nz.pupvanh.com (Someday Aotearoa, Engels)
+// Teksten en foto's: src/data/nz/home.json · Plekken: src/data/nz/plekken.json
+// Opmaak: src/styles/nz.css · Wat in de browser beweegt (klok, woord/vraag van de dag,
+// wisselende foto's, fotostrook, postkaart, kaart inzoomen): src/scripts/nz.js
+import NzLayout from '../layouts/NzLayout.astro';
+import NzMap from '../components/nz/NzMap.astro';
+import Credit from '../components/nz/Credit.astro';
+import home from '../data/nz/home.json';
+import { foto, nzLink, onderwerpen, plekken, plekkenVan, regios, KLEUR } from '../lib/nz';
+
+const hero = foto(home.hoofdfotos[0]);
+const pano = foto(home.panoramas[0]);
+const slot = foto(home.slotfotos[0]);
+const woordFoto = foto(home.woordFoto);
+const woord = home.woorden[0];
+const vraag = home.vragen[0];
+const strook = home.strook.fotos.map(foto);
+const kaartjes = home.postkaart.fotos.map(foto);
+const groet = home.postkaart.groeten[0];
+
+const tegels = onderwerpen.map((o) => ({ ...o, beeld: foto(o.foto), aantal: plekkenVan(o.slug).length }));
+const eilanden = [
+  { naam: 'North Island · Te Ika-a-Māui', regios: regios.filter((r) => r.eiland === 'North') },
+  { naam: 'South Island · Te Waipounamu', regios: regios.filter((r) => r.eiland === 'South') },
+];
+const kaartKleuren = Object.fromEntries(regios.map((r, i) => [r.id, i % 2 ? '#B4BFAB' : '#A3B099']));
+const stippen = plekken.filter((p) => p.marker).map((p) => ({ x: p.x, y: p.y, kleur: KLEUR.clay, naam: p.naam }));
+
+// Gegevens voor src/scripts/nz.js (wisselen per dag)
+const metSrc = (lijst: string[]) => lijst.map(foto);
+const scriptData = {
+  hoofdfotos: metSrc(home.hoofdfotos), panoramas: metSrc(home.panoramas), slotfotos: metSrc(home.slotfotos),
+  woorden: home.woorden, vragen: home.vragen, groeten: home.postkaart.groeten, kaartjes,
+};
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'Someday Aotearoa',
+  description: home.seoBeschrijving, url: 'https://nz.pupvanh.com/', inLanguage: 'en',
+  author: { '@type': 'Person', name: 'Puppy' }, publisher: { '@type': 'Organization', name: 'PUPVANH' },
+};
+---
+<NzLayout pagina="nz" title={home.seoTitel} description={home.seoBeschrijving} huidig="home" jsonld={jsonld}>
+
+<section class="nz-hero" id="hero">
+  <img data-foto="hoofd" src={hero.src} alt={hero.alt} width={hero.breedte} height={hero.hoogte} fetchpriority="high" />
+  <div class="nz-hero-tekst nz-binnen">
+    <div class="nz-briefje" aria-hidden="true"><p>{home.briefje.tekst}</p><p class="nz-briefje-naam">{home.briefje.naam}</p></div>
+    <p class="nz-kernzin">{home.kernzin}</p>
+    <h1>{home.titel}</h1>
+    <p class="nz-hero-onder">{home.ondertitel}</p>
+    <p class="nz-hero-credit" data-credit-voor="hoofd"><Credit foto={hero} /></p>
+  </div>
+</section>
+
+<section class="nz-nu" aria-label="Right now in Aotearoa">
+  <div class="nz-binnen nz-nu-binnen">
+    <span class="nz-nu-label">Right now in Aotearoa</span>
+    <span class="nz-nu-uur" id="nz-uur">–</span>
+    <span id="nz-dag"></span>
+    <span id="nz-seizoen"></span>
+    <span class="nz-nu-zon" id="nz-zon"></span>
+    <span class="nz-nu-noot" id="nz-noot"></span>
+  </div>
+</section>
+
+<section class="nz-binnen nz-blok nz-waarom" aria-labelledby="why-go">
+  <h2 id="why-go">{home.waaromGaan.titel}</h2>
+  <ul>
+    {home.waaromGaan.punten.map((p) => <li><p class="nz-waarom-titel">{p.titel}</p><p>{p.tekst}</p></li>)}
+  </ul>
+</section>
+
+<section class="nz-binnen nz-blok">
+  <p class="nz-boven">{home.onderwerpen.boventitel}</p>
+  <h2>{home.onderwerpen.titel}</h2>
+  <p class="nz-intro">{home.onderwerpen.tekst}</p>
+  <div class="nz-tegels">
+    {tegels.map((t) => (
+      <a class="nz-tegel" href={nzLink('/' + t.slug)}>
+        <img src={t.beeld.src} alt="" loading="lazy" width={t.beeld.breedte} height={t.beeld.hoogte} />
+        <span class="nz-tegel-titel">{t.titel}</span>
+        <span class="nz-tegel-regel">{t.regel}</span>
+        <span class="nz-tegel-aantal" style={`color:${t.kleur === '#729BA9' ? '#3F6775' : t.kleur}`}>{t.aantal} places →</span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<figure class="nz-pano">
+  <img data-foto="pano" src={pano.src} alt={pano.alt} width={pano.breedte} height={pano.hoogte} loading="lazy" />
+  <figcaption data-credit-voor="pano"><Credit foto={pano} /></figcaption>
+</figure>
+
+<section class="nz-lijn">
+  <div class="nz-binnen nz-blok nz-trip">
+    <div class="nz-trip-tekst">
+      <p class="nz-boven">{home.longTrip.boventitel}</p>
+      <h2>{home.longTrip.titel}</h2>
+      <div class="nz-kolommen">
+        {home.longTrip.alineas.map((a, i) => <p class:list={[{ 'nz-initiaal': i === 0 }]}>{a}</p>)}
+      </div>
+    </div>
+    <aside class="nz-trip-kant">
+      <figure>
+        <button type="button" class="nz-zoomknop" id="nz-kaart-open" aria-label="Open the illustrated map full screen">
+          <img src={`/nz/${home.longTrip.kaart.bestand}`} alt={home.longTrip.kaart.alt} width="1024" height="1536" loading="lazy" />
+          <span>Tap to zoom</span>
+        </button>
+        <figcaption>{home.longTrip.kaart.onderschrift}</figcaption>
+      </figure>
+      <p class="nz-groot-getal">16<span> regions</span></p>
+      <p>{home.longTrip.eersteRegio}</p>
+    </aside>
+  </div>
+</section>
+
+<section class="nz-regios">
+  <div class="nz-binnen nz-blok">
+    <p class="nz-boven">{home.regios.boventitel}</p>
+    <h2>{home.regios.titel}</h2>
+    <p class="nz-intro">{home.regios.tekst}</p>
+    <div class="nz-regios-rij">
+      <div class="nz-regios-kaart">
+        <NzMap stippen={stippen} kleuren={kaartKleuren} label="Map of the 16 regions of New Zealand, with the start and end of the Long Trip" />
+      </div>
+      <div class="nz-eilanden">
+        {eilanden.map((e) => (
+          <div>
+            <p class="nz-eiland">{e.naam}</p>
+            <ol>{e.regios.map((r) => <li>{r.naam}</li>)}</ol>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="nz-binnen nz-blok nz-dag">
+  <div class="nz-woord">
+    <p class="nz-boven">Word of the day</p>
+    <p class="nz-woord-woord" id="nz-woord">{woord.woord}</p>
+    <p class="nz-woord-betekenis" id="nz-betekenis">{woord.betekenis}</p>
+    <p class="nz-woord-gebruik" id="nz-gebruik">{woord.gebruik}</p>
+    <figure>
+      <img src={woordFoto.src} alt={woordFoto.alt} width={woordFoto.breedte} height={woordFoto.hoogte} loading="lazy" />
+      <figcaption><Credit foto={woordFoto} /></figcaption>
+    </figure>
+  </div>
+  <div class="nz-vraag">
+    <p class="nz-boven">Question of the day</p>
+    <p class="nz-vraag-vraag" id="nz-vraag">{vraag.vraag}</p>
+    <div id="nz-antwoorden">
+      {vraag.antwoorden.map((a, i) => <button type="button" data-i={i}>{a}</button>)}
+    </div>
+    <p class="nz-vraag-uitslag" id="nz-uitslag" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="nz-strook" aria-label="Views of New Zealand">
+  <div class="nz-binnen nz-strook-kop">
+    <h2>{home.strook.titel}</h2>
+    <div class="nz-pijlen">
+      <button type="button" id="nz-strook-terug" aria-label="Previous photos">←</button>
+      <button type="button" id="nz-strook-verder" aria-label="Next photos">→</button>
+    </div>
+  </div>
+  <div class="nz-binnen">
+    <div class="nz-strook-baan" id="nz-strook">
+      {strook.map((f) => (
+        <figure style={`--ratio:${f.breedte}/${f.hoogte}`}>
+          <img src={f.src} alt={f.alt} width={f.breedte} height={f.hoogte} loading="lazy" />
+          <figcaption><strong>{f.plaats}</strong><br /><Credit foto={f} plaats={false} /></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="nz-postkaart" id="postcard">
+  <div class="nz-binnen nz-blok nz-postkaart-rij">
+    <div class="nz-postkaart-keuze">
+      <p class="nz-boven">{home.postkaart.boventitel}</p>
+      <h2>{home.postkaart.titel}</h2>
+      <p>{home.postkaart.tekst}</p>
+      <p class="nz-stap">1 · Pick a view</p>
+      <div class="nz-kaartjes" id="nz-kaartjes">
+        {kaartjes.map((f, i) => (
+          <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={f.plaats}><img src={f.src} alt="" loading="lazy" /></button>
+        ))}
+      </div>
+      <p class="nz-stap">2 · Pick a greeting</p>
+      <div class="nz-groeten" id="nz-groeten">
+        {home.postkaart.groeten.map((g, i) => <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>{g.woord}</button>)}
+      </div>
+    </div>
+    <figure class="nz-kaart-voorbeeld">
+      <div class="nz-kaart-beeld" id="nz-kaart-beeld" style={`--ratio:${kaartjes[0].breedte}/${kaartjes[0].hoogte}`}>
+        <img id="nz-kaart-foto" src={kaartjes[0].src} alt={kaartjes[0].alt} loading="lazy" />
+        <p id="nz-kaart-woord">{groet.woord}</p>
+      </div>
+      <figcaption>
+        <div>
+          <p class="nz-kaart-van">Greetings from <span id="nz-kaart-plaats">{kaartjes[0].plaats}</span></p>
+          <p>“<span id="nz-kaart-groet">{groet.woord}</span>” means <span id="nz-kaart-betekenis">{groet.betekenis}</span>.</p>
+          <p class="nz-klein">Photo: <span id="nz-kaart-fotograaf">{kaartjes[0].fotograaf}</span> on Unsplash</p>
+        </div>
+        <div class="nz-zegel" aria-hidden="true">NZ</div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="nz-slot">
+  <img data-foto="slot" src={slot.src} alt={slot.alt} width={slot.breedte} height={slot.hoogte} loading="lazy" />
+  <div class="nz-binnen nz-slot-tekst">
+    <div>
+      <p class="nz-boven">{home.slot.boventitel}</p>
+      <h2>{home.slot.titel}</h2>
+      <p>{home.slot.tekst}</p>
+    </div>
+    <p class="nz-slot-credit" data-credit-voor="slot"><Credit foto={slot} /></p>
+  </div>
+</section>
+
+<div class="nz-zoom" id="nz-zoom" role="dialog" aria-modal="true" aria-label="Illustrated map" hidden>
+  <button type="button" class="nz-zoom-sluit" id="nz-zoom-sluit">Close ✕</button>
+  <div class="nz-zoom-vlak"><img id="nz-zoom-beeld" src={`/nz/${home.longTrip.kaart.bestand}`} alt="Illustrated map of Aotearoa New Zealand, enlarged" /></div>
+  <p class="nz-zoom-hint" id="nz-zoom-hint">Tap the map to zoom in</p>
+</div>
+
+<script type="application/json" id="nz-data" set:html={JSON.stringify(scriptData)} />
+</NzLayout>
+
+<script>
+  // De code staat in src/scripts/nz.js
+  import '../scripts/nz.js';
+</script>

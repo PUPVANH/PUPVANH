@@ -1,0 +1,7 @@
+---
+// Credit.astro — "Plaats · Photo: Fotograaf on Unsplash" onder elke foto.
+import type { Foto } from '../../lib/nz';
+interface Props { foto: Foto; plaats?: boolean; class?: string }
+const { foto, plaats = true, class: klasse = '' } = Astro.props;
+---
+<span class:list={['nz-credit', klasse]} data-credit>{plaats && <span data-plaats>{foto.plaats} · </span>}Photo: <a href={foto.link} data-link rel="noopener">{foto.fotograaf}</a> on Unsplash</span>

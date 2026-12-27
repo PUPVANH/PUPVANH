@@ -1,0 +1,91 @@
+---
+// nz/[onderwerp].astro — één pagina per onderwerp: nz.pupvanh.com/walking, /middle-earth, …
+// Welke onderwerpen er zijn en hun teksten: src/data/nz/onderwerpen.json
+// Welke plekken erop staan: src/data/nz/plekken.json (veld "onderwerpen")
+import NzLayout from '../../layouts/NzLayout.astro';
+import NzMap from '../../components/nz/NzMap.astro';
+import Credit from '../../components/nz/Credit.astro';
+import onderwerpenData from '../../data/nz/onderwerpen.json';
+import { foto, onderwerpen, plekkenVan, regioNaam, onderwerpTitel, KLEUR } from '../../lib/nz';
+
+export function getStaticPaths() {
+  return onderwerpen.map((o) => ({ params: { onderwerp: o.slug } }));
+}
+
+const o = onderwerpen.find((x) => x.slug === Astro.params.onderwerp)!;
+const beeld = foto(o.foto);
+const lijst = plekkenVan(o.slug).map((p) => ({
+  ...p,
+  beeld: p.foto ? foto(p.foto) : null,
+  meta: [regioNaam(p.regio), p.onderwerpen.map(onderwerpTitel).join(', ')].join(' · '),
+}));
+const stippen = lijst.map((p) => ({ x: p.x, y: p.y, naam: p.naam, kleur: p.marker ? KLEUR.clay : o.kleur }));
+const walking = o.slug === 'walking' ? onderwerpenData.walking : null;
+// Sleutel in src/config/site.json, bv. "nzMiddleEarth"
+const pagina = 'nz' + o.slug.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join('');
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: `${o.titel} · Someday Aotearoa`,
+  itemListElement: lijst.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Place', name: p.naam, description: p.tekst, address: { '@type': 'PostalAddress', addressRegion: regioNaam(p.regio), addressCountry: 'NZ' } } })),
+};
+---
+<NzLayout pagina={pagina} title={o.seoTitel} description={o.seoBeschrijving} huidig={o.slug} jsonld={jsonld}>
+
+<section class="nz-hero nz-hero-klein">
+  <img src={beeld.src} alt={beeld.alt} width={beeld.breedte} height={beeld.hoogte} fetchpriority="high" />
+  <div class="nz-hero-tekst nz-binnen">
+    <p class="nz-kernzin">A dreamer’s guide · {lijst.length} places</p>
+    <h1>{o.titel}</h1>
+    <p class="nz-hero-onder">{o.intro}</p>
+    <p class="nz-hero-credit"><Credit foto={beeld} /></p>
+  </div>
+</section>
+
+{walking && (
+  <>
+    <section class="nz-binnen nz-blok nz-trip">
+      <div class="nz-trip-tekst">
+        <p class="nz-boven">{walking.teAraroa.boventitel}</p>
+        <h2>{walking.teAraroa.titel}</h2>
+        <p class="nz-lees">{walking.teAraroa.tekst}</p>
+      </div>
+      <aside class="nz-trip-kant nz-cijfers">
+        {walking.teAraroa.cijfers.map((c) => <div><p class="nz-cijfer">{c.cijfer}</p><p>{c.uitleg}</p></div>)}
+      </aside>
+    </section>
+    <section class="nz-binnen nz-blok nz-greatwalks">
+      <p class="nz-boven">{walking.greatWalks.boventitel}</p>
+      <h2>{walking.greatWalks.titel}</h2>
+      <p class="nz-intro">{walking.greatWalks.tekst}</p>
+      <div class="nz-gw-rij">
+        {walking.greatWalks.groepen.map((g) => (
+          <div><p class="nz-eiland">{g.eiland}</p><ul>{g.walks.map((w) => <li>{w}</li>)}</ul></div>
+        ))}
+      </div>
+    </section>
+  </>
+)}
+
+<section class="nz-binnen nz-blok">
+  <p class="nz-boven">Where to find it</p>
+  <h2>On the map</h2>
+  <div class="nz-op-kaart">
+    <div class="nz-op-kaart-kaart">
+      <NzMap stippen={stippen} label={`Map of New Zealand with ${lijst.length} places for ${o.titel}`} />
+    </div>
+    <div class="nz-plekken">
+      {lijst.map((p) => (
+        <article class="nz-plek">
+          {p.beeld && <img src={p.beeld.src} alt={p.beeld.alt} width="120" height="120" loading="lazy" />}
+          <div>
+            <h3>{p.naam}</h3>
+            <p>{p.tekst}</p>
+            <p class="nz-plek-meta">{p.meta}</p>
+            {p.beeld && <p class="nz-klein"><Credit foto={p.beeld} plaats={false} /></p>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+</NzLayout>
