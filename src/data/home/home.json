@@ -8,6 +8,7 @@
       { "label": "jpg", "href": "/jpg", "groep": 1 },
       { "label": "ariba", "href": "https://fcariba.pupvanh.com/", "groep": 2 },
       { "label": "siviez", "href": "https://siviez.com/", "groep": 2, "extern": true },
+      { "label": "nz", "href": "https://nz.pupvanh.com/", "groep": 2 },
       { "label": "flags", "href": "https://flags.pupvanh.com/", "groep": 2 },
       { "label": "arcade", "href": "https://arcade.pupvanh.com/", "groep": 2 },
       { "label": "pups", "href": "https://pups.pupvanh.com/", "groep": 2 },
@@ -48,10 +49,11 @@
   },
 
   "feed": {
-    "_uitleg": "De lijst 'index — the feed'. Bovenaan = nieuwste. 'type' = het label rechts (project, bar, photos, …); alles behalve photos, bookmarks en writing telt mee als project. 'foto' = bestandsnaam uit src/photos/, 'beeld' = pad in public/ (logo), 'symbool' = teken als er geen beeld is, 'passend' = beeld volledig tonen (logo's), 'stijl' = achtergrondkleur (photos, pups, siviez, ariba, flags, bookmarks, text). In 'datum' worden {fotos}, {bookmarks}, {notes} en {spellen} automatisch vervangen door het aantal. Stijl 'arcade' = donkerpaars (zoals de arcade).",
+    "_uitleg": "De lijst 'index — the feed'. Bovenaan = nieuwste. 'type' = het label rechts (project, bar, photos, …); alles behalve photos, bookmarks en writing telt mee als project. 'foto' = bestandsnaam uit src/photos/, 'beeld' = pad in public/ (logo), 'symbool' = teken als er geen beeld is, 'passend' = beeld volledig tonen (logo's), 'stijl' = achtergrondkleur (photos, pups, siviez, ariba, flags, bookmarks, text). In 'datum' worden {fotos}, {bookmarks}, {notes} en {spellen} automatisch vervangen door het aantal. Stijl 'arcade' = donkerpaars (zoals de arcade), 'nz' = donkergroen (zoals nz.pupvanh.com).",
     "titel": "[ index — the feed ]",
     "sub": "// most recent first",
     "items": [
+      { "titel": "Someday Aotearoa — <em>a dreamer's guide to New Zealand</em>", "href": "https://nz.pupvanh.com/", "stijl": "nz", "type": "project", "datum": "someday", "beeld": "/nz/favicon.svg", "passend": true },
       { "titel": "Arcade — <em>free mini games in your browser</em>", "href": "https://arcade.pupvanh.com/", "stijl": "arcade", "type": "games", "datum": "{spellen} games", "beeld": "/arcade/favicon.svg", "passend": true },
       { "titel": "De Gouden Tijd — <em>a classic bar in Ghent</em>", "href": "https://goudentijd.pupvanh.com/", "stijl": "ariba", "type": "bar", "datum": "since dec 2026", "beeld": "/goudentijd/gevel-de-gouden-tijd-gent.jpg" },
       { "titel": "PUPVANH.jpg — <em>photographs on the road</em>", "href": "/jpg", "stijl": "photos", "type": "photos", "datum": "{fotos} frames", "foto": "2024-08_it_Venice_Grand-Canal-from-the-bridge_tall.jpg" },
