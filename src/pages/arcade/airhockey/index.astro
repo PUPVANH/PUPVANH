@@ -4,6 +4,7 @@
 // Het spel zelf opent in een venster: airhockey/spel.astro
 import BaseHead from '../../../components/shared/BaseHead.astro';
 import { arcadeLink } from '../../../lib/arcade';
+import VolledigScherm from '../../../components/arcade/VolledigScherm.astro';
 const V = '/arcade/airhockey';
 ---
 <!DOCTYPE html>
@@ -25,7 +26,7 @@ const V = '/arcade/airhockey';
 <link rel="stylesheet" href={`${V}/menu.css`}>
 </head>
 <body>
-<main id="menu" data-spel={arcadeLink('/airhockey/spel')}><a id="terug" href={arcadeLink('/')}>‹ Arcade</a>
+<main id="menu" data-spel={arcadeLink('/airhockey/spel')}><a id="terug" href={arcadeLink('/')}>‹ Arcade</a><VolledigScherm />
 <h1>Air Hockey</h1><p>Seven tables, seven opponents. Pick a level and play.</p>
 <section id="maak"><canvas id="proef" width="300" height="300" aria-hidden="true"></canvas><div><h2>Your mallet</h2><div class="rij" id="kleuren" role="group" aria-label="Colour"></div><div class="rij" id="effecten" role="group" aria-label="Effect"></div></div></section>
 <div id="lijst"></div></main>

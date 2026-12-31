@@ -3,6 +3,7 @@
 // Baan: public/arcade/race/baan.js · Teksten NL/EN: teksten.js · Rijgevoel: bovenaan game.js · Auto's: auto.js
 import BaseHead from '../../components/shared/BaseHead.astro';
 import { arcadeLink } from '../../lib/arcade';
+import VolledigScherm from '../../components/arcade/VolledigScherm.astro';
 const V = '/arcade/race';
 ---
 <!DOCTYPE html>
@@ -36,7 +37,7 @@ const V = '/arcade/race';
 </div>
 
 <section class="paneel" id="menu"><div>
-  <div class="boven"><a href={arcadeLink('/')}>‹ Arcade</a><button id="taal" type="button">EN</button></div>
+  <div class="boven"><a href={arcadeLink('/')}>‹ Arcade</a><button id="taal" type="button">EN</button><VolledigScherm /></div>
   <h1 id="naam">Avondrace</h1>
   <p class="intro" id="melding">Een rit door het stadion, met een looping, een schans, een steile wand en een brug. Zo snel mogelijk naar de finish.</p>
   <div class="keuze" id="banen" role="group" aria-label="Baan"></div>
