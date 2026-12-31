@@ -114,6 +114,11 @@
       "built": "DEC 2026", "updated": "DEC 2026",
       "sitemap": { "changefreq": "monthly", "priority": 0.5 }
     },
+    "arcadeRally": {
+      "naam": "Djappe Rally", "url": "https://arcade.pupvanh.com/rally", "pad": "/arcade/rally",
+      "built": "DEC 2026", "updated": "DEC 2026",
+      "sitemap": { "changefreq": "monthly", "priority": 0.5 }
+    },
     "nz": {
       "naam": "Someday Aotearoa", "url": "https://nz.pupvanh.com/", "pad": "/nz", "subdomein": "nz",
       "built": "DEC 2026", "updated": "DEC 2026",

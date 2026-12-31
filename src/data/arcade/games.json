@@ -30,6 +30,13 @@
       "en": { "naam": "Night race", "tekst": "A loop, a jump, a packed stadium. You against your own ghost." }
     },
     {
+      "link": "/rally",
+      "beeld": "rally.webp",
+      "kleur": "#15307a",
+      "nl": { "naam": "Djappe Rally", "tekst": "Door de Vlaamse Ardennen of de sneeuw. Luister naar je copiloot." },
+      "en": { "naam": "Djappe Rally", "tekst": "Through the Flemish Ardennes or the snow. Trust your co-driver." }
+    },
+    {
       "link": "/coasters",
       "beeld": "coasters.webp",
       "kleur": "#5f3226",
