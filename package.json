@@ -2,7 +2,7 @@
   "name": "pupvanh",
   "type": "module",
   "version": "1.0.0",
-  "description": "PUPVANH \u2014 persoonlijke creative hub van Puppy (Astro, Vercel)",
+  "description": "PUPVANH — persoonlijke creative hub van Puppy (Astro, Vercel)",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -19,9 +19,9 @@
     "astro": "^4.15.0"
   },
   "overrides": {
-    "@babel/core": "7.29.19"
+    "sharp": "$sharp"
   },
   "devDependencies": {
-    "sharp": "^0.33.5"
+    "sharp": "^0.35.6"
   }
 }
