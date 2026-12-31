@@ -19,7 +19,7 @@ const KLEUR = { 1: "#c8261b", 2: "#c8261b", 3: "#d9760f", 4: "#c9a007", 5: "#4b8
 let gezegd = -1;
 function toonNota() {
   const e = $("nota"), v = Math.max(18, auto.v.length()), i = NOTAS.findIndex(n => n.s > auto.s + 1);
-  if (i < 0 || staat === "menu" || staat === "klaar" || staat === "wacht") { e.hidden = true; return; }
+  if (i < 0 || staat === "menu" || staat === "intro" || staat === "klaar" || staat === "wacht") { e.hidden = true; return; }
   e.hidden = false; const kort = [NOTAS[i], NOTAS[i + 1]].filter(Boolean), sleutel = i + taal;
   if (e.dataset.s !== sleutel) { e.dataset.s = sleutel; e.innerHTML = kort.map((n, k) => `<div class="${k ? "straks" : "nu"}" style="background:${n.soort === "bocht" ? KLEUR[n.graad] : n.soort === "sprong" ? "#6b2c91" : "#24303f"}">${n.soort === "bocht" ? `<svg viewBox="0 0 56 62" style="${n.kant > 0 ? "transform:scaleX(-1)" : ""}"><path d="${PIJL[n.graad]}"/></svg><b>${n.graad}</b>` : `<b class="w">${T("n_" + n.soort)}</b>`}${k ? "" : "<i></i>"}</div>`).join(""); }
   const m = Math.max(0, NOTAS[i].s - auto.s); const t = Math.round(m / 10) * 10 + " m", el = e.querySelector("i"); if (el && el.textContent !== t) el.textContent = t;

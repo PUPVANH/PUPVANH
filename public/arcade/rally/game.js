@@ -53,7 +53,8 @@ function terugNaarCheckpoint() {
 }
 
 function stap() {
-  if (staat === "aftellen") { aftel -= STAP; if (aftel > 0) { groot(Math.ceil(aftel / .5)); return; } staat = "race"; groot("GO"); setTimeout(() => { if ($("groot").textContent === "GO") groot(""); }, 500); }
+  if (staat === "intro") { intro += STAP; if (intro >= START.toer) telAf(START.tellen); return; }
+  if (staat === "aftellen") { aftel -= STAP; if (aftel > 0) { tel(Math.ceil(aftel)); return; } staat = "race"; tel(0); wegspurt(); setTimeout(() => { if ($("groot").textContent === "GO") groot(""); }, 700); }
   if (staat !== "race" && staat !== "klaar") return;
   const a = auto, inv = staat === "klaar" ? { rem: true } : invoer, G = RIJ.zwaartekracht;
   const doel = (inv.rechts ? 1 : 0) - (inv.links ? 1 : 0);
@@ -157,13 +158,27 @@ function toonRonde() {
   if (r === ronde && r) return; ronde = r;
   $("record").textContent = (route.rondes > 1 ? `${T("ronde")} ${r}/${route.rondes} · ` : "") + (beste ? T("beste") + " " + tijdTekst(beste.tijd) : T("eerste"));
 }
-function begin() {
+// De start: eerst een toertje rond de auto (enkel vanuit het menu), dan aftellen met de startklok. Tijden: zie start.js
+let intro = 0, geteld = null;
+function tel(n) {                                            // n = 5 … 1, en 0 = vertrekken
+  if (n === geteld) return; geteld = n; groot(n || "GO"); wereld.start.toon(n); piepje(n ? 720 : 1440, n ? .13 : .5);
+  if (n && geluidAan && window.speechSynthesis) try { const u = new SpeechSynthesisUtterance(String(n)); u.lang = taal === "nl" ? "nl-BE" : "en-GB"; u.rate = 1.3; speechSynthesis.speak(u); } catch (e) {}
+}
+function telAf(n) { staat = "aftellen"; aftel = n; geteld = null; introUit(); }
+function introUit() { document.body.classList.remove("intro"); $("over").hidden = true; }
+function wegspurt() {                                        // stof of sneeuw achter de wielen bij het vertrek
+  const zij = auto.voor.clone().cross(auto.op).normalize();
+  for (let i = 0; i < 16; i++) wereld.rook(auto.p.clone().addScaledVector(zij, (i % 2 ? 1 : -1) * .8).addScaledVector(auto.voor, -1.8).addScaledVector(auto.op, .15), auto.voor.clone().multiplyScalar(-2 - Math.random() * 4).addScaledVector(zij, Math.random() * 3 - 1.5).addScaledVector(auto.op, .6 + Math.random() * 1.4), THEMA.sneeuw ? THEMA.stof : "#d8d4cc", .9);
+}
+function begin(toer) {
   if (!wagen || $("start").disabled) return;
-  zetOp(route.start, 0); tijd = 0; gezegd = -1; opname = []; teller = 0; splits = []; laatste = null; staat = "aftellen"; aftel = 1.5; camKlaar = false;
+  zetOp(route.start, 0); tijd = 0; gezegd = -1; opname = []; teller = 0; splits = []; laatste = null; camKlaar = false; groot(""); wereld.start.toon(null);
+  toer = toer === true && !matchMedia("(prefers-reduced-motion:reduce)").matches;
   $("split").hidden = true; haalSpook(); ronde = 0; toonRonde(); scherm("race");
+  if (toer) { staat = "intro"; intro = 0; document.body.classList.add("intro"); $("over").hidden = false; } else telAf(START.opnieuw);
   if (document.activeElement) document.activeElement.blur();
 }
-function menu() { if (!route) return; zetOp(route.start, 0); tijd = 0; staat = "menu"; groot(""); scherm("menu"); }
+function menu() { if (!route) return; zetOp(route.start, 0); tijd = 0; staat = "menu"; introUit(); if (wereld) wereld.start.toon(null); groot(""); scherm("menu"); }
 function finish() {
   staat = "klaar"; groot("FINISH"); setTimeout(() => { if ($("groot").textContent === "FINISH") groot(""); }, 1050);
   const kl = ["#ff4a3c", "#ffd23c", "#19f0ff", "#ffffff", "#7dff6a"];       // confetti
@@ -281,7 +296,7 @@ function teken(dt) {
 
   // Camera
   if (staat === "menu") {
-    const h = 2.45 + Math.sin(klokTijd * .16) * .75, smal = innerWidth < innerHeight; _a.copy(a.voor).multiplyScalar(Math.cos(h) * -1).addScaledVector(_l.copy(a.voor).cross(a.op), Math.sin(h));
+    const h = 2.75 + Math.sin(klokTijd * .16) * .4, smal = innerWidth < innerHeight; _a.copy(a.voor).multiplyScalar(Math.cos(h) * -1).addScaledVector(_l.copy(a.voor).cross(a.op), Math.sin(h));
     cam.position.copy(a.p).addScaledVector(_a, smal ? 8.5 : 5.8).addScaledVector(a.op, 1.6); cam.up.set(0, 1, 0); cam.lookAt(_b.copy(a.p).addScaledVector(a.op, smal ? -.8 : .1)); cam.fov = 50;
   } else {
     const [ver0, hoogte0, kijk] = CAMERAS[camSoort], extra = AUTOS[soort].hoog || 0, ver = ver0 + (camSoort < 2 ? extra * 1.4 : 0), hoogte = hoogte0 + extra * .9, motorkap = camSoort === 2, sprong = !camKlaar || motorkap;
@@ -293,12 +308,18 @@ function teken(dt) {
     if (a.klap > 0) camP.addScaledVector(camOp, Math.sin(klokTijd * 60) * a.klap * .09);
     cam.position.copy(camP); cam.up.copy(camOp); cam.lookAt(_b.copy(a.p).addScaledVector(camR, 7).addScaledVector(camOp, kijk));
     const fov = (innerWidth < innerHeight ? 78 : 62) + Math.min(20, v * .3) + (a.boost > 0 ? 7 : 0); cam.fov += (fov - cam.fov) * d(5);
+    if (staat === "intro") {                                 // één toertje: van achter de auto, langs voor, terug naar achter. Een ovaal, zodat we tussen de poten van de boog blijven
+      const zacht = x => x * x * (3 - 2 * x), u = klem(intro / START.toer, 0, 1), h = Math.PI * 2 * zacht(u), over = motorkap ? 0 : zacht(klem((u - .8) / .2, 0, 1)), smal = innerWidth < innerHeight;
+      _l.copy(a.voor).cross(a.op).normalize(); _a.copy(a.p).addScaledVector(a.voor, -Math.cos(h) * 6.3).addScaledVector(_l, Math.sin(h) * 4.1).addScaledVector(a.op, 1.35 - .55 * Math.cos(h * 2));
+      cam.position.copy(_a).lerp(camP, over); _b.copy(a.p).addScaledVector(a.op, .65).lerp(_l.copy(a.p).addScaledVector(camR, 7).addScaledVector(camOp, kijk), over); cam.lookAt(_b);
+      cam.fov = (smal ? 82 : 56) * (1 - over) + (smal ? 78 : 62) * over;
+    }
   }
-  if (wagen) wagen.groep.visible = !(camSoort === 2 && staat !== "menu");
+  if (wagen) wagen.groep.visible = !(camSoort === 2 && staat !== "menu" && staat !== "intro");
   cam.updateProjectionMatrix();
   // Het schaduwlicht reist mee met de auto
   volgSchaduw(wereld.zon, _b.copy(a.p).addScaledVector(a.voor, 22));
-  wereld.bij(klokTijd, dt, cam.position); wereld.deeltjes.bij(klokTijd, dt, cam.position, renderer.domElement.height); wereld.spiegels.teken(renderer, cam, a.s, klokTijd, dt); na.teken(wereld, cam, wagen && wagen.groep, dt, staat !== "menu");
+  wereld.bij(klokTijd, dt, cam.position); wereld.deeltjes.bij(klokTijd, dt, cam.position, renderer.domElement.height); wereld.spiegels.teken(renderer, cam, a.s, klokTijd, dt); na.teken(wereld, cam, wagen && wagen.groep, dt, staat !== "menu" && staat !== "intro");
 }
 
 // ---------- 5. Bediening ----------
@@ -341,7 +362,8 @@ $("ruis").onclick = e => {
   try { localStorage.setItem("maptest-" + s.sleutel, typeof w === "string" ? w : w ? "aan" : "uit"); } catch (e) {}
   zetTaal(); if (s.bouw) { $("start").disabled = true; $("start").textContent = T("laden"); setTimeout(() => kiesBaan(baanNaam), 40); }
 };
-$("start").onclick = $("nogeens").onclick = $("opnieuw").onclick = begin;
+$("start").onclick = () => begin(true); $("nogeens").onclick = $("opnieuw").onclick = () => begin();
+$("over").onclick = () => { if (staat === "intro") telAf(START.tellen); };
 $("anders").onclick = $("naarmenu").onclick = menu;
 $("terug").onclick = e => { terugNaarCheckpoint(); e.currentTarget.blur(); };
 const wissel = () => { camSoort = (camSoort + 1) % CAMERAS.length; camKlaar = false; }; $("camera").onclick = e => { wissel(); e.currentTarget.blur(); };
@@ -349,14 +371,14 @@ const wissel = () => { camSoort = (camSoort + 1) % CAMERAS.length; camKlaar = fa
 const TOETS = { ArrowLeft: "links", KeyA: "links", ArrowRight: "rechts", KeyD: "rechts", ArrowUp: "gas", KeyW: "gas", ArrowDown: "rem", KeyS: "rem", Space: "rem" };
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  const rijdt = staat === "race" || staat === "aftellen", opKnop = e.target.closest && e.target.closest("button");
+  const rijdt = staat === "race" || staat === "aftellen" || staat === "intro", opKnop = e.target.closest && e.target.closest("button");
   if (rijdt && TOETS[e.code]) { invoer[TOETS[e.code]] = true; e.preventDefault(); return; }
   if (e.repeat) return;
   if (e.key === "Escape") return menu();
   if (e.key.toLowerCase() === "r" && staat !== "menu") return begin();
   if (e.key.toLowerCase() === "c" && rijdt) return wissel();
   if (e.key.toLowerCase() === "f") { meter = !meter; $("tip").hidden = !meter; return; }
-  if (e.key === "Enter" && !opKnop) { e.preventDefault(); if (staat === "menu") begin(); else if (rijdt) terugNaarCheckpoint(); }
+  if (e.key === "Enter" && !opKnop) { e.preventDefault(); if (staat === "menu") begin(true); else if (staat === "intro") telAf(START.tellen); else if (rijdt) terugNaarCheckpoint(); }
 });
 addEventListener("keyup", e => { if (TOETS[e.code]) invoer[TOETS[e.code]] = false; });
 const allesLos = () => { vingers.clear(); for (const k in invoer) invoer[k] = false; };
@@ -388,9 +410,11 @@ $("geluid").onclick = () => {
   $("geluid").textContent = T(geluidAan ? "geluidAan" : "geluidUit"); $("geluid").setAttribute("aria-pressed", geluidAan); $("geluid").blur();
 };
 function geluidKlap(k) { if (!audio || !geluidAan) return; const o = audio.x.createOscillator(), g = audio.x.createGain(), t = audio.x.currentTime; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(35, t + .2); g.gain.setValueAtTime(.3 * k, t); g.gain.exponentialRampToValueAtTime(.001, t + .25); o.connect(g); g.connect(audio.x.destination); o.start(); o.stop(t + .26); }
+function piepje(hz, duur) { if (!audio || !geluidAan) return; const o = audio.x.createOscillator(), g = audio.x.createGain(), t = audio.x.currentTime; o.frequency.value = hz; g.gain.setValueAtTime(.12, t); g.gain.setValueAtTime(.12, t + duur * .8); g.gain.linearRampToValueAtTime(.0001, t + duur); o.connect(g); g.connect(audio.x.destination); o.start(); o.stop(t + duur); }
 function motor() {
   if (!audio) return;
-  const t = audio.x.currentTime, v = auto.v.length() / RIJ.top, w = v * 4.6, toon = 50 + (w % 1) * 48 + w * 13 + (auto.lucht ? 25 : 0), aan = geluidAan && staat !== "menu" && !document.hidden ? 1 : 0;
+  const t = audio.x.currentTime, v = auto.v.length() / RIJ.top, w = staat === "aftellen" && invoer.gas ? .8 + Math.sin(t * 9) * .12 : v * 4.6,       // gas geven op de startlijn: de motor brult al
+     toon = 50 + (w % 1) * 48 + w * 13 + (auto.lucht ? 25 : 0), aan = geluidAan && staat !== "menu" && !document.hidden ? 1 : 0;
   audio.o1.frequency.setTargetAtTime(toon, t, .04); audio.o2.frequency.setTargetAtTime(toon / 2, t, .04); audio.f.frequency.setTargetAtTime(380 + w * 210, t, .05);
   audio.g.gain.setTargetAtTime(aan * (invoer.gas ? .075 : .045), t, .05); audio.wind.gain.setTargetAtTime(aan * v * v * .05, t, .1); audio.band.gain.setTargetAtTime(aan * (!auto.lucht && (auto.drift || auto.kerb) ? .06 : 0), t, .04);
 }

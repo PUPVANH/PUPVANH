@@ -185,9 +185,10 @@ function maakRallyWereld(route, BAAN, hdri) {
     const doek = tex(doekje(1536, 160, x => { x.fillStyle = "#fff"; x.fillRect(0, 0, 1536, 160); x.fillStyle = kleur; x.font = 'italic 800 140px "Barlow Condensed","Arial Narrow",sans-serif'; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(woord, 768, 88); }));
     for (const z of [-.9, .9]) { const b = new THREE.Mesh(new THREE.PlaneGeometry(2 * B - 2.4, 1.36), new THREE.MeshBasicMaterial({ map: doek })); b.position.set(0, 6.3, z); if (z < 0) b.rotation.y = Math.PI; g.add(b); }
     basis.makeBasis(q.r, V3(0, 1, 0), q.r.clone().cross(V3(0, 1, 0))); g.quaternion.setFromRotationMatrix(basis); g.position.copy(q.p); scene.add(g); };
-  boog(route.start + 7, "START", "#c8261b"); route.poorten.forEach((i, k) => boog(i, "SPLIT " + (k + 1), "#1b4c9c")); boog(route.finish, "FINISH", "#c8261b");
-  const blokjes = tex(doekje(512, 128, g => { for (let x = 0; x < 16; x++) for (let y = 0; y < 4; y++) { g.fillStyle = (x + y) % 2 ? "#17181b" : "#f4f4f4"; g.fillRect(x * 32, y * 32, 32, 32); } })); for (const i of [route.start + 7, route.finish]) scene.add(trek(route, [[-H, 0, 0], [H, 0, 1]], new THREE.MeshStandardMaterial({ map: blokjes, roughness: .8 }), { van: i, tot: i + 2, uvLengte: 2, los: .05 }));
+  boog(route.start + 3, "START", "#c8261b"); route.poorten.forEach((i, k) => boog(i, "SPLIT " + (k + 1), "#1b4c9c")); boog(route.finish, "FINISH", "#c8261b");
+  const blokjes = tex(doekje(512, 128, g => { for (let x = 0; x < 16; x++) for (let y = 0; y < 4; y++) { g.fillStyle = (x + y) % 2 ? "#17181b" : "#f4f4f4"; g.fillRect(x * 32, y * 32, 32, 32); } })); for (const i of [route.start + 3, route.finish]) scene.add(trek(route, [[-H, 0, 0], [H, 0, 1]], new THREE.MeshStandardMaterial({ map: blokjes, roughness: .8 }), { van: i, tot: i + 2, uvLengte: 2, los: .05 }));
 
+  const start = maakStart(scene, L[route.start], H, klok);                             // startklok en starter, zie start.js
   const spiegels = maakSpiegels(scene, route, BAAN, hdri.foto, vijver, yOp);     // plassen en vijver, zie spiegel.js
   const deeltjes = maakDeeltjes(scene, zonkaart, ZON);                               // zie deeltjes.js
 
@@ -198,5 +199,5 @@ function maakRallyWereld(route, BAAN, hdri) {
   const sm = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ color: THEMA.spoor, transparent: true, opacity: SN ? .30 : .38, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3 })); sm.frustumCulled = false; scene.add(sm);
   let si = 0; const vs2 = [null, null], spoor = (w, a, b) => { const o = vs2[w]; if (o && a) { sp.set([...o[0].toArray(), ...o[1].toArray(), ...a.toArray(), ...b.toArray()], (si++ % MAX) * 12); sg.attributes.position.needsUpdate = true; } vs2[w] = a ? [a, b] : null; };
   klok.push((t, dt, oog) => { for (const q of pluis) if (q.l > 0) { q.l -= dt * (q.gl ? 2.6 : .85); q.v.multiplyScalar(1 - Math.min(.9, dt * 1.6)); q.s.position.addScaledVector(q.v, dt); q.s.scale.setScalar(q.g * (q.gl ? .5 : 1 + (1 - q.l) * (SN ? 2.6 : 4))); q.s.material.opacity = Math.max(0, q.l) * (q.gl ? 1 : SN ? .46 * klem((q.s.position.distanceTo(oog) - 2.5) / 6, .12, 1) : .6); if (q.l <= 0) q.s.visible = false; } });
-  return { scene, zon, hdri, spiegels, deeltjes, rook, spoor, warm: aan => { for (const q of pluis) if (q.l <= 0) q.s.visible = aan; }, bij: (t, dt, oog) => klok.forEach(f => f(t, dt, oog)) };
+  return { scene, zon, hdri, start, spiegels, deeltjes, rook, spoor, warm: aan => { for (const q of pluis) if (q.l <= 0) q.s.visible = aan; }, bij: (t, dt, oog) => klok.forEach(f => f(t, dt, oog)) };
 }

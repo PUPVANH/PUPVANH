@@ -6,7 +6,7 @@ const TEKST = {
   nl: {
     naam: "Djappe Rally", n_grind: "Grind", n_sneeuw: "Sneeuw", n_ijs: "IJs", n_beton: "Beton", n_sprong: "Sprong", n_finish: "Finish", z_links: "links", z_rechts: "rechts", z_haarspeld: "haarspeld", z_lang: "lang", start: "Start", laden: "Laden…", mb: "Laden", mislukt: "Laden mislukt",
     toetsen: "Pijltjes of ZQSD: rijden. Rem of spatie + sturen: driften. Rem als je stilstaat: achteruit. Enter: terug naar checkpoint. R: herstart. C: camera. Esc: menu.",
-    herstart: "Herstart", rem: "Rem", gas: "Gas", kmu: "km/u", nogeens: "Nog eens", geluidAan: "Geluid aan", geluidUit: "Geluid uit",
+    herstart: "Herstart", rem: "Rem", gas: "Gas", kmu: "km/u", nogeens: "Nog eens", over: "Overslaan", geluidAan: "Geluid aan", geluidUit: "Geluid uit",
     goud: "goud", zilver: "zilver", brons: "brons", wonGoud: "Goud!", wonZilver: "Zilver", wonBrons: "Brons", klaar: "Gefinisht",
     beste: "Beste", eerste: "Eerste rit", ronde: "Ronde",
     record: "Nieuw record, {s} s sneller. ", trager: "{s} s trager dan je ghost. ", ghost: "Je ghost staat klaar voor de volgende rit. ", nog: "Nog {s} s tot {m}.",
@@ -16,7 +16,7 @@ const TEKST = {
   en: {
     naam: "Djappe Rally", n_grind: "Gravel", n_sneeuw: "Snow", n_ijs: "Ice", n_beton: "Concrete", n_sprong: "Jump", n_finish: "Finish", z_links: "left", z_rechts: "right", z_haarspeld: "hairpin", z_lang: "long", start: "Start", laden: "Loading…", mb: "Loading", mislukt: "Loading failed",
     toetsen: "Arrow keys or WASD: drive. Brake or space + steer: drift. Brake when stopped: reverse. Enter: back to checkpoint. R: restart. C: camera. Esc: menu.",
-    herstart: "Restart", rem: "Brake", gas: "Go", kmu: "km/h", nogeens: "Again", geluidAan: "Sound on", geluidUit: "Sound off",
+    herstart: "Restart", rem: "Brake", gas: "Go", kmu: "km/h", nogeens: "Again", over: "Skip", geluidAan: "Sound on", geluidUit: "Sound off",
     goud: "gold", zilver: "silver", brons: "bronze", wonGoud: "Gold!", wonZilver: "Silver", wonBrons: "Bronze", klaar: "Finished",
     beste: "Best", eerste: "First run", ronde: "Lap",
     record: "New record, {s} s faster. ", trager: "{s} s slower than your ghost. ", ghost: "Your ghost is ready for the next run. ", nog: "{s} s to go for {m}.",

@@ -60,3 +60,8 @@ h1,h2{font-style:italic;font-weight:800;font-size:clamp(44px,8vw,80px);line-heig
 #menu{background:linear-gradient(0deg,#0d1a29f2 0,#0d1a29b8 36%,#0d1a2900 62%)}
 
 .keuze.klein{margin:6px 0 0}.keuze.klein button{font-size:17px;padding:4px 12px}
+
+/* Toertje rond de auto vóór de start: alles weg behalve de knop Overslaan */
+.intro #hud,.intro #hoek,.intro #knoppen{display:none!important}
+#over{position:fixed;right:20px;bottom:24px;background:#0d1a29b8;padding:8px 20px;font-weight:600;font-size:18px}
+@media (max-width:600px){#groot{top:46%}}

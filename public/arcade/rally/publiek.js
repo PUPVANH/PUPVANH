@@ -24,7 +24,7 @@ function maakMens(houding) {
   buis([0, 1.45, 0], [0, 1.56, .012], .052, .048, 3); bol(0, 1.645, .014, .078, .108, .092, 3, 0, 9, 7); bol(0, 1.64, .104, .014, .022, .016, 3, 0, 5, 4);
   bol(0, 1.683, -.012, .086, .088, .098, 4, 0, 9, 6); voeg(new THREE.CylinderGeometry(.078, .078, .012, 9, 1, false, -1.3, 2.6).scale(1, 1, 1.25).translate(0, 1.708, .058), 5);
   // Armen: schouder, elleboog, hand
-  const A = { juich: [[.245, 1.36, 0], [.36, 1.58, .04], [.33, 1.86, .06]], klap: [[.215, 1.36, 0], [.27, 1.14, .08], [.045, 1.20, .29]], film: [[.215, 1.36, 0], [.27, 1.22, .16], [.06, 1.55, .30]], vuist: [[.225, 1.36, 0], [.30, 1.12, .03], [.20, .95, .16]] }[houding];
+  const A = { start: [[.215, 1.36, 0], [.26, 1.16, .20], [.05, 1.22, .46]], juich: [[.245, 1.36, 0], [.36, 1.58, .04], [.33, 1.86, .06]], klap: [[.215, 1.36, 0], [.27, 1.14, .08], [.045, 1.20, .29]], film: [[.215, 1.36, 0], [.27, 1.22, .16], [.06, 1.55, .30]], vuist: [[.225, 1.36, 0], [.30, 1.12, .03], [.20, .95, .16]] }[houding];
   for (const k of [-1, 1]) { const [s, e, h] = (houding === "vuist" && k > 0 ? [[.245, 1.36, 0], [.38, 1.53, .06], [.30, 1.80, .10]] : A).map(p => [p[0] * k, p[1], p[2]]); bol(s[0] * .93, s[1], 0, .070, .072, .068, 2, k, 6, 4); buis(s, e, .058, .050, 2, k); bol(...e, .050, .050, .050, 2, k, 5, 4); buis(e, h, .049, .036, 2, k); bol(...h, .042, .052, .042, 3, k, 6, 4); }
   if (houding === "film") voeg(new THREE.BoxGeometry(.155, .078, .010).translate(0, 1.60, .315), 6);
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(N, 3)); g.setAttribute("zone", new THREE.Float32BufferAttribute(Z, 2)); return g;

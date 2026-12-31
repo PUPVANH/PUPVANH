@@ -43,7 +43,7 @@ Elk databestand begint met een `"_uitleg"` die zegt wat erin hoort.
 | **NZ**: een foto toevoegen | WebP onder 500 KB in `public/nz/photos/` + blok in `src/data/nz/fotos.json` (plaats, fotograaf, link) |
 | **NZ**: teksten en Google-titels van Walking, Middle-earth, Nature, Animals, Queenstown | `src/data/nz/onderwerpen.json` |
 | **Avondrace**: de baan, teksten NL/EN, rijgevoel, auto's | `public/arcade/race/`: `baan.js`, `teksten.js`, `game.js` (bovenaan `RIJ`), `auto.js` |
-| **Djappe Rally**: proeven, teksten NL/EN, spandoeken, auto | `public/arcade/rally/`: `baan.js`, `teksten.js`, `publiek.js` (bovenaan `SPANDOEKEN`), `clio.js` + beelden in `clio/` |
+| **Djappe Rally**: proeven, teksten NL/EN, spandoeken, auto | `public/arcade/rally/`: `baan.js`, `teksten.js`, `publiek.js` (bovenaan `SPANDOEKEN`), `start.js` (bovenaan `START`: camera-toertje en aftellen), `clio.js` + beelden in `clio/` |
 | een **social** link wijzigen | `src/config/site.json` → `socials` (of per site onder `paginas`) |
 | de **"updated"-datum** in een footer | `src/config/site.json` → `paginas` → `<pagina>` → `updated` |
 | **kleuren** van home, notes, jpg, bookmarks | `src/styles/pupvanh.css` (één bestand, licht én donker) |
