@@ -8,6 +8,10 @@
 .gt .brand{font-size:20px;font-weight:700;letter-spacing:.16em;color:var(--ink);text-decoration:none}
 .gt nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:16px}
 .gt nav a{text-decoration:none}
+.gt nav .soc{display:inline-flex;align-items:center}
+.gt .btn .ico{vertical-align:-4px;margin-right:8px}
+.gt nav .soc .ico{margin:0;vertical-align:0}
+.gt h2.volg{margin-top:40px}
 .gt .hero{display:flex;flex-wrap:wrap}
 .gt .hero-text{flex:1 1 440px;min-width:0;padding-top:clamp(40px,8vw,72px);padding-bottom:clamp(40px,8vw,72px);display:flex;flex-direction:column;justify-content:center;gap:22px}
 .gt .eyebrow{font-size:14px;letter-spacing:.3em;color:var(--acc);font-weight:700;margin:0}
