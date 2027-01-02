@@ -1,0 +1,73 @@
+<svg class="kaart-svg" viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
+<style>.k-lbl,.k-kl{font-family:Georgia,"Times New Roman",serif}.k-kl{font-style:italic}</style>
+<defs>
+<filter id="korrel" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/><feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 0.10 0"/></filter>
+<pattern id="kasseien" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.1" fill="#8a5c12" opacity=".55"/><circle cx="7.5" cy="7.5" r="1.1" fill="#8a5c12" opacity=".55"/></pattern>
+<pattern id="arcering" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#8a5c12" stroke-width="1" opacity=".35"/></pattern>
+</defs>
+<rect width="1000" height="700" fill="#f1e7d2"/>
+<rect width="1000" height="700" filter="url(#korrel)"/>
+<rect x="14" y="14" width="972" height="672" fill="none" stroke="#2b1d14" stroke-width="3"/>
+<rect x="24" y="24" width="952" height="652" fill="none" stroke="#8a5c12" stroke-width="1.2"/>
+<rect x="7" y="7" width="14" height="14" fill="#f1e7d2" stroke="#2b1d14" stroke-width="2"/><rect x="11" y="11" width="6" height="6" fill="#8a5c12"/>
+<rect x="979" y="7" width="14" height="14" fill="#f1e7d2" stroke="#2b1d14" stroke-width="2"/><rect x="983" y="11" width="6" height="6" fill="#8a5c12"/>
+<rect x="7" y="679" width="14" height="14" fill="#f1e7d2" stroke="#2b1d14" stroke-width="2"/><rect x="11" y="683" width="6" height="6" fill="#8a5c12"/>
+<rect x="979" y="679" width="14" height="14" fill="#f1e7d2" stroke="#2b1d14" stroke-width="2"/><rect x="983" y="683" width="6" height="6" fill="#8a5c12"/>
+<path d="M91.0,24 C123.0,110 67.0,190 99.0,270 S67.0,430 103.0,520 S71.0,610 97.0,676" fill="none" stroke="#9fb3b0" stroke-width="26" stroke-linecap="round" opacity=".75"/>
+<path d="M91.0,24 C123.0,110 67.0,190 99.0,270 S67.0,430 103.0,520 S71.0,610 97.0,676" fill="none" stroke="#c9d6d2" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 14" opacity=".9"/>
+<text transform="translate(100.0,330) rotate(-90)" text-anchor="middle" class="k-lbl" fill="#4d6763" style="letter-spacing:.35em;font-size:17px">DE LEIE</text>
+<polyline points="290.8,144.4 327.9,150.6 459.7,180.0 558.9,228.1 624.0,256.0" fill="none" stroke="#2b1d14" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="290.8,144.4 327.9,150.6 459.7,180.0 558.9,228.1 624.0,256.0" fill="none" stroke="#e9c15f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<text transform="translate(376.0,186.8) rotate(11)" text-anchor="middle" class="k-lbl" fill="#2b1d14" style="letter-spacing:.3em;font-size:19px;font-weight:700">HOOGPOORT</text>
+<text x="286.8" y="124.4" text-anchor="start" class="k-kl" fill="#2b1d14" style="font-size:13px">← Groentenmarkt</text>
+<text x="638.0" y="244.0" class="k-kl" fill="#2b1d14" style="font-size:13px">Botermarkt →</text>
+<g><rect x="190.7" y="293.3" width="104" height="68" fill="url(#kasseien)" stroke="#2b1d14" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="242.7" y="279.3" text-anchor="middle" class="k-lbl" fill="#2b1d14" style="letter-spacing:.2em;font-size:16px;font-weight:700">KORENMARKT</text></g>
+<g transform="translate(355.9,406.4)" stroke="#2b1d14" stroke-width="1.6" stroke-linejoin="round">
+<rect x="-42" y="-24" width="84" height="24" fill="#e6d8bb"/><polygon points="-42,-24 -30,-34 30,-34 42,-24" fill="#e6d8bb"/>
+<rect x="-9" y="-70" width="18" height="46" fill="#e6d8bb"/><polygon points="-9,-70 0,-98 9,-70" fill="#8a5c12"/>
+<rect x="-15" y="-60" width="6" height="14" fill="#e6d8bb"/><rect x="9" y="-60" width="6" height="14" fill="#e6d8bb"/>
+<path d="M-4,0 v-9 a4,4 0 0 1 8,0 v9" fill="#2b1d14"/><rect x="-30" y="-16" width="5" height="9" fill="#2b1d14"/><rect x="25" y="-16" width="5" height="9" fill="#2b1d14"/></g>
+<text x="355.9" y="428.4" text-anchor="middle" class="k-lbl" fill="#2b1d14" style="letter-spacing:.14em;font-size:13px">SINT-NIKLAASKERK</text>
+<g transform="translate(562.0,318.0)" stroke="#2b1d14" stroke-width="1.7" stroke-linejoin="round">
+<rect x="-58" y="-30" width="116" height="34" fill="#e6d8bb"/>
+<polygon points="-58,-30 -42,-48 -26,-30" fill="#e6d8bb"/><polygon points="26,-30 42,-48 58,-30" fill="#e6d8bb"/>
+<rect x="-12" y="-54" width="24" height="24" fill="#e6d8bb"/><polygon points="-12,-54 0,-72 12,-54" fill="#8a5c12"/>
+<g fill="#2b1d14" stroke="none"><rect x="-48" y="-18" width="6" height="12" rx="3"/><rect x="-34" y="-18" width="6" height="12" rx="3"/><rect x="-20" y="-18" width="6" height="12" rx="3"/><rect x="14" y="-18" width="6" height="12" rx="3"/><rect x="28" y="-18" width="6" height="12" rx="3"/><rect x="42" y="-18" width="6" height="12" rx="3"/><rect x="-4" y="-14" width="8" height="18" rx="4"/></g>
+<line x1="-42" y1="-48" x2="-42" y2="-56"/><line x1="42" y1="-48" x2="42" y2="-56"/></g>
+<text x="562.0" y="342.0" text-anchor="middle" class="k-lbl" fill="#2b1d14" style="letter-spacing:.2em;font-size:16px;font-weight:700">STADHUIS</text>
+<g transform="translate(562.0,511.8)" stroke="#2b1d14" stroke-width="1.7" stroke-linejoin="round">
+<rect x="-13" y="-66" width="26" height="66" fill="#e6d8bb"/><rect x="-18" y="-76" width="36" height="12" fill="#e6d8bb"/>
+<g fill="#2b1d14" stroke="none"><rect x="-21" y="-82" width="5" height="7"/><rect x="-11" y="-82" width="5" height="7"/><rect x="-1.5" y="-82" width="5" height="7"/><rect x="8" y="-82" width="5" height="7"/><rect x="16" y="-82" width="5" height="7"/>
+<rect x="-3" y="-56" width="6" height="16" rx="3"/><rect x="-3" y="-32" width="6" height="12" rx="3"/></g>
+<polygon points="-13,-76 0,-112 13,-76" fill="#8a5c12"/><circle cx="0" cy="-116" r="3.5" fill="#8a5c12"/>
+<rect x="-34" y="-20" width="68" height="20" fill="#e6d8bb"/></g>
+<text x="562.0" y="535.8" text-anchor="middle" class="k-lbl" fill="#2b1d14" style="letter-spacing:.2em;font-size:16px;font-weight:700">BELFORT</text>
+<g transform="translate(797.6,586.1)" stroke="#2b1d14" stroke-width="1.7" stroke-linejoin="round">
+<rect x="-62" y="-30" width="96" height="30" fill="#e6d8bb"/><polygon points="-62,-30 -48,-44 20,-44 34,-30" fill="#e6d8bb"/>
+<rect x="34" y="-18" width="26" height="18" fill="#e6d8bb"/><path d="M60,-18 q10,9 0,18" fill="#e6d8bb"/>
+<rect x="-80" y="-98" width="30" height="98" fill="#e6d8bb"/>
+<g fill="#2b1d14" stroke="none"><rect x="-83" y="-106" width="6" height="9"/><rect x="-73" y="-106" width="6" height="9"/><rect x="-63" y="-106" width="6" height="9"/><rect x="-53" y="-106" width="6" height="9"/>
+<rect x="-70" y="-84" width="8" height="20" rx="4"/><rect x="-70" y="-50" width="8" height="18" rx="4"/>
+<rect x="-46" y="-22" width="5" height="14" rx="2.5"/><rect x="-32" y="-22" width="5" height="14" rx="2.5"/><rect x="-18" y="-22" width="5" height="14" rx="2.5"/><rect x="-4" y="-22" width="5" height="14" rx="2.5"/><rect x="10" y="-22" width="5" height="14" rx="2.5"/><rect x="24" y="-22" width="5" height="14" rx="2.5"/></g></g>
+<text x="783.6" y="608.1" text-anchor="middle" class="k-lbl" fill="#2b1d14" style="letter-spacing:.14em;font-size:14px;font-weight:700">SINT-BAAFS-</text>
+<text x="783.6" y="625.1" text-anchor="middle" class="k-lbl" fill="#2b1d14" style="letter-spacing:.14em;font-size:14px;font-weight:700">KATHEDRAAL</text>
+<path d="M294.7,319.3 Q426.5,267.3 532.5,227.9" fill="none" stroke="#8a5c12" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><g><rect x="334.70000000000005" y="286.6" width="145.8" height="26" rx="13" fill="#f1e7d2" stroke="#8a5c12" stroke-width="1.5"/><text x="407.6" y="304.6" text-anchor="middle" class="k-kl" fill="#2b1d14" style="font-size:14px;font-weight:700">± 3–4 min te voet</text></g>
+<path d="M737.6,540.1 Q796.5,341.9 556.5,235.9" fill="none" stroke="#8a5c12" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><g><rect x="641.55" y="375.0" width="131.0" height="26" rx="13" fill="#f1e7d2" stroke="#8a5c12" stroke-width="1.5"/><text x="707.05" y="393.0" text-anchor="middle" class="k-kl" fill="#2b1d14" style="font-size:14px;font-weight:700">± 5 min te voet</text></g>
+<g transform="translate(546.5,221.9)">
+<circle r="34" fill="#d1a23f" opacity=".28"/><circle r="22" fill="#d1a23f" opacity=".35"/>
+<path d="M0,0 C-22,-30 -24,-48 0,-62 C24,-48 22,-30 0,0Z" transform="translate(0,-6)" fill="#d1a23f" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="0" cy="-42" r="8" fill="#2b1d14"/>
+</g>
+<g transform="translate(450.5,93.9)"><rect width="232" height="54" fill="#2b1d14"/><rect x="4" y="4" width="224" height="46" fill="none" stroke="#d1a23f" stroke-width="1.2"/>
+<text x="116.0" y="25" text-anchor="middle" class="k-lbl" fill="#f7f5f0" style="letter-spacing:.16em;font-size:17px;font-weight:700">DE GOUDEN TIJD</text>
+<text x="116.0" y="43" text-anchor="middle" class="k-kl" fill="#e9c15f" style="font-size:14px">Hoogpoort 51 · (h)eerlijk praatcafé</text></g>
+<g transform="translate(52,48)"><rect width="300" height="58" fill="none" stroke="#2b1d14" stroke-width="2"/><rect x="5" y="5" width="290" height="48" fill="none" stroke="#8a5c12" stroke-width="1"/>
+<text x="150" y="30" text-anchor="middle" class="k-lbl" fill="#2b1d14" style="letter-spacing:.3em;font-size:19px;font-weight:700">GENT · CENTRUM</text>
+<text x="150" y="46" text-anchor="middle" class="k-kl" fill="#8a5c12" style="font-size:13px">schets, niet op schaal</text></g>
+<g transform="translate(900,110)" stroke="#2b1d14" stroke-width="1.6" stroke-linejoin="round"><circle r="40" fill="none" stroke="#8a5c12"/>
+<polygon points="0,-36 8,0 0,36 -8,0" fill="#e6d8bb"/><polygon points="-36,0 0,-8 36,0 0,8" fill="#e6d8bb"/><polygon points="0,-36 8,0 0,0" fill="#2b1d14"/><polygon points="0,-36 -8,0 0,0" fill="#f1e7d2"/>
+<text y="-46" text-anchor="middle" class="k-lbl" fill="#2b1d14" style="font-size:18px;font-weight:700" stroke="none">N</text></g>
+<g transform="translate(52,650)"><rect width="77.5" height="8" fill="#2b1d14"/><rect x="77.5" width="77.5" height="8" fill="#f1e7d2" stroke="#2b1d14" stroke-width="1.5"/>
+<text x="0" y="-6" class="k-kl" fill="#2b1d14" style="font-size:13px">0</text><text x="155.0" y="-6" text-anchor="end" class="k-kl" fill="#2b1d14" style="font-size:13px">100 m</text></g>
+</svg>

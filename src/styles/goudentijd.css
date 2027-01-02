@@ -54,3 +54,6 @@
 .gt .volgrij .rond:hover{background:var(--ink);color:var(--bg)}
 .gt .volgrij .ico{width:20px;height:20px;margin:0;vertical-align:0}
 .gt .volgrij span{font-size:16px;color:var(--mut);flex:1 1 200px}
+
+.gt .kaart{margin:28px 0 8px;max-width:760px}
+.gt .kaart img{display:block;width:100%;height:auto}
