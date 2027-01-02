@@ -3,7 +3,7 @@
   margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
 .gt *{box-sizing:border-box}
 .gt a{color:var(--acc)}.gt a:hover{color:var(--ink)}
-.gt .pad{padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px)}
+.gt .pad{padding-left:max(clamp(20px,5vw,48px),calc((100% - 1180px) / 2));padding-right:max(clamp(20px,5vw,48px),calc((100% - 1180px) / 2))}
 .gt header.top{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .gt .brand{font-size:20px;font-weight:700;letter-spacing:.16em;color:var(--ink);text-decoration:none}
 .gt nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:16px}
@@ -65,16 +65,27 @@
 .gt .team p{margin:0 0 12px;color:var(--mut)}
 .gt .team img{display:block;width:100%;height:auto}
 @media (min-width:920px){
-  .gt .uren-rij{grid-template-columns:minmax(0,1fr) minmax(0,400px)}
-  .gt .uren-rij .uren{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;max-width:none}
+  .gt .uren-rij{grid-template-columns:minmax(0,420px) minmax(0,420px);justify-content:start}
+  .gt .uren{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row;max-width:420px}
 }
 
 .gt .adres-rij{display:grid;gap:28px 48px;align-items:start}
 @media (min-width:920px){
-  .gt .adres-rij{grid-template-columns:minmax(0,1fr) minmax(0,560px)}
+  .gt .adres-rij{grid-template-columns:minmax(260px,340px) minmax(0,1fr)}
   .gt .adres-rij .kaart{margin:0;max-width:none}
 }
 
+#kaart-groot{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;overflow:visible}
+#kaart-groot::backdrop{background:rgba(43,29,20,.88)}
+#kaart-groot .schuif{overflow:auto;max-width:96vw;max-height:92vh;-webkit-overflow-scrolling:touch}
+#kaart-groot img{display:block;width:1100px;max-width:none;height:auto;aspect-ratio:1408/1116}
+#kaart-groot .sluit{position:fixed;top:12px;right:16px;width:44px;height:44px;border-radius:50%;border:2px solid #f7f5f0;background:#2b1d14;color:#f7f5f0;font-size:28px;line-height:1;cursor:pointer;z-index:2}
+@media (min-width:920px){#kaart-groot img{width:min(96vw,calc(92vh * 1.2616));max-width:none}}
+.gt .kaart a{cursor:zoom-in}
+
+/* Hoofdtekst van de hero: links uitgelijnd met de rest, rechts gewone marge */
+.gt .hero-text.pad{padding-right:clamp(20px,4vw,56px)}
+@media (min-width:1500px){.gt .photo{min-height:700px}}
 /* Soldenacties: beige balk + gouden ster, zoals op de papieren drankenkaart */
 .gt .menu li.actie{background:#f1e4bf;margin:0 -8px;padding-left:8px;padding-right:8px}
 .gt .menu .a{color:var(--acc);font-weight:700}

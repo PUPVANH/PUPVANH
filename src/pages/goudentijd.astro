@@ -147,13 +147,26 @@ const jsonld = {
     </div>
       </div>
       <figure class="kaart">
-        <a href="/goudentijd/kaart-de-gouden-tijd.svg" target="_blank" rel="noopener"><img src="/goudentijd/kaart-de-gouden-tijd.svg" alt={info.kaartAlt} width="1420" height="1128" loading="lazy" decoding="async"></a>
+        <a href="/goudentijd/kaart-de-gouden-tijd.svg" id="kaart-open"><img src="/goudentijd/kaart-de-gouden-tijd.svg" alt={info.kaartAlt} width="1408" height="1116" loading="lazy" decoding="async"></a>
         <figcaption>Tik op de kaart om te vergroten.</figcaption>
       </figure>
     </div>
   </section>
 </main>
+<dialog id="kaart-groot" aria-label="Kaart vergroot">
+  <button type="button" class="sluit" aria-label="Sluiten">×</button>
+  <div class="schuif"><img src="/goudentijd/kaart-de-gouden-tijd.svg" alt={info.kaartAlt} width="1408" height="1116"></div>
+</dialog>
 <PupvanhFooter pagina="goudentijd" theme="goudentijd" />
+<script is:inline>
+  // Kaart vergroten op dezelfde pagina (zonder JavaScript opent de link gewoon het beeld)
+  (function () {
+    var open = document.getElementById('kaart-open'), dlg = document.getElementById('kaart-groot');
+    if (!open || !dlg || !dlg.showModal) return;
+    open.addEventListener('click', function (e) { e.preventDefault(); dlg.showModal(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.classList.contains('sluit')) dlg.close(); });
+  })();
+</script>
 <script is:inline>
   // Soldenacties verdwijnen vanzelf na de datum "soldenTot" in goudentijd.json (tijd van Gent)
   (function () {
