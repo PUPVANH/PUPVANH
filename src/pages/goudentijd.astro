@@ -96,11 +96,18 @@ const jsonld = {
   <section id="openingsuren" class="alt pad">
     <h2>Openingsuren</h2>
     <p class="sub">{data.openingsuren.uitleg}</p>
-    <ul class="uren">
-      {uren.map((d) => (
-        <li><span>{d.label}</span>{uurTekst(d) ? <span class="open">{uurTekst(d)}</span> : <span class="dicht">Gesloten</span>}</li>
-      ))}
-    </ul>
+    <div class="uren-rij">
+      <ul class="uren">
+        {uren.map((d) => (
+          <li><span>{d.label}</span>{uurTekst(d) ? <span class="open">{uurTekst(d)}</span> : <span class="dicht">Gesloten</span>}</li>
+        ))}
+      </ul>
+      <aside class="team" id="team">
+        <h3>{team.titel}</h3>
+        <p>{team.zin}</p>
+        <img src="/goudentijd/de-mensen-achter-de-gouden-tijd.webp" alt={team.alt} width="900" height="731" loading="lazy" decoding="async">
+      </aside>
+    </div>
   </section>
 
   <section id="drankenlijst" class="pad">
@@ -121,12 +128,9 @@ const jsonld = {
     </div>
   </section>
 
-  <section id="team" class="pad">
-    <h2>{team.titel}</h2>
-    <p class="sub">{team.zin}</p>
-    <figure class="team"><img src="/goudentijd/de-mensen-achter-de-gouden-tijd.webp" alt={team.alt} width="900" height="730" loading="lazy" decoding="async"></figure>
-  </section>
   <section id="adres" class="alt pad">
+    <div class="adres-rij">
+      <div class="adres-kol">
     <h2>Adres</h2>
     <p class="sub">{info.adresZin}</p>
     <div class="adres">
@@ -134,15 +138,17 @@ const jsonld = {
       <address>{info.straat}<br>{info.postcode} {info.stad}</address>
       <p><a href={MAPS}><strong>Open in Google Maps</strong></a></p>
     </div>
-    <figure class="kaart">
-      <a href="/goudentijd/kaart-de-gouden-tijd.svg" target="_blank" rel="noopener"><img src="/goudentijd/kaart-de-gouden-tijd.svg" alt={info.kaartAlt} width="1420" height="1128" loading="lazy" decoding="async"></a>
-      <figcaption>Tik op de kaart om te vergroten.</figcaption>
-    </figure>
     <h2 class="volg">Volg ons</h2>
     <p class="sub">Nieuws en de pop-upuren van de komende weken.</p>
     <div class="btns">
       <a class="btn" href={info.instagram} rel="noopener"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
       <a class="btn alt" href={info.facebook} rel="noopener"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M14 8.5V7c0-.7.3-1 1-1h2V3h-3c-2.8 0-4 1.6-4 4v1.5H8V12h2v9h4v-9h2.6l.4-3.5z"/></svg>Facebook</a>
+    </div>
+      </div>
+      <figure class="kaart">
+        <a href="/goudentijd/kaart-de-gouden-tijd.svg" target="_blank" rel="noopener"><img src="/goudentijd/kaart-de-gouden-tijd.svg" alt={info.kaartAlt} width="1420" height="1128" loading="lazy" decoding="async"></a>
+        <figcaption>Tik op de kaart om te vergroten.</figcaption>
+      </figure>
     </div>
   </section>
 </main>
