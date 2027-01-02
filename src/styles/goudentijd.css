@@ -26,7 +26,7 @@
 .gt .btn:hover{color:var(--bg);opacity:.85}
 .gt .btn.alt{background:transparent;color:var(--ink)}
 .gt .btn.alt:hover{color:var(--ink)}
-.gt .photo{position:relative;min-height:380px;flex:1 1 440px;min-width:0}
+.gt .photo{position:relative;min-height:clamp(380px,52vw,820px);flex:1 1 440px;min-width:0}
 .gt .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gt section{padding-top:clamp(48px,8vw,80px);padding-bottom:clamp(48px,8vw,80px)}
 .gt section.alt{background:var(--alt)}
