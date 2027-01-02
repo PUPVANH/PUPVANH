@@ -36,13 +36,14 @@
 .gt .uren li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
 .gt .uren .dicht{color:var(--mut);font-style:italic}
 .gt .uren .open{font-weight:700}
-.gt .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px clamp(24px,5vw,64px);font-size:17px}
+.gt .menu{columns:340px 3;column-gap:clamp(24px,5vw,64px);font-size:17px}
+.gt .menu>div{break-inside:avoid;margin-bottom:36px}
 .gt .menu h3{margin:0 0 6px;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
 .gt .menu ul{list-style:none;margin:0;padding:0}
 .gt .menu li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
 .gt .menu .p{color:var(--acc);font-weight:700;text-align:right}
-.gt .wide{position:relative;aspect-ratio:3/4;width:100%;max-width:560px;margin:clamp(40px,6vw,72px) auto}
-.gt .wide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.gt .menufoto{break-inside:avoid;margin:0 auto 36px;width:100%;max-width:300px;aspect-ratio:3/4;position:relative;border:1px solid var(--line);padding:8px}
+.gt .menufoto img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:cover;object-position:50% 50%}
 .gt .adres{font-size:19px;line-height:1.6}
 .gt .adres .k{display:block;font-size:14px;letter-spacing:.2em;color:var(--acc);font-weight:700;margin-bottom:6px}
 @media (max-width:480px){.gt .hero .btns{gap:8px}.gt .hero .btns .btn{padding:14px 14px;font-size:16px}.gt .hero .btns .btn.icoon{padding:14px 12px}}
