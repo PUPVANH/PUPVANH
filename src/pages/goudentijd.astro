@@ -23,8 +23,8 @@ const uren = data.openingsuren.dagen.map((d) => {
 const uurTekst = (d) => d.open ? `${d.open.replace(':00','')}–${d.close.replace(':00','')}u` : null;
 const menu = data.drankenlijst.categorieen;
 
-const title = `${info.naam}, bruine kroeg in ${info.stad} | ${info.straat}`;
-const description = `${info.naam} is een bruine kroeg aan de ${info.straat} in ${info.stad}. Cristal van het vat, trappisten, huiswijn en koffie. Bekijk de drankenlijst en de openingsuren.`;
+const title = `${info.naam}, (h)eerlijk praatcafé in ${info.stad} | ${info.straat}`;
+const description = `${info.naam} is een (h)eerlijk praatcafé aan de ${info.straat} in ${info.stad}. Cristal van het vat, trappisten, huiswijn en koffie. Bekijk de openingsuren.`;
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -88,7 +88,7 @@ const jsonld = {
       </div>
     </div>
     <div class="photo">
-      <img src="/goudentijd/gevel-de-gouden-tijd-gent.jpg" width="1200" height="1600" alt="Gevel van bruine kroeg De Gouden Tijd aan de Hoogpoort in Gent" fetchpriority="high" style="object-position:50% 20%">
+      <img src="/goudentijd/gevel-de-gouden-tijd-gent.jpg" width="1200" height="1600" alt="Gevel van (h)eerlijk praatcafé De Gouden Tijd aan de Hoogpoort in Gent" fetchpriority="high" style="object-position:50% 20%">
     </div>
   </div>
 
@@ -115,7 +115,7 @@ const jsonld = {
         </div>
       ))}
       <figure class="menufoto">
-        <img src="/goudentijd/binnen-de-gouden-tijd-gent.jpg" width="1200" height="1600" alt="Binnen in De Gouden Tijd, bruine kroeg in Gent" loading="lazy">
+        <img src="/goudentijd/binnen-de-gouden-tijd-gent.jpg" width="1200" height="1600" alt="Binnen in De Gouden Tijd, (h)eerlijk praatcafé in Gent" loading="lazy">
       </figure>
     </div>
   </section>
