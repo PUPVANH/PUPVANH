@@ -73,7 +73,7 @@
 
 .gt .adres-rij{display:grid;gap:28px 48px;align-items:start}
 @media (min-width:920px){
-  .gt .adres-rij{grid-template-columns:minmax(260px,340px) minmax(0,600px);justify-content:start;column-gap:clamp(56px,8vw,150px)}
+  .gt .adres-rij{grid-template-columns:minmax(260px,430px) minmax(0,600px);justify-content:start;column-gap:clamp(40px,5vw,90px)}
   .gt .adres-rij .kaart{margin:0;max-width:none}
 }
 
