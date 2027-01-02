@@ -10,12 +10,8 @@
 .gt nav a{text-decoration:none}
 .gt nav .soc{display:inline-flex;align-items:center}
 .gt .btn .ico{vertical-align:-4px;margin-right:8px}
-.gt .soc2{display:flex;flex-direction:column;gap:6px;align-self:stretch}
-.gt .btn.icoon{flex:1;width:46px;padding:0;line-height:0;display:flex;align-items:center;justify-content:center}
-.gt .btn.icoon .ico{margin:0;vertical-align:0;width:18px;height:18px}
-.gt .nu{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;text-decoration:none;color:var(--ink);font-size:17px;font-weight:700;border:2px solid var(--line);padding:8px 16px;border-radius:22px}
+.gt .nu{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;text-decoration:none;color:var(--ink);font-size:18px;font-weight:700}
 .gt .nu .dot{width:11px;height:11px;border-radius:50%;background:#9a8b78;flex:none}
-.gt .nu.is-open{border-color:#2e7d32}
 .gt .nu.is-open .dot{background:#2e7d32}
 .gt nav .soc .ico{margin:0;vertical-align:0}
 .gt h2.volg{margin-top:40px}
@@ -51,4 +47,10 @@
 .gt .menufoto img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:cover;object-position:50% 50%}
 .gt .adres{font-size:19px;line-height:1.6}
 .gt .adres .k{display:block;font-size:14px;letter-spacing:.2em;color:var(--acc);font-weight:700;margin-bottom:6px}
-@media (max-width:480px){.gt .hero .btns{gap:8px}.gt .hero .btns .btn{padding:14px 14px;font-size:16px}.gt .hero .btns .btn.icoon{padding:0}}
+@media (max-width:480px){.gt .hero .btns{gap:8px}.gt .hero .btns .btn{padding:14px 14px;font-size:16px}}
+
+.gt .volgrij{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.gt .volgrij .rond{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.gt .volgrij .rond:hover{background:var(--ink);color:var(--bg)}
+.gt .volgrij .ico{width:20px;height:20px;margin:0;vertical-align:0}
+.gt .volgrij span{font-size:16px;color:var(--mut);flex:1 1 200px}
