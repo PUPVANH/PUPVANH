@@ -141,7 +141,8 @@ const jsonld = {
   // "Open nu" of "eerstvolgende opening", berekend uit de openingsuren in goudentijd.json (tijd van Gent)
   (function () {
     var el = document.getElementById('nu'), tx = document.getElementById('nu-tekst');
-    if (!el || !tx || !dagen.length) return;
+    if (!el || !tx) return;
+    if (!dagen.length) { tx.textContent = 'Voorlopig gesloten'; el.hidden = false; return; }
     var WD = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'], MND = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
     var u = function (t) { var p = t.split(':'); return +p[0] + 'u' + (+p[1] ? p[1] : ''); };
     var mins = function (t) { var p = t.split(':'); return +p[0] * 60 + +p[1]; };
@@ -160,9 +161,9 @@ const jsonld = {
     if (open) { tx.textContent = 'Open nu \u00b7 tot ' + u(open.c); el.className = 'nu is-open'; }
     else if (volgende) {
       var dt = new Date(volgende.d + 'T12:00:00');
-      tx.textContent = volgende.d === vandaag ? 'Nu gesloten \u00b7 vandaag open van ' + u(volgende.o) + ' tot ' + u(volgende.c) : 'Nu gesloten \u00b7 volgende opening: ' + WD[dt.getDay()] + ' ' + dt.getDate() + ' ' + MND[dt.getMonth()] + ', ' + u(volgende.o) + ' tot ' + u(volgende.c);
+      tx.textContent = volgende.d === vandaag ? 'Vandaag open vanaf ' + u(volgende.o) : 'Nu gesloten \u00b7 open ' + WD[dt.getDay()] + ' ' + dt.getDate() + ' ' + MND[dt.getMonth()];
       el.className = 'nu';
-    } else return;
+    } else { tx.textContent = 'Voorlopig gesloten'; el.className = 'nu'; }
     el.hidden = false;
   })();
 </script>
