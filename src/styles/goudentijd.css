@@ -65,14 +65,15 @@
 .gt .team p{margin:0 0 12px;color:var(--mut)}
 .gt .team img{display:block;width:100%;height:auto}
 @media (min-width:920px){
-  .gt .uren-rij{grid-template-columns:minmax(0,680px) minmax(0,440px);justify-content:start;column-gap:clamp(48px,5vw,88px)}
+  .gt .uren-rij{grid-template-columns:minmax(0,680px) minmax(0,300px);justify-content:start;column-gap:clamp(48px,5vw,88px)}
   .gt .uren{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:56px;max-width:680px}
-  .gt .team{max-width:440px}
+  .gt .team{max-width:300px}
+  .gt .uren li{padding:15px 0}
 }
 
 .gt .adres-rij{display:grid;gap:28px 48px;align-items:start}
 @media (min-width:920px){
-  .gt .adres-rij{grid-template-columns:minmax(260px,340px) minmax(0,1fr)}
+  .gt .adres-rij{grid-template-columns:minmax(260px,340px) minmax(0,600px);justify-content:start;column-gap:clamp(56px,6vw,110px)}
   .gt .adres-rij .kaart{margin:0;max-width:none}
 }
 
