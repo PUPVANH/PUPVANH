@@ -102,7 +102,8 @@
   .gt #openingsuren>.sub{grid-column:1;grid-row:2}
   .gt #openingsuren .uren-rij{display:contents}
   .gt #openingsuren .uren{grid-column:1;grid-row:3;align-self:start}
-  .gt #openingsuren .team{grid-column:2;grid-row:1 / 4;display:flex;flex-direction:column;max-width:300px;margin-top:6px}
-  .gt #openingsuren .team h3{font-size:26px;margin-bottom:4px}
-  .gt #openingsuren .team img{margin-top:auto;margin-bottom:auto}
+  .gt #openingsuren .team{display:contents}
+  .gt #openingsuren .team h3{grid-column:2;grid-row:1;align-self:start;font-size:26px;margin:6px 0 4px}
+  .gt #openingsuren .team p{grid-column:2;grid-row:2;align-self:start;margin:0}
+  .gt #openingsuren .team img{grid-column:2;grid-row:3;align-self:center;width:100%;max-width:300px;height:auto}
 }
