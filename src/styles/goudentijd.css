@@ -3,7 +3,7 @@
   margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
 .gt *{box-sizing:border-box}
 .gt a{color:var(--acc)}.gt a:hover{color:var(--ink)}
-.gt .pad{padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px)}
+.gt .pad{padding-left:max(clamp(20px,5vw,48px),calc((100% - 1180px) / 2));padding-right:max(clamp(20px,5vw,48px),calc((100% - 1180px) / 2))}
 .gt header.top{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .gt .brand{font-size:20px;font-weight:700;letter-spacing:.16em;color:var(--ink);text-decoration:none}
 .gt nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:16px}
@@ -81,3 +81,7 @@
 #kaart-groot .sluit{position:fixed;top:12px;right:16px;width:44px;height:44px;border-radius:50%;border:2px solid #f7f5f0;background:#2b1d14;color:#f7f5f0;font-size:28px;line-height:1;cursor:pointer;z-index:2}
 @media (min-width:920px){#kaart-groot img{width:min(96vw,calc(92vh * 1.2616));max-width:none}}
 .gt .kaart a{cursor:zoom-in}
+
+/* Hoofdtekst van de hero: links uitgelijnd met de rest, rechts gewone marge */
+.gt .hero-text.pad{padding-right:clamp(20px,4vw,56px)}
+@media (min-width:1500px){.gt .photo{min-height:700px}}
