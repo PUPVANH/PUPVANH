@@ -58,5 +58,19 @@
 .gt .kaart{margin:28px 0 8px;max-width:980px}
 .gt .kaart img{display:block;width:100%;height:auto}
 .gt .kaart figcaption{font-size:14px;color:var(--mut);font-style:italic;margin-top:6px}
-.gt .team{margin:24px 0 0;max-width:560px}
+
+.gt .uren-rij{display:grid;gap:32px 56px;align-items:start}
+.gt .team{max-width:420px}
+.gt .team h3{margin:0 0 6px;font-size:22px}
+.gt .team p{margin:0 0 12px;color:var(--mut)}
 .gt .team img{display:block;width:100%;height:auto}
+@media (min-width:920px){
+  .gt .uren-rij{grid-template-columns:minmax(0,1fr) minmax(0,400px)}
+  .gt .uren-rij .uren{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;max-width:none}
+}
+
+.gt .adres-rij{display:grid;gap:28px 48px;align-items:start}
+@media (min-width:920px){
+  .gt .adres-rij{grid-template-columns:minmax(0,1fr) minmax(0,560px)}
+  .gt .adres-rij .kaart{margin:0;max-width:none}
+}
