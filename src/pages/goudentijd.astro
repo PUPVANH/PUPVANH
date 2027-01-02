@@ -76,11 +76,14 @@ const jsonld = {
       <h1>{info.titel}</h1>
       <address>{info.straat}<br>{info.postcode} {info.stad}</address>
       <p class="lead">{info.slogan}</p>
+      <a class="nu" id="nu" href="#openingsuren" hidden><span class="dot"></span><span id="nu-tekst"></span></a>
       <div class="btns">
         <a class="btn" href="#drankenlijst">Drankenlijst</a>
         <a class="btn alt" href={MAPS}>Route</a>
-        <a class="btn alt icoon" href={info.instagram} rel="noopener" aria-label="Instagram"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-        <a class="btn alt icoon" href={info.facebook} rel="noopener" aria-label="Facebook"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M14 8.5V7c0-.7.3-1 1-1h2V3h-3c-2.8 0-4 1.6-4 4v1.5H8V12h2v9h4v-9h2.6l.4-3.5z"/></svg></a>
+        <div class="soc2">
+          <a class="btn alt icoon" href={info.instagram} rel="noopener" aria-label="Instagram"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a class="btn alt icoon" href={info.facebook} rel="noopener" aria-label="Facebook"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M14 8.5V7c0-.7.3-1 1-1h2V3h-3c-2.8 0-4 1.6-4 4v1.5H8V12h2v9h4v-9h2.6l.4-3.5z"/></svg></a>
+        </div>
       </div>
     </div>
     <div class="photo">
@@ -133,5 +136,34 @@ const jsonld = {
   </section>
 </main>
 <PupvanhFooter pagina="goudentijd" theme="goudentijd" />
+<script is:inline define:vars={{ dagen: uren.filter((d) => d.open).map((d) => ({ d: d.iso, o: d.open, c: d.close })) }}>
+  // "Open nu" of "eerstvolgende opening", berekend uit de openingsuren in goudentijd.json (tijd van Gent)
+  (function () {
+    var el = document.getElementById('nu'), tx = document.getElementById('nu-tekst');
+    if (!el || !tx || !dagen.length) return;
+    var WD = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'], MND = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+    var u = function (t) { var p = t.split(':'); return +p[0] + 'u' + (+p[1] ? p[1] : ''); };
+    var mins = function (t) { var p = t.split(':'); return +p[0] * 60 + +p[1]; };
+    var f = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    var P = {}; f.formatToParts(new Date()).forEach(function (x) { P[x.type] = x.value; });
+    var vandaag = P.year + '-' + P.month + '-' + P.day, nu = +P.hour * 60 + +P.minute;
+    var gisteren = new Date(Date.UTC(+P.year, +P.month - 1, +P.day - 1)).toISOString().slice(0, 10);
+    dagen.sort(function (a, b) { return a.d < b.d ? -1 : 1; });
+    var open = null, volgende = null;
+    dagen.forEach(function (x) {
+      var o = mins(x.o), c = mins(x.c); if (c <= o) c += 1440;
+      if (x.d === vandaag && nu >= o && nu < c) open = x;
+      if (x.d === gisteren && mins(x.c) <= mins(x.o) && nu < mins(x.c)) open = x;
+      if (!volgende && (x.d > vandaag || (x.d === vandaag && nu < o))) volgende = x;
+    });
+    if (open) { tx.textContent = 'Open nu \u00b7 tot ' + u(open.c); el.className = 'nu is-open'; }
+    else if (volgende) {
+      var dt = new Date(volgende.d + 'T12:00:00');
+      tx.textContent = volgende.d === vandaag ? 'Nu gesloten \u00b7 vandaag open van ' + u(volgende.o) + ' tot ' + u(volgende.c) : 'Nu gesloten \u00b7 volgende opening: ' + WD[dt.getDay()] + ' ' + dt.getDate() + ' ' + MND[dt.getMonth()] + ', ' + u(volgende.o) + ' tot ' + u(volgende.c);
+      el.className = 'nu';
+    } else return;
+    el.hidden = false;
+  })();
+</script>
 </body>
 </html>
