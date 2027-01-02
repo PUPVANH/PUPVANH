@@ -118,10 +118,11 @@ const jsonld = {
         <div>
           <h3>{cat.naam}</h3>
           <ul>
-            {cat.dranken.map((d) => <li><span>{d.naam}</span><span class="p">{d.prijs}</span></li>)}
+            {cat.dranken.map((d) => <li class={d.actie ? 'actie' : undefined}><span>{d.naam}{d.actie && <b class="a"> ★ {d.actie}</b>}</span><span class="p">{d.prijs}</span></li>)}
           </ul>
         </div>
       ))}
+      <p class="solden" id="solden-zin" data-tot={data.drankenlijst.soldenTot}>{data.drankenlijst.soldenZin}</p>
       <figure class="menufoto">
         <img src="/goudentijd/binnen-de-gouden-tijd-gent.jpg" width="1200" height="1600" alt="Binnen in De Gouden Tijd, (h)eerlijk praatcafé in Gent" loading="lazy">
       </figure>
@@ -164,6 +165,18 @@ const jsonld = {
     if (!open || !dlg || !dlg.showModal) return;
     open.addEventListener('click', function (e) { e.preventDefault(); dlg.showModal(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.classList.contains('sluit')) dlg.close(); });
+  })();
+</script>
+<script is:inline>
+  // Soldenacties verdwijnen vanzelf na de datum "soldenTot" in goudentijd.json (tijd van Gent)
+  (function () {
+    var z = document.getElementById('solden-zin');
+    if (!z) return;
+    var nu = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Brussels' }).format(new Date());
+    if (nu > z.getAttribute('data-tot')) {
+      z.remove();
+      document.querySelectorAll('.gt .menu li.actie').forEach(function (li) { li.classList.remove('actie'); var a = li.querySelector('.a'); if (a) a.remove(); });
+    }
   })();
 </script>
 <script is:inline define:vars={{ dagen: uren.filter((d) => d.open).map((d) => ({ d: d.iso, o: d.open, c: d.close })) }}>

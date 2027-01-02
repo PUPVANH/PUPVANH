@@ -65,7 +65,8 @@
 .gt .team p{margin:0 0 12px;color:var(--mut)}
 .gt .team img{display:block;width:100%;height:auto}
 @media (min-width:920px){
-  .gt .uren-rij{grid-template-columns:minmax(0,540px) minmax(0,400px);justify-content:start}
+  .gt .uren-rij{grid-template-columns:minmax(0,420px) minmax(0,420px);justify-content:start}
+  .gt .uren{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row;max-width:420px}
 }
 
 .gt .adres-rij{display:grid;gap:28px 48px;align-items:start}
@@ -85,3 +86,7 @@
 /* Hoofdtekst van de hero: links uitgelijnd met de rest, rechts gewone marge */
 .gt .hero-text.pad{padding-right:clamp(20px,4vw,56px)}
 @media (min-width:1500px){.gt .photo{min-height:700px}}
+/* Soldenacties: beige balk + gouden ster, zoals op de papieren drankenkaart */
+.gt .menu li.actie{background:#f1e4bf;margin:0 -8px;padding-left:8px;padding-right:8px}
+.gt .menu .a{color:var(--acc);font-weight:700}
+.gt .menu .solden{break-inside:avoid;margin:0 0 36px;color:var(--acc);font-weight:700;font-size:16px}
