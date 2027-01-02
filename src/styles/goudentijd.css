@@ -74,3 +74,8 @@
   .gt .adres-rij{grid-template-columns:minmax(0,1fr) minmax(0,560px)}
   .gt .adres-rij .kaart{margin:0;max-width:none}
 }
+
+/* Soldenacties: beige balk + gouden ster, zoals op de papieren drankenkaart */
+.gt .menu li.actie{background:#f1e4bf;margin:0 -8px;padding-left:8px;padding-right:8px}
+.gt .menu .a{color:var(--acc);font-weight:700}
+.gt .menu .solden{break-inside:avoid;margin:0 0 36px;color:var(--acc);font-weight:700;font-size:16px}
