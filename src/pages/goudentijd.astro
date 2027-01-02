@@ -11,6 +11,7 @@ import data from '../data/goudentijd/goudentijd.json';
 
 const SITE = site.paginas.goudentijd.url.replace(/\/$/, '');
 const info = data.info;
+const team = data.team;
 const MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${info.straat} ${info.postcode} ${info.stad}`);
 
 // Dagnaam + datum automatisch uit de datum (bv. "za 19.12")
@@ -120,6 +121,11 @@ const jsonld = {
     </div>
   </section>
 
+  <section id="team" class="pad">
+    <h2>{team.titel}</h2>
+    <p class="sub">{team.zin}</p>
+    <figure class="team"><img src="/goudentijd/de-mensen-achter-de-gouden-tijd.webp" alt={team.alt} width="900" height="730" loading="lazy" decoding="async"></figure>
+  </section>
   <section id="adres" class="alt pad">
     <h2>Adres</h2>
     <p class="sub">{info.adresZin}</p>
