@@ -1,9 +1,9 @@
 /* Opmaak van de café-site De Gouden Tijd */
-.gt{--bg:#f7f5f0;--alt:#ece6d8;--ink:#2b1d14;--mut:#6b5a49;--acc:#8a5c12;--line:#d8cdb8;
+.gt{--bg:#f7f5f0;--alt:#ece6d8;--ink:#2b1d14;--mut:#6b5a49;--acc:#8a5c12;--line:#d8cdb8;--wrap:1480px;
   margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
 .gt *{box-sizing:border-box}
 .gt a{color:var(--acc)}.gt a:hover{color:var(--ink)}
-.gt .pad{padding-left:max(clamp(20px,5vw,48px),calc((100% - 1180px) / 2));padding-right:max(clamp(20px,5vw,48px),calc((100% - 1180px) / 2))}
+.gt .pad{padding-left:max(clamp(20px,5vw,48px),calc((100% - var(--wrap,1180px)) / 2));padding-right:max(clamp(20px,5vw,48px),calc((100% - var(--wrap,1180px)) / 2))}
 .gt header.top{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .gt .brand{font-size:20px;font-weight:700;letter-spacing:.16em;color:var(--ink);text-decoration:none}
 .gt nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:16px}
@@ -65,8 +65,9 @@
 .gt .team p{margin:0 0 12px;color:var(--mut)}
 .gt .team img{display:block;width:100%;height:auto}
 @media (min-width:920px){
-  .gt .uren-rij{grid-template-columns:minmax(0,420px) minmax(0,420px);justify-content:start}
-  .gt .uren{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row;max-width:420px}
+  .gt .uren-rij{grid-template-columns:minmax(0,680px) minmax(0,440px);justify-content:start;column-gap:clamp(48px,5vw,88px)}
+  .gt .uren{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:56px;max-width:680px}
+  .gt .team{max-width:440px}
 }
 
 .gt .adres-rij{display:grid;gap:28px 48px;align-items:start}
@@ -90,3 +91,5 @@
 .gt .menu li.actie{background:#f1e4bf;margin:0 -8px;padding-left:8px;padding-right:8px}
 .gt .menu .a{color:var(--acc);font-weight:700}
 .gt .menu .solden{break-inside:avoid;margin:0 0 36px;color:var(--acc);font-weight:700;font-size:16px}
+
+@media (min-width:1500px){.gt h1{font-size:64px}.gt .hero-text{gap:26px}}
