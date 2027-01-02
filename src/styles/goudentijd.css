@@ -58,3 +58,5 @@
 .gt .kaart{margin:28px 0 8px;max-width:980px}
 .gt .kaart img{display:block;width:100%;height:auto}
 .gt .kaart figcaption{font-size:14px;color:var(--mut);font-style:italic;margin-top:6px}
+.gt .team{margin:24px 0 0;max-width:560px}
+.gt .team img{display:block;width:100%;height:auto}
